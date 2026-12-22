@@ -18,6 +18,7 @@
  *   <li>{@code ENCODED_CHARACTERS}
  *   <li>{@code KNOWN_URL_SHORTENER}
  *   <li>{@code FAKE_GOVERNMENT_DOMAIN}
+ *   <li>{@code FAKE_VN_DOMAIN_ENDING}
  *   <li>{@code OFTEN_ABUSED_TLD}
  *   <li>{@code FREE_HOSTING_PAGE}
  *   <li>{@code BRAND_ON_FREE_HOSTING}

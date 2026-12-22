@@ -17,7 +17,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Component | Status | Notes |
 | --- | --- | --- |
 | Static URL analysis | Implemented | Text-only; no fetch, DNS lookup, or redirect following |
-| Explainable rule engine | Implemented | 19 rules; each finding includes its points and explanation |
+| Explainable rule engine | Implemented | 20 rules; each finding includes its points and explanation |
 | IDNA/Unicode normalization | Implemented | ICU4J UTS #46 with Unicode/UTS #46 data `17.0.0` |
 | Device licensing | Implemented | No end-user account; licenses are granted by an administrator |
 | M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
@@ -145,7 +145,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 │                v                             │
 │  ScanService -> UrlAnalyzer                  │
 │                   │                          │
-│      Normalizer -> 19 Rules -> Scorer        │
+│      Normalizer -> 20 Rules -> Scorer        │
 │                   │                          │
 │             ScanResponse                     │
 │                │                             │
@@ -165,7 +165,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 
 ```text
 backend/src/main/java/com/lyanhkhoa/linksentry/
-├── analysis/       normalization, domain objects, 19 rules, scoring
+├── analysis/       normalization, domain objects, 20 rules, scoring
 ├── scan/           POST/GET scan use case and HTTP DTOs
 ├── history/        safe snapshot, owner filtering, retention
 ├── license/        device bootstrap, license, assignment, credential
@@ -301,7 +301,7 @@ DefaultUrlNormalizer
    ├─ build DomainFeatures from asciiHost
    └─ create redacted NormalizedUrl
    v
-19 AnalysisRule
+20 AnalysisRule
    │
    ├─ each rule returns 0 or 1 RuleFinding
    ├─ no I/O, DNS, or fetching
@@ -347,7 +347,7 @@ Licensed scans create immutable snapshots in `scan_history` and `scan_history_fi
 
 Each rule is a separate class and returns at most one `RuleFinding` containing `ruleId`, `severity`, `points`, `title`, `explanation`, and optional evidence. `severity` is a descriptive label; `points` are what contribute to the score.
 
-### 5.1 The 19 current rules
+### 5.1 The 20 current rules
 
 | Rule ID | Detects | Severity | Points | Configuration/description |
 | --- | --- | ---: | ---: | --- |
@@ -364,6 +364,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
 | `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name) but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
+| `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip` | HIGH | 30 | The front part only looks like a `.vn` address. Not found among a million popular hosts |
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
 | `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com` | LOW | 5 | Alone it stays in the LOW band |
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com` or `telegra.ph` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
@@ -418,6 +419,14 @@ The current registry is manually curated local data containing:
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
 `vcb` counts as Vietcombank's name. Abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not.
+
+A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
+
+- digits only: `vnpay01.com`
+- a bait word, from `impersonation-lures.words` or `fused-words`: `zalopaylucky.com`
+- anything, if the brand name has at least five letters and the TLD is often abused: `techcombankabc.top`
+
+Other joined names are left alone, because most belong to the brand itself or to unrelated words: `tiktokcdn-us.com`, `vibe.com`.
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
@@ -598,7 +607,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.4.0"
+    "engineVersion": "0.5.0"
   }
 }
 ```
@@ -860,7 +869,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.4.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.5.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

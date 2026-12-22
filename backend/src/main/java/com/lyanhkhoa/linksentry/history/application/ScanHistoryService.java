@@ -42,6 +42,7 @@ public class ScanHistoryService {
             "EXCESSIVE_SUBDOMAINS",
             "EXCESSIVE_URL_LENGTH",
             "FAKE_GOVERNMENT_DOMAIN",
+            "FAKE_VN_DOMAIN_ENDING",
             "IP_LITERAL_HOST",
             "KNOWN_URL_SHORTENER",
             "MISSING_HTTPS",

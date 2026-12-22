@@ -113,9 +113,12 @@ public final class BrandLookalikeRule implements AnalysisRule {
     private static final Map<Integer, Character> CONFUSABLE_MAP = buildConfusableMap();
 
     private final BrandRegistry registry;
+    private final FusedBrandName fusedNames;
 
-    public BrandLookalikeRule(BrandRegistry registry) {
+    /** @param fusedNames finds a name such as {@code vietcombank1}, which {@link BrandDomainMismatchRule} reports */
+    public BrandLookalikeRule(BrandRegistry registry, FusedBrandName fusedNames) {
         this.registry = Objects.requireNonNull(registry, "registry");
+        this.fusedNames = Objects.requireNonNull(fusedNames, "fusedNames");
     }
 
     @Override
@@ -139,7 +142,8 @@ public final class BrandLookalikeRule implements AnalysisRule {
         List<DomainFeatures.Label> labels = url.domainFeatures().labels();
 
         for (Brand brand : registry.brands()) {
-            boolean alreadyExactlyIdentified = brand.tokens().stream().anyMatch(exactHostTokens::contains);
+            boolean alreadyExactlyIdentified = brand.tokens().stream().anyMatch(exactHostTokens::contains)
+                    || fusedNames.isIn(url, brand);
             if (alreadyExactlyIdentified) {
                 continue;
             }

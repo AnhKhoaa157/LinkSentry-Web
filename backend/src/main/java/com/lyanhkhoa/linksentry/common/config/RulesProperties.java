@@ -65,6 +65,10 @@ public record RulesProperties(
     public record FreeHosting(
             @NotEmpty List<@NotEmpty String> domains, @NotEmpty List<@NotEmpty String> pathHosts) {}
 
-    /** @param words words or hyphenated phrases that ask for something sensitive */
-    public record ImpersonationLures(@NotEmpty List<@NotEmpty String> words) {}
+    /**
+     * @param words      words or hyphenated phrases that ask for something sensitive
+     * @param fusedWords further bait words, read only when joined to a brand name
+     */
+    public record ImpersonationLures(
+            @NotEmpty List<@NotEmpty String> words, @NotEmpty List<@NotEmpty String> fusedWords) {}
 }

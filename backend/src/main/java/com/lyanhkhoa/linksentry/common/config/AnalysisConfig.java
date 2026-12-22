@@ -15,7 +15,9 @@ import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
 import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FakeVnDomainEndingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.FreeHostingPageRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FusedBrandName;
 import com.lyanhkhoa.linksentry.analysis.rules.ImpersonationWithLureRule;
 import com.lyanhkhoa.linksentry.analysis.rules.IpLiteralHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.KnownUrlShortenerRule;
@@ -89,17 +91,22 @@ class AnalysisConfig {
         List<String> lures = rulesProperties.impersonationLures().words();
         AnalysisRule ipLiteral = new IpLiteralHostRule();
         AnalysisRule abusedTld = new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds());
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, lures);
-        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
+        FusedBrandName fusedNames = new FusedBrandName(
+                abusedTld,
+                Stream.concat(lures.stream(), rulesProperties.impersonationLures().fusedWords().stream())
+                        .toList());
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, lures, fusedNames);
+        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry, fusedNames);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains());
         AnalysisRule fakeGovernment =
                 new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens());
+        AnalysisRule fakeVnEnding = new FakeVnDomainEndingRule();
         AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
         AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
-                List.of(brandMismatch, brandLookalike, fakeGovernment, brandOnFreeHosting);
+                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandOnFreeHosting);
 
         return List.of(
                 new MissingHttpsRule(),
@@ -113,11 +120,12 @@ class AnalysisConfig {
                         trustedSignInDomains(rulesProperties, brandRegistry)),
                 brandMismatch,
                 brandLookalike,
-                new BrandImpersonationApkRule(brandRegistry),
+                new BrandImpersonationApkRule(brandRegistry, fusedNames),
                 punycode,
                 new EncodedCharactersRule(),
                 shortener,
                 fakeGovernment,
+                fakeVnEnding,
                 abusedTld,
                 freeHostingPage,
                 brandOnFreeHosting,
@@ -129,7 +137,9 @@ class AnalysisConfig {
                 new ImpersonationWithLureRule(
                         impersonation,
                         List.of(abusedTld, freeHostingPage, randomDomain),
-                        lures));
+                        lures,
+                        brandRegistry,
+                        fusedNames));
     }
 
     /** A sign-in subdomain is ordinary on a brand's own domain too, e.g. {@code smartbanking.bidv.com.vn}. */

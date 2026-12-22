@@ -42,17 +42,27 @@ public final class ImpersonationWithLureRule implements AnalysisRule {
     private final List<AnalysisRule> impersonationRules;
     private final List<AnalysisRule> throwawayRules;
     private final LureWords lures;
+    private final BrandRegistry registry;
+    private final FusedBrandName fusedNames;
 
     /**
      * @param impersonationRules rules that report an imitated brand or government body
      * @param throwawayRules     rules that report an address which is cheap or free to abandon
      * @param lures              words that ask for something sensitive, see {@link LureWords}
+     * @param registry           brands whose name may be joined to such a word
+     * @param fusedNames         finds a word joined to a brand name, as in {@code zalopaylucky.com}
      */
     public ImpersonationWithLureRule(
-            List<AnalysisRule> impersonationRules, List<AnalysisRule> throwawayRules, List<String> lures) {
+            List<AnalysisRule> impersonationRules,
+            List<AnalysisRule> throwawayRules,
+            List<String> lures,
+            BrandRegistry registry,
+            FusedBrandName fusedNames) {
         this.impersonationRules = List.copyOf(impersonationRules);
         this.throwawayRules = List.copyOf(throwawayRules);
         this.lures = new LureWords(lures);
+        this.registry = Objects.requireNonNull(registry, "registry");
+        this.fusedNames = Objects.requireNonNull(fusedNames, "fusedNames");
     }
 
     @Override
@@ -64,7 +74,9 @@ public final class ImpersonationWithLureRule implements AnalysisRule {
     public Optional<RuleFinding> analyze(NormalizedUrl url) {
         Objects.requireNonNull(url, "url");
         String hostAndPath = url.asciiHost() + "/" + Objects.requireNonNullElse(url.path(), "");
-        if (!lures.appearIn(hostAndPath) || !anyFires(impersonationRules, url)) {
+        boolean asks = lures.appearIn(hostAndPath)
+                || registry.brands().stream().anyMatch(brand -> fusedNames.hasBait(url, brand));
+        if (!asks || !anyFires(impersonationRules, url)) {
             return Optional.empty();
         }
         return Optional.of(anyFires(throwawayRules, url)
