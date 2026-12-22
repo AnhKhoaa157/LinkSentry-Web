@@ -425,6 +425,7 @@ export const en = {
   'validation.username.required': 'Enter your username.',
   'validation.password.required': 'Enter your password.',
   'validation.license.label': 'Enter a label for this license.',
+  'validation.license.maxDevices': 'The number of devices must be a whole number, 1 or more.',
   'validation.activationCode.required': 'Enter an activation code.',
   'validation.expiry.required': 'Choose an expiry date or no expiry.',
   'validation.generic': 'Check the form and try again.',
@@ -730,7 +731,7 @@ export const en = {
   'admin.management.revoked': 'Revoked',
   'admin.management.detailsTitle': 'License details',
   'admin.management.detailsDescription': 'Inspect attached devices, change expiry, or revoke a license.',
-  'admin.management.selectPrompt': 'Select a license above to inspect it.',
+  'admin.management.selectPrompt': 'Select a license in the list to see its details.',
   'admin.management.loadingDetails': 'Loading license details…',
   'admin.management.activationsTitle': 'Device activations',
   'admin.management.activationsDescription':

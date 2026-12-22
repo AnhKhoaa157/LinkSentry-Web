@@ -95,7 +95,7 @@ describe('AdminLicenseManagement', () => {
       expect(adminLicenseApi.createAdminLicense).toHaveBeenCalledWith(
         {
           label: 'New customer',
-          expiresAt: '2028-08-20T23:59:59Z',
+          expiresAt: new Date('2028-08-20T23:59:59').toISOString(),
           tier: 'TEAM',
           maxDevices: 3,
         },
@@ -120,7 +120,7 @@ describe('AdminLicenseManagement', () => {
     await user.click(screen.getByRole('button', { name: 'Save expiry' }));
     await waitFor(() =>
       expect(adminLicenseApi.extendAdminLicense).toHaveBeenCalledWith('license-1', {
-        expiresAt: '2028-08-20T23:59:59Z',
+        expiresAt: new Date('2028-08-20T23:59:59').toISOString(),
       }),
     );
 
@@ -157,5 +157,39 @@ describe('AdminLicenseManagement', () => {
     renderManagement();
 
     expect(await screen.findByText('No licenses yet. Create one above to get started.')).toBeInTheDocument();
+  });
+
+  it('says only what to do until a license is chosen', async () => {
+    renderManagement();
+
+    expect(await screen.findByText('Acme operations')).toBeInTheDocument();
+    expect(screen.getByText('Select a license in the list to see its details.')).toBeInTheDocument();
+    expect(screen.queryByText('Loading license details…')).not.toBeInTheDocument();
+  });
+
+  it('does not turn an empty date into a license that never expires', async () => {
+    const user = userEvent.setup();
+    renderManagement();
+
+    await user.click(await screen.findByRole('button', { name: 'Inspect license Acme operations' }));
+    fireEvent.change(await screen.findByLabelText('New expiry date'), { target: { value: '' } });
+    vi.mocked(adminLicenseApi.extendAdminLicense).mockClear();
+    await user.click(screen.getByRole('button', { name: 'Save expiry' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose an expiry date or no expiry.');
+    expect(adminLicenseApi.extendAdminLicense).not.toHaveBeenCalled();
+  });
+
+  it('explains an impossible number of devices', async () => {
+    const user = userEvent.setup();
+    renderManagement();
+
+    await user.type(await screen.findByLabelText('Label'), 'New customer');
+    await user.type(screen.getByLabelText(/Maximum devices \(optional\)/), '1.5');
+    await user.click(screen.getByRole('button', { name: 'Create license' }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'The number of devices must be a whole number, 1 or more.',
+    );
   });
 });

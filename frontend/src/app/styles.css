@@ -595,6 +595,20 @@ html.dark {
       background-color var(--motion-fast) ease;
   }
 
+  /* Drawn with gradients because the content policy allows no data: pictures. */
+  select.ui-input {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--content-muted) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--content-muted) 50%);
+    background-position:
+      right 1.15rem center,
+      right 0.8rem center;
+    background-repeat: no-repeat;
+    background-size: 0.36rem 0.36rem;
+  }
+
   .ui-input::placeholder {
     color: var(--content-muted);
     opacity: 0.8;
@@ -972,14 +986,22 @@ html.dark {
     min-width: 0;
   }
 
-  .admin-management-card--licenses {
-    grid-column: 1;
-    grid-row: span 2;
+  /* Follows the page: the button that caused it may be far below. */
+  .admin-management-feedback {
+    position: sticky;
+    z-index: 5;
+    top: 4.75rem;
+    border: 1px solid var(--border-default);
+    border-radius: 0.7rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface-raised);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--ink-100) 12%, transparent);
   }
 
-  .admin-management-card--details,
-  .admin-management-card--activations {
-    grid-column: 2;
+  .admin-management-side {
+    display: grid;
+    min-width: 0;
+    gap: inherit;
   }
 
   .admin-dashboard__session {
@@ -1243,15 +1265,6 @@ html.dark {
     gap: 1rem;
   }
 
-  .admin-management-feedback,
-  .admin-stats-grid,
-  .admin-management-card--licenses,
-  .admin-management-card--details,
-  .admin-management-card--activations {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
   .admin-stats-grid {
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   }
@@ -1281,15 +1294,6 @@ html.dark {
 @media (min-width: 681px) and (max-width: 900px) {
   .admin-management-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .admin-management-feedback,
-  .admin-stats-grid,
-  .admin-management-card--licenses,
-  .admin-management-card--details,
-  .admin-management-card--activations {
-    grid-column: 1;
-    grid-row: auto;
   }
 }
 
