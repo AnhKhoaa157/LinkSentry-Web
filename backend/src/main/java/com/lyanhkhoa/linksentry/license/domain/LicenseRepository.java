@@ -28,6 +28,8 @@ public interface LicenseRepository {
     /** Updates only {@code expiresAt}; {@code null} means no expiry. */
     void updateExpiry(UUID licenseId, Instant expiresAt);
 
+    void updateTier(UUID licenseId, LicenseTier tier, int maxDevices);
+
     /** No-op when the license is already revoked. */
     void revoke(UUID licenseId, Instant revokedAt);
 }

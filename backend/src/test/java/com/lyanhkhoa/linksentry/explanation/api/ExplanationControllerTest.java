@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.admin.domain.AdminIdentity;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
@@ -132,7 +133,7 @@ class ExplanationControllerTest {
     }
 
     private static UsernamePasswordAuthenticationToken authenticationOf(UUID licenseId) {
-        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), licenseId, Instant.MAX);
+        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), licenseId, Instant.MAX, LicenseTier.TEAM);
         return new UsernamePasswordAuthenticationToken(device, null);
     }
 }

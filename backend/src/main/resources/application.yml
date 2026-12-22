@@ -74,12 +74,11 @@ linksentry:
     # interpreted correctly after the rules or scoring bands change.
     version: ${ENGINE_VERSION:0.1.0}
   history:
-    # A licensed device can retrieve safe result snapshots for this many days.
+    # A licensed device can retrieve safe result snapshots for this many days:
+    # the first value for a Plus license, the second for a Team license.
     retention-days: ${HISTORY_RETENTION_DAYS:30}
+    team-retention-days: ${HISTORY_TEAM_RETENTION_DAYS:90}
   license:
-    # Used when an admin creates a license without specifying maxDevices. The
-    # documented default is one web installation plus one extension installation.
-    default-max-devices: ${LICENSE_DEFAULT_MAX_DEVICES:2}
     # A device installation that POST /api/v1/devices created but that was never
     # assigned to any license is deleted
     # this long after creation, bounding unbounded table growth from that public,
@@ -167,7 +166,7 @@ linksentry:
     # in-memory identity store left to bound. See common.trial,
     # common.trial.persistence, and docs/SECURITY_BOUNDARY.md.
     enabled: ${ANONYMOUS_TRIAL_ENABLED:true}
-    max-scans: ${ANONYMOUS_TRIAL_MAX_SCANS:3}
+    max-scans: ${ANONYMOUS_TRIAL_MAX_SCANS:5}
     window: ${ANONYMOUS_TRIAL_WINDOW:24h}
   chat:
     # Optional help chatbot (POST /api/v1/chat), off by default. Uses the DeepSeek

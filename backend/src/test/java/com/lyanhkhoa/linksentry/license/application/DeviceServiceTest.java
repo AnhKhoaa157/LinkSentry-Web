@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.api.DeviceBootstrapRequest;
 import com.lyanhkhoa.linksentry.license.api.DeviceBootstrapResponse;
 import com.lyanhkhoa.linksentry.license.api.DeviceStatusResponse;
@@ -117,7 +118,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(3600), null);
         when(assignmentRepository.findLatestByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License revokedLicense = new License(licenseId, "label", null, 2, NOW.minusSeconds(60), NOW.minusSeconds(3600));
+        License revokedLicense = new License(licenseId, "label", LicenseTier.TEAM, null, 2, NOW.minusSeconds(60), NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(revokedLicense));
 
         assertThat(service.status("raw-credential").state()).isEqualTo(DeviceState.REVOKED);
@@ -133,7 +134,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(3600), null);
         when(assignmentRepository.findLatestByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License expiredLicense = new License(licenseId, "label", expiresAt, 2, null, NOW.minusSeconds(3600));
+        License expiredLicense = new License(licenseId, "label", LicenseTier.TEAM, expiresAt, 2, null, NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(expiredLicense));
 
         DeviceStatusResponse status = service.status("raw-credential");
@@ -151,7 +152,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(60), null);
         when(assignmentRepository.findLatestByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License activeLicense = new License(licenseId, "label", expiresAt, 2, null, NOW.minusSeconds(3600));
+        License activeLicense = new License(licenseId, "label", LicenseTier.TEAM, expiresAt, 2, null, NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(activeLicense));
 
         DeviceStatusResponse status = service.status("raw-credential");
@@ -168,7 +169,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(60), null);
         when(assignmentRepository.findLatestByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License activeLicense = new License(licenseId, "label", null, 2, null, NOW.minusSeconds(3600));
+        License activeLicense = new License(licenseId, "label", LicenseTier.TEAM, null, 2, null, NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(activeLicense));
 
         DeviceStatusResponse status = service.status("raw-credential");
@@ -214,7 +215,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(3600), null);
         when(assignmentRepository.findActiveByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License expiredLicense = new License(licenseId, "label", NOW.minusSeconds(1), 2, null, NOW.minusSeconds(3600));
+        License expiredLicense = new License(licenseId, "label", LicenseTier.TEAM, NOW.minusSeconds(1), 2, null, NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(expiredLicense));
 
         assertThat(service.authenticate("raw-credential")).isEmpty();
@@ -229,7 +230,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(3600), null);
         when(assignmentRepository.findActiveByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License revokedLicense = new License(licenseId, "label", null, 2, NOW.minusSeconds(1), NOW.minusSeconds(3600));
+        License revokedLicense = new License(licenseId, "label", LicenseTier.TEAM, null, 2, NOW.minusSeconds(1), NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(revokedLicense));
 
         assertThat(service.authenticate("raw-credential")).isEmpty();
@@ -245,7 +246,7 @@ class DeviceServiceTest {
         DeviceLicenseAssignment active =
                 new DeviceLicenseAssignment(UUID.randomUUID(), licenseId, device.deviceId(), NOW.minusSeconds(60), null);
         when(assignmentRepository.findActiveByDeviceId(device.deviceId())).thenReturn(Optional.of(active));
-        License activeLicense = new License(licenseId, "label", expiresAt, 2, null, NOW.minusSeconds(3600));
+        License activeLicense = new License(licenseId, "label", LicenseTier.TEAM, expiresAt, 2, null, NOW.minusSeconds(3600));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(activeLicense));
 
         Optional<LicensedDeviceContext> result = service.authenticate("raw-credential");

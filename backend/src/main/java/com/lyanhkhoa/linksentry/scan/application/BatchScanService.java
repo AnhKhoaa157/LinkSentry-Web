@@ -43,6 +43,7 @@ public class BatchScanService {
     private final ScanService scanService;
     private final TrialScanAdmission trialScanAdmission;
     private final AnonymousTrialProperties trialProperties;
+    private final LicenseScanQuota licenseScanQuota;
     private final Validator validator;
     private final EngineProperties engineProperties;
     private final Clock clock;
@@ -51,19 +52,22 @@ public class BatchScanService {
             ScanService scanService,
             TrialScanAdmission trialScanAdmission,
             AnonymousTrialProperties trialProperties,
+            LicenseScanQuota licenseScanQuota,
             Validator validator,
             EngineProperties engineProperties,
             Clock clock) {
         this.scanService = scanService;
         this.trialScanAdmission = trialScanAdmission;
         this.trialProperties = trialProperties;
+        this.licenseScanQuota = licenseScanQuota;
         this.validator = validator;
         this.engineProperties = engineProperties;
         this.clock = clock;
     }
 
     /**
-     * Processes items in order. Trial quota is admitted once for each URL, matching the single-scan route.
+     * Processes items in order. Trial quota is admitted once for each URL and license quota
+     * is used once for each completed scan, matching the single-scan route.
      * A quota failure stops the remaining items; invalid URLs remain item-scoped and do not stop the batch.
      */
     public BatchScanResponse scan(
@@ -72,6 +76,7 @@ public class BatchScanService {
             throw new IllegalArgumentException("A trial device identity is required for an unlicensed batch.");
         }
 
+        long licenseScansLeft = ownerLicenseId == null ? 0 : licenseScanQuota.remaining(ownerLicenseId);
         List<Item> results = new ArrayList<>(urls.size());
         boolean stopped = false;
         for (int index = 0; index < urls.size(); index++) {
@@ -103,6 +108,17 @@ public class BatchScanService {
                 }
             }
 
+            if (ownerLicenseId != null && licenseScansLeft == 0) {
+                results.add(new Item(
+                        index,
+                        Status.FAILED,
+                        null,
+                        ErrorResponse.of(
+                                LicenseScanLimitException.CODE, LicenseScanLimitException.MESSAGE, newTraceId())));
+                stopped = true;
+                continue;
+            }
+
             Set<ConstraintViolation<ScanRequest>> violations = validator.validate(new ScanRequest(urls.get(index)));
             if (!violations.isEmpty()) {
                 results.add(validationFailure(index, violations));
@@ -112,6 +128,7 @@ public class BatchScanService {
             try {
                 ScanDataResponse result = scanService.scan(urls.get(index), ownerLicenseId, locale).data();
                 results.add(new Item(index, Status.COMPLETE, result, null));
+                licenseScansLeft--;
             } catch (InvalidUrlException exception) {
                 results.add(new Item(
                         index,

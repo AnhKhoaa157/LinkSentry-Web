@@ -84,7 +84,8 @@ public class DeviceService {
                 .flatMap(device -> assignmentRepository.findActiveByDeviceId(device.deviceId()))
                 .flatMap(assignment -> licenseRepository.findById(assignment.licenseId())
                         .filter(license -> license.isActive(Instant.now(clock)))
-                        .map(license -> new LicensedDeviceContext(assignment.deviceId(), license.licenseId(), license.expiresAt())));
+                        .map(license -> new LicensedDeviceContext(
+                                assignment.deviceId(), license.licenseId(), license.expiresAt(), license.tier())));
     }
 
     private Optional<Device> resolveDevice(String rawCredential) {
@@ -97,22 +98,23 @@ public class DeviceService {
     private DeviceStatusResponse statusOf(Device device) {
         Optional<DeviceLicenseAssignment> latest = assignmentRepository.findLatestByDeviceId(device.deviceId());
         if (latest.isEmpty()) {
-            return new DeviceStatusResponse(DeviceState.PENDING, device.activationCode(), null);
+            return new DeviceStatusResponse(DeviceState.PENDING, device.activationCode(), null, null);
         }
         DeviceLicenseAssignment assignment = latest.get();
         if (!assignment.isActive()) {
-            return new DeviceStatusResponse(DeviceState.REVOKED, device.activationCode(), null);
+            return new DeviceStatusResponse(DeviceState.REVOKED, device.activationCode(), null, null);
         }
         License license = licenseRepository
                 .findById(assignment.licenseId())
                 .orElseThrow(() -> new IllegalStateException("Active assignment references a missing license"));
         if (license.isRevoked()) {
-            return new DeviceStatusResponse(DeviceState.REVOKED, device.activationCode(), null);
+            return new DeviceStatusResponse(DeviceState.REVOKED, device.activationCode(), null, null);
         }
         Instant now = Instant.now(clock);
         if (license.isExpired(now)) {
-            return new DeviceStatusResponse(DeviceState.EXPIRED, device.activationCode(), license.expiresAt());
+            return new DeviceStatusResponse(DeviceState.EXPIRED, device.activationCode(), license.expiresAt(), null);
         }
-        return new DeviceStatusResponse(DeviceState.LICENSED, device.activationCode(), license.expiresAt());
+        return new DeviceStatusResponse(
+                DeviceState.LICENSED, device.activationCode(), license.expiresAt(), license.tier());
     }
 }

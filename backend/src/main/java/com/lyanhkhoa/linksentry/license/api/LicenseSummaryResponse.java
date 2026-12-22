@@ -1,5 +1,6 @@
 package com.lyanhkhoa.linksentry.license.api;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -7,6 +8,7 @@ import java.util.UUID;
 public record LicenseSummaryResponse(
         UUID licenseId,
         String label,
+        LicenseTier tier,
         Instant expiresAt,
         int maxDevices,
         boolean revoked,

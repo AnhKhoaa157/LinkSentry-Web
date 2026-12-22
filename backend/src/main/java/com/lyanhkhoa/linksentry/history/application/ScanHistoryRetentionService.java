@@ -2,6 +2,7 @@ package com.lyanhkhoa.linksentry.history.application;
 
 import com.lyanhkhoa.linksentry.common.config.HistoryProperties;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryRepository;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -9,7 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Removes snapshots older than the configured retention window. */
+/** Removes snapshots older than the retention window of the license that owns them. */
 @Service
 public class ScanHistoryRetentionService {
 
@@ -31,10 +32,14 @@ public class ScanHistoryRetentionService {
     @Scheduled(cron = "0 0 * * * *", zone = "UTC")
     @Transactional
     public void purgeExpired() {
-        repository.deleteOlderThan(retentionCutoff());
+        Instant now = Instant.now(clock);
+        for (LicenseTier tier : LicenseTier.values()) {
+            repository.deleteOlderThan(cutoff(now, historyProperties.retentionDays(tier)), tier);
+        }
+        repository.deleteUnownedOlderThan(cutoff(now, historyProperties.retentionDays()));
     }
 
-    private Instant retentionCutoff() {
-        return Instant.now(clock).minus(historyProperties.retentionDays(), ChronoUnit.DAYS);
+    private static Instant cutoff(Instant now, int retentionDays) {
+        return now.minus(retentionDays, ChronoUnit.DAYS);
     }
 }

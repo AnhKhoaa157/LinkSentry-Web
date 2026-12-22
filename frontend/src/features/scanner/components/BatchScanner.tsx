@@ -1,12 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 
-import {
-  buildBatchScanCsv,
-  MAX_BATCH_SCAN_URLS,
-  parseBatchScanInput,
-  shouldStopBatchAfter,
-} from '@/features/scanner/batchScan';
+import { buildBatchScanCsv, parseBatchScanInput, shouldStopBatchAfter } from '@/features/scanner/batchScan';
+import { TIER_LIMITS } from '@/features/license/tiers';
 import { useLicense } from '@/features/license/context/useLicense';
 import { postBatchScan } from '@/features/scanner/api/postBatchScan';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
@@ -41,7 +37,8 @@ const BATCH_STATUS_KEYS: Record<BatchRowStatus, TranslationKey> = {
 
 /** Runs a bounded list through the backend batch endpoint and renders safe per-item outcomes. */
 export function BatchScanner({ onPendingChange }: BatchScannerProps) {
-  const { isLoading: isLicenseLoading } = useLicense();
+  const { isLoading: isLicenseLoading, accessTier } = useLicense();
+  const batchLimit = TIER_LIMITS[accessTier ?? 'FREE'].batch;
   const { locale, t } = useLocale();
   const [input, setInput] = useState('');
   const [rows, setRows] = useState<BatchRow[]>([]);
@@ -79,7 +76,7 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsed = parseBatchScanInput(input);
+    const parsed = parseBatchScanInput(input, batchLimit);
     if (parsed.error !== null) {
       setRows([]);
       setInputError(parsed.error);
@@ -183,7 +180,7 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
     inputError === 'empty'
       ? t('scanner.batch.error.empty')
       : inputError === 'tooMany'
-        ? t('scanner.batch.error.tooMany', { limit: MAX_BATCH_SCAN_URLS })
+        ? t('scanner.batch.error.tooMany', { limit: batchLimit })
         : null;
 
   return (
@@ -193,7 +190,7 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
           {t('scanner.batch.label')}
         </label>
         <p id={hintId} className="body-secondary text-sm leading-6">
-          {t('scanner.batch.hint', { limit: MAX_BATCH_SCAN_URLS })}
+          {t('scanner.batch.hint', { limit: batchLimit })}
         </p>
         <form onSubmit={(event) => void handleSubmit(event)}>
           <textarea

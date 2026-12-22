@@ -9,6 +9,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
+import com.lyanhkhoa.linksentry.license.domain.LicenseRepository;
+import com.lyanhkhoa.linksentry.license.domain.License;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.common.config.HistoryProperties;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistory;
@@ -34,13 +37,30 @@ class ScanHistoryServiceTest {
 
     private static final Instant FIXED_NOW = Instant.parse("2026-08-16T12:00:00Z");
     private static final UUID OWNER_ID = UUID.fromString("11111111-1111-4111-8111-111111111111");
+    private final LicenseRepository licenseRepository = mock(LicenseRepository.class);
     private final Clock fixedClock = Clock.fixed(FIXED_NOW, ZoneOffset.UTC);
+
+    @Test
+    @DisplayName("a Team license keeps history longer than a Plus license")
+    void retentionFollowsTier() {
+        ScanHistoryService service = new ScanHistoryService(
+                mock(ScanHistoryRepository.class), licenseRepository, new HistoryProperties(30, 90), fixedClock);
+
+        when(licenseRepository.findById(OWNER_ID)).thenReturn(Optional.of(license(LicenseTier.PLUS)));
+        assertThat(service.retentionDays(OWNER_ID)).isEqualTo(30);
+        when(licenseRepository.findById(OWNER_ID)).thenReturn(Optional.of(license(LicenseTier.TEAM)));
+        assertThat(service.retentionDays(OWNER_ID)).isEqualTo(90);
+    }
+
+    private static License license(LicenseTier tier) {
+        return new License(OWNER_ID, "label", tier, null, 2, null, FIXED_NOW);
+    }
 
     @Test
     @DisplayName("save delegates to the repository exactly once with the same snapshot")
     void saveDelegatesToRepositoryOnce() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
         ScanHistory scanHistory = sampleHistory(FIXED_NOW);
 
         service.save(scanHistory);
@@ -54,7 +74,7 @@ class ScanHistoryServiceTest {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
         UUID scanId = UUID.randomUUID();
         when(repository.findRetained(eq(scanId), eq(OWNER_ID), any(Instant.class))).thenReturn(Optional.empty());
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
 
         service.findRetained(scanId, OWNER_ID);
 
@@ -68,7 +88,7 @@ class ScanHistoryServiceTest {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
         UUID scanId = UUID.randomUUID();
         when(repository.findRetained(eq(scanId), eq(OWNER_ID), any(Instant.class))).thenReturn(Optional.empty());
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(7), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(7, 90), fixedClock);
 
         service.findRetained(scanId, OWNER_ID);
 
@@ -81,7 +101,7 @@ class ScanHistoryServiceTest {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
         UUID scanId = UUID.randomUUID();
         when(repository.findRetained(eq(scanId), eq(OWNER_ID), any(Instant.class))).thenReturn(Optional.empty());
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
 
         assertThat(service.findRetained(scanId, OWNER_ID)).isEmpty();
     }
@@ -90,7 +110,7 @@ class ScanHistoryServiceTest {
     @DisplayName("listRetained requests one extra row and emits a cursor for the last visible item")
     void listRetainedBuildsStableNextCursor() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
         ScanHistorySummary newest = summary(
                 "ffffffff-ffff-4fff-8fff-ffffffffffff", FIXED_NOW.minusSeconds(60));
         ScanHistorySummary second = summary(
@@ -116,7 +136,7 @@ class ScanHistoryServiceTest {
     @DisplayName("listRetained decodes and forwards an opaque cursor without exposing its internals")
     void listRetainedForwardsDecodedCursor() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
         ScanHistoryCursor cursor = new ScanHistoryCursor(
                 FIXED_NOW.minusSeconds(120),
                 UUID.fromString("eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"));
@@ -138,7 +158,7 @@ class ScanHistoryServiceTest {
     @DisplayName("invalid page limits and cursors fail before the repository is called")
     void invalidListParametersFailBeforeRepositoryCall() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
 
         assertThatThrownBy(() -> service.listRetained(OWNER_ID, 0, null))
                 .isInstanceOf(InvalidScanHistoryRequestException.class);
@@ -159,7 +179,7 @@ class ScanHistoryServiceTest {
     @DisplayName("bounded filters are validated and forwarded without changing the opaque cursor")
     void boundedFiltersAreForwarded() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
         ScanHistoryFilter filter = new ScanHistoryFilter(
                 Optional.of(RiskLevel.HIGH), Optional.of("MISSING_HTTPS"));
         when(repository.findRetainedPage(
@@ -177,7 +197,7 @@ class ScanHistoryServiceTest {
     @DisplayName("insights return aggregate invariants and the retention window from the injected clock")
     void insightsUseRetainedAggregateProjection() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
         ScanHistoryInsightsAggregate aggregate = new ScanHistoryInsightsAggregate(
                 4,
                 2,
@@ -205,7 +225,7 @@ class ScanHistoryServiceTest {
     @DisplayName("a missing owner returns an empty page without touching persistence")
     void missingOwnerReturnsEmptyPage() {
         ScanHistoryRepository repository = mock(ScanHistoryRepository.class);
-        ScanHistoryService service = new ScanHistoryService(repository, new HistoryProperties(30), fixedClock);
+        ScanHistoryService service = new ScanHistoryService(repository, licenseRepository, new HistoryProperties(30, 90), fixedClock);
 
         ScanHistoryPage page = service.listRetained(null, null, null);
 

@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.common.exception.GlobalExceptionHandler;
 import com.lyanhkhoa.linksentry.license.application.DeviceLimitExceededException;
 import com.lyanhkhoa.linksentry.license.application.LicenseAdminService;
@@ -100,7 +101,7 @@ class AdminLicenseControllerTest {
     @DisplayName("list returns every license summary from the service")
     void listReturnsSummaries() throws Exception {
         given(licenseAdminService.list()).willReturn(List.of(
-                new LicenseSummaryResponse(LICENSE_ID, "label", null, 2, false, Instant.parse("2026-08-20T00:00:00Z"), 1)));
+                new LicenseSummaryResponse(LICENSE_ID, "label", LicenseTier.TEAM, null, 2, false, Instant.parse("2026-08-20T00:00:00Z"), 1)));
 
         mockMvc.perform(get("/api/v1/admin/licenses"))
                 .andExpect(status().isOk())
@@ -141,6 +142,6 @@ class AdminLicenseControllerTest {
     }
 
     private static LicenseResponse sampleLicense() {
-        return new LicenseResponse(LICENSE_ID, "jane@example.com", null, 2, false, Instant.parse("2026-08-20T00:00:00Z"), List.of());
+        return new LicenseResponse(LICENSE_ID, "jane@example.com", LicenseTier.TEAM, null, 2, false, Instant.parse("2026-08-20T00:00:00Z"), List.of());
     }
 }

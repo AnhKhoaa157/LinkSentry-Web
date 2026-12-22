@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.application.DeviceService;
 import com.lyanhkhoa.linksentry.license.security.LicensedDeviceContext;
 import jakarta.servlet.FilterChain;
@@ -38,7 +39,7 @@ class DeviceAuthenticationFilterTest {
     @DisplayName("a licensed device's credential installs its identity and the request still reaches the chain")
     void licensedCredentialInstallsIdentity() throws Exception {
         DeviceService deviceService = mock(DeviceService.class);
-        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX);
+        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX, LicenseTier.TEAM);
         when(deviceService.authenticate("valid-credential")).thenReturn(Optional.of(device));
         DeviceAuthenticationFilter filter = new DeviceAuthenticationFilter(deviceService);
         MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/v1/scans");

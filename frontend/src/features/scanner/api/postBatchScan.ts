@@ -12,6 +12,11 @@ export async function postBatchScan(
   urls: readonly string[],
   options?: LocaleRequestOptions,
 ): Promise<BatchScanResponse> {
-  const response = await apiClient.post<unknown>(BATCH_SCAN_ENDPOINT, { urls }, localeRequestConfig(options));
+  const response = await apiClient.post<unknown>(
+    BATCH_SCAN_ENDPOINT,
+    { urls },
+    // A Team batch holds up to 50 links, more than the default timeout allows for on a slow server.
+    { ...localeRequestConfig(options), timeout: 30_000 },
+  );
   return batchScanResponseSchema.parse(response.data);
 }

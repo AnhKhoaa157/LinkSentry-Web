@@ -601,7 +601,7 @@ class ScanHistoryPostgresIntegrationTest {
     /** Bootstraps a device over HTTP, then licenses it directly through the admin service. */
     private TestDevice licensedDevice() throws Exception {
         UUID licenseId = licenseAdminService
-                .create(new CreateLicenseRequest("integration-test-" + UUID.randomUUID(), null, null))
+                .create(new CreateLicenseRequest("integration-test-" + UUID.randomUUID(), null, null, null))
                 .licenseId();
         return licensedDevice(licenseId);
     }

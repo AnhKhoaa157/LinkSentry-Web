@@ -14,6 +14,8 @@ import {
   type LicenseSummary,
 } from '@/features/admin/schemas/adminLicense';
 
+import type { LicenseTier } from '@/features/license/tiers';
+
 export const ADMIN_LICENSES_ENDPOINT = '/api/v1/admin/licenses';
 export const ADMIN_DEVICES_ENDPOINT = '/api/v1/admin/devices';
 
@@ -61,6 +63,15 @@ export async function extendAdminLicense(
   const response = await adminApiClient.post<unknown>(
     `${ADMIN_LICENSES_ENDPOINT}/${encodeURIComponent(licenseId)}/extend`,
     payload,
+  );
+  return licenseResponseSchema.parse(response.data);
+}
+
+/** Changes a license's tier; a lower device cap rises to the tier's default. */
+export async function changeAdminLicenseTier(licenseId: string, tier: LicenseTier): Promise<LicenseResponse> {
+  const response = await adminApiClient.post<unknown>(
+    `${ADMIN_LICENSES_ENDPOINT}/${encodeURIComponent(licenseId)}/tier`,
+    { tier },
   );
   return licenseResponseSchema.parse(response.data);
 }

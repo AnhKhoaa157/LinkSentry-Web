@@ -358,7 +358,7 @@ class DeviceTrialQuotaPostgresIntegrationTest {
         quotaService.tryAdmit(device.deviceId(), old);
         quotaService.tryAdmit(device.deviceId(), old);
         UUID licenseId = licenseAdminService
-                .create(new CreateLicenseRequest("trial-quota-sweep-test", null, null))
+                .create(new CreateLicenseRequest("trial-quota-sweep-test", null, null, null))
                 .licenseId();
         licenseAdminService.grantDevice(licenseId, device.activationCode());
         licenseAdminService.revokeDevice(device.deviceId());

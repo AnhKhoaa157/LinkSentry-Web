@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.admin.domain.AdminIdentity;
 import com.lyanhkhoa.linksentry.admin.security.AdminSessionAuthenticationFilter;
 import com.lyanhkhoa.linksentry.license.security.LicensedDeviceContext;
@@ -121,7 +122,7 @@ class CrossDomainAuthorizationTest {
     }
 
     private static Authentication licensedDeviceAuthentication() {
-        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX);
+        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX, LicenseTier.TEAM);
         return UsernamePasswordAuthenticationToken.authenticated(
                 device, null, List.of(new SimpleGrantedAuthority(DeviceAuthenticationFilter.LICENSED_DEVICE_AUTHORITY)));
     }

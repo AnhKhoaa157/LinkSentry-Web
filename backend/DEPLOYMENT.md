@@ -11,7 +11,6 @@ is never exposed to the frontend or extension. Set it in the Render service's
 | Variable                     | Example                          | Notes                                                                 |
 | ----------------------------- | --------------------------------- | ---------------------------------------------------------------------- |
 | `ADMIN_API_KEY`               | output of `openssl rand -base64 32` | Secret. Generate one long random value per deployment. Never commit it. |
-| `LICENSE_DEFAULT_MAX_DEVICES` | `2`                                | Device cap used when a license is created without an explicit value.   |
 
 An admin request may carry either a valid browser bearer session or the key in
 the `X-Admin-Api-Key` header. A missing, blank-configured, or wrong credential
@@ -31,11 +30,11 @@ operator header.
    curl -X POST "$API_BASE_URL/api/v1/admin/licenses" \
      -H "X-Admin-Api-Key: $ADMIN_API_KEY" \
      -H "Content-Type: application/json" \
-     -d '{"label": "jane@example.com — annual plan", "expiresAt": "2027-08-20T00:00:00Z", "maxDevices": 2}'
+     -d '{"label": "jane@example.com — annual plan", "expiresAt": "2027-08-20T00:00:00Z", "tier": "PLUS", "maxDevices": 2}'
    ```
 
-   `expiresAt` may be `null` for no expiry; `maxDevices` may be omitted to use
-   `LICENSE_DEFAULT_MAX_DEVICES`. The response includes the new `licenseId`.
+   `expiresAt` may be `null` for no expiry; `tier` is `PLUS` (default) or `TEAM`;
+   `maxDevices` may be omitted to use the tier's default (3 or 20). The response includes the new `licenseId`.
 
 3. Look up the device by the code they sent you, to confirm it before granting
    (optional but recommended — this never requires their device credential,

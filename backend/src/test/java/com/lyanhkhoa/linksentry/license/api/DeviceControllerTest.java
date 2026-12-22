@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.common.exception.GlobalExceptionHandler;
 import com.lyanhkhoa.linksentry.license.application.DeviceService;
 import com.lyanhkhoa.linksentry.license.application.InvalidDeviceCredentialException;
@@ -81,7 +82,7 @@ class DeviceControllerTest {
     @DisplayName("status forwards the Authorization: Device credential and returns the service's state")
     void statusReturnsServiceResult() throws Exception {
         given(deviceService.status(eq("abc123")))
-                .willReturn(new DeviceStatusResponse(DeviceState.LICENSED, "K7H9-QX3P", Instant.parse("2027-01-01T00:00:00Z")));
+                .willReturn(new DeviceStatusResponse(DeviceState.LICENSED, "K7H9-QX3P", Instant.parse("2027-01-01T00:00:00Z"), LicenseTier.TEAM));
 
         mockMvc.perform(get("/api/v1/devices/me").header("Authorization", "Device abc123"))
                 .andExpect(status().isOk())

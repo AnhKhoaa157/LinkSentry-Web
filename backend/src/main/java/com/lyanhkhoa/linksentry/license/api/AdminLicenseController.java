@@ -60,6 +60,13 @@ public class AdminLicenseController {
         return licenseAdminService.extend(parseLicenseId(licenseId), request.expiresAt());
     }
 
+    @PostMapping("/{licenseId}/tier")
+    @Operation(summary = "Change a license's tier; a lower device cap rises to the tier's default")
+    public LicenseResponse changeTier(
+            @PathVariable String licenseId, @Valid @RequestBody ChangeLicenseTierRequest request) {
+        return licenseAdminService.changeTier(parseLicenseId(licenseId), request.tier());
+    }
+
     @PostMapping("/{licenseId}/revoke")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Revoke a license; every device under it loses access on its next request")

@@ -3,6 +3,7 @@ package com.lyanhkhoa.linksentry.license.persistence;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.api.CreateLicenseRequest;
 import com.lyanhkhoa.linksentry.license.api.DeviceBootstrapRequest;
 import com.lyanhkhoa.linksentry.license.api.LicenseResponse;
@@ -128,7 +129,7 @@ class LicensePostgresIntegrationTest {
     void roundTripsDeviceLicenseAndAssignment() {
         Device device = new Device(UUID.randomUUID(), "K7H9-QX3P", "credential-hash-value", "web", FIXED_NOW);
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "integration test", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "integration test", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
         DeviceLicenseAssignment assignment = new DeviceLicenseAssignment(
                 UUID.randomUUID(), license.licenseId(), device.deviceId(), FIXED_NOW, null);
@@ -146,8 +147,8 @@ class LicensePostgresIntegrationTest {
     void databaseRejectsTwoActiveAssignmentsForSameDevice() {
         Device device = new Device(UUID.randomUUID(), "AAAA-BBBB", "hash-1", null, FIXED_NOW);
         deviceRepository.save(device);
-        License firstLicense = new License(UUID.randomUUID(), "first", null, 2, null, FIXED_NOW);
-        License secondLicense = new License(UUID.randomUUID(), "second", null, 2, null, FIXED_NOW);
+        License firstLicense = new License(UUID.randomUUID(), "first", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
+        License secondLicense = new License(UUID.randomUUID(), "second", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(firstLicense);
         licenseRepository.save(secondLicense);
         assignmentRepository.save(
@@ -163,7 +164,7 @@ class LicensePostgresIntegrationTest {
     void revokeThenRegrantIsAllowed() {
         Device device = new Device(UUID.randomUUID(), "CCCC-DDDD", "hash-2", null, FIXED_NOW);
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "label", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "label", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
         DeviceLicenseAssignment first = new DeviceLicenseAssignment(
                 UUID.randomUUID(), license.licenseId(), device.deviceId(), FIXED_NOW, null);
@@ -198,7 +199,7 @@ class LicensePostgresIntegrationTest {
     void deletingLicenseCascadesAssignmentsAndOrphansHistory() {
         Device device = new Device(UUID.randomUUID(), "EEEE-FFFF", "hash-3", null, FIXED_NOW);
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "label", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "label", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
         assignmentRepository.save(
                 new DeviceLicenseAssignment(UUID.randomUUID(), license.licenseId(), device.deviceId(), FIXED_NOW, null));
@@ -231,7 +232,7 @@ class LicensePostgresIntegrationTest {
     void concurrentGrantsNeverExceedDeviceCap() throws Exception {
         int maxDevices = 2;
         int concurrentRequests = 6;
-        UUID licenseId = licenseAdminService.create(new CreateLicenseRequest("concurrency-test", null, maxDevices))
+        UUID licenseId = licenseAdminService.create(new CreateLicenseRequest("concurrency-test", null, maxDevices, null))
                 .licenseId();
         List<String> activationCodes = new ArrayList<>();
         for (int i = 0; i < concurrentRequests; i++) {
@@ -315,7 +316,7 @@ class LicensePostgresIntegrationTest {
         Instant old = FIXED_NOW.minus(365, ChronoUnit.DAYS);
         Device device = new Device(UUID.randomUUID(), "REVOKED-HISTORY", "revoked-hash", null, old);
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "label", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "label", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
         DeviceLicenseAssignment assignment =
                 new DeviceLicenseAssignment(UUID.randomUUID(), license.licenseId(), device.deviceId(), old, null);
@@ -333,7 +334,7 @@ class LicensePostgresIntegrationTest {
         Instant old = FIXED_NOW.minus(365, ChronoUnit.DAYS);
         Device device = new Device(UUID.randomUUID(), "LICENSED-OLD", "licensed-hash", null, old);
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "label", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "label", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
         assignmentRepository.save(
                 new DeviceLicenseAssignment(UUID.randomUUID(), license.licenseId(), device.deviceId(), old, null));
@@ -349,7 +350,7 @@ class LicensePostgresIntegrationTest {
         Device device = new Device(
                 UUID.randomUUID(), "WITHIN-WINDOW", "within-hash", null, FIXED_NOW.minus(29, ChronoUnit.DAYS));
         deviceRepository.save(device);
-        License license = new License(UUID.randomUUID(), "label", null, 2, null, FIXED_NOW);
+        License license = new License(UUID.randomUUID(), "label", LicenseTier.TEAM, null, 2, null, FIXED_NOW);
         licenseRepository.save(license);
 
         retentionService.purgeNeverAssigned();

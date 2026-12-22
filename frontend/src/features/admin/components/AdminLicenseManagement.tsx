@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import {
+  changeAdminLicenseTier,
   createAdminLicense,
   extendAdminLicense,
   grantAdminDevice,
@@ -23,11 +24,13 @@ import {
   type DeviceLookupResponse,
   type LicenseResponse,
 } from '@/features/admin/schemas/adminLicense';
+import { TIER_LIMITS, TIER_NAMES, licenseTierSchema, type LicenseTier } from '@/features/license/tiers';
 import { normalizeApiError } from '@/lib/api/errors';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import type { Translate } from '@/lib/i18n/LocaleContext';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { cn } from '@/lib/utils/cn';
 
 interface Feedback {
   readonly kind: 'success' | 'error';
@@ -49,6 +52,7 @@ export function AdminLicenseManagement() {
   const totalDeviceCapacity = licenseSummaries.reduce((total, license) => total + license.maxDevices, 0);
 
   const [createLabel, setCreateLabel] = useState('');
+  const [createTier, setCreateTier] = useState<LicenseTier>('PLUS');
   const [createExpiryDate, setCreateExpiryDate] = useState('');
   const [createMaxDevices, setCreateMaxDevices] = useState('');
   const [createFormError, setCreateFormError] = useState<string | null>(null);
@@ -79,6 +83,16 @@ export function AdminLicenseManagement() {
       setCreateExpiryDate('');
       setCreateMaxDevices('');
       setFeedback({ kind: 'success', message: t('admin.management.feedbackCreated') });
+    },
+    onError: (error) => setFeedback({ kind: 'error', message: safeErrorMessage(error, t) }),
+  });
+
+  const tierMutation = useMutation({
+    mutationFn: ({ licenseId, tier }: { readonly licenseId: string; readonly tier: LicenseTier }) =>
+      changeAdminLicenseTier(licenseId, tier),
+    onSuccess: async () => {
+      await invalidateLicenseQueries();
+      setFeedback({ kind: 'success', message: t('admin.management.feedbackTierChanged') });
     },
     onError: (error) => setFeedback({ kind: 'error', message: safeErrorMessage(error, t) }),
   });
@@ -137,7 +151,7 @@ export function AdminLicenseManagement() {
     event.preventDefault();
     setCreateFormError(null);
     setFeedback(null);
-    const base = { label: createLabel, expiresAt: dateToInstant(createExpiryDate) };
+    const base = { label: createLabel, tier: createTier, expiresAt: dateToInstant(createExpiryDate) };
     const candidate =
       createMaxDevices.trim() === '' ? base : { ...base, maxDevices: Number(createMaxDevices) };
     const parsed = createLicenseRequestSchema.safeParse(candidate);
@@ -248,6 +262,12 @@ export function AdminLicenseManagement() {
                 className="ui-input mt-2 px-3 py-2.5 font-normal"
               />
             </label>
+            <TierSelect
+              id="create-license-tier"
+              className="sm:col-span-2"
+              value={createTier}
+              onChange={setCreateTier}
+            />
             <label className="ui-label" htmlFor="create-license-expiry">
               {t('admin.management.expiry')} ({t('admin.management.expiryOptional')})
               <input
@@ -273,7 +293,7 @@ export function AdminLicenseManagement() {
                 className="ui-input mt-2 px-3 py-2.5 font-normal"
               />
               <span className="body-muted mt-1 block text-xs font-normal">
-                {t('admin.management.maxDevicesHint')}
+                {t('admin.management.maxDevicesHint', { limit: TIER_LIMITS[createTier].devices })}
               </span>
             </label>
           </div>
@@ -315,9 +335,12 @@ export function AdminLicenseManagement() {
                         })}
                       </p>
                     </div>
-                    <Badge tone={license.revoked ? 'high' : 'accent'}>
-                      {license.revoked ? t('admin.management.revoked') : t('admin.management.active')}
-                    </Badge>
+                    <div className="flex gap-2">
+                      <Badge>{TIER_NAMES[license.tier]}</Badge>
+                      <Badge tone={license.revoked ? 'high' : 'accent'}>
+                        {license.revoked ? t('admin.management.revoked') : t('admin.management.active')}
+                      </Badge>
+                    </div>
                   </div>
                   <button
                     type="button"
@@ -363,6 +386,11 @@ export function AdminLicenseManagement() {
             extendFormError={extendFormError}
             onGrant={handleGrant}
             onExtend={handleExtend}
+            onChangeTier={(tier) => {
+              setFeedback(null);
+              tierMutation.mutate({ licenseId: selectedLicenseQuery.data.licenseId, tier });
+            }}
+            isTierPending={tierMutation.isPending}
             onRevoke={() => confirmLicenseRevoke(selectedLicenseQuery.data)}
             isGrantPending={grantMutation.isPending}
             isExtendPending={extendMutation.isPending}
@@ -434,6 +462,8 @@ interface LicenseDetailProps {
   readonly extendFormError: string | null;
   readonly onGrant: (event: FormEvent<HTMLFormElement>) => void;
   readonly onExtend: (event: FormEvent<HTMLFormElement>) => void;
+  readonly onChangeTier: (tier: LicenseTier) => void;
+  readonly isTierPending: boolean;
   readonly onRevoke: () => void;
   readonly isGrantPending: boolean;
   readonly isExtendPending: boolean;
@@ -449,6 +479,41 @@ function AdminStatCard({ label, value }: { readonly label: string; readonly valu
   );
 }
 
+function TierSelect({
+  id,
+  value,
+  onChange,
+  disabled = false,
+  className,
+}: {
+  readonly id: string;
+  readonly value: LicenseTier;
+  readonly onChange: (tier: LicenseTier) => void;
+  readonly disabled?: boolean;
+  readonly className?: string;
+}) {
+  const { t } = useLocale();
+
+  return (
+    <label className={cn('ui-label block', className)} htmlFor={id}>
+      {t('admin.management.tier')}
+      <select
+        id={id}
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(licenseTierSchema.parse(event.target.value))}
+        className="ui-input mt-2 px-3 py-2.5 font-normal"
+      >
+        {licenseTierSchema.options.map((tier) => (
+          <option key={tier} value={tier}>
+            {TIER_NAMES[tier]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function LicenseDetail({
   license,
   grantCode,
@@ -461,6 +526,8 @@ function LicenseDetail({
   extendFormError,
   onGrant,
   onExtend,
+  onChangeTier,
+  isTierPending,
   onRevoke,
   isGrantPending,
   isExtendPending,
@@ -505,6 +572,13 @@ function LicenseDetail({
           </ul>
         )}
       </section>
+
+      <TierSelect
+        id="license-tier"
+        value={license.tier}
+        onChange={onChangeTier}
+        disabled={isTierPending || license.revoked}
+      />
 
       <form onSubmit={onGrant} noValidate className="surface-inset space-y-3 p-4">
         <h4 className="text-content-primary text-sm font-bold">{t('admin.management.grantTitle')}</h4>

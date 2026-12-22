@@ -125,10 +125,10 @@ describe('BatchScanner', () => {
     );
   });
 
-  it('rejects more than ten URLs before making any API request', async () => {
+  it('rejects more URLs than the free limit before making any API request', async () => {
     const postSpy = vi.spyOn(apiClient, 'post');
     const user = userEvent.setup();
-    const tooMany = Array.from({ length: 11 }, (_, index) => 'https://example-' + index + '.invalid').join(
+    const tooMany = Array.from({ length: 4 }, (_, index) => 'https://example-' + index + '.invalid').join(
       '\n',
     );
 
@@ -137,7 +137,7 @@ describe('BatchScanner', () => {
     await waitFor(() => expect(startButton()).toBeEnabled());
     await user.click(startButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Enter no more than 10 URLs at a time.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Enter no more than 3 URLs at a time.');
     expect(postSpy).not.toHaveBeenCalled();
   });
 

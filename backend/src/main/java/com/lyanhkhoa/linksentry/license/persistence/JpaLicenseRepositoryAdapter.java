@@ -2,6 +2,7 @@ package com.lyanhkhoa.linksentry.license.persistence;
 
 import com.lyanhkhoa.linksentry.license.domain.License;
 import com.lyanhkhoa.linksentry.license.domain.LicenseRepository;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -42,6 +43,14 @@ public class JpaLicenseRepositoryAdapter implements LicenseRepository {
     public void updateExpiry(UUID licenseId, Instant expiresAt) {
         repository.findById(licenseId).ifPresent(entity -> {
             entity.updateExpiry(expiresAt);
+            repository.save(entity);
+        });
+    }
+
+    @Override
+    public void updateTier(UUID licenseId, LicenseTier tier, int maxDevices) {
+        repository.findById(licenseId).ifPresent(entity -> {
+            entity.updateTier(tier, maxDevices);
             repository.save(entity);
         });
     }

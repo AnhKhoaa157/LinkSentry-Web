@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Badge } from '@/components/ui/Badge';
 import { useLicense } from '@/features/license/context/useLicense';
+import { TIER_NAMES } from '@/features/license/tiers';
 import type { DeviceState } from '@/features/license/schemas/deviceResponse';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -40,7 +41,7 @@ interface LicenseStatusCardProps {
  * renders the device credential — only the public activation code.
  */
 export function LicenseStatusCard({ variant = 'default' }: LicenseStatusCardProps) {
-  const { state, activationCode, licenseExpiresAt, isLoading, refresh } = useLicense();
+  const { state, accessTier, activationCode, licenseExpiresAt, isLoading, refresh } = useLicense();
   const { locale, t } = useLocale();
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -85,8 +86,9 @@ export function LicenseStatusCard({ variant = 'default' }: LicenseStatusCardProp
         variant === 'default' ? 'space-y-5 p-5' : 'license-status-card--compact',
       )}
     >
-      <div className="license-status-card__summary flex items-center gap-2">
+      <div className="license-status-card__summary flex flex-wrap items-center gap-2">
         <Badge tone={STATE_TONE[state]}>{t(STATE_TEXT_KEY[state])}</Badge>
+        {state === 'LICENSED' && accessTier ? <Badge tone="accent">{TIER_NAMES[accessTier]}</Badge> : null}
         {state === 'LICENSED' ? (
           <span className="license-status-card__expiry text-content-secondary text-sm">
             {licenseExpiresAt

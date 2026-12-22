@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 
+import type { AccessTier } from '@/features/license/tiers';
 import type { DeviceState } from '@/features/license/schemas/deviceResponse';
 
 export interface LicenseContextValue {
@@ -9,6 +10,8 @@ export interface LicenseContextValue {
   readonly licenseExpiresAt: string | null;
   readonly isLoading: boolean;
   readonly isLicensed: boolean;
+  /** `null` until the first status check settles. */
+  readonly accessTier: AccessTier | null;
   /** Re-checks status against the server, e.g. after the user has sent their code to an admin. */
   readonly refresh: () => Promise<void>;
 }

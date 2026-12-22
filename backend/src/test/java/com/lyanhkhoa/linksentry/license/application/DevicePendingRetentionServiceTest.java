@@ -20,7 +20,7 @@ class DevicePendingRetentionServiceTest {
         DeviceRepository repository = mock(DeviceRepository.class);
         DevicePendingRetentionService service = new DevicePendingRetentionService(
                 repository,
-                new LicenseProperties(2, Duration.ofDays(30)),
+                new LicenseProperties(Duration.ofDays(30)),
                 Clock.fixed(NOW, ZoneOffset.UTC));
 
         service.purgeNeverAssigned();
@@ -33,7 +33,7 @@ class DevicePendingRetentionServiceTest {
         DeviceRepository repository = mock(DeviceRepository.class);
         DevicePendingRetentionService service = new DevicePendingRetentionService(
                 repository,
-                new LicenseProperties(2, Duration.ofHours(6)),
+                new LicenseProperties(Duration.ofHours(6)),
                 Clock.fixed(NOW, ZoneOffset.UTC));
 
         service.purgeNeverAssigned();
