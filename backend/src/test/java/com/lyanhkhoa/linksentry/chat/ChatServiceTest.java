@@ -30,7 +30,7 @@ class ChatServiceTest {
             new AiExplanationProperties(false, new AiExplanationProperties.DeepSeek("test-key", "test-model"));
 
     private static final BrandRegistry BRANDS = new BrandRegistry(List.of(
-            new Brand("techcombank", "Techcombank", List.of("techcombank"), List.of("tcb"), List.of("techcombank.com.vn", "techcombank.com"), true),
+            new Brand("techcombank", "Techcombank", List.of("techcombank"), List.of("tcb"), List.of("techcombank.com.vn", "techcombank.com"), 1),
             new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn")),
             new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn"))));
 

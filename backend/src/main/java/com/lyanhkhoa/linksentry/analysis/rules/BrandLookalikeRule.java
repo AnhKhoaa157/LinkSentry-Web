@@ -25,13 +25,14 @@ import java.util.stream.Stream;
  * "non-ASCII" heuristic:
  *
  * <ol>
- *   <li><strong>One-character ASCII typo.</strong> A hostname label is exactly one
- *       insertion, deletion, substitution, or adjacent-character transposition away
- *       from a configured token of length 5 or more (e.g. {@code v1etcombank} or
- *       {@code vietcombnak} for {@code vietcombank}). Tokens shorter than 5
- *       characters are excluded from this signal: a single edit on a short token
- *       (e.g. {@code acb}) collides with too many unrelated words to be a reliable
- *       signal.
+ *   <li><strong>Mistyped name.</strong> A hostname label is one insertion, deletion,
+ *       substitution, or adjacent-character transposition away from a configured token of
+ *       length 5 or more (e.g. {@code v1etcombank} or {@code vietcombnak} for {@code
+ *       vietcombank}), or one of its hyphen-separated parts is one away from a token of
+ *       length 8 or more. Tokens shorter than 5 characters are excluded from this signal: a
+ *       single edit on a short token (e.g. {@code acb}) collides with too many unrelated
+ *       words to be a reliable signal. A brand with {@link Brand#typoEdits()} of two also
+ *       matches a label without hyphens two edits from a token of length 11 or more.
  *   <li><strong>Hyphen-separated label collapse.</strong> A label containing a
  *       hyphen collapses, once hyphens are removed, to exactly a configured token of
  *       length 5 or more (e.g. {@code viet-com-bank} collapses to {@code
@@ -76,6 +77,11 @@ public final class BrandLookalikeRule implements AnalysisRule {
      */
     private static final int MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS = 5;
 
+    /** A part of a label is often a word of its own, so a mistyped name in it must be longer. */
+    private static final int MIN_TOKEN_LENGTH_FOR_TYPO_IN_PART = 8;
+
+    private static final int MIN_TOKEN_LENGTH_FOR_TWO_EDITS = 11;
+
     /** Lower floor than the typo signal: the folded spelling must equal the token exactly. */
     private static final int MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING = 4;
 
@@ -95,7 +101,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
 
     /** How the name is disguised, which decides how much the finding weighs. */
     private enum Signal {
-        ONE_CHARACTER_TYPO("one-character typo", Severity.MEDIUM, 20),
+        TYPO("mistyped name", Severity.MEDIUM, 20),
         HYPHEN_OBFUSCATION("hyphen-separated obfuscation", Severity.MEDIUM, 20),
         LOOKALIKE_SPELLING("lookalike character", Severity.MEDIUM, 20),
         /** As strong as naming the brand outright: no one writes a brand's name this way by accident. */
@@ -170,15 +176,6 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 continue;
             }
 
-            for (String token : brand.tokens()) {
-                if (brand.typoMatching()
-                        && token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
-                        && !ORDINARY_NAMES.contains(label.value())
-                        && isSingleEditAway(label.value(), token)) {
-                    return Optional.of(Signal.ONE_CHARACTER_TYPO);
-                }
-            }
-
             if (label.value().indexOf('-') >= 0) {
                 for (String token : brand.tokens()) {
                     if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
@@ -186,6 +183,10 @@ public final class BrandLookalikeRule implements AnalysisRule {
                         return Optional.of(Signal.HYPHEN_OBFUSCATION);
                     }
                 }
+            }
+
+            if (!label.isPunycode() && isMistyped(label.value(), brand)) {
+                return Optional.of(Signal.TYPO);
             }
 
             if (hasLookalikeSpelling(label, brand)) {
@@ -197,6 +198,27 @@ public final class BrandLookalikeRule implements AnalysisRule {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Whether the label is a token with a few letters mistyped ({@code vietcombnak}), or holds a
+     * long one between hyphens ({@code metemask-login}). Two edits count only without hyphens.
+     */
+    private static boolean isMistyped(String label, Brand brand) {
+        if (brand.typoEdits() == 0 || ORDINARY_NAMES.contains(label)) {
+            return false;
+        }
+        return brand.tokens().stream().anyMatch(token -> {
+            boolean mayDifferMore = token.length() >= MIN_TOKEN_LENGTH_FOR_TWO_EDITS && label.indexOf('-') < 0;
+            int allowed = mayDifferMore ? brand.typoEdits() : 1;
+            return token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS && isWithin(allowed, label, token)
+                    || token.length() >= MIN_TOKEN_LENGTH_FOR_TYPO_IN_PART
+                            && Arrays.stream(label.split("-")).anyMatch(part -> isWithin(1, part, token));
+        });
+    }
+
+    private static boolean isWithin(int allowed, String text, String token) {
+        return Math.abs(text.length() - token.length()) <= allowed && edits(text, token) <= allowed;
     }
 
     /**
@@ -256,65 +278,25 @@ public final class BrandLookalikeRule implements AnalysisRule {
     }
 
     /**
-     * True when {@code a} and {@code b} differ by exactly one ASCII edit: an
-     * insertion, a deletion, a substitution, or an adjacent-character
-     * transposition. Runs in linear time without a full Levenshtein DP table,
-     * since only a distance of exactly 1 is ever of interest here.
+     * The fewest insertions, deletions, substitutions and swaps of two neighbouring letters
+     * that turn {@code a} into {@code b}.
      */
-    private static boolean isSingleEditAway(String a, String b) {
-        if (a.equals(b)) {
-            return false;
-        }
-        int lengthDelta = a.length() - b.length();
-        if (Math.abs(lengthDelta) > 1) {
-            return false;
-        }
-        if (lengthDelta == 0) {
-            return isSubstitutionOrTransposition(a, b);
-        }
-        String longer = lengthDelta > 0 ? a : b;
-        String shorter = lengthDelta > 0 ? b : a;
-        return isSingleInsertionOrDeletion(longer, shorter);
-    }
-
-    private static boolean isSubstitutionOrTransposition(String a, String b) {
-        int firstDiff = -1;
-        int secondDiff = -1;
-        for (int i = 0; i < a.length(); i++) {
-            if (a.charAt(i) != b.charAt(i)) {
-                if (firstDiff == -1) {
-                    firstDiff = i;
-                } else if (secondDiff == -1) {
-                    secondDiff = i;
-                } else {
-                    return false;
+    private static int edits(String a, String b) {
+        int[][] fewest = new int[a.length() + 1][b.length() + 1];
+        for (int i = 0; i <= a.length(); i++) {
+            for (int j = 0; j <= b.length(); j++) {
+                if (i == 0 || j == 0) {
+                    fewest[i][j] = i + j;
+                    continue;
+                }
+                int substitution = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                fewest[i][j] = Math.min(
+                        Math.min(fewest[i - 1][j], fewest[i][j - 1]) + 1, fewest[i - 1][j - 1] + substitution);
+                if (i > 1 && j > 1 && a.charAt(i - 1) == b.charAt(j - 2) && a.charAt(i - 2) == b.charAt(j - 1)) {
+                    fewest[i][j] = Math.min(fewest[i][j], fewest[i - 2][j - 2] + 1);
                 }
             }
         }
-        if (secondDiff == -1) {
-            return firstDiff != -1;
-        }
-        return secondDiff == firstDiff + 1
-                && a.charAt(firstDiff) == b.charAt(secondDiff)
-                && a.charAt(secondDiff) == b.charAt(firstDiff);
-    }
-
-    private static boolean isSingleInsertionOrDeletion(String longer, String shorter) {
-        int i = 0;
-        int j = 0;
-        boolean usedSkip = false;
-        while (i < shorter.length() && j < longer.length()) {
-            if (shorter.charAt(i) == longer.charAt(j)) {
-                i++;
-                j++;
-                continue;
-            }
-            if (usedSkip) {
-                return false;
-            }
-            usedSkip = true;
-            j++;
-        }
-        return true;
+        return fewest[a.length()][b.length()];
     }
 }

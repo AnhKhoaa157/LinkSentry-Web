@@ -41,12 +41,12 @@ tiki-apex|official-apex|https://tiki.vn/|false||0|LOW||
 tiki-subdomain|official-subdomain|https://www.tiki.vn/|false||0|LOW||
 tiki-exact-mismatch|exact-mismatch|https://tiki.evil-tiki.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Tiki;tiki.vn
 tiki-path-query-fragment|path-query-fragment-noop|https://example.com/tiki-info?ref=tiki#tikisection|false||0|LOW||
-vietcombank-typo|typo-positive|https://vietcomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Vietcombank;one-character typo
-techcombank-typo|typo-positive|https://techcomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Techcombank;one-character typo
-vietinbank-typo|typo-positive|https://vietinban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||VietinBank;one-character typo
-agribank-typo|typo-positive|https://agriban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Agribank;one-character typo
-sacombank-typo|typo-positive|https://sacomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Sacombank;one-character typo
-shopee-typo|typo-positive|https://shope.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Shopee;one-character typo
+vietcombank-typo|typo-positive|https://vietcomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Vietcombank;mistyped name
+techcombank-typo|typo-positive|https://techcomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Techcombank;mistyped name
+vietinbank-typo|typo-positive|https://vietinban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||VietinBank;mistyped name
+agribank-typo|typo-positive|https://agriban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Agribank;mistyped name
+sacombank-typo|typo-positive|https://sacomban.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Sacombank;mistyped name
+shopee-typo|typo-positive|https://shope.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Shopee;mistyped name
 bidv-typo-negative|short-token-typo-negative|https://bid.lookalike-check.net/|false||0|LOW||
 bidv-hyphen-negative|short-token-hyphen-negative|https://b-i-d-v.lookalike-check.net/|false||0|LOW||
 acb-typo-negative|short-token-typo-negative|https://ac.lookalike-check.net/|false||0|LOW||
@@ -74,7 +74,7 @@ brand-like-substring|false-positive-guard|https://myvietcombankreviews.net/|fals
 credential-rejected|redaction|https://user:SECRET_CRED_1@vietcombank.evil-cred-check.net/|true||||SECRET_CRED_1|
 query-secret|redaction|https://vietcombank.evil-secret-check.net/portal?token=SECRET_QUERY_1|false|BRAND_DOMAIN_MISMATCH|30|MODERATE|SECRET_QUERY_1|Vietcombank
 fragment-secret|redaction|https://vietcombank.evil-secret-check2.net/portal#SECRET_FRAGMENT_1|false|BRAND_DOMAIN_MISMATCH|30|MODERATE|SECRET_FRAGMENT_1|Vietcombank
-combined-typo-query-fragment-secret|redaction|https://vietcomban.evil-secret-check3.net/portal?ref=SECRET_QUERY_2#SECRET_FRAGMENT_2|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE|SECRET_QUERY_2;SECRET_FRAGMENT_2|Vietcombank;one-character typo
+combined-typo-query-fragment-secret|redaction|https://vietcomban.evil-secret-check3.net/portal?ref=SECRET_QUERY_2#SECRET_FRAGMENT_2|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE|SECRET_QUERY_2;SECRET_FRAGMENT_2|Vietcombank;mistyped name
 mbbank-apex|official-apex|https://mbbank.com.vn/|false||0|LOW||
 mbbank-subdomain|official-subdomain|https://www.mbbank.com.vn/|false||0|LOW||
 mbbank-exact-mismatch|exact-mismatch|https://mbbank.evil-mbbank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||MB Bank;mbbank.com.vn

@@ -28,9 +28,10 @@ import java.util.regex.Pattern;
  *                         controls; must be non-empty and unique within this brand. A
  *                         reserved suffix such as {@code gov.vn} covers every domain
  *                         registered under it
- * @param typoMatching    whether {@link BrandLookalikeRule} may match this brand's
- *                         tokens by one-character typo; off for a token that is one
- *                         edit away from another real name
+ * @param typoEdits       how many edits {@link BrandLookalikeRule} may match this brand's
+ *                         tokens by: normally one; none for a token that is one edit away
+ *                         from another real name; two for a long, invented name, but not for
+ *                         one made of ordinary words, such as {@code dienmayxanh}
  */
 public record Brand(
         String id,
@@ -38,7 +39,7 @@ public record Brand(
         List<String> tokens,
         List<String> shortNames,
         List<String> officialDomains,
-        boolean typoMatching) {
+        int typoEdits) {
 
     private static final Pattern TOKEN_PATTERN = Pattern.compile("^[a-z0-9]+$");
     private static final Pattern DOMAIN_PATTERN = Pattern.compile("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$");
@@ -53,9 +54,9 @@ public record Brand(
             "bank", "secure", "login", "pay", "account", "verify", "update", "confirm", "signin", "password",
             "billing", "www", "mail", "app", "online", "web");
 
-    /** A brand without short names whose tokens may be matched by one-character typo. */
+    /** A brand without short names whose tokens may be matched by a one-character typo. */
     public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
-        this(id, displayName, tokens, List.of(), officialDomains, true);
+        this(id, displayName, tokens, List.of(), officialDomains, 1);
     }
 
     public Brand {
@@ -76,6 +77,9 @@ public record Brand(
         }
         if (officialDomains.isEmpty()) {
             throw new IllegalArgumentException("brand '" + id + "' must configure at least one official domain");
+        }
+        if (typoEdits < 0 || typoEdits > 2) {
+            throw new IllegalArgumentException("brand '" + id + "' typoEdits must be 0, 1 or 2");
         }
 
         tokens = List.copyOf(dedupOrThrow(id, "token", tokens, TOKEN_PATTERN));

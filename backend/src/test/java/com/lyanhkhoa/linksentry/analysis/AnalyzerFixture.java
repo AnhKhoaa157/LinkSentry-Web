@@ -74,7 +74,7 @@ final class AnalyzerFixture {
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
-            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong");
+            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet");
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
 
@@ -88,7 +88,7 @@ final class AnalyzerFixture {
                     List.of("vietcombank", "vcbdigibank", "vcb"),
                     List.of("vietcom"),
                     List.of("vietcombank.com.vn"),
-                    true);
+                    2);
     private static final Brand TECHCOMBANK =
             new Brand(
                     "techcombank",
@@ -96,11 +96,11 @@ final class AnalyzerFixture {
                     List.of("techcombank"),
                     List.of("techcom", "tcb"),
                     List.of("techcombank.com.vn", "techcombank.com"),
-                    true);
+                    2);
     private static final Brand BIDV = new Brand("bidv", "BIDV", List.of("bidv"), List.of("bidv.com.vn"));
     private static final Brand VIETINBANK =
             new Brand(
-                    "vietinbank", "VietinBank", List.of("vietinbank"), List.of("vietin", "vtb"), List.of("vietinbank.vn"), true);
+                    "vietinbank", "VietinBank", List.of("vietinbank"), List.of("vietin", "vtb"), List.of("vietinbank.vn"), 1);
     private static final Brand AGRIBANK =
             new Brand("agribank", "Agribank", List.of("agribank"), List.of("agribank.com.vn"));
     private static final Brand ACB = new Brand("acb", "ACB", List.of("acb"), List.of("acb.com.vn"));
@@ -111,7 +111,7 @@ final class AnalyzerFixture {
                     List.of("sacombank"),
                     List.of("stb"),
                     List.of("sacombank.com.vn", "isacombank.com.vn"),
-                    true);
+                    1);
     private static final Brand MOMO = new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn"));
     private static final Brand SHOPEE = new Brand(
             "shopee",
@@ -119,12 +119,12 @@ final class AnalyzerFixture {
             List.of("shopee"),
             List.of("spx"),
             List.of("shopee.vn", "shopee.com", "shope.ee", "shopee.sg", "shopee.com.my", "shopee.co.th", "shopee.ph", "shopee.co.id", "shopee.tw", "shopee.com.br", "spx.vn"),
-            true);
+            1);
     private static final Brand TIKI = new Brand("tiki", "Tiki", List.of("tiki"), List.of("tiki.vn"));
 
     private static final List<Brand> ADDED_BRANDS = List.of(
-            new Brand("mbbank", "MB Bank", List.of("mbbank"), List.of("mbb"), List.of("mbbank.com.vn"), false),
-            new Brand("vpbank", "VPBank", List.of("vpbank"), List.of("vpb"), List.of("vpbank.com.vn"), false),
+            new Brand("mbbank", "MB Bank", List.of("mbbank"), List.of("mbb"), List.of("mbbank.com.vn"), 0),
+            new Brand("vpbank", "VPBank", List.of("vpbank"), List.of("vpb"), List.of("vpbank.com.vn"), 0),
             new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn")),
             new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong"), List.of("gov.vn")),
             new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn")),
@@ -132,63 +132,63 @@ final class AnalyzerFixture {
             new Brand("evn", "EVN", List.of("evn"), List.of("evn.com.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
             new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
-            new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
+            new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), 0),
             new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id")),
             new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of("ghtk.vn", "giaohangtietkiem.vn")),
-            new Brand("hdbank", "HDBank", List.of("hdbank"), List.of("hdb"), List.of("hdbank.com.vn", "hdbank.vn"), false),
-            new Brand("tpbank", "TPBank", List.of("tpbank"), List.of("tpb"), List.of("tpb.vn", "tpb.com.vn"), false),
+            new Brand("hdbank", "HDBank", List.of("hdbank"), List.of("hdb"), List.of("hdbank.com.vn", "hdbank.vn"), 0),
+            new Brand("tpbank", "TPBank", List.of("tpbank"), List.of("tpb"), List.of("tpb.vn", "tpb.com.vn"), 0),
             new Brand("vib", "VIB", List.of("vib", "vibbank"), List.of("vib.com.vn")),
-            new Brand("napas", "NAPAS", List.of("napas"), List.of(), List.of("napas.com.vn"), false),
-            new Brand("vnpay", "VNPAY", List.of("vnpay"), List.of(), List.of("vnpay.vn"), false),
+            new Brand("napas", "NAPAS", List.of("napas"), List.of(), List.of("napas.com.vn"), 0),
+            new Brand("vnpay", "VNPAY", List.of("vnpay"), List.of(), List.of("vnpay.vn"), 0),
             new Brand("zalopay", "Zalopay", List.of("zalopay"), List.of("zalopay.vn", "zalopay.com.vn")),
-            new Brand("viettel", "Viettel", List.of("viettel", "viettelpay", "viettelmoney", "viettelpost", "viettelstore", "vietteltelecom"), List.of(), List.of("viettel.vn", "viettel.com.vn", "vietteltelecom.vn", "viettelmoney.vn", "viettelpay.vn", "viettelpost.vn", "viettelpost.com.vn", "viettelstore.vn", "viettel-ca.vn"), false),
+            new Brand("viettel", "Viettel", List.of("viettel", "viettelpay", "viettelmoney", "viettelpost", "viettelstore", "vietteltelecom"), List.of(), List.of("viettel.vn", "viettel.com.vn", "vietteltelecom.vn", "viettelmoney.vn", "viettelpay.vn", "viettelpost.vn", "viettelpost.com.vn", "viettelstore.vn", "viettel-ca.vn"), 0),
             new Brand("mobifone", "MobiFone", List.of("mobifone"), List.of("mobifone.vn", "mobifone.com.vn")),
             new Brand("vnpt", "VNPT", List.of("vnpt", "vinaphone"), List.of("vnpt.vn", "vnpt.com.vn", "vinaphone.com.vn", "vnpt-ca.vn", "vnpt-invoice.com.vn", "vnpt-technology.vn")),
-            new Brand("vnpost", "Bưu điện Việt Nam", List.of("vnpost", "vietnampost"), List.of(), List.of("vnpost.vn", "vietnampost.vn"), false),
-            new Brand("jtexpress", "J&T Express", List.of("jtexpress"), List.of(), List.of("jtexpress.vn", "jtexpress.com", "jtexpress.sg", "jtexpress.my", "jtexpress.ph", "jtexpress.co.th", "jtexpress.com.br", "jtexpress.com.cn"), false),
-            new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), false),
+            new Brand("vnpost", "Bưu điện Việt Nam", List.of("vnpost", "vietnampost"), List.of(), List.of("vnpost.vn", "vietnampost.vn"), 0),
+            new Brand("jtexpress", "J&T Express", List.of("jtexpress"), List.of(), List.of("jtexpress.vn", "jtexpress.com", "jtexpress.sg", "jtexpress.my", "jtexpress.ph", "jtexpress.co.th", "jtexpress.com.br", "jtexpress.com.cn"), 0),
+            new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), 0),
             new Brand("netflix", "Netflix", List.of("netflix"), List.of("netflix.com", "netflix.net", "netflix.shop")),
-            new Brand("shb", "SHB", List.of("shbbank", "shbfinance"), List.of("shb"), List.of("shb.com.vn", "shb.la"), true),
-            new Brand("ocb", "OCB", List.of("ocbbank", "ocbomni"), List.of("ocb"), List.of("ocb.com.vn"), false),
-            new Brand("msb", "MSB", List.of("msbbank", "msbmbank"), List.of("msb"), List.of("msb.com.vn"), false),
-            new Brand("seabank", "SeABank", List.of("seabankvn", "seamobile"), List.of("seabank"), List.of("seabank.com.vn", "seanet.vn"), false),
-            new Brand("eximbank", "Eximbank", List.of("eximbankvn"), List.of("eximbank"), List.of("eximbank.com.vn"), false),
-            new Brand("lpbank", "LPBank", List.of("lpbank", "lienvietpostbank"), List.of(), List.of("lpbank.com.vn", "lienvietpostbank.com.vn"), false),
-            new Brand("namabank", "Nam A Bank", List.of("namabank"), List.of(), List.of("namabank.com.vn"), true),
-            new Brand("abbank", "ABBANK", List.of("abbank"), List.of(), List.of("abbank.vn"), false),
-            new Brand("pvcombank", "PVcomBank", List.of("pvcombank"), List.of(), List.of("pvcombank.com.vn"), true),
-            new Brand("ghn", "Giao Hàng Nhanh", List.of("giaohangnhanh"), List.of("ghn"), List.of("ghn.vn"), true),
-            new Brand("kienlongbank", "KienlongBank", List.of("kienlongbank"), List.of(), List.of("kienlongbank.com"), true),
-            new Brand("ncb", "NCB", List.of("ncbbank"), List.of("ncb"), List.of("ncb-bank.vn"), false),
-            new Brand("vietbank", "Vietbank", List.of("vietbank"), List.of(), List.of("vietbank.com.vn"), false),
-            new Brand("vietabank", "VietABank", List.of("vietabank"), List.of(), List.of("vietabank.com.vn"), false),
-            new Brand("baovietbank", "BAOVIET Bank", List.of("baovietbank"), List.of(), List.of("baovietbank.vn"), true),
-            new Brand("fecredit", "FE CREDIT", List.of("fecredit"), List.of(), List.of("fecredit.com.vn"), true),
-            new Brand("homecredit", "Home Credit", List.of("homecredit"), List.of(), List.of("homecredit.vn", "homepaylater.vn", "homecredit.net", "homecredit.co.id", "homecredit.ph", "homecredit.co.in", "homecredit.cz", "homecredit.cn"), true),
-            new Brand("vietnamairlines", "Vietnam Airlines", List.of("vietnamairlines"), List.of(), List.of("vietnamairlines.com"), true),
-            new Brand("vietjet", "Vietjet", List.of("vietjetair", "vietjet"), List.of(), List.of("vietjetair.com"), false),
-            new Brand("thegioididong", "Thế Giới Di Động", List.of("thegioididong"), List.of(), List.of("thegioididong.com"), true),
-            new Brand("dienmayxanh", "Điện Máy Xanh", List.of("dienmayxanh"), List.of(), List.of("dienmayxanh.com"), true),
-            new Brand("fptshop", "FPT Shop", List.of("fptshop"), List.of(), List.of("fptshop.com.vn"), false),
-            new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), true),
-            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com"), false),
-            new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com"), false),
-            new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), false),
-            new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), false),
-            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), false),
-            new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), true),
-            new Brand("bocongan", "Bộ Công an", List.of("bocongan"), List.of("congan"), List.of("gov.vn"), true),
-            new Brand("nganhangnhanuoc", "Ngân hàng Nhà nước Việt Nam", List.of("nganhangnhanuoc"), List.of("sbv"), List.of("gov.vn"), true),
-            new Brand("toaan", "Tòa án nhân dân", List.of("toaannhandan"), List.of("toaan"), List.of("gov.vn"), true),
-            new Brand("vienkiemsat", "Viện kiểm sát nhân dân", List.of("vienkiemsat"), List.of("vksnd"), List.of("gov.vn"), true),
-            new Brand("bambooairways", "Bamboo Airways", List.of("bambooairways"), List.of(), List.of("bambooairways.com"), true),
-            new Brand("roblox", "Roblox", List.of("robloxvn"), List.of("roblox", "robux"), List.of("roblox.com"), false),
-            new Brand("metamask", "MetaMask", List.of("metamask"), List.of(), List.of("metamask.io", "metamask.com", "metamask.github.io"), true),
-            new Brand("trustwallet", "Trust Wallet", List.of("trustwallet"), List.of(), List.of("trustwallet.com"), true),
-            new Brand("myetherwallet", "MyEtherWallet", List.of("myetherwallet"), List.of(), List.of("myetherwallet.com"), true),
-            new Brand("coinbase", "Coinbase", List.of("coinbase"), List.of(), List.of("coinbase.com", "coinbase-corp.com"), true),
-            new Brand("okx", "OKX", List.of("okxvn"), List.of("okx"), List.of("okx.com"), false),
-            new Brand("bybit", "Bybit", List.of("bybitvn"), List.of("bybit"), List.of("bybit.com"), false));
+            new Brand("shb", "SHB", List.of("shbbank", "shbfinance"), List.of("shb"), List.of("shb.com.vn", "shb.la"), 1),
+            new Brand("ocb", "OCB", List.of("ocbbank", "ocbomni"), List.of("ocb"), List.of("ocb.com.vn"), 0),
+            new Brand("msb", "MSB", List.of("msbbank", "msbmbank"), List.of("msb"), List.of("msb.com.vn"), 0),
+            new Brand("seabank", "SeABank", List.of("seabankvn", "seamobile"), List.of("seabank"), List.of("seabank.com.vn", "seanet.vn"), 0),
+            new Brand("eximbank", "Eximbank", List.of("eximbankvn"), List.of("eximbank"), List.of("eximbank.com.vn"), 0),
+            new Brand("lpbank", "LPBank", List.of("lpbank", "lienvietpostbank"), List.of(), List.of("lpbank.com.vn", "lienvietpostbank.com.vn"), 0),
+            new Brand("namabank", "Nam A Bank", List.of("namabank"), List.of(), List.of("namabank.com.vn"), 1),
+            new Brand("abbank", "ABBANK", List.of("abbank"), List.of(), List.of("abbank.vn"), 0),
+            new Brand("pvcombank", "PVcomBank", List.of("pvcombank"), List.of(), List.of("pvcombank.com.vn"), 1),
+            new Brand("ghn", "Giao Hàng Nhanh", List.of("giaohangnhanh"), List.of("ghn"), List.of("ghn.vn"), 1),
+            new Brand("kienlongbank", "KienlongBank", List.of("kienlongbank"), List.of(), List.of("kienlongbank.com"), 2),
+            new Brand("ncb", "NCB", List.of("ncbbank"), List.of("ncb"), List.of("ncb-bank.vn"), 0),
+            new Brand("vietbank", "Vietbank", List.of("vietbank"), List.of(), List.of("vietbank.com.vn"), 0),
+            new Brand("vietabank", "VietABank", List.of("vietabank"), List.of(), List.of("vietabank.com.vn"), 0),
+            new Brand("baovietbank", "BAOVIET Bank", List.of("baovietbank"), List.of(), List.of("baovietbank.vn"), 2),
+            new Brand("fecredit", "FE CREDIT", List.of("fecredit"), List.of(), List.of("fecredit.com.vn"), 1),
+            new Brand("homecredit", "Home Credit", List.of("homecredit"), List.of(), List.of("homecredit.vn", "homepaylater.vn", "homecredit.net", "homecredit.co.id", "homecredit.ph", "homecredit.co.in", "homecredit.cz", "homecredit.cn"), 1),
+            new Brand("vietnamairlines", "Vietnam Airlines", List.of("vietnamairlines"), List.of(), List.of("vietnamairlines.com"), 2),
+            new Brand("vietjet", "Vietjet", List.of("vietjetair", "vietjet"), List.of(), List.of("vietjetair.com"), 0),
+            new Brand("thegioididong", "Thế Giới Di Động", List.of("thegioididong"), List.of(), List.of("thegioididong.com"), 1),
+            new Brand("dienmayxanh", "Điện Máy Xanh", List.of("dienmayxanh"), List.of(), List.of("dienmayxanh.com"), 1),
+            new Brand("fptshop", "FPT Shop", List.of("fptshop"), List.of(), List.of("fptshop.com.vn"), 0),
+            new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), 1),
+            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com"), 0),
+            new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com"), 0),
+            new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), 0),
+            new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), 0),
+            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), 0),
+            new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), 1),
+            new Brand("bocongan", "Bộ Công an", List.of("bocongan"), List.of("congan"), List.of("gov.vn"), 1),
+            new Brand("nganhangnhanuoc", "Ngân hàng Nhà nước Việt Nam", List.of("nganhangnhanuoc"), List.of("sbv"), List.of("gov.vn"), 1),
+            new Brand("toaan", "Tòa án nhân dân", List.of("toaannhandan"), List.of("toaan"), List.of("gov.vn"), 1),
+            new Brand("vienkiemsat", "Viện kiểm sát nhân dân", List.of("vienkiemsat"), List.of("vksnd"), List.of("gov.vn"), 1),
+            new Brand("bambooairways", "Bamboo Airways", List.of("bambooairways"), List.of(), List.of("bambooairways.com"), 2),
+            new Brand("roblox", "Roblox", List.of("robloxvn"), List.of("roblox", "robux"), List.of("roblox.com"), 0),
+            new Brand("metamask", "MetaMask", List.of("metamask"), List.of(), List.of("metamask.io", "metamask.com", "metamask.github.io"), 1),
+            new Brand("trustwallet", "Trust Wallet", List.of("trustwallet"), List.of(), List.of("trustwallet.com"), 1),
+            new Brand("myetherwallet", "MyEtherWallet", List.of("myetherwallet"), List.of(), List.of("myetherwallet.com"), 2),
+            new Brand("coinbase", "Coinbase", List.of("coinbase"), List.of(), List.of("coinbase.com", "coinbase-corp.com"), 1),
+            new Brand("okx", "OKX", List.of("okxvn"), List.of("okx"), List.of("okx.com"), 0),
+            new Brand("bybit", "Bybit", List.of("bybitvn"), List.of("bybit"), List.of("bybit.com"), 0));
 
     private AnalyzerFixture() {
     }

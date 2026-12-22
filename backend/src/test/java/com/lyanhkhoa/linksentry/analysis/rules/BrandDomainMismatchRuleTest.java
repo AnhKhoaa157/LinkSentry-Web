@@ -21,7 +21,7 @@ class BrandDomainMismatchRuleTest {
                     List.of("techcombank"),
                     List.of("tcb"),
                     List.of("techcombank.com.vn", "techcombank.com"),
-                    true);
+                    1);
 
     private final BrandDomainMismatchRule rule =
             new BrandDomainMismatchRule(

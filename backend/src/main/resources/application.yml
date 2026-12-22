@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.7.0}
+    version: ${ENGINE_VERSION:0.8.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -222,7 +222,7 @@ linksentry:
       words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
-      fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong
+      fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -245,11 +245,13 @@ linksentry:
         tokens: vietcombank,vcbdigibank,vcb
         short-names: vietcom
         official-domains: vietcombank.com.vn
+        typo-edits: 2
       - id: techcombank
         display-name: Techcombank
         tokens: techcombank
         short-names: techcom,tcb
         official-domains: techcombank.com.vn,techcombank.com
+        typo-edits: 2
       - id: bidv
         display-name: BIDV
         tokens: bidv
@@ -291,20 +293,20 @@ linksentry:
         official-domains: tiki.vn
       # Added 2026-12-22 from the organisations' own pages and Vietnamese press or
       # police warnings that name the official address. gov.vn is reserved for state
-      # bodies, so it covers every agency portal. typo-matching is off where one edit
+      # bodies, so it covers every agency portal. typo-edits is 0 where one edit
       # gives another real name: ABBANK, TPBank, arena.
       - id: mbbank
         display-name: MB Bank
         tokens: mbbank
         short-names: mbb
         official-domains: mbbank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vpbank
         display-name: VPBank
         tokens: vpbank
         short-names: vpb
         official-domains: vpbank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vneid
         display-name: VNeID
         tokens: vneid
@@ -339,7 +341,7 @@ linksentry:
         # Its two most imitated games.
         short-names: lienquan,freefire
         official-domains: garena.vn,garena.com,garena.sg,garena.co.id,garena.ph,garena.tw,napthe.vn
-        typo-matching: false
+        typo-edits: 0
       - id: lazada
         display-name: Lazada
         tokens: lazada
@@ -349,20 +351,20 @@ linksentry:
         tokens: ghtk,giaohangtietkiem
         official-domains: ghtk.vn,giaohangtietkiem.vn
       # Same date and kind of source, except vnpt-technology.vn, which comes from a
-      # company directory. typo-matching is off for names one edit from TD Bank,
+      # company directory. typo-edits is 0 for names one edit from TD Bank,
       # OTP Bank, InPost, Tapas, IT Express, OnPay, Viettex, and TikTak.
       - id: hdbank
         display-name: HDBank
         tokens: hdbank
         short-names: hdb
         official-domains: hdbank.com.vn,hdbank.vn
-        typo-matching: false
+        typo-edits: 0
       - id: tpbank
         display-name: TPBank
         tokens: tpbank
         short-names: tpb
         official-domains: tpb.vn,tpb.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vib
         display-name: VIB
         tokens: vib,vibbank
@@ -371,12 +373,12 @@ linksentry:
         display-name: NAPAS
         tokens: napas
         official-domains: napas.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vnpay
         display-name: VNPAY
         tokens: vnpay
         official-domains: vnpay.vn
-        typo-matching: false
+        typo-edits: 0
       - id: zalopay
         display-name: Zalopay
         tokens: zalopay
@@ -385,7 +387,7 @@ linksentry:
         display-name: Viettel
         tokens: viettel,viettelpay,viettelmoney,viettelpost,viettelstore,vietteltelecom
         official-domains: viettel.vn,viettel.com.vn,vietteltelecom.vn,viettelmoney.vn,viettelpay.vn,viettelpost.vn,viettelpost.com.vn,viettelstore.vn,viettel-ca.vn
-        typo-matching: false
+        typo-edits: 0
       - id: mobifone
         display-name: MobiFone
         tokens: mobifone
@@ -398,25 +400,25 @@ linksentry:
         display-name: Bưu điện Việt Nam
         tokens: vnpost,vietnampost
         official-domains: vnpost.vn,vietnampost.vn
-        typo-matching: false
+        typo-edits: 0
       - id: jtexpress
         display-name: J&T Express
         tokens: jtexpress
         official-domains: jtexpress.vn,jtexpress.com,jtexpress.sg,jtexpress.my,jtexpress.ph,jtexpress.co.th,jtexpress.com.br,jtexpress.com.cn
-        typo-matching: false
+        typo-edits: 0
       - id: tiktok
         display-name: TikTok
         tokens: tiktok,tiktokshop
         # Shared videos open on tiktokv.com; carrier names appear in tiktokcdn.com hosts.
         official-domains: tiktok.com,tiktokshop.com,tiktokv.com,tiktokcdn.com
-        typo-matching: false
+        typo-edits: 0
       - id: netflix
         display-name: Netflix
         tokens: netflix
         official-domains: netflix.com,netflix.net,netflix.shop
       # Domains named on each bank's or carrier's own site, found by web search on
       # 2026-12-22 without opening the sites; lienvietpostbank.com.vn, LPBank's old
-      # name, comes from the Vietnam Banks Association. typo-matching is off for names
+      # name, comes from the Vietnam Banks Association. typo-edits is 0 for names
       # one edit from another bank, and for the names of other countries' banks.
       - id: shb
         display-name: SHB
@@ -428,30 +430,30 @@ linksentry:
         tokens: ocbbank,ocbomni
         short-names: ocb
         official-domains: ocb.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: msb
         display-name: MSB
         tokens: msbbank,msbmbank
         short-names: msb
         official-domains: msb.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: seabank
         display-name: SeABank
         tokens: seabankvn,seamobile
         short-names: seabank
         official-domains: seabank.com.vn,seanet.vn
-        typo-matching: false
+        typo-edits: 0
       - id: eximbank
         display-name: Eximbank
         tokens: eximbankvn
         short-names: eximbank
         official-domains: eximbank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: lpbank
         display-name: LPBank
         tokens: lpbank,lienvietpostbank
         official-domains: lpbank.com.vn,lienvietpostbank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: namabank
         display-name: Nam A Bank
         tokens: namabank
@@ -460,7 +462,7 @@ linksentry:
         display-name: ABBANK
         tokens: abbank
         official-domains: abbank.vn
-        typo-matching: false
+        typo-edits: 0
       - id: pvcombank
         display-name: PVcomBank
         tokens: pvcombank
@@ -475,33 +477,35 @@ linksentry:
       # homecredit.cz, homecredit.cn and appleid.com were not found on such a page: they
       # are popular hosts and listed so that a real page is not flagged. The names of the
       # international services are short-names because news sites, fan pages and their own
-      # many domains carry them too. typo-matching is off for names one edit from another
+      # many domains carry them too. typo-edits is 0 for names one edit from another
       # real one: Vietbank and VietABank, Vietjet (Vietnet), FPT Shop (fitshop.com) and
       # Apple's appleid (applied.com).
       - id: kienlongbank
         display-name: KienlongBank
         tokens: kienlongbank
         official-domains: kienlongbank.com
+        typo-edits: 2
       - id: ncb
         display-name: NCB
         tokens: ncbbank
         short-names: ncb
         official-domains: ncb-bank.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vietbank
         display-name: Vietbank
         tokens: vietbank
         official-domains: vietbank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: vietabank
         display-name: VietABank
         tokens: vietabank
         official-domains: vietabank.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: baovietbank
         display-name: BAOVIET Bank
         tokens: baovietbank
         official-domains: baovietbank.vn
+        typo-edits: 2
       - id: fecredit
         display-name: FE CREDIT
         tokens: fecredit
@@ -514,11 +518,12 @@ linksentry:
         display-name: Vietnam Airlines
         tokens: vietnamairlines
         official-domains: vietnamairlines.com
+        typo-edits: 2
       - id: vietjet
         display-name: Vietjet
         tokens: vietjetair,vietjet
         official-domains: vietjetair.com
-        typo-matching: false
+        typo-edits: 0
       - id: thegioididong
         display-name: Thế Giới Di Động
         tokens: thegioididong
@@ -531,7 +536,7 @@ linksentry:
         display-name: FPT Shop
         tokens: fptshop
         official-domains: fptshop.com.vn
-        typo-matching: false
+        typo-edits: 0
       - id: steam
         display-name: Steam
         tokens: steamcommunity,steampowered
@@ -541,36 +546,36 @@ linksentry:
         tokens: appleid
         short-names: icloud
         official-domains: apple.com,icloud.com,appleid.com,icloud-content.com,cdn-apple.com
-        typo-matching: false
+        typo-edits: 0
       - id: paypal
         display-name: PayPal
         tokens: paypalvn
         short-names: paypal
         official-domains: paypal.com,paypal-corp.com
-        typo-matching: false
+        typo-edits: 0
       - id: binance
         display-name: Binance
         tokens: binancevn
         short-names: binance
         official-domains: binance.com
-        typo-matching: false
+        typo-edits: 0
       - id: telegram
         display-name: Telegram
         tokens: telegramvn
         short-names: telegram
         official-domains: telegram.org,t.me
-        typo-matching: false
+        typo-edits: 0
       - id: instagram
         display-name: Instagram
         tokens: instagramvn
         short-names: instagram
         official-domains: instagram.com
-        typo-matching: false
+        typo-edits: 0
       # Domains named on the organisation's own pages, found by web search on 2026-12-22
       # without opening the sites. MyEtherWallet's is also on MetaMask's public list of
       # genuine sites, eth-phishing-detect. metamask.com and coinbase-corp.com were not
       # found on such a page: they are popular hosts and listed so that a real page is not
-      # flagged. typo-matching is off where the plain name is only a short-name.
+      # flagged. typo-edits is 0 where the plain name is only a short-name.
       - id: thue
         display-name: Cơ quan Thuế
         tokens: thuedientu,tongcucthue,cucthue
@@ -599,12 +604,13 @@ linksentry:
         display-name: Bamboo Airways
         tokens: bambooairways
         official-domains: bambooairways.com
+        typo-edits: 2
       - id: roblox
         display-name: Roblox
         tokens: robloxvn
         short-names: roblox,robux
         official-domains: roblox.com
-        typo-matching: false
+        typo-edits: 0
       - id: metamask
         display-name: MetaMask
         tokens: metamask
@@ -617,6 +623,7 @@ linksentry:
         display-name: MyEtherWallet
         tokens: myetherwallet
         official-domains: myetherwallet.com
+        typo-edits: 2
       - id: coinbase
         display-name: Coinbase
         tokens: coinbase
@@ -626,13 +633,13 @@ linksentry:
         tokens: okxvn
         short-names: okx
         official-domains: okx.com
-        typo-matching: false
+        typo-edits: 0
       - id: bybit
         display-name: Bybit
         tokens: bybitvn
         short-names: bybit
         official-domains: bybit.com
-        typo-matching: false
+        typo-edits: 0
 
 logging:
   level:
