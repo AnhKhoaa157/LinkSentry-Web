@@ -40,6 +40,15 @@ class HealthEndpointTest {
     }
 
     @Test
+    @DisplayName("database health is reachable anonymously and runs against the database")
+    void databaseHealthIsAnonymous() throws Exception {
+        mockMvc.perform(get("/api/v1/health/database"))
+                .andExpect(status().isOk())
+                .andExpect(content()
+                        .json("{\"status\":\"UP\",\"service\":\"linksentry-database\"}", JsonCompareMode.STRICT));
+    }
+
+    @Test
     @DisplayName("actuator health is exposed without component detail")
     void actuatorHealthHidesDetails() throws Exception {
         mockMvc.perform(get("/actuator/health"))
