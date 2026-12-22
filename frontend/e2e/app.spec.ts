@@ -134,6 +134,17 @@ test('scans a link shared from another app without putting it in the address', a
   expect(page.url()).not.toContain('xac-minh');
 });
 
+test('leaves the keyboard focus on the button that was pressed', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('URL cần phân tích', { exact: true }).fill(SUSPICIOUS);
+  const button = page.getByRole('button', { name: 'Phân tích URL' });
+
+  await button.press('Enter');
+
+  await expect(page.locator('.scan-result__score')).toBeVisible();
+  await expect(button).toBeFocused();
+});
+
 test('leads from a risky result to what to do after a click', async ({ page }) => {
   await page.goto('/');
   await submit(page, SUSPICIOUS);

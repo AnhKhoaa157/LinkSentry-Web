@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
@@ -273,14 +274,13 @@ export function Scanner() {
                 placeholder={t('scanner.placeholder')}
                 className="ui-input min-w-0 flex-1 px-3.5 py-3 font-mono text-sm"
               />
-              <button
+              <BusyButton
                 type="submit"
-                disabled={isPending}
-                aria-busy={isPending}
+                isBusy={isPending}
                 className="ui-button ui-button-primary shrink-0 px-6"
               >
                 {isPending ? t(isServerWaking ? 'server.waiting' : 'scanner.analyzing') : t('scanner.submit')}
-              </button>
+              </BusyButton>
             </div>
 
             {clientError ? (

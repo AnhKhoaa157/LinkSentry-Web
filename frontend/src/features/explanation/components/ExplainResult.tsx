@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { Badge } from '@/components/ui/Badge';
 import { useExplanationQuery } from '@/features/explanation/api/useExplanationQuery';
 import { useLicense } from '@/features/license/context/useLicense';
@@ -88,15 +89,13 @@ export function ExplainResult({ scanId }: Props) {
   return (
     <div className="border-border-default mt-7 border-t pt-6">
       {!requested || isLoading ? (
-        <button
-          type="button"
+        <BusyButton
           onClick={handleExplain}
-          disabled={isLoading}
-          aria-busy={isLoading}
-          className="ui-button ui-button-secondary disabled:opacity-50"
+          isBusy={isLoading}
+          className="ui-button ui-button-secondary aria-disabled:opacity-50"
         >
           {isLoading ? t('explain.button.loading') : t('explain.button.idle')}
-        </button>
+        </BusyButton>
       ) : null}
 
       {isLoading ? (

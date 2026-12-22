@@ -189,7 +189,8 @@ html.dark {
     cursor: pointer;
   }
 
-  button:disabled {
+  button:disabled,
+  button[aria-disabled='true'] {
     cursor: not-allowed;
   }
 
@@ -634,7 +635,8 @@ html.dark {
     transform: translateY(0);
   }
 
-  .ui-button:disabled {
+  .ui-button:disabled,
+  .ui-button[aria-disabled='true'] {
     opacity: 0.52;
   }
 

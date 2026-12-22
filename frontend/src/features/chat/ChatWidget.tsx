@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { containsLink } from '@/features/chat/containsLink';
 import { postChat, type ChatResult, type ChatTurn } from '@/features/chat/postChat';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
@@ -221,13 +222,13 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
                   }
                 }}
               />
-              <button
+              <BusyButton
                 type="submit"
-                disabled={isPending || draft.trim() === ''}
+                isBusy={isPending || draft.trim() === ''}
                 className="ui-button ui-button-primary"
               >
                 {t('chat.send')}
-              </button>
+              </BusyButton>
             </div>
             <p className="body-muted text-xs leading-5">{t('chat.privacy')}</p>
           </form>

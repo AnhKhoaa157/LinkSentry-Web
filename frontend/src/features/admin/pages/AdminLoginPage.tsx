@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 
 import { Brand } from '@/components/layout/Brand';
+import { BusyButton } from '@/components/ui/BusyButton';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 import { useAdminAuth } from '@/features/admin/context/useAdminAuth';
@@ -105,9 +106,9 @@ export function AdminLoginPage() {
               </p>
             ) : null}
 
-            <button type="submit" disabled={isSubmitting} className="ui-button ui-button-primary w-full">
+            <BusyButton type="submit" isBusy={isSubmitting} className="ui-button ui-button-primary w-full">
               {isSubmitting ? t('admin.login.submitting') : t('admin.login.submit')}
-            </button>
+            </BusyButton>
           </form>
         </div>
       </main>

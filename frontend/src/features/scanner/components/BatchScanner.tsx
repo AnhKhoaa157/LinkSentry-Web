@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { buildBatchScanCsv, parseBatchScanInput, shouldStopBatchAfter } from '@/features/scanner/batchScan';
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { useLicense } from '@/features/license/context/useLicense';
@@ -225,10 +226,10 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
             </p>
           ) : null}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
+            <BusyButton
               type="submit"
-              disabled={isPending || isLicenseLoading || input.trim().length === 0}
-              aria-busy={isPending}
+              isBusy={isPending}
+              disabled={isLicenseLoading || input.trim().length === 0}
               className="ui-button ui-button-primary"
             >
               {isServerWaking && (isPending || isLicenseLoading)
@@ -238,7 +239,7 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
                   : isLicenseLoading
                     ? t('scanner.initializing')
                     : t('scanner.batch.start')}
-            </button>
+            </BusyButton>
             {completedResponses.length > 0 ? (
               <button
                 type="button"

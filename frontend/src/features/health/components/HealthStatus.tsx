@@ -1,3 +1,4 @@
+import { BusyButton } from '@/components/ui/BusyButton';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { useHealth } from '@/features/health/api/useHealth';
 import { normalizeApiError } from '@/lib/api/errors';
@@ -30,14 +31,13 @@ export function HealthStatus() {
           <p role="alert" className="body-secondary text-sm">
             {localizeApiError(t, normalizeApiError(error))}
           </p>
-          <button
-            type="button"
+          <BusyButton
             onClick={() => void refetch()}
-            disabled={isFetching}
+            isBusy={isFetching}
             className="ui-button ui-button-secondary min-h-9 px-3 text-xs"
           >
             {isFetching ? t('health.retrying') : t('health.retry')}
-          </button>
+          </BusyButton>
         </div>
       ) : null}
     </div>
