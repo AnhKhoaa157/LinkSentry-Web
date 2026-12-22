@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { AppRoutes } from '@/app/router';
@@ -63,5 +64,16 @@ describe('application shell', () => {
 
     expect(screen.getByRole('heading', { name: /page not found/i, level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
+  });
+
+  it('opens the quiz from the home page, at the top', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AppRoutes />, { route: '/' });
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('link', { name: 'Play the quiz' }));
+
+    expect(screen.getByRole('heading', { name: 'Real link or fake link?', level: 1 })).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });

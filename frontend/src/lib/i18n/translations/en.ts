@@ -64,6 +64,52 @@ export const en = {
   'home.boundary.3.body':
     'The target and evidence are presented as text, never as a link or another interactive destination.',
   'home.methodologyLink': 'Read the methodology',
+  'home.quizTitle': 'Real link or fake link?',
+  'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
+  'home.quizLink': 'Play the quiz',
+  'quiz.eyebrow': 'Quiz',
+  'quiz.title': 'Real link or fake link?',
+  'quiz.intro':
+    'A message says who a link belongs to. Is that true? Only the registered domain tells: read the link from the right end of its name, just before the first single slash.',
+  'quiz.progress': 'Question {number} of {total} · {score} right',
+  'quiz.question': 'The message says that this link belongs to {name}.',
+  'quiz.real': 'Real',
+  'quiz.fake': 'Fake',
+  'quiz.right': 'Right.',
+  'quiz.wrong': 'Not quite.',
+  'quiz.isReal': 'This is an address of {name}.',
+  'quiz.isFake': 'This address does not belong to {name}.',
+  'quiz.registered': 'Registered domain:',
+  'quiz.next': 'Next question',
+  'quiz.finish': 'See my score',
+  'quiz.score': 'You got {score} of {total} right',
+  'quiz.allRight': 'All of them. Show the quiz to someone who gets many messages with links.',
+  'quiz.lookAgain': 'Look at these once more. The registered domain is marked.',
+  'quiz.again': 'Play again',
+  'quiz.toScanner': 'Scan a link',
+  'quiz.note':
+    'The fake links are made up for this quiz. A genuine address can still be copied into a scam message, so when a message rushes you, open the app or type the address yourself.',
+  'quiz.why.subdomain':
+    '“vietcombank.com.vn.” in front is only a subdomain. Whoever owns xac-minh-tai-khoan.top can put any name there.',
+  'quiz.why.www':
+    'The name ends in bidv.com.vn, the domain the bank publishes. “www.” in front is a subdomain of the bank itself.',
+  'quiz.why.fakeVn':
+    'It looks like “techcombank.vn” followed by something, but there is a hyphen after “vn”, not a slash. The name ends in vn-bao-mat.vip, which anyone could register.',
+  'quiz.why.shortName':
+    'Short does not mean fake. csgt.vn is the site of the Traffic Police Department. A long name with words such as “tra-cuu-phat-nguoi” would deserve more doubt.',
+  'quiz.why.fakeGov':
+    'State sites end in “.gov.vn”, with a dot. Here it is “gov-vn” with a hyphen, and the real ending is .site.',
+  'quiz.why.realGov':
+    'Only state bodies can register a name under .gov.vn, so the dot before “gov.vn” is what to look for.',
+  'quiz.why.at':
+    'A browser ignores everything before “@”. The link goes to qua-tang-tri-an.xyz, not to shopee.vn.',
+  'quiz.why.oddEnding':
+    'The ending need not be .vn or .com. zalo.me is the domain Zalo uses for its own links. What counts is who owns the whole name.',
+  'quiz.why.path':
+    '“momo.vn” comes after the slash, so it is only the name of a page. The owner of ho-tro-khach-hang-247.site can call a page anything.',
+  'quiz.why.brandInName':
+    'Here the bank’s name is part of the registered domain, yet that proves nothing: anyone can register a new name with “vietinbank” in it. The bank’s own domain is vietinbank.vn.',
+
   'home.statusTitle': 'Service status',
   'home.statusDescription': 'Whether this page can currently reach the analysis API.',
 

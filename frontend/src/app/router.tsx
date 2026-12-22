@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { AdminApp } from '@/features/admin/AdminApp';
 import { HistoryPage } from '@/features/history/pages/HistoryPage';
+import { QuizPage } from '@/features/quiz/QuizPage';
 import { HomePage } from '@/pages/HomePage';
 import { LicensePage } from '@/pages/LicensePage';
 import { MethodologyPage } from '@/pages/MethodologyPage';
@@ -22,6 +23,7 @@ export function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="methodology" element={<MethodologyPage />} />
+        <Route path="quiz" element={<QuizPage />} />
         <Route path="license" element={<LicensePage />} />
         <Route path="scans/:scanId" element={<ScanPage />} />
         <Route path="*" element={<NotFoundPage />} />

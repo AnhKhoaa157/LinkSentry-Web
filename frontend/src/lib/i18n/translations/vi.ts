@@ -60,6 +60,52 @@ export const vi: Record<TranslationKey, string> = {
   'home.boundary.3.body':
     'Đích đến và bằng chứng chỉ được hiển thị như văn bản, không bao giờ là liên kết hay điểm đến tương tác.',
   'home.methodologyLink': 'Đọc phương pháp phân tích',
+  'home.quizTitle': 'Link thật hay giả?',
+  'home.quizDescription': 'Mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
+  'home.quizLink': 'Chơi thử',
+  'quiz.eyebrow': 'Trò chơi',
+  'quiz.title': 'Link thật hay giả?',
+  'quiz.intro':
+    'Tin nhắn nói link này của ai đó. Có đúng không? Chỉ tên miền đã đăng ký mới trả lời được: hãy đọc từ bên phải của phần tên, ngay trước dấu gạch chéo đơn đầu tiên.',
+  'quiz.progress': 'Câu {number}/{total} · đúng {score}',
+  'quiz.question': 'Tin nhắn nói đây là link của {name}.',
+  'quiz.real': 'Thật',
+  'quiz.fake': 'Giả',
+  'quiz.right': 'Đúng rồi.',
+  'quiz.wrong': 'Chưa đúng.',
+  'quiz.isReal': 'Đây là địa chỉ của {name}.',
+  'quiz.isFake': 'Địa chỉ này không phải của {name}.',
+  'quiz.registered': 'Tên miền đã đăng ký:',
+  'quiz.next': 'Câu tiếp theo',
+  'quiz.finish': 'Xem điểm',
+  'quiz.score': 'Bạn đúng {score}/{total} câu',
+  'quiz.allRight': 'Đúng hết. Hãy gửi trò chơi này cho người thân hay nhận tin nhắn có link.',
+  'quiz.lookAgain': 'Xem lại những câu này nhé. Phần được tô là tên miền đã đăng ký.',
+  'quiz.again': 'Chơi lại',
+  'quiz.toScanner': 'Quét một link',
+  'quiz.note':
+    'Các link giả ở đây do LinkSentry tự đặt ra. Địa chỉ thật vẫn có thể bị chép vào tin nhắn lừa đảo, nên khi tin nhắn hối thúc bạn, hãy tự mở ứng dụng hoặc tự gõ địa chỉ.',
+  'quiz.why.subdomain':
+    '“vietcombank.com.vn.” đứng trước chỉ là tên miền phụ. Chủ của xac-minh-tai-khoan.top muốn đặt tên gì ở đó cũng được.',
+  'quiz.why.www':
+    'Phần tên kết thúc bằng bidv.com.vn, đúng tên miền ngân hàng công bố. “www.” đứng trước là tên miền phụ của chính ngân hàng.',
+  'quiz.why.fakeVn':
+    'Nhìn thoáng qua giống “techcombank.vn”, nhưng sau “vn” là dấu gạch ngang chứ không phải gạch chéo. Phần tên kết thúc bằng vn-bao-mat.vip, ai cũng đăng ký được.',
+  'quiz.why.shortName':
+    'Ngắn không có nghĩa là giả. csgt.vn là trang của Cục Cảnh sát giao thông. Tên dài có chữ như “tra-cuu-phat-nguoi” mới đáng ngờ hơn.',
+  'quiz.why.fakeGov':
+    'Trang nhà nước kết thúc bằng “.gov.vn”, có dấu chấm. Ở đây là “gov-vn” có dấu gạch ngang, và đuôi thật là .site.',
+  'quiz.why.realGov':
+    'Chỉ cơ quan nhà nước mới đăng ký được tên dưới .gov.vn, nên hãy tìm dấu chấm trong “.gov.vn”.',
+  'quiz.why.at':
+    'Trình duyệt bỏ qua mọi thứ đứng trước “@”. Link này dẫn tới qua-tang-tri-an.xyz, không phải shopee.vn.',
+  'quiz.why.oddEnding':
+    'Đuôi không nhất thiết là .vn hay .com. zalo.me là tên miền Zalo dùng cho link của mình. Điều quan trọng là ai sở hữu cả cái tên.',
+  'quiz.why.path':
+    '“momo.vn” nằm sau dấu gạch chéo nên chỉ là tên một trang. Chủ của ho-tro-khach-hang-247.site đặt tên trang thế nào cũng được.',
+  'quiz.why.brandInName':
+    'Tên ngân hàng nằm ngay trong tên miền đã đăng ký, nhưng điều đó không chứng minh gì: ai cũng đăng ký được một tên mới có chữ “vietinbank”. Tên miền của ngân hàng là vietinbank.vn.',
+
   'home.statusTitle': 'Trạng thái dịch vụ',
   'home.statusDescription': 'Cho biết trang hiện có thể kết nối API phân tích hay không.',
 
