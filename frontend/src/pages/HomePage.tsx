@@ -20,12 +20,16 @@ export function HomePage() {
   return (
     <div className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-hero__copy max-w-3xl space-y-5">
-          <Badge tone="accent">{t('home.eyebrow')}</Badge>
+        <div className="home-hero__copy max-w-3xl space-y-3 sm:space-y-5">
+          <Badge tone="accent" className="max-sm:hidden">
+            {t('home.eyebrow')}
+          </Badge>
           <h1 id="home-title" className="display-title text-content-primary">
             {t('home.title')}
           </h1>
-          <p className="body-secondary max-w-2xl text-base leading-7 sm:text-lg">{t('home.description')}</p>
+          <p className="body-secondary max-w-2xl text-sm leading-6 sm:text-lg sm:leading-7">
+            {t('home.description')}
+          </p>
         </div>
       </section>
 

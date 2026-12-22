@@ -207,6 +207,10 @@ export const en = {
     'Paste a link, or a whole message that contains one. LinkSentry reads the link as text and never visits it.',
   'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
   'scanner.submit': 'Analyze URL',
+  'scanner.paste': 'Paste and check',
+  'scanner.paste.empty': 'No text has been copied yet. Copy the link or the message, then tap again.',
+  'scanner.paste.blocked':
+    'The browser did not allow reading what you copied. Press and hold the field above, then choose “Paste”.',
   'scanner.analyzing': 'Analyzing…',
   'scanner.initializing': 'Preparing this installation…',
   'scanner.queued': 'Your link will be scanned as soon as the server is ready.',

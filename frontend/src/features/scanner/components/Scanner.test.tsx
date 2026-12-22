@@ -146,6 +146,38 @@ describe('Scanner', () => {
     expect(screen.getByText(/this link was read from the QR code/i)).toBeInTheDocument();
   });
 
+  it('scans what was copied with one tap, in place of what was there before', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+    const pasteButton = screen.getByRole('button', { name: 'Paste and check' });
+
+    await user.type(urlInput(), 'something old');
+    await navigator.clipboard.writeText('   ');
+    await user.click(pasteButton);
+    expect(await screen.findByText(/no text has been copied yet/i)).toBeInTheDocument();
+    expect(urlInput()).toHaveValue('something old');
+
+    vi.spyOn(navigator.clipboard, 'readText').mockRejectedValueOnce(new Error('NotAllowedError'));
+    await user.click(pasteButton);
+    expect(await screen.findByText(/did not allow reading what you copied/i)).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+
+    await navigator.clipboard.writeText(`Dear customer,\nverify at\n${SHARED_URL}`);
+    await user.click(pasteButton);
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(urlInput()).toHaveValue(SHARED_URL);
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
+  });
+
+  it('offers no one-tap paste where the browser cannot read the clipboard', () => {
+    userEvent.setup(); // Brings the clipboard that jsdom lacks, so that it can be taken away.
+    vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue(undefined as unknown as Clipboard);
+    renderWithProviders(<Scanner />);
+
+    expect(screen.queryByRole('button', { name: 'Paste and check' })).not.toBeInTheDocument();
+  });
+
   it('scans the link in a pasted screenshot, but leaves pasted text and the batch tab alone', async () => {
     vi.mocked(readQrFromImage).mockClear().mockResolvedValue(SHARED_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
