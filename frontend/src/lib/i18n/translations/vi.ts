@@ -61,7 +61,8 @@ export const vi: Record<TranslationKey, string> = {
     'Đích đến và bằng chứng chỉ được hiển thị như văn bản, không bao giờ là liên kết hay điểm đến tương tác.',
   'home.methodologyLink': 'Đọc phương pháp phân tích',
   'home.quizTitle': 'Link thật hay giả?',
-  'home.quizDescription': 'Mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
+  'home.quizDescription':
+    'Mỗi lượt mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
   'home.quizLink': 'Chơi thử',
   'help.eyebrow': 'Sau khi bấm',
   'help.title': 'Lỡ bấm rồi thì làm gì?',
@@ -150,6 +151,42 @@ export const vi: Record<TranslationKey, string> = {
     'Đuôi không nhất thiết là .vn hay .com. zalo.me là tên miền Zalo dùng cho link của mình. Điều quan trọng là ai sở hữu cả cái tên.',
   'quiz.why.path':
     '“momo.vn” nằm sau dấu gạch chéo nên chỉ là tên một trang. Chủ của ho-tro-khach-hang-247.site đặt tên trang thế nào cũng được.',
+  'quiz.why.letters':
+    'Đọc kỹ từng chữ: “r” và “n” đứng cạnh nhau trông như “m”. Tên này là vietcornbank, không phải vietcombank.',
+  'quiz.why.intBanking':
+    'Một tổ chức có thể có hơn một tên miền. isacombank.com.vn là địa chỉ ngân hàng điện tử mà Sacombank công bố.',
+  'quiz.why.freePage':
+    'pages.dev cho bất kỳ ai tạo trang miễn phí và tự đặt phần tên phía trước. Trang của cơ quan nhà nước kết thúc bằng “.gov.vn”.',
+  'quiz.why.shortLink':
+    'Trông như viết sai, nhưng shope.ee là tên miền Shopee dùng cho link rút gọn. Khi không chắc, hãy mở ứng dụng Shopee rồi tìm ở đó.',
+  'quiz.why.googlePage':
+    'Link này đúng là của Google, nhưng sites.google.com là nơi ai cũng tạo được trang. Phần “bidv” sau dấu gạch chéo do người tạo trang tự đặt.',
+  'quiz.why.topUp':
+    'Tên chung chung nghe đáng ngờ, nhưng napthe.vn là trang nạp thẻ của Garena. Đoán theo cảm giác không đủ: hãy vào từ trang chính thức của game.',
+  'quiz.why.hyphenVn':
+    '“com-vn” có dấu gạch ngang, không phải “.com.vn”. Đuôi thật là .online, và “agribank” chỉ là tên miền phụ.',
+  'quiz.why.abbreviation':
+    'tpb.vn là tên miền TPBank công bố. Ngân hàng cũng dùng tên viết tắt, nên hãy đối chiếu với tên in trên thẻ hoặc trong ứng dụng.',
+  'quiz.why.longFront':
+    'Phần đầu dài để màn hình điện thoại cắt mất phần cuối. Phần cuối mới là chủ của link: giao-hang-lai-24h.icu.',
+  'quiz.why.hyphenReal': 'Có dấu gạch ngang chưa chắc là giả. ncb-bank.vn là tên miền ngân hàng NCB công bố.',
+  'quiz.why.foreignLetters':
+    '“xn--” cho biết tên có chữ cái ngoài bảng chữ thường. Ở đây một chữ “р” của tiếng Nga giả làm chữ “p” trong “shopee”.',
+  'quiz.why.post':
+    'vnpost.vn là tên miền của Bưu điện Việt Nam, và không có gì đứng sau “.vn” ngoài dấu gạch chéo.',
+  'quiz.why.redirect':
+    '“tiki.vn” chỉ là chữ nằm phía sau dấu hỏi. Trang được mở đầu tiên là uu-dai-cuoi-nam-cua-ban.shop.',
+  'quiz.why.power': 'Phần tên kết thúc bằng evn.com.vn, đúng tên miền của Tập đoàn Điện lực Việt Nam.',
+  'quiz.why.oneLetter': 'Chữ cuối viết sai: “xamh” chứ không phải “xanh”. Kẻ giả mạo trông chờ bạn đọc lướt.',
+  'quiz.why.airline':
+    'Hãng Việt Nam không bắt buộc dùng đuôi .vn. vietnamairlines.com là tên miền hãng công bố, và tên giả thường thêm hoặc bớt một chữ.',
+  'quiz.why.realVnEnding':
+    'Đuôi .vn không bảo đảm điều gì: người bình thường cũng đăng ký được. Chỉ “.gov.vn” mới dành riêng cho cơ quan nhà nước.',
+  'quiz.why.bankCard':
+    'Tên không có chữ “seabank”, nhưng seanet.vn là trang ngân hàng điện tử của SeABank. Vì vậy hãy vào từ trang chính của ngân hàng thay vì đoán theo tên.',
+  'quiz.why.appFile':
+    'Link này tải thẳng một tệp .apk về máy. Hãy cài ứng dụng của cơ quan nhà nước từ App Store hoặc Google Play.',
+  'quiz.why.wallet': 'viettelmoney.vn là tên miền của Viettel. Chữ “money” không tự làm cho link đáng ngờ.',
   'quiz.why.brandInName':
     'Tên ngân hàng nằm ngay trong tên miền đã đăng ký, nhưng điều đó không chứng minh gì: ai cũng đăng ký được một tên mới có chữ “vietinbank”. Tên miền của ngân hàng là vietinbank.vn.',
 

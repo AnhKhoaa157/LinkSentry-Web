@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
-import { QUESTIONS, shuffled, type QuizQuestion } from '@/features/quiz/questions';
+import { drawGame, type QuizQuestion } from '@/features/quiz/questions';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** A link as plain text. Once `isMarked`, the registered domain stands out. */
@@ -25,7 +25,7 @@ function QuizLink({ link, isMarked }: { readonly link: QuizQuestion['link']; rea
 /** Ten links to tell apart, each explained by the domain that is really registered. */
 export function QuizPage() {
   const { t } = useLocale();
-  const [questions, setQuestions] = useState(() => shuffled(QUESTIONS));
+  const [questions, setQuestions] = useState(() => drawGame());
   /** One entry for each answered question: what the visitor chose. */
   const [answers, setAnswers] = useState<readonly boolean[]>([]);
   const [index, setIndex] = useState(0);
@@ -56,7 +56,7 @@ export function QuizPage() {
   }
 
   function restart() {
-    setQuestions(shuffled(QUESTIONS));
+    setQuestions((lastGame) => drawGame(lastGame));
     setAnswers([]);
     moveTo(0);
   }

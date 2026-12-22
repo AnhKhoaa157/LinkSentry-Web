@@ -155,6 +155,42 @@ export const en = {
     'The ending need not be .vn or .com. zalo.me is the domain Zalo uses for its own links. What counts is who owns the whole name.',
   'quiz.why.path':
     '“momo.vn” comes after the slash, so it is only the name of a page. The owner of ho-tro-khach-hang-247.site can call a page anything.',
+  'quiz.why.letters':
+    'Read letter by letter: “r” and “n” side by side look like “m”. This says vietcornbank, not vietcombank.',
+  'quiz.why.intBanking':
+    'An organisation can own more than one domain. isacombank.com.vn is the online banking address Sacombank publishes.',
+  'quiz.why.freePage':
+    'pages.dev lets anyone create a free page and choose the name in front. State sites end in “.gov.vn”.',
+  'quiz.why.shortLink':
+    'It looks misspelled, yet shope.ee is the domain Shopee uses for short links. When unsure, open the Shopee app and look there.',
+  'quiz.why.googlePage':
+    'The link does belong to Google, but anyone can create a page on sites.google.com. The “bidv” after the slash was chosen by whoever made the page.',
+  'quiz.why.topUp':
+    'The name (“top up”) sounds too general to be true, yet napthe.vn is Garena’s own top-up site. A feeling is not enough: go there from the official page of the game.',
+  'quiz.why.hyphenVn':
+    '“com-vn” has a hyphen; it is not “.com.vn”. The real ending is .online, and “agribank” is only a subdomain.',
+  'quiz.why.abbreviation':
+    'tpb.vn is the domain TPBank publishes. Banks use abbreviations too, so compare with the one on your card or in the app.',
+  'quiz.why.longFront':
+    'The front is long so that a phone cuts off the end. The end names the owner of the link: giao-hang-lai-24h.icu.',
+  'quiz.why.hyphenReal': 'A hyphen alone does not make a link fake. ncb-bank.vn is the domain NCB publishes.',
+  'quiz.why.foreignLetters':
+    '“xn--” says that the name holds unusual letters. Here a Russian “р” stands in for the “p” of “shopee”.',
+  'quiz.why.post': 'vnpost.vn is the domain of Vietnam Post, and nothing but a slash follows “.vn”.',
+  'quiz.why.redirect':
+    '“tiki.vn” is only text after the question mark. The page that opens first is uu-dai-cuoi-nam-cua-ban.shop.',
+  'quiz.why.power': 'The name ends in evn.com.vn, the domain of Vietnam Electricity.',
+  'quiz.why.oneLetter': 'The end is misspelled: “xamh”, not “xanh”. Impostors count on you reading fast.',
+  'quiz.why.airline':
+    'A Vietnamese company need not use .vn. vietnamairlines.com is the domain the airline publishes; fakes often add or drop one letter.',
+  'quiz.why.realVnEnding':
+    'A .vn ending guarantees nothing: ordinary people can register one. Only “.gov.vn” is reserved for state bodies.',
+  'quiz.why.bankCard':
+    'The name does not say “seabank”, yet seanet.vn is SeABank’s online banking site. So start from the bank’s main site instead of judging by the name.',
+  'quiz.why.appFile':
+    'This link downloads an .apk file straight to the phone. Install the apps of state agencies from the App Store or Google Play.',
+  'quiz.why.wallet':
+    'viettelmoney.vn belongs to Viettel. The word “money” does not make a link suspicious by itself.',
   'quiz.why.brandInName':
     'Here the bank’s name is part of the registered domain, yet that proves nothing: anyone can register a new name with “vietinbank” in it. The bank’s own domain is vietinbank.vn.',
 
