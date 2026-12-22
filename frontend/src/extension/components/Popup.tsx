@@ -11,6 +11,8 @@ import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCa
 import { useLicense } from '@/features/license/context/useLicense';
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
+import { MessageSigns } from '@/features/scanner/components/MessageSigns';
+import type { MessageSign } from '@/features/scanner/messageSigns';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { buildOfficialWebAppUrl, env } from '@/lib/config/env';
@@ -62,14 +64,15 @@ export function Popup() {
   const { locale, t } = useLocale();
   const [tabPhase, setTabPhase] = useState<TabPhase>('checking');
   const scanButtonRef = useRef<HTMLButtonElement>(null);
-  const resultRef = useRef<HTMLDivElement>(null);
+  const outcomeRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
   const [scanSource, setScanSource] = useState<ScanSource>('tab');
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
   const [webAppConfigError, setWebAppConfigError] = useState(false);
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
-  const selectionLinksRef = useRef<string[]>([]);
+  const [signs, setSigns] = useState<readonly MessageSign[]>([]);
+  const selectionLinksRef = useRef<readonly string[]>([]);
 
   /**
    * Reads one URL and submits it, recording only the outcome. `readUrl` returns
@@ -105,15 +108,19 @@ export function Popup() {
   // directly because the locale context may not have loaded it yet, and the
   // server localizes the findings it returns.
   useEffect(() => {
-    void takePendingLinks().then(async (links) => {
-      const [first, ...others] = links ?? [];
-      if (links !== null && first === undefined) {
+    void takePendingLinks().then(async (pending) => {
+      if (pending === null) {
+        return;
+      }
+      const [first, ...others] = pending.urls;
+      setSigns(pending.signs);
+      if (first === undefined) {
         setIsSelectionEmpty(true);
-      } else if (first !== undefined && others.length > 0) {
-        selectionLinksRef.current = [first, ...others];
+      } else if (others.length > 0) {
+        selectionLinksRef.current = pending.urls;
         setIsPending(true);
         setScanSource('selection');
-      } else if (first !== undefined) {
+      } else {
         const requestLocale = (await localeStorage.get()) ?? getBrowserLocale();
         await submitScan(async () => first, requestLocale, 'link');
       }
@@ -149,23 +156,28 @@ export function Popup() {
   // is no input field here for a server error to blame instead.
   useEffect(() => {
     if (tabPhase === 'ready') {
-      scanButtonRef.current?.focus();
+      // Without scrolling: what the right-click menu asked for may already be on screen.
+      scanButtonRef.current?.focus({ preventScroll: true });
     }
   }, [tabPhase]);
 
+  const hasOutcome =
+    !isPending &&
+    (scanResponse !== null || apiError !== null || scanSource === 'selection' || signs.length > 0);
   useEffect(() => {
-    if (!isPending && (scanResponse !== null || apiError !== null)) {
+    if (hasOutcome) {
       scanButtonRef.current?.focus({ preventScroll: true });
       // The browser caps the popup's height, so a result starts below its edge.
-      resultRef.current?.scrollIntoView({ block: 'start' });
+      outcomeRef.current?.scrollIntoView({ block: 'start' });
     }
-  }, [isPending, scanResponse, apiError]);
+  }, [hasOutcome, scanResponse, apiError]);
 
   async function handleScan() {
     if (tabPhase !== 'ready' || isPending) {
       return;
     }
 
+    setSigns([]);
     await submitScan(
       async () => {
         const lookup = await getActiveTabUrl();
@@ -176,7 +188,7 @@ export function Popup() {
     );
   }
 
-  function openWebApp(pathname: '' | '/history') {
+  function openWebApp(pathname: '' | '/history' | '/help') {
     const url = buildOfficialWebAppUrl(env.webAppUrl, pathname);
     if (url === null) {
       setWebAppConfigError(true);
@@ -193,7 +205,7 @@ export function Popup() {
       ? scanSource
       : null;
   const statusMessage = isSelectionEmpty
-    ? t('popup.status.selectionEmpty')
+    ? t(signs.length > 0 ? 'popup.status.selectionSigns' : 'popup.status.selectionEmpty')
     : choice !== null
       ? t(CHOICE_STATUS[choice][isPending ? 'pending' : 'done'])
       : statusText(t, tabPhase);
@@ -277,29 +289,38 @@ export function Popup() {
         <p className="body-secondary text-xs leading-5">{t('popup.history.description')}</p>
       </div>
 
-      {webAppConfigError ? (
-        <div role="alert" className="popup-error">
-          <p>{t('popup.web.configError')}</p>
-        </div>
-      ) : apiError ? (
-        <div role="alert" className="popup-error">
-          <p>{displayMessage(t, apiError)}</p>
-        </div>
-      ) : null}
+      <div ref={outcomeRef}>
+        {webAppConfigError ? (
+          <div role="alert" className="popup-error">
+            <p>{t('popup.web.configError')}</p>
+          </div>
+        ) : apiError ? (
+          <div role="alert" className="popup-error">
+            <p>{displayMessage(t, apiError)}</p>
+          </div>
+        ) : null}
 
-      {scanSource === 'selection' && !isLicenseLoading ? (
-        <SelectionScan
-          takeLinks={takeSelectionLinks}
-          limit={TIER_LIMITS[accessTier ?? 'FREE'].batch}
-          onSettled={finishSelection}
-        />
-      ) : null}
+        {signs.length > 0 ? (
+          <MessageSigns
+            signs={signs}
+            helpLink={
+              <button type="button" onClick={() => openWebApp('/help')}>
+                {t('help.link')}
+              </button>
+            }
+          />
+        ) : null}
 
-      {scanResponse ? (
-        <div ref={resultRef}>
-          <PopupResult data={scanResponse.data} />
-        </div>
-      ) : null}
+        {scanSource === 'selection' && !isLicenseLoading ? (
+          <SelectionScan
+            takeLinks={takeSelectionLinks}
+            limit={TIER_LIMITS[accessTier ?? 'FREE'].batch}
+            onSettled={finishSelection}
+          />
+        ) : null}
+
+        {scanResponse ? <PopupResult data={scanResponse.data} /> : null}
+      </div>
     </main>
   );
 }

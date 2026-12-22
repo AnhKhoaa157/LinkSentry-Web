@@ -77,6 +77,18 @@ test('checks the links in a selected text, and sends nothing else of it', async 
   await expectAccessible(popup);
 });
 
+test('points out the scam signs in a selected text without a link, and sends none of it', async () => {
+  const popup = await checkSelection(
+    'Tôi là cán bộ công an quận. Yêu cầu anh chuyển tiền vào số này, không được nói với ai trong gia đình.',
+  );
+
+  await expect(popup.locator('.popup-tab-status')).toContainText('nhưng đoạn này có vài điểm');
+  await expect(popup.getByText('Đọc kỹ lại tin nhắn này')).toBeInViewport();
+  await expect(popup.getByText('Người gửi xưng là công an, cán bộ hoặc nhân viên.')).toBeVisible();
+  expect(JSON.stringify(api.posts)).not.toContain('gia đình');
+  await expectAccessible(popup);
+});
+
 test('says when a selected text holds no link', async () => {
   const popup = await checkSelection('Chiều nay họp lúc 3 giờ');
 

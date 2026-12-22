@@ -84,7 +84,7 @@ describe('extension service worker', () => {
     });
     expect(chromeStub.contextMenus.create).toHaveBeenCalledWith({
       id: SELECTION_MENU_ID,
-      title: 'Kiểm tra link trong đoạn đã chọn bằng LinkSentry',
+      title: 'Kiểm tra đoạn đã chọn bằng LinkSentry',
       contexts: ['selection'],
     });
   });
@@ -99,7 +99,7 @@ describe('extension service worker', () => {
 
     expect(chromeStub.contextMenus.update.mock.calls).toEqual([
       [MENU_ID, { title: 'Check this link with LinkSentry' }],
-      [SELECTION_MENU_ID, { title: 'Check links in the selected text with LinkSentry' }],
+      [SELECTION_MENU_ID, { title: 'Check the selected text with LinkSentry' }],
     ]);
   });
 
@@ -110,11 +110,13 @@ describe('extension service worker', () => {
     click(listeners, MENU_ID, LINK);
 
     await vi.waitFor(() => expect(chromeStub.action.openPopup).toHaveBeenCalledOnce());
-    await vi.waitFor(() => expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [LINK] }));
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [LINK], signs: [] }),
+    );
     expect(chromeStub.action.setBadgeText).not.toHaveBeenCalled();
   });
 
-  it('parks only the links of a selected text, not the text itself', async () => {
+  it('parks only the links of a selected text and the names of its scam signs, not the text itself', async () => {
     const { chromeStub, listeners, session } = stubChrome();
     await loadWorker();
 
@@ -127,6 +129,7 @@ describe('extension service worker', () => {
     await vi.waitFor(() =>
       expect(session.get('linksentry.pendingLinkScan')).toEqual({
         urls: ['https://vcb-rewards.com', 'https://vietcombank.com.vn/ho-tro'],
+        signs: ['threat'],
         expiresAt: expect.any(Number) as number,
       }),
     );
@@ -139,7 +142,23 @@ describe('extension service worker', () => {
     clickSelection(listeners, 'Hen gap chi luc 8h');
 
     await vi.waitFor(() => expect(chromeStub.action.openPopup).toHaveBeenCalledOnce());
-    await vi.waitFor(() => expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [] }));
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [], signs: [] }),
+    );
+  });
+
+  it('parks the signs of a selected message that holds no link', async () => {
+    const { listeners, session } = stubChrome();
+    await loadWorker();
+
+    clickSelection(listeners, 'Toi la can bo cong an. Vui long chuyen tien vao so nay va khong noi voi ai.');
+
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({
+        urls: [],
+        signs: ['pay', 'hide', 'official'],
+      }),
+    );
   });
 
   it('falls back to a toolbar badge when the popup cannot open by itself', async () => {

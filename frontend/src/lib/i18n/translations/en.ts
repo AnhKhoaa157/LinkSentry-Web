@@ -768,12 +768,14 @@ export const en = {
   'admin.confirm.revokeDevice': 'Revoke this device assignment?',
 
   'contextMenu.checkLink': 'Check this link with LinkSentry',
-  'contextMenu.checkSelection': 'Check links in the selected text with LinkSentry',
+  'contextMenu.checkSelection': 'Check the selected text with LinkSentry',
   'popup.eyebrow.selection': 'Selected text',
   'popup.status.selectionScanning': 'Scanning the links in the text you selected…',
   'popup.status.selectionResult': 'Showing the links in the text you selected.',
   'popup.status.selectionEmpty':
     'No link found in the text you selected. Text can hide a link: right-click it and choose “Check this link”.',
+  'popup.status.selectionSigns':
+    'No link found in the text you selected, but some things in it need a closer look below.',
   'popup.selection.listLabel': 'Links in the selected text',
   'popup.selection.skipped':
     'Only the first {limit} links were scanned; {count} more were left out. Select a shorter text to scan those.',
