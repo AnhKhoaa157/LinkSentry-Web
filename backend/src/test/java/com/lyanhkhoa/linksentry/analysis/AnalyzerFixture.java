@@ -77,7 +77,8 @@ final class AnalyzerFixture {
     private static final List<String> LURES = List.of(
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
-                    + "doi-diem,diem-thuong,reward,rewards,priority,find-my")
+                    + "doi-diem,diem-thuong,reward,rewards,priority,find-my,"
+                    + "activate,kich-hoat,airdrop,claim,restore,recovery")
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
@@ -195,7 +196,32 @@ final class AnalyzerFixture {
             new Brand("myetherwallet", "MyEtherWallet", List.of("myetherwallet"), List.of(), List.of("myetherwallet.com"), 2),
             new Brand("coinbase", "Coinbase", List.of("coinbase"), List.of(), List.of("coinbase.com", "coinbase-corp.com"), 1),
             new Brand("okx", "OKX", List.of("okxvn"), List.of("okx"), List.of("okx.com"), 0),
-            new Brand("bybit", "Bybit", List.of("bybitvn"), List.of("bybit"), List.of("bybit.com"), 0));
+            new Brand("bybit", "Bybit", List.of("bybitvn"), List.of("bybit"), List.of("bybit.com"), 0),
+            new Brand("bvbank", "BVBank", List.of("bvbank"), List.of(), List.of("bvbank.net.vn"), 0),
+            new Brand("bacabank", "Bac A Bank", List.of("bacabank"), List.of(), List.of("baca-bank.vn"), 1),
+            new Brand("pgbank", "PGBank", List.of("pgbank"), List.of(), List.of("pgbank.com.vn"), 0),
+            new Brand("gpbank", "GPBank", List.of("gpbank"), List.of(), List.of("gpbank.com.vn"), 0),
+            new Brand("saigonbank", "SAIGONBANK", List.of("saigonbank"), List.of(), List.of("saigonbank.com.vn"), 1),
+            new Brand("scb", "SCB", List.of("scbvn", "nganhangscb"), List.of("scb"), List.of("scb.com.vn"), 0),
+            new Brand("vikkibank", "Vikki Bank", List.of("vikkibank"), List.of(), List.of("vikkibank.vn"), 1),
+            new Brand("vcbneo", "VCBNeo", List.of("vcbneo"), List.of(), List.of("vcbneo.com.vn"), 0),
+            new Brand("mbv", "MBV", List.of("mbvbank"), List.of("mbv"), List.of("mbv.com.vn"), 0),
+            new Brand("coopbank", "Co-opBank", List.of("coopbankvn"), List.of("coopbank"), List.of("co-opbank.vn"), 0),
+            new Brand("shinhan", "Shinhan", List.of("shinhanbank", "shinhanfinance", "shinhanvn"), List.of("shinhan"), List.of("shinhan.com.vn", "shinhanfinance.com.vn", "shinhansec.com.vn", "shinhan.com"), 1),
+            new Brand("hsbc", "HSBC", List.of("hsbcvn", "hsbcvietnam"), List.of("hsbc"), List.of("hsbc.com.vn", "hsbc.com", "hsbc.co.uk", "hsbc.com.hk"), 0),
+            new Brand("mcredit", "Mcredit", List.of("mcredit"), List.of(), List.of("mcredit.com.vn"), 0),
+            new Brand("vndirect", "VNDIRECT", List.of("vndirect"), List.of(), List.of("vndirect.com.vn"), 0),
+            new Brand("ssi", "Chứng khoán SSI", List.of("chungkhoanssi", "ssivn"), List.of("ssi"), List.of("ssi.com.vn"), 0),
+            new Brand("tcbs", "TCBS", List.of("tcbs"), List.of(), List.of("tcbs.com.vn"), 0),
+            new Brand("vetc", "VETC", List.of("vetc"), List.of(), List.of("vetc.com.vn"), 0),
+            new Brand("epass", "ePass", List.of("epassvdtc", "vdtc", "giaothongso"), List.of("epass"), List.of("giaothongso.com.vn", "epass-vdtc.com.vn"), 0),
+            new Brand("grab", "Grab", List.of("grabvn", "grabfood"), List.of("grab"), List.of("grab.com"), 0),
+            new Brand("whatsapp", "WhatsApp", List.of("whatsappvn"), List.of("whatsapp"), List.of("whatsapp.com", "whatsapp.net", "wa.me"), 0),
+            new Brand("uniswap", "Uniswap", List.of("uniswap"), List.of(), List.of("uniswap.org"), 1),
+            new Brand("pancakeswap", "PancakeSwap", List.of("pancakeswap"), List.of(), List.of("pancakeswap.finance"), 1),
+            new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1),
+            new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0),
+            new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0));
 
     private AnalyzerFixture() {
     }
