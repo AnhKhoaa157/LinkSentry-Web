@@ -74,7 +74,7 @@ class BrandTest {
                             List.of("vietinbank"),
                             shortNames,
                             List.of("vietinbank.vn"),
-                            true));
+                            1));
         }
     }
 

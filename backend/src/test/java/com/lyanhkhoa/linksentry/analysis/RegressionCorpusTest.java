@@ -202,7 +202,7 @@ class RegressionCorpusTest {
         assertThat(result.findings().get(0).evidence())
                 .contains("Vietcombank")
                 .contains("vietcombank.com.vn")
-                .contains("one-character typo");
+                .contains("mistyped name");
     }
 
     @Test

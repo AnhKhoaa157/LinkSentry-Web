@@ -42,7 +42,7 @@ class BrandLookalikeRuleTest {
         assertThat(finding.get().evidence())
                 .contains("Vietcombank")
                 .contains("vietcombank.com.vn")
-                .contains("one-character typo");
+                .contains("mistyped name");
     }
 
     @Test
@@ -67,6 +67,35 @@ class BrandLookalikeRuleTest {
         NormalizedUrl url = urlFor("vietcombakn.xyz", "vietcombakn.xyz", List.of(), "/");
 
         assertThat(rule.analyze(url)).isPresent();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"vietcombamk-login.com", "login-vietconbank.com", "my-techcombnak-app.com"})
+    @DisplayName("a long name with one letter mistyped fires between hyphens too")
+    void typoInHyphenatedPartFires(String host) {
+        assertThat(rule.analyze(urlFor(host, host, List.of(), "/"))).isPresent();
+    }
+
+    @Test
+    @DisplayName("a mistyped short name between hyphens never fires")
+    void shortTypoInHyphenatedPartNeverFires() {
+        BrandLookalikeRule shopee = ruleFor(new Brand("shopee", "Shopee", List.of("shopee"), List.of("shopee.vn")));
+
+        assertThat(shopee.analyze(urlFor("shoped.com", "shoped.com", List.of(), "/"))).isPresent();
+        assertThat(shopee.analyze(urlFor("she-shoped-here.com", "she-shoped-here.com", List.of(), "/"))).isEmpty();
+    }
+
+    @Test
+    @DisplayName("two mistyped letters fire only for a brand that allows them, and only in the whole label")
+    void twoEditsFireOnlyWhereAllowed() {
+        BrandLookalikeRule two = ruleFor(new Brand(
+                "vietcombank", "Vietcombank", List.of("vietcombank"), List.of(), List.of("vietcombank.com.vn"), 2));
+
+        assertThat(two.analyze(urlFor("vietconbamk.com", "vietconbamk.com", List.of(), "/"))).isPresent();
+        assertThat(two.analyze(urlFor("vetcombanks.com", "vetcombanks.com", List.of(), "/"))).isPresent();
+        assertThat(two.analyze(urlFor("vietconbamks.com", "vietconbamks.com", List.of(), "/"))).isEmpty();
+        assertThat(two.analyze(urlFor("my-vietconbamk.com", "my-vietconbamk.com", List.of(), "/"))).isEmpty();
+        assertThat(rule.analyze(urlFor("vietconbamk.com", "vietconbamk.com", List.of(), "/"))).isEmpty();
     }
 
     @Test
@@ -231,6 +260,12 @@ class BrandLookalikeRuleTest {
 
         assertThat(finding).isPresent();
         assertThat(finding.get().evidence()).contains("Vietcombank").doesNotContain("Techcombank");
+    }
+
+    private static BrandLookalikeRule ruleFor(Brand brand) {
+        return new BrandLookalikeRule(
+                new BrandRegistry(List.of(brand)),
+                new FusedBrandName(new OftenAbusedTldRule(List.of("top")), List.of("login")));
     }
 
     private static NormalizedUrl urlFor(
