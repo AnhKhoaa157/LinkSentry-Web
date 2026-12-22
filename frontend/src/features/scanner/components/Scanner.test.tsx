@@ -47,8 +47,7 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const HINT_TEXT =
-  'Paste a link, or a whole message that contains one. Only the link is sent to be scored.';
+const HINT_TEXT = 'Paste a link, or a whole message that contains one. Only the link is sent to be scored.';
 const NO_LINK_TEXT =
   'No link found. Paste a link such as https://example.com, or a whole message that contains one.';
 
