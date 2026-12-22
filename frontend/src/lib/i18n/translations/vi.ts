@@ -320,6 +320,9 @@ export const vi: Record<TranslationKey, string> = {
 
   'domain.label': 'Phân tích tên miền',
   'domain.host': 'Máy chủ',
+  'domain.readable': 'Tên này đọc ra là:',
+  'domain.readable.note':
+    'Những chữ được tô có dấu hoặc thuộc bảng chữ cái khác, nên có thể trông giống chữ thường.',
   'domain.registered': 'Tên miền đã đăng ký',
   'domain.subdomain': 'Tiền tố tên miền phụ',
   'domain.scheme': 'Giao thức',

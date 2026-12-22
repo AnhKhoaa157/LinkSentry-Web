@@ -87,6 +87,19 @@ test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
+test('shows which letters of a fake name are unusual', async ({ page }) => {
+  await page.goto('/');
+
+  // The first "а" is Cyrillic.
+  await submit(page, 'https://www.binаnce.top/');
+
+  await expect(page.getByText('www.binаnce.top', { exact: true })).toBeVisible();
+  await expect(page.locator('mark')).toHaveText(['а']);
+  await expect(page.getByText('xn--binnce-5nf.top').first()).toBeVisible();
+  await expect(page.getByText('Không xác định được tên miền đã đăng ký')).toBeHidden();
+  await expectAccessible(page);
+});
+
 test('waits for a sleeping server, then scans by itself', async ({ page, api }) => {
   api.isAsleep = true;
   await page.goto('/');

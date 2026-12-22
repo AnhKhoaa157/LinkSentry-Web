@@ -322,6 +322,9 @@ export const en = {
 
   'domain.label': 'Domain breakdown',
   'domain.host': 'Host',
+  'domain.readable': 'This name reads as:',
+  'domain.readable.note':
+    'The marked letters have accents or come from another alphabet, so they can look like ordinary ones.',
   'domain.registered': 'Registered domain',
   'domain.subdomain': 'Subdomain prefix',
   'domain.scheme': 'Scheme',

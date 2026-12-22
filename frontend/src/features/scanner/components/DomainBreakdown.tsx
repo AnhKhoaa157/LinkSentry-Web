@@ -1,9 +1,13 @@
+import { readableHost } from '@/features/scanner/readableHost';
 import type { NormalizedUrlResponse } from '@/features/scanner/schemas/scanResponse';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 interface Props {
   readonly normalized: NormalizedUrlResponse;
 }
+
+/** Splits a host so that every second part holds letters outside a-z. */
+const UNUSUAL_LETTERS = /([^\p{ASCII}]+)/u;
 
 function splitHost(
   host: string,
@@ -20,7 +24,9 @@ function splitHost(
 /** Presents normalized server fields as text, with the registered boundary visually separated. */
 export function DomainBreakdown({ normalized }: Props) {
   const { t } = useLocale();
-  const { prefix, registrable } = splitHost(normalized.host, normalized.registrableDomain);
+  // The registered domain comes in ASCII, so it only lines up with the ASCII host.
+  const { prefix, registrable } = splitHost(normalized.asciiHost, normalized.registrableDomain);
+  const readable = readableHost(normalized.asciiHost);
 
   return (
     <section className="surface-panel p-5" aria-labelledby="domain-breakdown-heading">
@@ -36,10 +42,28 @@ export function DomainBreakdown({ normalized }: Props) {
             <span className="text-content-primary font-bold">{registrable}</span>
           </>
         ) : (
-          <span className="text-content-primary font-bold">{normalized.host}</span>
+          <span className="text-content-primary font-bold">{normalized.asciiHost}</span>
         )}
         {normalized.port !== null ? <span className="text-content-secondary">:{normalized.port}</span> : null}
       </p>
+
+      {readable !== normalized.asciiHost ? (
+        <div className="mt-3 text-sm leading-6">
+          <p className="body-secondary">{t('domain.readable')}</p>
+          <p className="text-content-primary font-mono break-all">
+            {readable.split(UNUSUAL_LETTERS).map((part, index) =>
+              index % 2 === 1 ? (
+                <mark key={index} className="bg-accent-soft text-accent-strong rounded font-bold">
+                  {part}
+                </mark>
+              ) : (
+                part
+              ),
+            )}
+          </p>
+          <p className="body-muted mt-1 text-xs leading-5">{t('domain.readable.note')}</p>
+        </div>
+      ) : null}
 
       {!registrable ? <p className="body-muted mt-2 text-xs">{t('domain.unknown')}</p> : null}
 
