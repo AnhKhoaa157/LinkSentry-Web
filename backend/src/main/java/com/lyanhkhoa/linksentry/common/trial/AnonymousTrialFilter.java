@@ -1,8 +1,5 @@
 package com.lyanhkhoa.linksentry.common.trial;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
 import com.lyanhkhoa.linksentry.license.security.DeviceCredentialHeader;
 import com.lyanhkhoa.linksentry.license.security.LicensedDeviceContext;
@@ -26,6 +23,7 @@ import org.springframework.security.web.servlet.util.matcher.PathPatternRequestM
 import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.transaction.TransactionException;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Gates unlicensed scan creation to a persistent, device-scoped rolling trial quota (ADR 0010),
@@ -64,9 +62,7 @@ public final class AnonymousTrialFilter extends OncePerRequestFilter {
     private static final String DEVICE_REQUIRED_MESSAGE = "A valid device credential is required to use the trial.";
     private static final String QUOTA_UNAVAILABLE_MESSAGE =
             "The trial scan quota is temporarily unavailable. Please try again shortly.";
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final RequestMatcher scanCreate =
             PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/v1/scans");

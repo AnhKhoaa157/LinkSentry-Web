@@ -1,8 +1,5 @@
 package com.lyanhkhoa.linksentry.common.ratelimit;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
@@ -20,6 +17,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Enforces the configured per-address token buckets before a request reaches
@@ -53,9 +51,7 @@ public final class RateLimitFilter extends OncePerRequestFilter {
     // Matches the ISO-8601 instant formatting the application's own ObjectMapper
     // produces for every other error response, so `timestamp` is uniform across the
     // whole error envelope contract regardless of which code path writes it.
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final RateLimitProperties properties;
     private final RouteClassifier routeClassifier;

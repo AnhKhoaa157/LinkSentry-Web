@@ -1,10 +1,5 @@
 package com.lyanhkhoa.linksentry.explanation.provider;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lyanhkhoa.linksentry.common.config.AiExplanationProperties;
 import com.lyanhkhoa.linksentry.explanation.domain.AiAdvisory;
 import com.lyanhkhoa.linksentry.explanation.domain.ExplanationLanguage;
@@ -30,6 +25,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The one isolated outbound adapter permitted to call DeepSeek. See
@@ -203,7 +203,7 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
         JsonNode root;
         try {
             root = objectMapper.readTree(responseBody);
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new ExplanationProviderException("DeepSeek response was not valid JSON");
         }
         String content = extractContent(root);
@@ -216,7 +216,7 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
         if (!choices.isArray() || choices.isEmpty()) {
             throw new ExplanationProviderException("DeepSeek response contained no choices");
         }
-        String text = choices.get(0).path("message").path("content").asText("").strip();
+        String text = choices.get(0).path("message").path("content").asString("").strip();
         if (text.isEmpty()) {
             throw new ExplanationProviderException("DeepSeek response contained no usable text");
         }
@@ -245,7 +245,7 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
         JsonNode node;
         try {
             node = objectMapper.readTree(content);
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new ExplanationProviderException("DeepSeek structured output was not valid JSON");
         }
         if (!node.isObject()) {
@@ -253,10 +253,10 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
         }
 
         JsonNode summaryNode = node.path("summary");
-        if (!summaryNode.isTextual()) {
+        if (!summaryNode.isString()) {
             throw new ExplanationProviderException("DeepSeek structured output had no textual summary");
         }
-        String summary = summaryNode.asText().strip();
+        String summary = summaryNode.asString().strip();
         if (summary.isEmpty() || summary.length() > MAX_SUMMARY_LENGTH) {
             throw new ExplanationProviderException("DeepSeek summary was blank or too long");
         }
@@ -267,10 +267,10 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
         }
         List<String> actions = new ArrayList<>();
         for (JsonNode actionNode : actionsNode) {
-            if (!actionNode.isTextual()) {
+            if (!actionNode.isString()) {
                 throw new ExplanationProviderException("DeepSeek recommendedActions entry was not text");
             }
-            String action = actionNode.asText().strip();
+            String action = actionNode.asString().strip();
             if (action.isEmpty() || action.length() > MAX_ACTION_LENGTH) {
                 throw new ExplanationProviderException("DeepSeek recommendedActions entry was blank or too long");
             }
@@ -296,11 +296,11 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
      */
     private static void validateExactTopLevelKeys(String content, ObjectMapper objectMapper) {
         Set<String> seenKeys = new HashSet<>();
-        try (JsonParser parser = objectMapper.getFactory().createParser(content)) {
+        try (JsonParser parser = objectMapper.createParser(content)) {
             if (parser.nextToken() != JsonToken.START_OBJECT) {
                 throw new ExplanationProviderException("DeepSeek structured output was not a JSON object");
             }
-            while (parser.nextToken() == JsonToken.FIELD_NAME) {
+            while (parser.nextToken() == JsonToken.PROPERTY_NAME) {
                 String fieldName = parser.currentName();
                 if (!ALLOWED_TOP_LEVEL_KEYS.contains(fieldName) || !seenKeys.add(fieldName)) {
                     throw new ExplanationProviderException(
@@ -314,7 +314,7 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
             if (parser.nextToken() != null) {
                 throw new ExplanationProviderException("DeepSeek structured output had trailing content");
             }
-        } catch (IOException exception) {
+        } catch (JacksonException exception) {
             throw new ExplanationProviderException("DeepSeek structured output was not valid JSON");
         }
         if (!seenKeys.equals(ALLOWED_TOP_LEVEL_KEYS)) {
@@ -352,7 +352,7 @@ public class DeepSeekExplanationProvider implements ExplanationProvider {
 
         try {
             return objectMapper.writeValueAsString(body);
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             // Every value above is server-built from ScanSummary/configuration and is
             // always serializable; this branch defends against a future field, not a
             // realistic runtime failure.

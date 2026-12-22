@@ -1,8 +1,5 @@
 package com.lyanhkhoa.linksentry.common.security;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lyanhkhoa.linksentry.admin.security.AdminSessionAuthenticationFilter;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
 import com.lyanhkhoa.linksentry.common.config.AdminProperties;
@@ -21,6 +18,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Gates every {@code /api/v1/admin/**} route behind either a valid browser administrator session or the
@@ -41,9 +39,7 @@ public final class AdminApiKeyFilter extends OncePerRequestFilter {
 
     private static final String ADMIN_KEY_HEADER = "X-Admin-Api-Key";
     private static final String MESSAGE = "Authentication is required to access this resource.";
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     private final RequestMatcher adminRoutes = PathPatternRequestMatcher.withDefaults().matcher("/api/v1/admin/**");
     private final AdminProperties adminProperties;
