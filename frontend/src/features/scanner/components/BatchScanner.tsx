@@ -6,7 +6,9 @@ import { buildBatchScanCsv, parseBatchScanInput, shouldStopBatchAfter } from '@/
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { useLicense } from '@/features/license/context/useLicense';
 import { postBatchScan } from '@/features/scanner/api/postBatchScan';
+import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
+import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import type { TranslationKey } from '@/lib/i18n/translations';
@@ -283,36 +285,20 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
                   <p className="text-content-primary text-sm font-bold">
                     {t('scanner.batch.row', { number: row.lineNumber })}
                   </p>
-                  <span className="body-muted text-xs font-bold">{t(BATCH_STATUS_KEYS[row.status])}</span>
-                </div>
-
-                {row.result ? (
-                  <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                    <p className="text-content-secondary min-w-0 font-mono text-sm break-all">
-                      {row.result.input}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                  {row.result ? (
+                    <p className="flex items-center gap-2">
                       <RiskBadge riskLevel={row.result.riskLevel} />
                       <span className="text-content-primary text-sm font-bold">
                         {row.result.score}
                         {t('scanner.scoreOutOf')}
                       </span>
-                      <span className="body-muted text-xs">
-                        {t('scanner.findingsCount', { count: row.result.findings.length })}
-                      </span>
-                    </div>
-                    {row.result.scanId ? (
-                      <Link
-                        to={'/scans/' + encodeURIComponent(row.result.scanId)}
-                        className="text-accent-strong text-sm font-bold underline underline-offset-4 sm:col-span-2"
-                      >
-                        {t('scanner.savedResultLink')}
-                      </Link>
-                    ) : (
-                      <p className="body-muted text-xs sm:col-span-2">{t('scanner.trialResult')}</p>
-                    )}
-                  </div>
-                ) : null}
+                    </p>
+                  ) : (
+                    <span className="body-muted text-xs font-bold">{t(BATCH_STATUS_KEYS[row.status])}</span>
+                  )}
+                </div>
+
+                {row.result ? <BatchResult result={row.result} /> : null}
 
                 {row.validationMessage ? (
                   <p className="text-danger mt-2 text-sm">
@@ -335,7 +321,49 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
               </li>
             ))}
           </ol>
+          {completedResponses.some(({ riskLevel }) => riskLevel !== 'LOW') ? (
+            <Link
+              to="/help"
+              className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4"
+            >
+              {t('help.link')}
+            </Link>
+          ) : null}
+          {completedResponses.some(({ scanId }) => scanId === null) ? (
+            <p className="body-muted text-xs">{t('scanner.batch.notSaved')}</p>
+          ) : null}
         </section>
+      ) : null}
+    </div>
+  );
+}
+
+/** One checked link: whose it is, what to do, and the reasons for its score on request. */
+function BatchResult({ result }: { readonly result: ScanData }) {
+  const { t } = useLocale();
+
+  return (
+    <div className="mt-3 min-w-0">
+      <p className="text-content-primary font-mono text-base font-bold break-all">
+        {result.normalized.registrableDomain ?? result.normalized.asciiHost}
+      </p>
+      <p className="body-muted mt-1 font-mono text-xs leading-5 break-all">{result.input}</p>
+      <p className="body-secondary mt-3 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[result.riskLevel])}</p>
+      {result.findings.length > 0 ? (
+        <details className="mt-1">
+          <summary className="text-accent-strong cursor-pointer py-3 text-sm font-bold">
+            {t('scanner.batch.reasons', { count: result.findings.length })}
+          </summary>
+          <FindingsList findings={result.findings} />
+        </details>
+      ) : null}
+      {result.scanId ? (
+        <Link
+          to={'/scans/' + encodeURIComponent(result.scanId)}
+          className="text-accent-strong mt-2 inline-flex text-sm font-bold underline underline-offset-4"
+        >
+          {t('scanner.savedResultLink')}
+        </Link>
       ) : null}
     </div>
   );

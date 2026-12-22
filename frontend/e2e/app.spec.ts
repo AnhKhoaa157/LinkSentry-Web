@@ -69,6 +69,8 @@ test('finds the links in a whole message and sends only them', async ({ page, ap
 
   await expect(page.getByText(/Đã hoàn tất 2\/2/)).toBeVisible();
   expect(api.postsTo('/scans/batch')).toEqual([{ urls: [OFFICIAL, SUSPICIOUS] }]);
+  await page.getByText('Xem 1 dấu hiệu').click();
+  await expect(page.getByText('Tên thương hiệu nằm ngoài tên miền chính thức')).toBeVisible();
   await expectAccessible(page);
 });
 
