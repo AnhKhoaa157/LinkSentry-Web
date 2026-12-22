@@ -75,6 +75,7 @@ test('finds the links in a whole message and sends only them', async ({ page, ap
   await page.goto('/');
 
   await submit(page, `Vietcombank kính báo: xem ${OFFICIAL} rồi xác minh tại ${SUSPICIOUS} trước 17h.`);
+  await expect(page.getByRole('button', { name: 'Kiểm tra tất cả' })).toBeInViewport({ ratio: 1 });
   await expect(page.getByText('Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.')).toBeVisible();
   await page.getByRole('button', { name: 'Kiểm tra tất cả' }).click();
 

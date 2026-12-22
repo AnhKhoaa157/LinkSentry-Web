@@ -172,6 +172,8 @@ describe('findLinks', () => {
     'Danh sach.Top 10 ban nhan qua.Shop mo cua 8.30',
     'Tang 50k.nhan ngay 8-3.chuc mung quy khach tai Q1.TP.HCM/HN, Q.GV/Q.12 trong dip COVID-19.De phong',
     'Lien he hotro@vietcombank-cskh.com hoac file hoadon-12.pdf, VNeID-2.0.apk',
+    'hoadon.pdf',
+    'VNeID.apk',
     'https:// ',
     '',
   ])('finds no link in %j', (text) => {

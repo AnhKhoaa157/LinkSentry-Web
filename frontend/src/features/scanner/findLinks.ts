@@ -135,7 +135,10 @@ function linksIn(run: string, isMessage: boolean): FoundLink[] {
     }
     const path = rest.replace(TRAILING_PUNCTUATION, '');
     const isEmail = user !== '' && path === '';
-    if (scheme === '' && (isEmail || (isMessage && !looksLikeDomain(name, ending, path !== '')))) {
+    const isOtherText = isMessage
+      ? !looksLikeDomain(name, ending, path !== '')
+      : path === '' && FILE_ENDINGS.has(ending.toLowerCase());
+    if (scheme === '' && (isEmail || isOtherText)) {
       // Not a link, but what follows it may still hold a full one.
       LINK.lastIndex -= rest.length;
       continue;
