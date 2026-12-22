@@ -123,7 +123,7 @@ The URL is treated as **text** from beginning to end. Even when DeepSeek is enab
 ### 2.4 Extension and AI protocols
 
 - The extension uses Chrome/Edge Manifest V3.
-- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the right-click items and hands the chosen links to the popup.
+- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the right-click items and hands the chosen links, and the names of the scam signs in a selected text, to the popup.
 - DeepSeek is called through its HTTPS OpenAI-compatible Chat Completions API using the JDK `java.net.http.HttpClient`; no DeepSeek SDK is added.
 - The AI request is synchronous, non-streaming, single-attempt, and has a 20-second timeout with no retry.
 - DeepSeek receives JSON mode (`response_format: {"type":"json_object"}`); the backend strictly validates the response before returning it to the client.
@@ -778,7 +778,7 @@ The extension inspects the active tab only after the popup opens and reads the r
 Two right-click items (localized) hand links to the popup:
 
 - **Check this link with LinkSentry** on any `http`/`https` link.
-- **Check links in the selected text with LinkSentry** on a selected text, such as a message. The service worker finds the links with the web app's `findLinks.ts` and keeps only those, so the text itself is never stored or sent. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
+- **Check the selected text with LinkSentry** on a selected text, such as a message. The service worker reads it with the web app's `findLinks.ts` and `messageSigns.ts` and keeps only the links and the names of the scam signs, such as `secret` for a message that asks for an OTP, so the text itself is never stored or sent. The popup explains those signs, with or without a link in the text. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
 
 The service worker parks the links in `chrome.storage.session` (memory only, readable only by the extension, expires after 60 seconds) and opens the popup, which takes them exactly once and scans them. If the browser does not let the popup open by itself, a `1` badge on the toolbar icon asks the user to click it. Like the tab URL, a link never enters React state and is never rendered or logged.
 

@@ -200,6 +200,7 @@ export function Scanner() {
   const activeErrorId =
     clientError !== null ? CLIENT_ERROR_ID : serverFieldError !== null ? SERVER_FIELD_ERROR_ID : null;
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
+  const helpLink = <Link to="/help">{t('help.link')}</Link>;
 
   return (
     <section className="scanner-panel surface-panel overflow-hidden" aria-labelledby="scanner-heading">
@@ -317,7 +318,7 @@ export function Scanner() {
             ) : null}
           </form>
 
-          {scannerMode === 'single' ? <MessageSigns signs={signs} /> : null}
+          {scannerMode === 'single' ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
 
           {apiError ? (
             <div role="alert" className="ui-alert mt-5 p-4">
@@ -389,7 +390,7 @@ export function Scanner() {
               {t('scanner.message.manyLinks', { count: messageLinks.length })}
             </p>
           ) : null}
-          {scannerMode === 'batch' ? <MessageSigns signs={signs} /> : null}
+          {scannerMode === 'batch' ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
           <BatchScanner
             key={messageLinks.join('\n')}
             initialInput={messageLinks.join('\n')}

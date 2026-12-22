@@ -2,17 +2,20 @@
  * Service worker for the context-menu items.
  *
  * Right-clicking an http(s) link offers "Check this link"; right-clicking a
- * selected text offers to check the links in it. Choosing one parks the links
- * for the popup (see `pendingLinkScan.ts`) and opens the popup, which scans them.
+ * selected text offers to check it. Choosing one parks the links, and the scam
+ * signs found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
+ * popup, which scans the links.
  * When the browser will not open the popup programmatically, a badge on the
  * toolbar icon asks the user to click it instead.
  *
  * The worker never calls the API, never logs, and never keeps a link beyond
- * the session-storage hand-off. The selected text itself goes nowhere. Listeners are registered synchronously at the
- * top level, as Manifest V3 requires for events to wake the worker.
+ * the session-storage hand-off. The selected text itself goes nowhere. Listeners
+ * are registered synchronously at the top level, as Manifest V3 requires for events
+ * to wake the worker.
  */
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
 import { findLinks } from '@/features/scanner/findLinks';
+import { messageSigns } from '@/features/scanner/messageSigns';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
 import { dictionaries, type TranslationKey } from '@/lib/i18n/translations';
@@ -74,23 +77,26 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
-/** The links a click asks to check, or null when it is not one of ours. */
-function chosenLinks(info: chrome.contextMenus.OnClickData): string[] | null {
+/** What a click asks to check, or null when it is not one of ours. */
+function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
   if (info.menuItemId === CHECK_SELECTION_MENU_ID) {
-    return findLinks(info.selectionText ?? '');
+    const text = info.selectionText ?? '';
+    return { urls: findLinks(text), signs: messageSigns(text) };
   }
-  return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl) ? [info.linkUrl] : null;
+  return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl)
+    ? { urls: [info.linkUrl], signs: [] }
+    : null;
 }
 
 chrome.contextMenus.onClicked.addListener((info) => {
-  const links = chosenLinks(info);
-  if (links === null) {
+  const choice = chosen(info);
+  if (choice === null) {
     return;
   }
   // Start the hand-off first, then open the popup while still inside the click's
   // user gesture. The storage write is sent first, so it lands before the popup
   // has even loaded.
-  const parked = parkPendingLinks(links);
+  const parked = parkPendingLinks(choice);
   const opened = openPopup();
   void Promise.allSettled([parked, opened]).then(([parkResult, openResult]) => {
     if (parkResult.status === 'fulfilled' && openResult.status === 'rejected') {

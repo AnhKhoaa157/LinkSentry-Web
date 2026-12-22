@@ -56,14 +56,16 @@ describe('pending link hand-off', () => {
 
   it('parks a link with an expiry and hands it over exactly once', async () => {
     const { store, action } = stubChrome();
+    const urls = ['https://example.com/a', 'https://example.com/b'];
 
-    await parkPendingLinks(['https://example.com/a', 'https://example.com/b'], 1_000);
+    await parkPendingLinks({ urls, signs: ['secret', 'threat'] }, 1_000);
     expect(store.get(PENDING_LINK_KEY)).toEqual({
-      urls: ['https://example.com/a', 'https://example.com/b'],
+      urls,
+      signs: ['secret', 'threat'],
       expiresAt: 1_000 + PENDING_LINK_TTL_MS,
     });
 
-    expect(await takePendingLinks(2_000)).toEqual(['https://example.com/a', 'https://example.com/b']);
+    expect(await takePendingLinks(2_000)).toEqual({ urls, signs: ['secret', 'threat'] });
     expect(store.has(PENDING_LINK_KEY)).toBe(false);
     expect(action.setBadgeText).toHaveBeenCalledWith({ text: '' });
     expect(await takePendingLinks(2_000)).toBeNull();
@@ -72,31 +74,43 @@ describe('pending link hand-off', () => {
   it('parks only http(s) links, and never more than the largest batch', async () => {
     const { store } = stubChrome();
 
-    await parkPendingLinks(['javascript:alert(1)', 'https://example.com/a'], 0);
+    await parkPendingLinks({ urls: ['javascript:alert(1)', 'https://example.com/a'], signs: [] }, 0);
     expect(store.get(PENDING_LINK_KEY)).toMatchObject({ urls: ['https://example.com/a'] });
 
-    await parkPendingLinks(Array.from({ length: 80 }, (_, index) => `https://example.com/${index}`));
-    expect(await takePendingLinks()).toHaveLength(50);
+    const urls = Array.from({ length: 80 }, (_, index) => `https://example.com/${index}`);
+    await parkPendingLinks({ urls, signs: [] });
+    expect((await takePendingLinks())?.urls).toHaveLength(50);
   });
 
   it('hands over an empty list, so that the popup can say that the text held no link', async () => {
     stubChrome();
 
-    await parkPendingLinks([]);
+    await parkPendingLinks({ urls: [], signs: [] });
 
-    expect(await takePendingLinks()).toEqual([]);
+    expect(await takePendingLinks()).toEqual({ urls: [], signs: [] });
   });
 
   it('discards an expired or malformed hand-off instead of scanning it', async () => {
-    const expired = stubChrome({ [PENDING_LINK_KEY]: { urls: ['https://example.com/a'], expiresAt: 999 } });
+    const expired = stubChrome({
+      [PENDING_LINK_KEY]: { urls: ['https://example.com/a'], signs: [], expiresAt: 999 },
+    });
     expect(await takePendingLinks(1_000)).toBeNull();
     expect(expired.store.has(PENDING_LINK_KEY)).toBe(false);
 
-    stubChrome({ [PENDING_LINK_KEY]: { urls: ['javascript:alert(1)'], expiresAt: 5_000 } });
+    stubChrome({ [PENDING_LINK_KEY]: { urls: ['javascript:alert(1)'], signs: [], expiresAt: 5_000 } });
     expect(await takePendingLinks(1_000)).toBeNull();
 
     stubChrome({ [PENDING_LINK_KEY]: 'https://example.com/a' });
     expect(await takePendingLinks(1_000)).toBeNull();
+
+    stubChrome({ [PENDING_LINK_KEY]: { urls: ['https://example.com/a'], expiresAt: 5_000 } });
+    expect(await takePendingLinks(1_000)).toBeNull();
+  });
+
+  it('hands over only the signs it knows', async () => {
+    stubChrome({ [PENDING_LINK_KEY]: { urls: [], signs: ['<b>hello</b>', 7, 'pay'], expiresAt: 5_000 } });
+
+    expect(await takePendingLinks(1_000)).toEqual({ urls: [], signs: ['pay'] });
   });
 
   it('returns null when session storage is unavailable', async () => {

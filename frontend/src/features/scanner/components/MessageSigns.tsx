@@ -1,13 +1,19 @@
-import { Link } from 'react-router';
+import type { ReactNode } from 'react';
 
 import type { MessageSign } from '@/features/scanner/messageSigns';
 import { useLocale } from '@/lib/i18n/useLocale';
+
+interface Props {
+  readonly signs: readonly MessageSign[];
+  /** Leads to the help page: a route on the website, a new tab from the extension. */
+  readonly helpLink: ReactNode;
+}
 
 /**
  * What stands out in a pasted message besides its links. It says nothing when there is nothing to
  * say: "no signs" would read as proof that the message is genuine.
  */
-export function MessageSigns({ signs }: { readonly signs: readonly MessageSign[] }) {
+export function MessageSigns({ signs, helpLink }: Props) {
   const { t } = useLocale();
 
   return (
@@ -23,12 +29,9 @@ export function MessageSigns({ signs }: { readonly signs: readonly MessageSign[]
               </li>
             ))}
           </ul>
-          <Link
-            to="/help"
-            className="text-accent-strong mt-3 inline-flex text-sm font-bold underline underline-offset-4"
-          >
-            {t('help.link')}
-          </Link>
+          <div className="text-accent-strong mt-3 text-sm font-bold *:text-left *:underline *:underline-offset-4">
+            {helpLink}
+          </div>
           <p className="body-muted mt-3 text-xs leading-5">{t('scanner.signs.note')}</p>
         </div>
       ) : null}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { PopupResult } from '@/extension/components/PopupResult';
 import { useLicense } from '@/features/license/context/useLicense';
@@ -15,7 +15,7 @@ interface Props {
    * Hands over the links once. A function rather than a list, so that no raw link is ever kept in
    * React props or state.
    */
-  readonly takeLinks: () => string[];
+  readonly takeLinks: () => readonly string[];
   /** The most links this installation may scan at once. */
   readonly limit: number;
   readonly onSettled: () => void;
@@ -37,7 +37,6 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
   const { t } = useLocale();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [opened, setOpened] = useState(0);
-  const outcomeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const links = takeLinks();
@@ -62,20 +61,13 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
     })();
   }, [ensureReady, limit, onSettled, takeLinks]);
 
-  // The browser caps the popup's height, so the list starts below its edge.
-  useEffect(() => {
-    if (outcome !== null) {
-      outcomeRef.current?.scrollIntoView({ block: 'start' });
-    }
-  }, [outcome]);
-
   if (outcome === null) {
     return null;
   }
   const shown = outcome.results[opened];
 
   return (
-    <div ref={outcomeRef}>
+    <>
       {outcome.problem !== null ? (
         <div role="alert" className="popup-error">
           <p>{outcome.problem}</p>
@@ -109,6 +101,6 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
         </ol>
       ) : null}
       {shown ? <PopupResult key={opened} data={shown} /> : null}
-    </div>
+    </>
   );
 }

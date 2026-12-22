@@ -35,7 +35,11 @@ function stubActiveTab(url: string | undefined) {
 }
 
 /** Like stubActiveTab, plus a link parked by the "Check this link" context-menu item. */
-function stubActiveTabWithPendingLink(url: string, pending: { urls: string[]; expiresAt: number }) {
+function stubActiveTabWithPendingLink(
+  url: string,
+  { signs = [], ...links }: { urls: string[]; expiresAt: number; signs?: string[] },
+) {
+  const pending = { ...links, signs };
   const query = vi.fn().mockResolvedValue([{ url }]);
   const create = vi.fn().mockResolvedValue({});
   const session = {
@@ -395,6 +399,45 @@ describe('Popup', () => {
     expect(await screen.findByText(/no link found in the text you selected/i)).toBeInTheDocument();
     await waitFor(() => expect(scanButton()).toBeEnabled());
     expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('points out the signs of a selected text that holds no link, and leads to the help page', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      signs: ['pay', 'hide'],
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText(/no link found in the text you selected, but/i)).toBeInTheDocument();
+    expect(screen.getByText('It asks for a transfer, a deposit or a fee.')).toBeInTheDocument();
+    expect(screen.getByText('It tells you to keep this from your family or your bank.')).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: /already clicked or typed something/i }));
+    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: `${configuredWebAppUrl}/help` });
+
+    // Scanning the tab puts the message away.
+    await user.click(scanButton());
+    expect(await screen.findByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
+    expect(screen.queryByText('Read this message again')).not.toBeInTheDocument();
+  });
+
+  it('shows the signs of a selected text beside the result of its only link', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [SCAN_URL],
+      signs: ['threat'],
+      expiresAt: Date.now() + 30_000,
+    });
+    vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
+    expect(screen.getByText('Read this message again')).toBeInTheDocument();
   });
 
   it('sets the installation up before it scans a link handed over by the context menu', async () => {
