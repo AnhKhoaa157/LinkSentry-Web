@@ -38,6 +38,11 @@ export function isNormalizedApiError(error: unknown): error is NormalizedApiErro
   );
 }
 
+/** The same shape for an error the backend reports inside a successful answer, as for one link of several. */
+export function fromApiError({ message, code, fieldErrors }: ApiError): NormalizedApiError {
+  return { message, code, fieldErrors, isNetworkError: false };
+}
+
 /**
  * Turns anything a failed request can throw into one predictable shape.
  *
@@ -61,12 +66,7 @@ export function normalizeApiError(error: unknown): NormalizedApiError {
 
     const parsed = apiErrorSchema.safeParse(error.response.data);
     if (parsed.success) {
-      return {
-        message: parsed.data.message,
-        code: parsed.data.code,
-        fieldErrors: parsed.data.fieldErrors,
-        isNetworkError: false,
-      };
+      return fromApiError(parsed.data);
     }
   }
 

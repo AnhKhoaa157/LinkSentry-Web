@@ -83,24 +83,38 @@ interface FoundLink {
  * link wrapped by a site such as Facebook gives the address inside it, see `unwrapLink.ts`.
  */
 export function findLinks(text: string): string[] {
-  const trimmed = text.trim().replace(DISABLED_SCHEME, 'http$1$2://').replace(DISABLED_FULL_STOP, '.');
-  if (/^https?:\/\/\S+$/i.test(trimmed)) {
-    return [unwrapLink(trimmed)];
-  }
+  return [...new Set(findWrittenLinks(text).map(unwrapLink))];
+}
 
-  const isMessage = /\s/.test(trimmed);
-  const found = trimmed
+/** The text as links are looked for in it, so without the tricks that hide one. */
+export function readableText(text: string): string {
+  return enabled(text)
     .normalize('NFC')
     .replace(INVISIBLE, '')
     .replace(OTHER_FULL_STOPS, '.')
-    .replace(NEXT_SENTENCE, '. ')
+    .replace(NEXT_SENTENCE, '. ');
+}
+
+/** The links as {@link readableText} spells them, except for the scheme added to a bare domain. */
+export function findWrittenLinks(text: string): string[] {
+  const trimmed = enabled(text.trim());
+  if (/^https?:\/\/\S+$/i.test(trimmed)) {
+    return [trimmed];
+  }
+
+  const isMessage = /\s/.test(trimmed);
+  const found = readableText(trimmed)
     .split(/\s+/)
     .flatMap((run) => keepRealHosts(run, linksIn(run, isMessage)));
 
   // "vnexpress.net: ... https://vnexpress.net/a" holds one link and the name of its site.
   const linkedHosts = new Set(found.filter((item) => !item.isSiteName).map((item) => hostOf(item.link)));
   const links = found.filter((item) => !item.isSiteName || !linkedHosts.has(hostOf(item.link)));
-  return [...new Set(links.map((item) => unwrapLink(item.link)))];
+  return links.map((item) => item.link);
+}
+
+function enabled(text: string): string {
+  return text.replace(DISABLED_SCHEME, 'http$1$2://').replace(DISABLED_FULL_STOP, '.');
 }
 
 /** The links in {@link run}, a piece of text without spaces. */

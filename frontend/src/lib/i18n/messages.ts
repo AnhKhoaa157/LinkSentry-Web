@@ -17,6 +17,14 @@ const API_ERROR_KEYS: Partial<Record<string, TranslationKey>> = {
   CHAT_UNAVAILABLE: 'chat.unavailable',
   CHAT_LIMIT_REACHED: 'chat.limitReached',
   LICENSE_SCAN_LIMIT_REACHED: 'errors.licenseScanLimit',
+  INTERNAL_ERROR: 'errors.server',
+  INVALID_CREDENTIALS: 'errors.invalidCredentials',
+  LICENSE_NOT_FOUND: 'errors.licenseNotFound',
+  LICENSE_REVOKED: 'errors.licenseRevoked',
+  DEVICE_NOT_FOUND: 'errors.deviceNotFound',
+  DEVICE_ALREADY_ASSIGNED: 'errors.deviceAlreadyAssigned',
+  DEVICE_ASSIGNMENT_NOT_FOUND: 'errors.deviceAssignmentNotFound',
+  DEVICE_LIMIT_EXCEEDED: 'errors.deviceLimitExceeded',
 };
 
 /**
@@ -25,7 +33,8 @@ const API_ERROR_KEYS: Partial<Record<string, TranslationKey>> = {
  * text to a translation service.
  */
 export function localizeApiError(t: Translate, error: NormalizedApiError): string {
-  const key = error.code === undefined ? undefined : API_ERROR_KEYS[error.code];
+  // Without a code the answer did not come from the API, but from a proxy or a host in between.
+  const key = error.code === undefined ? 'errors.unexpected' : API_ERROR_KEYS[error.code];
   return key === undefined ? error.message : t(key);
 }
 

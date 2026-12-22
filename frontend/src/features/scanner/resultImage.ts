@@ -35,7 +35,7 @@ const MUTED = '#5b6b80';
 const LINE = '#dce5ee';
 const TONES: Record<ResultImageText['riskLevel'], { strong: string; soft: string }> = {
   MODERATE: { strong: '#b45309', soft: '#fdf3e4' },
-  HIGH: { strong: '#b45309', soft: '#fdf3e4' },
+  HIGH: { strong: '#c2410c', soft: '#fdeee6' },
   CRITICAL: { strong: '#be123c', soft: '#fdebef' },
 };
 

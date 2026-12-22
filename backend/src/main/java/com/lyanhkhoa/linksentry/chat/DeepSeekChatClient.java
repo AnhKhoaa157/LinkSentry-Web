@@ -88,7 +88,8 @@ public class DeepSeekChatClient {
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
               domain as a level or depth. "Hostname" means the whole name, not only a
               subdomain: call it "tên máy chủ".
-            - Batch scan takes one link per line and can export CSV.
+            - The Scanner's "Nhiều link" mode (in English "Several links") takes one link per line, or
+              a whole message, and can export CSV.
             - After a quiet spell the server needs about a minute to start. The page waits
               and then continues by itself.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
@@ -96,9 +97,9 @@ public class DeepSeekChatClient {
               30 days of history, 50 questions, usually 3 devices. Team: unlimited scans, 50
               links, 90 days, 200 questions, usually 20 devices. A license's devices share its
               limits. Scores and findings are the same for all. An administrator grants a
-              license using the activation code on the License page. Licenses are not sold
+              license using the activation code on the License page ("Giấy phép"). Licenses are not sold
               here, and there are no user accounts.
-            - The Methodology page explains the rules. There is also a browser extension: it
+            - The page "Cách chấm điểm" (in English "Methodology") explains the rules. There is also a browser extension: it
               scans the current tab, a right-clicked link or the links in a selected text.
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
               do after opening a link, typing a password, sending money or installing an unknown

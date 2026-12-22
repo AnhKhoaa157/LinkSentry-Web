@@ -5,7 +5,7 @@
  * and no verdict: genuine messages do some of these things too, and a scam may do none of them.
  */
 
-import { findLinks } from '@/features/scanner/findLinks';
+import { findWrittenLinks, readableText } from '@/features/scanner/findLinks';
 
 /** In the order they are shown: what costs a reader the most comes first. */
 export const MESSAGE_SIGNS = [
@@ -176,8 +176,8 @@ const MIN_WORDS = 5;
 
 /** The signs in {@link text}, or none when it is only a link or a few words. */
 export function messageSigns(text: string): MessageSign[] {
-  const links = findLinks(text);
-  let rest = text.normalize('NFC');
+  const links = findWrittenLinks(text);
+  let rest = readableText(text);
   for (const link of links) {
     // The words of a link are for the scan. Links typed without a scheme are found with one.
     rest = rest.replaceAll(link, ' ').replaceAll(link.replace(/^https:\/\//, ''), ' ');

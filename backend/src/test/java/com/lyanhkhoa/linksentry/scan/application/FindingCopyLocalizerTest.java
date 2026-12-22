@@ -3,7 +3,6 @@ package com.lyanhkhoa.linksentry.scan.application;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.lyanhkhoa.linksentry.common.api.ResponseLocale;
-import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,21 +22,7 @@ class FindingCopyLocalizerTest {
     @Test
     @DisplayName("all current rule IDs have Vietnamese server-owned copy")
     void allCurrentRulesHaveVietnameseCopy() {
-        List<String> ruleIds = List.of(
-                "BRAND_DOMAIN_MISMATCH",
-                "BRAND_LOOKALIKE_HOSTNAME",
-                "BRAND_IMPERSONATION_APK",
-                "ENCODED_CHARACTERS",
-                "EXCESSIVE_SUBDOMAINS",
-                "EXCESSIVE_URL_LENGTH",
-                "IP_LITERAL_HOST",
-                "KNOWN_URL_SHORTENER",
-                "MISSING_HTTPS",
-                "PUNYCODE_HOST",
-                "SPECIAL_USE_OR_PRIVATE_HOST",
-                "SUSPICIOUS_KEYWORDS");
-
-        for (String ruleId : ruleIds) {
+        for (String ruleId : FindingCopyLocalizer.knownRuleIds()) {
             FindingCopyLocalizer.FindingCopy copy = FindingCopyLocalizer.localize(
                     ruleId, ENGLISH_TITLE, ENGLISH_EXPLANATION, ResponseLocale.VIETNAMESE);
             assertThat(copy.title()).as(ruleId + " title").isNotEqualTo(ENGLISH_TITLE);
@@ -61,5 +46,22 @@ class FindingCopyLocalizerTest {
         assertThat(FindingCopyLocalizer.localizedTitle("MISSING_HTTPS", ResponseLocale.VIETNAMESE))
                 .contains("Kết nối không được mã hóa");
         assertThat(FindingCopyLocalizer.localizedTitle("FUTURE_RULE", ResponseLocale.ENGLISH)).isEmpty();
+    }
+
+    @Test
+    @DisplayName("Vietnamese evidence names the official domains of the brand")
+    void vietnameseEvidenceNamesOfficialDomains() {
+        assertThat(vietnamese("MoMo official domain(s): momo.vn, mservice.com.vn"))
+                .isEqualTo("Tên miền chính thức của MoMo: momo.vn, mservice.com.vn");
+        assertThat(vietnamese("MoMo official domain(s): momo.vn; signal: mistyped name"))
+                .isEqualTo("Tên miền chính thức của MoMo: momo.vn. Dấu hiệu: tên bị viết sai");
+        assertThat(FindingCopyLocalizer.localizeEvidence("Host scope: loopback address", ResponseLocale.ENGLISH))
+                .isEqualTo("Host scope: loopback address");
+        assertThat(vietnamese("Evidence of a future rule")).isEqualTo("Evidence of a future rule");
+        assertThat(vietnamese(null)).isNull();
+    }
+
+    private static String vietnamese(String evidence) {
+        return FindingCopyLocalizer.localizeEvidence(evidence, ResponseLocale.VIETNAMESE);
     }
 }

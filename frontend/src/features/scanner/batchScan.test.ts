@@ -35,13 +35,28 @@ function scanResponse(input: string): ScanData {
 
 describe('parseBatchScanInput', () => {
   it('ignores blank lines, trims each entry, and preserves source line numbers', () => {
-    expect(parseBatchScanInput('\n  https://one.example.invalid/a  \r\nnot a URL\n', 3)).toEqual({
+    expect(parseBatchScanInput('\n  https://one.example.invalid/a  \r\nnot-a-url\n', 3)).toEqual({
       error: null,
       lines: [
-        { lineNumber: 2, url: 'https://one.example.invalid/a', validationMessage: null },
-        { lineNumber: 3, url: null, validationMessage: 'validation.url.scheme' },
+        { id: 0, lineNumber: 2, url: 'https://one.example.invalid/a', validationMessage: null },
+        { id: 1, lineNumber: 3, url: null, validationMessage: 'validation.url.scheme' },
       ],
     });
+  });
+
+  it('finds the links in a whole message, and in lines that do not spell one out', () => {
+    const message =
+      'Vietcombank kinh bao:\nxac minh tai vcb-xacthuc.top/a hoac hxxps://vcb[.]icu truoc 17h\n\nCam on quy khach';
+    expect(parseBatchScanInput(message, 3)).toEqual({
+      error: null,
+      lines: [
+        { id: 0, lineNumber: 2, url: 'https://vcb-xacthuc.top/a', validationMessage: null },
+        { id: 1, lineNumber: 2, url: 'https://vcb.icu', validationMessage: null },
+      ],
+    });
+    expect(parseBatchScanInput('Chao ban, toi goi tu ngan hang', 3).lines).toEqual([
+      { id: 0, lineNumber: 1, url: null, validationMessage: 'validation.url.scheme' },
+    ]);
   });
 
   it('rejects empty input and batches over the maximum before any request is made', () => {

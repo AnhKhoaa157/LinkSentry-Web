@@ -5,14 +5,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * Localizes only the static title and explanation copy owned by the server.
+ * Localizes the title, explanation and evidence copy owned by the server.
  *
  * <p>Rule findings remain English in the analysis domain and in history. This
- * catalog is deliberately keyed by stable rule ID and has no interpolation or
- * access to submitted URL text, so localization cannot echo attacker-controlled
- * URL components.
+ * catalog is deliberately keyed by stable rule ID and has no access to submitted
+ * URL text, so localization cannot echo attacker-controlled URL components. The
+ * brand and domains in the evidence come from the server's own registry.
  */
 public final class FindingCopyLocalizer {
 
@@ -43,108 +45,128 @@ public final class FindingCopyLocalizer {
             Map.entry(
                     "BRAND_DOMAIN_MISMATCH",
                     new FindingCopy(
-                            "Tên máy chủ chứa tên thương hiệu nhưng không thuộc tên miền đã đăng ký cho thương hiệu đó",
-                            "Địa chỉ này chứa tên của một thương hiệu đã biết, nhưng tên miền thực sự đăng ký cho liên kết không thuộc thương hiệu đó. Đây là kỹ thuật thường được dùng để giả mạo trang đăng nhập hoặc tài khoản của tổ chức đáng tin cậy. Điều này không chứng minh liên kết độc hại — tên thương hiệu có thể chỉ là trùng hợp — nhưng bạn nên xác minh trước khi nhập thông tin đăng nhập.")),
+                            "Có tên thương hiệu nhưng tên miền không phải của họ",
+                            "Link có tên một thương hiệu quen thuộc, nhưng tên miền thật sự được đăng ký lại không thuộc thương hiệu đó. Trang giả hay dùng cách này để trông giống trang thật. Đôi khi tên chỉ trùng hợp, nên điều này chưa chứng minh link có ý xấu. Hãy tự mở ứng dụng hoặc trang chính thức thay vì nhập thông tin ở đây.")),
             Map.entry(
                     "BRAND_LOOKALIKE_HOSTNAME",
                     new FindingCopy(
-                            "Tên máy chủ gần giống một thương hiệu đã biết",
-                            "Một phần địa chỉ này gần giống tên của một thương hiệu đã biết — chẳng hạn như bị đổi một ký tự, thêm dấu, hoặc dùng ký tự trông giống từ bảng chữ cái khác — nhưng tên miền thực sự đăng ký cho liên kết không thuộc thương hiệu đó. Đây là kỹ thuật thường được dùng để giả mạo trang đăng nhập hoặc tài khoản của tổ chức đáng tin cậy. Điều này không chứng minh liên kết độc hại, nhưng bạn nên xác minh trước khi nhập thông tin đăng nhập.")),
+                            "Tên viết gần giống một thương hiệu",
+                            "Một phần của link gần giống tên một thương hiệu quen thuộc, ví dụ bị đổi một chữ, thêm chữ, hoặc dùng chữ lạ trông giống chữ thường, còn tên miền thì không thuộc thương hiệu đó. Trang giả hay dùng cách này. Điều này chưa chứng minh link có ý xấu, nhưng bạn hãy xem kỹ từng chữ và tự mở trang chính thức trước khi nhập thông tin.")),
             Map.entry(
                     "BRAND_IMPERSONATION_APK",
                     new FindingCopy(
-                            "Giả mạo thương hiệu đi kèm gói ứng dụng Android",
-                            "Địa chỉ này kết hợp tên thương hiệu đã biết với tải xuống một gói ứng dụng Android. Hãy xác minh qua kênh chính thức của tổ chức trước khi cài đặt bất kỳ thứ gì. Tín hiệu này không xác nhận liên kết độc hại.")),
+                            "Tên thương hiệu đi kèm tệp cài ứng dụng Android",
+                            "Link có tên một thương hiệu và tải về một tệp cài ứng dụng Android (.apk). Ứng dụng giả cài theo cách này có thể điều khiển điện thoại. Hãy chỉ cài ứng dụng từ CH Play, App Store hoặc trang chính thức của thương hiệu. Điều này chưa chứng minh link có ý xấu.")),
             Map.entry(
                     "ENCODED_CHARACTERS",
                     new FindingCopy(
-                            "Đường dẫn liên kết chứa ký tự được mã hóa",
-                            "Một phần đường dẫn của địa chỉ này được mã hóa phần trăm thay vì hiển thị dưới dạng văn bản thông thường. Điều này thường vô hại, nhưng cũng có thể được dùng để che giấu các ký tự đáng ngờ khi nhìn nhanh.")),
+                            "Link có ký tự bị mã hóa",
+                            "Một phần của link được viết bằng mã như %2F thay vì chữ thường. Việc này thường vô hại, nhưng cũng có thể dùng để giấu những chữ đáng ngờ khi bạn chỉ nhìn lướt.")),
             Map.entry(
                     "EXCESSIVE_SUBDOMAINS",
                     new FindingCopy(
-                            "Cấu trúc tên miền con sâu bất thường",
-                            "Tên máy chủ có nhiều cấp tên miền con hơn dự kiến. Kỹ thuật này đôi khi được dùng để làm cho một tên miền không đáng tin trông giống thương hiệu đáng tin bằng cách đẩy tên miền đăng ký thực sự ra xa hơn trong địa chỉ.")),
+                            "Tên miền có quá nhiều phần",
+                            "Tên trong link có nhiều phần ngăn bằng dấu chấm hơn bình thường. Cách viết này có thể đẩy tên miền thật sự ra xa, để bạn chỉ nhìn thấy phần quen thuộc ở đầu.")),
             Map.entry(
                     "EXCESSIVE_URL_LENGTH",
                     new FindingCopy(
-                            "Liên kết dài bất thường",
-                            "Liên kết này dài hơn nhiều so với địa chỉ web thông thường. Độ dài quá mức đôi khi được dùng để che giấu đích thực sự hoặc chôn chi tiết đáng ngờ ở nơi khó nhận thấy.")),
+                            "Link dài bất thường",
+                            "Link này dài hơn nhiều so với link thông thường. Link quá dài đôi khi được dùng để giấu nơi nó dẫn tới hoặc những chi tiết đáng ngờ.")),
             Map.entry(
                     "IP_LITERAL_HOST",
                     new FindingCopy(
-                            "Địa chỉ dùng IP thô thay vì tên miền",
-                            "Liên kết này trỏ trực tiếp đến một địa chỉ mạng dạng số thay vì một website có tên. Dịch vụ hợp pháp hầu như luôn được truy cập bằng tên; một địa chỉ trơ có thể che giấu đơn vị thực sự vận hành trang web.")),
+                            "Link dùng dãy số thay cho tên miền",
+                            "Link này dẫn thẳng tới một địa chỉ mạng bằng số (địa chỉ IP) thay vì một tên miền. Trang chính thức hầu như luôn có tên miền, còn dãy số không cho biết ai đứng sau trang đó.")),
             Map.entry(
                     "KNOWN_URL_SHORTENER",
                     new FindingCopy(
-                            "Liên kết dùng dịch vụ rút gọn URL",
-                            "Địa chỉ này thuộc một dịch vụ rút gọn liên kết, dịch vụ này che giấu đích thực sự cho đến khi liên kết được mở. Dịch vụ rút gọn được sử dụng hợp pháp rộng rãi, nhưng đặc điểm này cũng khiến chúng thường được dùng để che giấu đích độc hại.")),
+                            "Link rút gọn, chưa biết dẫn tới đâu",
+                            "Link này dùng dịch vụ rút gọn, nên chỉ khi mở ra mới biết nó dẫn tới đâu. Nhiều người dùng link rút gọn bình thường, nhưng nó cũng hay được dùng để giấu địa chỉ xấu. Hãy hỏi người gửi link đầy đủ.")),
             Map.entry(
                     "MISSING_HTTPS",
                     new FindingCopy(
                             "Kết nối không được mã hóa",
-                            "Liên kết này dùng HTTP thay vì HTTPS, vì vậy dữ liệu gửi đến hoặc nhận từ trang web không được mã hóa. Bất kỳ ai trên cùng mạng cũng có thể đọc hoặc thay đổi dữ liệu, kể cả mật khẩu hay thông tin nhạy cảm khác.")),
+                            "Link này dùng http thay vì https, nên dữ liệu gửi đi và nhận về không được mã hóa. Người dùng chung mạng có thể đọc hoặc sửa dữ liệu đó, kể cả mật khẩu.")),
             Map.entry(
                     "PUNYCODE_HOST",
                     new FindingCopy(
-                            "Tên miền dùng mã hóa quốc tế (Punycode)",
-                            "Một phần địa chỉ này được mã hóa để biểu diễn các ký tự ngoài bảng chữ cái Latin. Cách mã hóa này cho phép tên miền trông giống thương hiệu đáng tin bằng các ký tự gần giống, nên cần được kiểm tra kỹ hơn dù đôi khi được sử dụng hợp pháp.")),
+                            "Tên miền có chữ cái lạ",
+                            "Tên miền này dùng chữ cái không thuộc bảng chữ cái Latin thông thường (viết bằng mã Punycode). Có trang dùng như vậy một cách bình thường, nhưng những chữ trông gần giống nhau cũng giúp trang giả đội lốt trang thật.")),
             Map.entry(
                     "SPECIAL_USE_OR_PRIVATE_HOST",
                     new FindingCopy(
-                            "Địa chỉ dùng dải IP riêng hoặc dành cho mục đích đặc biệt",
-                            "Liên kết này trỏ trực tiếp đến một địa chỉ dành cho mạng riêng, máy cục bộ, tài liệu hoặc mục đích đặc biệt khác. Đây không phải địa chỉ website công cộng thông thường và cần được xác minh thêm.")),
+                            "Địa chỉ của mạng riêng, không phải trang web công khai",
+                            "Link này dẫn tới một địa chỉ dành cho mạng nội bộ, chính máy của bạn hoặc mục đích đặc biệt khác. Trang web công khai không dùng địa chỉ như vậy, nên hãy hỏi lại người gửi.")),
             Map.entry(
                     "FAKE_GOVERNMENT_DOMAIN",
                     new FindingCopy(
-                            "Địa chỉ bắt chước tên miền cơ quan nhà nước",
-                            "Địa chỉ này có chữ \"gov\" và dấu hiệu của cơ quan nhà nước Việt Nam, nhưng không được đăng ký dưới đuôi .gov.vn, là đuôi chỉ dành cho cơ quan nhà nước Việt Nam. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua trang .gov.vn của cơ quan đó trước.")),
+                            "Bắt chước trang của cơ quan nhà nước",
+                            "Link có chữ \"gov\" và dấu hiệu của cơ quan nhà nước Việt Nam, nhưng không có đuôi .gov.vn, là đuôi chỉ dành cho cơ quan nhà nước. Điều này chưa chứng minh link có ý xấu, nhưng bạn hãy tự mở trang .gov.vn của cơ quan đó để kiểm tra lại.")),
             Map.entry(
                     "FAKE_VN_DOMAIN_ENDING",
                     new FindingCopy(
-                            "Địa chỉ chỉ trông như có đuôi .vn",
-                            "Tên miền đã đăng ký của địa chỉ này bắt đầu bằng \"vn-\", nên phần đứng trước trông giống một địa chỉ .vn của Việt Nam nhưng không phải. Các liên kết lừa đảo hay dùng cách viết này. Điều này không chứng minh liên kết độc hại, nhưng bạn nên tự gõ địa chỉ chính thức của tổ chức đó.")),
+                            "Chỉ trông như có đuôi .vn",
+                            "Tên miền thật sự được đăng ký bắt đầu bằng \"vn-\", nên phần đứng trước trông giống một địa chỉ .vn nhưng không phải. Link lừa đảo hay dùng cách viết này. Điều này chưa chứng minh link có ý xấu, nhưng bạn nên tự gõ địa chỉ chính thức của nơi đó.")),
             Map.entry(
                     "OFTEN_ABUSED_TLD",
                     new FindingCopy(
                             "Đuôi tên miền hay bị lạm dụng",
-                            "Địa chỉ này dùng một đuôi tên miền có giá đăng ký rẻ và hay gặp trong các liên kết lừa đảo. Nhiều trang bình thường cũng dùng đuôi này, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+                            "Tên miền này có phần đuôi giá rẻ, hay gặp trong link lừa đảo. Nhiều trang bình thường cũng dùng đuôi này, nên nếu đứng một mình thì đây chỉ là dấu hiệu yếu.")),
             Map.entry(
                     "FREE_HOSTING_PAGE",
                     new FindingCopy(
                             "Trang nằm trên dịch vụ tạo web miễn phí",
-                            "Trang này nằm trên một dịch vụ mà ai cũng có thể tạo web miễn phí, nên cái tên quen thuộc trong địa chỉ là của dịch vụ, không phải của người viết trang. Nhiều trang bình thường cũng dùng dịch vụ này, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+                            "Trang này nằm trên một dịch vụ mà ai cũng có thể tạo web miễn phí. Cái tên quen thuộc trong link là của dịch vụ, không phải của người viết trang. Nhiều trang bình thường cũng dùng dịch vụ này, nên nếu đứng một mình thì đây chỉ là dấu hiệu yếu.")),
             Map.entry(
                     "BRAND_ON_FREE_HOSTING",
                     new FindingCopy(
                             "Trang web miễn phí mang tên một thương hiệu",
-                            "Trang này nằm trên dịch vụ tạo web miễn phí, nơi ai cũng có thể tự đặt tên trang, và tên trang có chứa một thương hiệu đã biết. Các tổ chức thường dùng tên miền riêng của mình. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua tên miền chính thức của thương hiệu trước.")),
+                            "Trang này nằm trên dịch vụ tạo web miễn phí, nơi ai cũng tự đặt được tên trang, và tên trang có một thương hiệu quen thuộc. Các tổ chức thường dùng tên miền riêng. Điều này chưa chứng minh link có ý xấu, nhưng bạn hãy kiểm tra lại qua trang chính thức của thương hiệu.")),
             Map.entry(
                     "CHAT_OR_FORM_LINK",
                     new FindingCopy(
                             "Cuộc trò chuyện hoặc biểu mẫu mà ai cũng tạo được",
-                            "Link này mở một cuộc trò chuyện, nhóm chat hoặc biểu mẫu trên một dịch vụ mà ai cũng có thể tạo với tên và ảnh tuỳ ý. Tên miền là của dịch vụ, nên không cho biết ai đứng sau link. Đừng đưa mật khẩu, mã OTP hoặc thông tin thẻ ở đó. Nhiều người bình thường cũng dùng link như vậy, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+                            "Link này mở một cuộc trò chuyện, nhóm chat hoặc biểu mẫu trên một dịch vụ mà ai cũng có thể tạo với tên và ảnh tuỳ ý. Tên miền là của dịch vụ, nên không cho biết ai đứng sau link. Đừng đưa mật khẩu, mã OTP hoặc thông tin thẻ ở đó. Nhiều người bình thường cũng dùng link như vậy, nên nếu đứng một mình thì đây chỉ là dấu hiệu yếu.")),
             Map.entry(
                     "RANDOM_LOOKING_DOMAIN",
                     new FindingCopy(
                             "Tên miền trông như được tạo ngẫu nhiên",
-                            "Tên miền đã đăng ký trộn chữ và số theo cách ít người tự đặt. Những tên như vậy hay được tạo hàng loạt cho các trang tồn tại ngắn ngày, dù một số dịch vụ bình thường cũng dùng.")),
+                            "Tên miền này trộn chữ và số theo cách ít người tự đặt. Những tên như vậy hay được tạo hàng loạt cho các trang chỉ tồn tại vài ngày, dù một số dịch vụ bình thường cũng dùng.")),
             Map.entry(
                     "SUSPICIOUS_REDIRECT_TARGET",
                     new FindingCopy(
-                            "Liên kết mang theo một địa chỉ khác có dấu hiệu đáng ngờ",
-                            "Liên kết này chứa một địa chỉ web thứ hai mà nó có thể chuyển bạn tới, và địa chỉ đó có dấu hiệu đáng ngờ. Tên miền đầu tiên quen thuộc không cho biết liên kết sẽ dẫn đến đâu. Hãy quét riêng địa chỉ thứ hai để xem cụ thể.")),
+                            "Trong link có một địa chỉ khác đáng ngờ",
+                            "Link này chứa thêm một địa chỉ web mà nó có thể chuyển bạn tới, và địa chỉ đó có dấu hiệu đáng ngờ. Tên miền quen thuộc ở đầu không cho biết link sẽ dẫn tới đâu. Hãy kiểm tra riêng địa chỉ thứ hai để xem cụ thể.")),
             Map.entry(
                     "IMPERSONATION_WITH_LURE",
                     new FindingCopy(
                             "Mạo danh kèm yêu cầu nhạy cảm",
-                            "Địa chỉ này bắt chước một thương hiệu hoặc cơ quan nhà nước, đồng thời nhắc đến những việc mà trang lừa đảo hay yêu cầu, như đăng nhập, xác minh, thanh toán hoặc nhận thưởng. Hai dấu hiệu đi cùng nhau đáng lưu ý hơn từng dấu hiệu riêng lẻ, và càng đáng lưu ý khi địa chỉ thuộc loại rẻ, miễn phí hoặc trông ngẫu nhiên. Điều này không chứng minh liên kết độc hại, nhưng bạn đừng nhập thông tin ở đó.")),
+                            "Link này bắt chước một thương hiệu hoặc cơ quan nhà nước, đồng thời nhắc đến những việc mà trang lừa đảo hay yêu cầu, như đăng nhập, xác minh, thanh toán hoặc nhận thưởng. Hai dấu hiệu đi cùng nhau đáng lưu ý hơn từng dấu hiệu riêng lẻ, nhất là khi tên miền thuộc loại rẻ, miễn phí hoặc trông ngẫu nhiên. Điều này chưa chứng minh link có ý xấu, nhưng bạn đừng nhập thông tin ở đó.")),
             Map.entry(
                     "SUSPICIOUS_KEYWORDS",
                     new FindingCopy(
-                            "Địa chỉ chứa từ ngữ nhạy cảm",
-                            "Tên máy chủ chứa một từ hoặc cụm từ thường được dùng để giả mạo trang đăng nhập, xác minh tài khoản, trúng thưởng hoặc hoàn tiền. Những từ này cũng có thể xuất hiện ở trang hợp pháp, nên bạn hãy kiểm tra tên miền đã đăng ký thuộc về ai.")));
+                            "Tên miền có từ ngữ nhạy cảm",
+                            "Tên trong link có từ hay gặp ở trang giả, như đăng nhập, xác minh tài khoản, trúng thưởng hoặc hoàn tiền. Trang bình thường cũng có thể dùng những từ này, nên hãy xem tên miền đã đăng ký là của ai.")));
+
+    /** How the brand rules word their evidence: the brand, its official domains and the kind of match. */
+    private static final Pattern OFFICIAL_DOMAINS =
+            Pattern.compile("(?<brand>.+) official domain\\(s\\): (?<domains>[^;]+)(?:; signal: (?<signal>.+))?");
+
+    private static final Map<String, String> VIETNAMESE_SIGNALS = Map.of(
+            "mistyped name", "tên bị viết sai",
+            "hyphen-separated obfuscation", "tên bị ngắt bằng dấu gạch nối",
+            "lookalike character", "có chữ trông giống chữ khác",
+            "accented or foreign letter", "có chữ có dấu hoặc chữ nước ngoài",
+            "Android package download", "tải về tệp .apk");
+
+    private static final Map<String, String> VIETNAMESE_SCOPES = Map.of(
+            "Host scope: public IP address", "Địa chỉ IP công khai",
+            "Host scope: private IP address", "Địa chỉ của mạng nội bộ",
+            "Host scope: loopback address", "Địa chỉ của chính máy bạn",
+            "Host scope: link-local address", "Địa chỉ trong mạng tại chỗ",
+            "Host scope: unique-local IPv6 address", "Địa chỉ IPv6 của mạng nội bộ",
+            "Host scope: documentation address", "Địa chỉ chỉ dùng làm ví dụ",
+            "Host scope: special-use address", "Địa chỉ dành cho mục đích đặc biệt");
 
     private FindingCopyLocalizer() {}
 
@@ -181,6 +203,20 @@ public final class FindingCopyLocalizer {
             return VIETNAMESE_COPY.getOrDefault(ruleId, new FindingCopy(englishTitle, englishExplanation));
         }
         return new FindingCopy(englishTitle, englishExplanation);
+    }
+
+    /** Returns the rules' evidence in the reader's language; wording it does not know stays as it is. */
+    public static String localizeEvidence(String evidence, ResponseLocale locale) {
+        if (evidence == null || locale != ResponseLocale.VIETNAMESE) {
+            return evidence;
+        }
+        Matcher official = OFFICIAL_DOMAINS.matcher(evidence);
+        if (!official.matches()) {
+            return VIETNAMESE_SCOPES.getOrDefault(evidence, evidence);
+        }
+        String text = "Tên miền chính thức của " + official.group("brand") + ": " + official.group("domains");
+        String signal = official.group("signal");
+        return signal == null ? text : text + ". Dấu hiệu: " + VIETNAMESE_SIGNALS.getOrDefault(signal, signal);
     }
 
     public record FindingCopy(String title, String explanation) {

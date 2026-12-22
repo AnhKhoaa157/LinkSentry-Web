@@ -6,7 +6,7 @@
  */
 
 /** Host and path of each such link, without "www.", and the parameters that may hold the address. */
-const WRAPPERS: readonly [address: RegExp, ...parameters: string[]][] = [
+const WRAPPERS: readonly [page: RegExp, ...parameters: string[]][] = [
   [/^(?:lm?\.|m\.)?(?:facebook|messenger)\.com\/(?:l\.php|flx\/warn\/)$/, 'u'],
   [/^l\.(?:instagram\.com|threads\.(?:net|com))\/$/, 'u'],
   [/^l\.wl\.co\/l$/, 'u'],
@@ -44,11 +44,15 @@ function innerLink(link: string): string | null {
     return null;
   }
   const { hostname, pathname, searchParams } = new URL(link);
-  const address = hostname.replace(/^www\./, '') + pathname;
-  const parameters = WRAPPERS.find(([wrapper]) => wrapper.test(address))?.slice(1) as string[] | undefined;
-  return (
+  const page = hostname.replace(/^www\./, '') + pathname;
+  const parameters = WRAPPERS.find(([wrapper]) => wrapper.test(page))?.slice(1) as string[] | undefined;
+  const addresses = new Set(
     parameters
-      ?.map((parameter) => searchParams.get(parameter)?.trim() ?? '')
-      .find((value) => /^https?:\/\/[^\s/]/i.test(value)) ?? null
+      ?.flatMap((parameter) => searchParams.getAll(parameter))
+      .map((value) => value.trim())
+      .filter((value) => /^https?:\/\/[^\s/]/i.test(value)),
   );
+  // With two addresses there is no telling which one opens, so neither may stand for the link.
+  const [address = null] = addresses;
+  return addresses.size === 1 ? address : null;
 }

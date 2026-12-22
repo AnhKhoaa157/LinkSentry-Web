@@ -50,7 +50,7 @@ export function FindingsList({ findings, titleAs: Title = 'h4' }: Props) {
           {finding.evidence ? (
             <p
               aria-label={t('findings.evidence') + ': ' + finding.evidence}
-              className="body-muted border-accent/50 mt-3 border-l-2 pl-3 font-mono text-xs leading-5 break-all"
+              className="text-content-primary border-accent/50 mt-3 border-l-2 pl-3 text-sm leading-6 break-words"
             >
               {finding.evidence}
             </p>
