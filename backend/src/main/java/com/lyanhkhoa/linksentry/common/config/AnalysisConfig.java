@@ -74,7 +74,8 @@ class AnalysisConfig {
                         entry.tokens(),
                         entry.shortNames(),
                         entry.officialDomains(),
-                        entry.typoEdits()))
+                        entry.typoEdits(),
+                        entry.readInsideNames()))
                 .toList();
         return new BrandRegistry(brands);
     }

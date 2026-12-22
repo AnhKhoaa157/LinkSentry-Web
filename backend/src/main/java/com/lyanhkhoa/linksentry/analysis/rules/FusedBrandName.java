@@ -20,12 +20,14 @@ import java.util.stream.Stream;
  *   <li>only digits, or the country, as in {@code shopeevn.com};
  *   <li>a bait word, such as {@code login} or {@code lucky}; or
  *   <li>anything, when the domain ending is an often-abused one and the brand name is long
- *       enough not to be part of an ordinary word.
+ *       enough not to be part of an ordinary word; or
+ *   <li>more letters that end in a garbled "bank", as in {@code vcbntlbink.com}.
  * </ul>
  *
  * <p>The country may also stand on the far side of another word: {@code kekhaithuedientuvn.com}.
  *
- * <p>The brand must start or end the name: {@code myvietcombankreviews.net} never matches.
+ * <p>The brand must start or end the name: {@code myvietcombankreviews.net} never matches. A brand
+ * with {@link Brand#readInsideNames()} may stand anywhere: {@code helpmetamaskteam.com}.
  * Subdomains are not read, because hosting companies generate names such as {@code acb8} there.
  */
 public final class FusedBrandName {
@@ -35,6 +37,9 @@ public final class FusedBrandName {
 
     /** "vn" or "vietnam" before or after a name, with the digits that often follow it. */
     private static final Pattern COUNTRY_FIRST = Pattern.compile("^(?:vietnam|vn)");
+
+    /** Copies of "Digibank" in many spellings: "diogebink", "dlgrcbonk", "tinbing". "Vibrant Bank" is no copy. */
+    private static final Pattern GARBLED_BANK = Pattern.compile("^[a-z0-9]{3,}b(?!ank$)[aeio]n[cgk]$");
 
     private static final Pattern COUNTRY_LAST = Pattern.compile("(?:vietnam|vn)[0-9]*$");
 
@@ -52,9 +57,20 @@ public final class FusedBrandName {
 
     /** Whether the registered name joins this brand's name to digits, the country, bait, or a cheap ending. */
     boolean isIn(NormalizedUrl url, Brand brand) {
-        return anyRest(url, brand, (token, rest) -> withoutDigits(rest).isEmpty()
+        return isInside(url, brand) || anyRest(url, brand, (token, rest) -> withoutDigits(rest).isEmpty()
                 || isBait(token, rest)
+                || GARBLED_BANK.matcher(rest).matches()
                 || (token.length() >= MIN_LENGTH_BESIDE_OTHER_TEXT && abusedTld.analyze(url).isPresent()));
+    }
+
+    private static boolean isInside(NormalizedUrl url, Brand brand) {
+        String domain = url.registrableDomain();
+        if (!brand.readInsideNames() || domain == null) {
+            return false;
+        }
+        String name = domain.substring(0, domain.indexOf('.'));
+        return brand.tokens().stream()
+                .anyMatch(token -> token.length() >= MIN_LENGTH_BESIDE_OTHER_TEXT && name.contains(token));
     }
 
     /** Whether the registered name joins this brand's name to a bait word. */

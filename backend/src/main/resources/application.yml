@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.12.0}
+    version: ${ENGINE_VERSION:0.13.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -226,7 +226,7 @@ linksentry:
       words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
-      fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet
+      fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -275,7 +275,7 @@ linksentry:
         official-domains: acb.com.vn
       - id: sacombank
         display-name: Sacombank
-        tokens: sacombank
+        tokens: sacombank,isacombank
         short-names: stb
         # isacombank.com.vn is the internet banking address the bank tells customers to type.
         official-domains: sacombank.com.vn,isacombank.com.vn
@@ -315,6 +315,7 @@ linksentry:
         display-name: VNeID
         tokens: vneid
         official-domains: gov.vn
+        read-inside-names: true
       - id: dichvucong
         display-name: Cổng Dịch vụ công
         tokens: dichvucong
@@ -329,8 +330,8 @@ linksentry:
         official-domains: gov.vn
       - id: evn
         display-name: EVN
-        tokens: evn
-        official-domains: evn.com.vn
+        tokens: evn,evnspc
+        official-domains: evn.com.vn,evnspc.vn
       - id: zalo
         display-name: Zalo
         tokens: zalo
@@ -354,6 +355,7 @@ linksentry:
         display-name: Giao Hàng Tiết Kiệm
         tokens: ghtk,giaohangtietkiem
         official-domains: ghtk.vn,giaohangtietkiem.vn
+        read-inside-names: true
       # Same date and kind of source, except vnpt-technology.vn, which comes from a
       # company directory. typo-edits is 0 for names one edit from TD Bank,
       # OTP Bank, InPost, Tapas, IT Express, OnPay, Viettex, and TikTak.
@@ -619,19 +621,23 @@ linksentry:
         display-name: MetaMask
         tokens: metamask
         official-domains: metamask.io,metamask.com,metamask.github.io
+        read-inside-names: true
       - id: trustwallet
         display-name: Trust Wallet
         tokens: trustwallet
         official-domains: trustwallet.com
+        read-inside-names: true
       - id: myetherwallet
         display-name: MyEtherWallet
         tokens: myetherwallet
         official-domains: myetherwallet.com
         typo-edits: 2
+        read-inside-names: true
       - id: coinbase
         display-name: Coinbase
         tokens: coinbase
         official-domains: coinbase.com,coinbase-corp.com
+        read-inside-names: true
       - id: okx
         display-name: OKX
         tokens: okxvn
@@ -756,10 +762,12 @@ linksentry:
         display-name: Uniswap
         tokens: uniswap
         official-domains: uniswap.org
+        read-inside-names: true
       - id: pancakeswap
         display-name: PancakeSwap
         tokens: pancakeswap
         official-domains: pancakeswap.finance
+        read-inside-names: true
       - id: ledger
         display-name: Ledger
         tokens: ledgerlive,ledgerwallet
@@ -800,11 +808,13 @@ linksentry:
         display-name: WalletConnect
         tokens: walletconnect
         official-domains: walletconnect.com,walletconnect.network,walletconnect.org
+        read-inside-names: true
       - id: kucoin
         display-name: KuCoin
         tokens: kucoin
         official-domains: kucoin.com
         typo-edits: 0
+        read-inside-names: true
 
 logging:
   level:

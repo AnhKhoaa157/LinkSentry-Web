@@ -208,3 +208,14 @@ free-tunnel|https://toys-blue-river.trycloudflare.com/|FREE_HOSTING_PAGE
 cloud-storage-brand|https://storage.googleapis.com/vietcombank-login/index.html|BRAND_ON_FREE_HOSTING;FREE_HOSTING_PAGE;IMPERSONATION_WITH_LURE
 cloud-storage-plain|https://storage.googleapis.com/anh-cuoi/1.jpg|FREE_HOSTING_PAGE
 teams-safe-link|https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html|
+published-warning-vneid|https://bcavneid.com/|BRAND_DOMAIN_MISMATCH
+published-warning-electricity|https://evnquocgia.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+published-warning-electricity-support|https://evnspccskh.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+published-warning-delivery|https://dichvugiaohangtietkiem.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+published-warning-garbled-bank|https://vcbdlgrcbonk.com/|BRAND_DOMAIN_MISMATCH
+published-warning-garbled-bank-short|https://vcbtinbing.com/|BRAND_DOMAIN_MISMATCH
+published-warning-isacombank|https://isacembank.com/|BRAND_LOOKALIKE_HOSTNAME
+wallet-name-inside|https://helpmetamaskteam.com/|BRAND_DOMAIN_MISMATCH
+wallet-name-inside-official|https://support.metamask.io/|
+electricity-south-official|https://cskh.evnspc.vn/|
+short-name-inside-word|https://vibrantbank.com/|
