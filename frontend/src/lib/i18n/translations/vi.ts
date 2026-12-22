@@ -202,7 +202,7 @@ export const vi: Record<TranslationKey, string> = {
     'Thông tin này chỉ dựa trên các tín hiệu từ vựng. LinkSentry không truy cập liên kết, vì vậy đây chỉ là tư vấn, không phải kết luận.',
 
   'server.starting':
-    'Máy chủ đang khởi động lại, thường mất 2 đến 3 phút. Bạn cứ để trang mở, web sẽ tự chạy tiếp.',
+    'Máy chủ đang khởi động lại, thường mất khoảng 3 phút. Bạn cứ để trang mở, web sẽ tự chạy tiếp.',
   'server.offline': 'Bạn đang mất mạng. Web sẽ tự chạy tiếp khi có mạng trở lại.',
   'server.waited': 'Đã chờ {time}',
   'server.waiting': 'Đang chờ máy chủ…',

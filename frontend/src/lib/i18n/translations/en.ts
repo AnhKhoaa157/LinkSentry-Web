@@ -202,7 +202,7 @@ export const en = {
     'This context is based on lexical signals only. LinkSentry never visits the link, so it is advisory, not a verdict.',
 
   'server.starting':
-    'The server is starting again, which usually takes 2 to 3 minutes. Keep this page open and it will continue by itself.',
+    'The server is starting again, which usually takes about 3 minutes. Keep this page open and it will continue by itself.',
   'server.offline': 'You are offline. This page will continue by itself once you are back online.',
   'server.waited': 'Waited {time}',
   'server.waiting': 'Waiting for the server…',
