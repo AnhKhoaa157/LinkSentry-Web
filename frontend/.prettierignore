@@ -1,5 +1,7 @@
 dist
 dist-extension
+dist-e2e
+e2e-results
 coverage
 node_modules
 package-lock.json

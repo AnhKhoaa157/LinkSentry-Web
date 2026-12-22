@@ -14,10 +14,10 @@ const toneClasses: Record<BadgeTone, string> = {
   neutral: 'border-border-strong bg-surface-raised text-content-primary',
   accent: 'border-accent/40 bg-accent-soft text-accent-strong',
   muted: 'border-border-default bg-surface-inset text-content-secondary',
-  low: 'border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  moderate: 'border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  high: 'border-orange-600/40 bg-orange-500/10 text-orange-700 dark:text-orange-300',
-  critical: 'border-rose-600/40 bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  low: 'border-emerald-600/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
+  moderate: 'border-amber-600/40 bg-amber-500/10 text-amber-800 dark:text-amber-300',
+  high: 'border-orange-600/40 bg-orange-500/10 text-orange-800 dark:text-orange-300',
+  critical: 'border-rose-600/40 bg-rose-500/10 text-rose-800 dark:text-rose-300',
 };
 
 /**

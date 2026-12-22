@@ -449,6 +449,7 @@ export const en = {
   'chat.subtitle': 'Help with LinkSentry and your results',
   'chat.open': 'Open help chat',
   'chat.close': 'Close help chat',
+  'chat.log': 'Conversation',
   'chat.greeting': 'Hi! Ask me how LinkSentry works or what a result means.',
   'chat.faqLabel': 'Common questions',
   'chat.faq.score.q': 'What does the score mean?',

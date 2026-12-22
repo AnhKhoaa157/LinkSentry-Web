@@ -27,7 +27,7 @@
   --surface-inset: #eef3f8;
   --content-primary: #14243b;
   --content-secondary: #40536a;
-  --content-muted: #64758a;
+  --content-muted: #586a7f;
   --border-default: #dce5ee;
   --border-strong: #bdcbd9;
   --accent: #0369a1;
@@ -64,7 +64,7 @@ html.dark {
   --surface-inset: #07101d;
   --content-primary: #e6ecf7;
   --content-secondary: #a8b6d1;
-  --content-muted: #64769a;
+  --content-muted: #8293b5;
   --border-default: #16243c;
   --border-strong: #1f3355;
   --accent: #22d3ee;
@@ -95,7 +95,7 @@ html.dark {
     --surface-inset: #07101d;
     --content-primary: #e6ecf7;
     --content-secondary: #a8b6d1;
-    --content-muted: #64769a;
+    --content-muted: #8293b5;
     --border-default: #16243c;
     --border-strong: #1f3355;
     --accent: #22d3ee;

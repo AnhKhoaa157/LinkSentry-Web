@@ -29,6 +29,8 @@ replay_pid*
 node_modules/
 dist/
 dist-extension/
+dist-e2e/
+e2e-results/
 /linksentry/
 /extension-releases/
 dist-ssr/
