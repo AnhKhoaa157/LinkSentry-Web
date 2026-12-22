@@ -1,8 +1,5 @@
 package com.lyanhkhoa.linksentry.common.security;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Fixed JSON response for a genuinely authenticated caller whose principal has the wrong domain
@@ -26,9 +24,7 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 public final class ApiAccessDeniedHandler implements AccessDeniedHandler {
 
     private static final String MESSAGE = "You do not have permission to access this resource.";
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     @Override
     public void handle(

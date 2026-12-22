@@ -1,7 +1,5 @@
 package com.lyanhkhoa.linksentry.chat;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lyanhkhoa.linksentry.analysis.rules.Brand;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import com.lyanhkhoa.linksentry.common.api.ResponseLocale;
@@ -24,6 +22,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Sends one chat turn to DeepSeek: a single attempt, no streaming, no retry.
@@ -167,13 +167,13 @@ public class DeepSeekChatClient {
                     .path(0)
                     .path("message")
                     .path("content")
-                    .asText("")
+                    .asString("")
                     .strip();
             if (reply.isEmpty()) {
                 throw new ChatUnavailableException();
             }
             return reply.length() > MAX_REPLY_LENGTH ? reply.substring(0, MAX_REPLY_LENGTH) : reply;
-        } catch (IOException exception) {
+        } catch (IOException | JacksonException exception) {
             // Never the exception message: it may quote request or response detail.
             log.warn("DeepSeek chat call failed [type={}]", exception.getClass().getSimpleName());
             throw new ChatUnavailableException();
@@ -183,8 +183,7 @@ public class DeepSeekChatClient {
         }
     }
 
-    private String requestBody(List<ChatRequest.Message> messages, ChatRequest.Result result, ResponseLocale locale)
-            throws JsonProcessingException {
+    private String requestBody(List<ChatRequest.Message> messages, ChatRequest.Result result, ResponseLocale locale) {
         List<Map<String, String>> outbound = new ArrayList<>();
         outbound.add(message("system", systemPrompt(result, locale)));
         for (ChatRequest.Message message : messages) {

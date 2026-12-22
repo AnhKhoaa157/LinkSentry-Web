@@ -3,8 +3,6 @@ package com.lyanhkhoa.linksentry.explanation.provider;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import com.lyanhkhoa.linksentry.common.config.AiExplanationProperties;
@@ -28,6 +26,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Covers the one class allowed to call DeepSeek. Never calls the real DeepSeek
@@ -95,19 +95,19 @@ class DeepSeekExplanationProviderTest {
         assertThat(capturedAuth.get()).isEqualTo("Bearer test-key");
 
         JsonNode body = objectMapper.readTree(capturedBody.get());
-        assertThat(body.get("model").asText()).isEqualTo("test-model");
+        assertThat(body.get("model").asString()).isEqualTo("test-model");
         assertThat(body.get("stream").asBoolean()).isFalse();
         assertThat(body.has("max_tokens")).isTrue();
         assertThat(body.has("thinking")).isTrue();
-        assertThat(body.get("thinking").get("type").asText()).isEqualTo("disabled");
+        assertThat(body.get("thinking").get("type").asString()).isEqualTo("disabled");
         assertThat(body.has("response_format")).isTrue();
-        assertThat(body.get("response_format").get("type").asText()).isEqualTo("json_object");
+        assertThat(body.get("response_format").get("type").asString()).isEqualTo("json_object");
         assertThat(body.get("messages")).hasSize(2);
-        assertThat(body.get("messages").get(0).get("role").asText()).isEqualTo("system");
-        assertThat(body.get("messages").get(1).get("role").asText()).isEqualTo("user");
-        String systemContent = body.get("messages").get(0).get("content").asText();
+        assertThat(body.get("messages").get(0).get("role").asString()).isEqualTo("system");
+        assertThat(body.get("messages").get(1).get("role").asString()).isEqualTo("user");
+        String systemContent = body.get("messages").get(0).get("content").asString();
         assertThat(systemContent).contains("Output language: English").doesNotContain("Output language: Vietnamese");
-        String userContent = body.get("messages").get(1).get("content").asText();
+        String userContent = body.get("messages").get(1).get("content").asString();
         assertThat(userContent)
                 .contains("score: 75/100")
                 .contains("CRITICAL")
@@ -118,7 +118,7 @@ class DeepSeekExplanationProviderTest {
                 .doesNotContainIgnoringCase("scanId");
         // Only the allowed keys are present in the request payload — no forbidden field slipped in.
         List<String> fieldNames = new ArrayList<>();
-        body.fieldNames().forEachRemaining(fieldNames::add);
+        body.propertyNames().forEach(fieldNames::add);
         assertThat(fieldNames)
                 .containsExactlyInAnyOrder("model", "messages", "stream", "max_tokens", "thinking", "response_format");
     }
@@ -143,10 +143,10 @@ class DeepSeekExplanationProviderTest {
 
         JsonNode body = objectMapper.readTree(capturedBody.get());
         // Strict JSON mode and the single-call shape are unaffected by locale.
-        assertThat(body.get("response_format").get("type").asText()).isEqualTo("json_object");
+        assertThat(body.get("response_format").get("type").asString()).isEqualTo("json_object");
         assertThat(body.get("stream").asBoolean()).isFalse();
         assertThat(body.get("messages")).hasSize(2);
-        String systemContent = body.get("messages").get(0).get("content").asText();
+        String systemContent = body.get("messages").get(0).get("content").asString();
         assertThat(systemContent)
                 .contains("Output language: Vietnamese")
                 .contains("Tiếng Việt")
