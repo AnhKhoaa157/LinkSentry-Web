@@ -13,8 +13,8 @@ interface Props {
 }
 
 /**
- * A result hierarchy that puts the backend-owned risk state first, then what to do
- * about it, then the evidence. The submitted value remains a plain text node.
+ * The backend-owned risk state first, then what to do about it, then the reasons and
+ * whose link it is. The submitted value stays a plain text node.
  */
 export function ScanResult({ data }: Props) {
   const { locale, t } = useLocale();
@@ -48,7 +48,6 @@ export function ScanResult({ data }: Props) {
         </div>
         <div className="sm:text-right">
           <p className="body-muted text-xs">{t('scanner.analyzedAt', { date: analyzedDate })}</p>
-          <p className="body-muted mt-1 text-xs">{t('scanner.serverOwned')}</p>
           {chat ? (
             <button
               type="button"
@@ -84,22 +83,12 @@ export function ScanResult({ data }: Props) {
         </Link>
       )}
 
-      <div className="surface-inset p-4 sm:p-5">
-        <p className="eyebrow">{t('scanner.analyzedLink')}</p>
-        <p className="text-content-primary mt-2 font-mono text-sm leading-6 break-all">{data.input}</p>
-      </div>
-
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-        <DomainBreakdown normalized={data.normalized} />
-
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <section aria-labelledby="findings-heading">
           <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <p className="eyebrow">{t('scanner.resultHeading')}</p>
-              <h3 id="findings-heading" className="text-content-primary mt-1 text-lg font-bold">
-                {t('scanner.findingsHeading')}
-              </h3>
-            </div>
+            <h3 id="findings-heading" className="text-content-primary text-lg font-bold">
+              {t('scanner.findingsHeading')}
+            </h3>
             <span className="body-muted text-xs">
               {t('scanner.findingsCount', { count: data.findings.length })}
             </span>
@@ -108,6 +97,8 @@ export function ScanResult({ data }: Props) {
             <FindingsList findings={data.findings} />
           </div>
         </section>
+
+        <DomainBreakdown normalized={data.normalized} submitted={data.input} />
       </div>
 
       <p className="body-muted text-xs leading-5">{t('scanner.limitBody')}</p>

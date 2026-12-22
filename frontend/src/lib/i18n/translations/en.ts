@@ -6,24 +6,13 @@
  * from validated API data and are never sent to a translation service.
  */
 export const en = {
-  'common.appName': 'LinkSentry',
   'common.loading': 'Loading…',
   'common.checking': 'Checking…',
   'common.retry': 'Retry',
   'common.retrying': 'Retrying…',
   'common.backToScanner': 'Back to scanner',
   'common.backToHome': 'Back to home',
-  'common.copy': 'Copy',
-  'common.copied': 'Copied.',
-  'common.copyFailed': 'Could not copy.',
-  'common.unknown': 'Unknown',
   'common.noExpiry': 'No expiry',
-  'common.active': 'Active',
-  'common.revoked': 'Revoked',
-  'common.notAssigned': 'Not assigned',
-  'common.dateUnavailable': 'Date unavailable',
-  'common.optional': 'optional',
-  'common.close': 'Close',
 
   'languageSwitcher.label': 'Language',
   'languageSwitcher.en': 'EN',
@@ -43,7 +32,6 @@ export const en = {
   'nav.more': 'More pages',
   'nav.homeAria': 'LinkSentry home',
   'nav.installationStatus': 'Installation status: {state}',
-  'nav.openMenu': 'Open navigation',
 
   'footer.description':
     'LinkSentry only reads the text of a link and never opens it. A low score does not mean that a link is safe.',
@@ -272,9 +260,8 @@ export const en = {
     'No QR code was found in this image. Choose one where the whole code is visible and sharp. LinkSentry cannot read text in images: if it shows a link, type that link into the box.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
-  'scanner.resultHeading': 'Analysis result',
-  'scanner.resultDescription': 'A backend-owned reading of the submitted text.',
   'scanner.analyzedLink': 'Submitted value (redacted display)',
+  'scanner.details': 'Details of the link',
   'scanner.scoreLabel': 'Lexical risk score',
   'scanner.scoreOutOf': '/100',
   'scanner.resultNote':
@@ -282,12 +269,11 @@ export const en = {
   'scanner.savedResultLink': 'Open your private result',
   'scanner.savedResultDescription': 'Only this license’s installations can view this saved result.',
   'scanner.trialResult': 'This one-off scan is not saved.',
-  'scanner.trialResultLink': 'Get a license to save future scans',
+  'scanner.trialResultLink': 'See the license types',
   'scanner.findingsHeading': 'Findings',
   'scanner.findingsCount': '{count} signal(s)',
-  'scanner.engineVersion': 'Engine {version}',
+  'scanner.engineVersion': 'Rule set {version}',
   'scanner.analyzedAt': 'Analyzed {date}',
-  'scanner.serverOwned': 'Risk level, score, and findings come from the analysis service.',
   'scanner.limitTitle': 'What this result cannot prove',
   'scanner.limitBody':
     'Static analysis cannot inspect a destination, its reputation, its content, or where it redirects. No detected signal is not the same as a safe link.',
@@ -320,13 +306,13 @@ export const en = {
   'scanner.batch.csv.findings': 'Findings',
   'scanner.batch.csv.analyzedAt': 'Analyzed at',
 
-  'domain.label': 'Domain breakdown',
-  'domain.host': 'Host',
+  'domain.host': 'Which domain is behind this link?',
+  'domain.owner':
+    'The part in bold is the registered domain, which tells who really owns the link. Its owner can write anything in front of it.',
   'domain.readable': 'This name reads as:',
   'domain.readable.note':
     'The marked letters have accents or come from another alphabet, so they can look like ordinary ones.',
   'domain.registered': 'Registered domain',
-  'domain.subdomain': 'Subdomain prefix',
   'domain.scheme': 'Scheme',
   'domain.port': 'Port',
   'domain.path': 'Path',
@@ -339,7 +325,6 @@ export const en = {
   'findings.empty': 'No signals were detected by the current rules. This does not mean the link is safe.',
   'findings.evidence': 'Evidence',
   'findings.points': '+{points} points',
-  'findings.severity': 'Severity: {severity}',
   'severity.INFO': 'Info',
   'severity.LOW': 'Low',
   'severity.MEDIUM': 'Medium',
@@ -408,7 +393,6 @@ export const en = {
   'server.waiting': 'Waiting for the server…',
 
   'errors.network': 'Could not reach the LinkSentry server. Check your connection and try again.',
-  'errors.unexpected': 'Something went wrong. Please try again.',
   'errors.invalidUrl': 'The submitted value is not a supported HTTP or HTTPS URL.',
   'errors.rateLimited': 'Too many scan requests. Wait a moment before trying again.',
   'errors.licenseScanLimit':
@@ -422,8 +406,6 @@ export const en = {
   'errors.unauthorized': 'A license is required to view this private scan.',
   'errors.forbidden': 'This installation does not have permission to view that resource.',
   'errors.aiUnavailable': 'AI explanation is not available right now.',
-  'errors.genericLoad': 'We could not load this saved scan. Please try again later.',
-  'errors.adminUnauthorized': 'Your administrator session is no longer available. Sign in again.',
 
   'validation.url.required': 'Enter a URL to analyze.',
   'validation.url.maxLength': 'URL must be at most 2,048 characters.',
@@ -567,7 +549,7 @@ export const en = {
   'methodology.exampleBody':
     'The registered domain here is evil-domain.xyz. Everything to its left is a subdomain controlled by whoever owns that registered domain.',
   'methodology.exampleSuffix':
-    'This cannot be reduced to the last two labels: public suffixes such as com.vn and co.uk change where registration begins.',
+    'With endings such as com.vn or co.uk the registered domain has three parts, for example vietcombank.com.vn.',
   'chat.title': 'LinkSentry assistant',
   'chat.subtitle': 'Help with LinkSentry and your results',
   'chat.open': 'Open help chat',
@@ -684,7 +666,6 @@ export const en = {
   'health.checking': 'checking…',
   'health.online': 'online',
   'health.offline': 'unreachable',
-  'health.unknown': 'unknown',
   'health.retry': 'Retry',
   'health.retrying': 'Retrying…',
 
@@ -799,7 +780,6 @@ export const en = {
   'popup.status.unsupported':
     'This tab cannot be analyzed. Open a regular http:// or https:// website, then reopen this popup.',
   'popup.status.rateLimited': 'Too many scan requests. Wait a moment before trying again.',
-  'popup.status.error': 'The current tab could not be analyzed. Try again.',
   'popup.license.panelLabel': 'License status',
   'popup.scan.button.scan': 'Scan this tab',
   'popup.scan.button.scanning': 'Scanning…',
@@ -812,9 +792,6 @@ export const en = {
     'The official LinkSentry Web address is not configured, so this action is unavailable.',
   'popup.result.label': 'Analysis result',
   'popup.result.findingsHeading': 'Signals detected',
-  'popup.result.empty': 'No signals detected. This does not mean the link is safe.',
-  'popup.result.disclaimer':
-    'The tab address was submitted as text only. It was not opened or rendered here.',
 } as const;
 
 export type TranslationKey = keyof typeof en;

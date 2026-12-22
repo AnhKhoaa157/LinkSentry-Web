@@ -17,7 +17,7 @@ test('shows the history of a licensed installation, page by page and by risk', a
   // The list and the summary once shared the width, a word per line; the menu once took two rows.
   const width = (locator: Locator) => locator.evaluate((element) => element.clientWidth);
   const main = await width(page.getByRole('main'));
-  expect(await width(page.getByRole('region', { name: 'Phân bố mức rủi ro' }))).toBeGreaterThan(main * 0.4);
+  expect(await width(page.getByRole('region', { name: 'Các mức rủi ro' }))).toBeGreaterThan(main * 0.4);
   const menu = page.getByRole('navigation', { name: 'Điều hướng chính' });
   expect(await menu.evaluate((element) => element.clientHeight)).toBeLessThan(60);
 
@@ -35,7 +35,7 @@ test('asks for a licence before it shows any history', async ({ page }) => {
   await page.goto('/history');
 
   await expect(page.getByText('TEST-CODE')).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Các bản quét được lưu' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Các lần kiểm tra đã lưu' })).toHaveCount(0);
   await expectAccessible(page);
 });
 
