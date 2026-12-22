@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
+import { LinkText } from '@/components/ui/LinkText';
 import { drawGame, type QuizQuestion } from '@/features/quiz/questions';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -8,16 +9,16 @@ import { useLocale } from '@/lib/i18n/useLocale';
 function QuizLink({ link, isMarked }: { readonly link: QuizQuestion['link']; readonly isMarked: boolean }) {
   const [before, registeredDomain, after] = link;
   return (
-    <p className="surface-inset text-content-primary p-4 font-mono text-base leading-8 break-all sm:text-lg">
-      {before}
+    <p className="surface-inset text-content-primary p-4 font-mono text-base leading-8 wrap-anywhere sm:text-lg">
+      <LinkText>{before}</LinkText>
       {isMarked ? (
         <mark className="bg-accent-soft text-content-primary border-accent border-b-2 font-bold">
-          {registeredDomain}
+          <LinkText>{registeredDomain}</LinkText>
         </mark>
       ) : (
-        registeredDomain
+        <LinkText>{registeredDomain}</LinkText>
       )}
-      {after}
+      <LinkText>{after}</LinkText>
     </p>
   );
 }
@@ -112,7 +113,10 @@ export function QuizPage() {
                     {t(question.isReal ? 'quiz.isReal' : 'quiz.isFake', { name: question.claim })}
                   </p>
                   <p className="text-content-primary text-sm leading-6">
-                    {t('quiz.registered')} <strong className="font-mono break-all">{question.link[1]}</strong>
+                    {t('quiz.registered')}{' '}
+                    <strong className="font-mono wrap-anywhere">
+                      <LinkText>{question.link[1]}</LinkText>
+                    </strong>
                   </p>
                   <p className="body-secondary text-sm leading-6">{t(`quiz.why.${question.id}`)}</p>
                 </>

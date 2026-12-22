@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
+import { LinkText } from '@/components/ui/LinkText';
 import { buildBatchScanCsv, parseBatchScanInput, shouldStopBatchAfter } from '@/features/scanner/batchScan';
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { useLicense } from '@/features/license/context/useLicense';
@@ -344,10 +345,12 @@ function BatchResult({ result }: { readonly result: ScanData }) {
 
   return (
     <div className="mt-3 min-w-0">
-      <p className="text-content-primary font-mono text-base font-bold break-all">
-        {result.normalized.registrableDomain ?? result.normalized.asciiHost}
+      <p className="text-content-primary font-mono text-base font-bold wrap-anywhere">
+        <LinkText>{result.normalized.registrableDomain ?? result.normalized.asciiHost}</LinkText>
       </p>
-      <p className="body-muted mt-1 font-mono text-xs leading-5 break-all">{result.input}</p>
+      <p className="body-muted mt-1 font-mono text-xs leading-5 wrap-anywhere">
+        <LinkText>{result.input}</LinkText>
+      </p>
       <p className="body-secondary mt-3 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[result.riskLevel])}</p>
       {result.findings.length > 0 ? (
         <details className="mt-1">

@@ -452,8 +452,10 @@ describe('Scanner', () => {
     const analysed = await screen.findByText('http://login.example.com.security-check.invalid/account');
     expect(analysed.tagName).toBe('P');
     expect(analysed).not.toHaveAttribute('href');
-    // Text content only: nothing in the redacted value became live markup.
-    expect(analysed.innerHTML).not.toMatch(/[<>]/);
+    // Text and places to wrap only: nothing in the redacted value became live markup.
+    expect(analysed.innerHTML.replaceAll('<wbr>', '')).toBe(
+      'http://login.example.com.security-check.invalid/account',
+    );
 
     expect(container.querySelector('iframe')).toBeNull();
     for (const anchor of Array.from(container.querySelectorAll('a'))) {

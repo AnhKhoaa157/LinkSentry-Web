@@ -1,3 +1,4 @@
+import { LinkText } from '@/components/ui/LinkText';
 import { readableHost } from '@/features/scanner/readableHost';
 import type { NormalizedUrlResponse } from '@/features/scanner/schemas/scanResponse';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -36,14 +37,25 @@ export function DomainBreakdown({ normalized, submitted }: Props) {
         {t('domain.host')}
       </h3>
 
-      <p className="border-border-default bg-surface-inset mt-4 rounded-lg border px-3 py-3 font-mono text-sm break-all">
+      <p className="border-border-default bg-surface-inset mt-4 rounded-lg border px-3 py-3 font-mono text-sm wrap-anywhere">
         {registrable ? (
           <>
-            {prefix ? <span className="text-content-muted">{prefix}.</span> : null}
-            <span className="text-content-primary font-bold">{registrable}</span>
+            {prefix ? (
+              <>
+                <span className="text-content-muted">
+                  <LinkText>{prefix}</LinkText>.
+                </span>
+                <wbr />
+              </>
+            ) : null}
+            <span className="text-content-primary font-bold">
+              <LinkText>{registrable}</LinkText>
+            </span>
           </>
         ) : (
-          <span className="text-content-primary font-bold">{normalized.asciiHost}</span>
+          <span className="text-content-primary font-bold">
+            <LinkText>{normalized.asciiHost}</LinkText>
+          </span>
         )}
         {normalized.port !== null ? <span className="text-content-secondary">:{normalized.port}</span> : null}
       </p>
@@ -75,7 +87,9 @@ export function DomainBreakdown({ normalized, submitted }: Props) {
           {t('scanner.details')}
         </summary>
         <p className="body-muted mt-1 text-xs font-bold">{t('scanner.analyzedLink')}</p>
-        <p className="text-content-primary mt-1 font-mono text-sm leading-6 break-all">{submitted}</p>
+        <p className="text-content-primary mt-1 font-mono text-sm leading-6 wrap-anywhere">
+          <LinkText>{submitted}</LinkText>
+        </p>
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
           <DataPoint
             label={t('domain.registered')}

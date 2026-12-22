@@ -125,6 +125,27 @@ class ChatServiceTest {
     }
 
     @Test
+    @DisplayName("an unanswered question is given back to a visitor, but not to the free cap or a license")
+    void givesBackUnansweredQuestion() {
+        ChatService service = service(true, 3);
+        ChatCaller oneQuestion = new ChatCaller("device:2", 1, false);
+        ChatCaller license = new ChatCaller("license:1", 1, true);
+        status = 500;
+        for (ChatCaller caller : List.of(oneQuestion, oneQuestion, license)) {
+            assertThatThrownBy(() -> service.reply(question(), ResponseLocale.ENGLISH, caller))
+                    .isInstanceOf(ChatUnavailableException.class);
+        }
+        status = 200;
+
+        assertThat(service.reply(question(), ResponseLocale.ENGLISH, oneQuestion)).isEqualTo("Hello");
+        assertThatThrownBy(() -> service.reply(question(), ResponseLocale.ENGLISH, oneQuestion))
+                .isInstanceOf(ChatLimitException.class);
+        assertThatThrownBy(() -> service.reply(question(), ResponseLocale.ENGLISH, license))
+                .isInstanceOf(ChatLimitException.class);
+        assertUnavailable(service);
+    }
+
+    @Test
     @DisplayName("enabling the chatbot without a key fails at startup")
     void requiresKey() {
         var noKey = new AiExplanationProperties(false, new AiExplanationProperties.DeepSeek("", ""));
