@@ -695,7 +695,7 @@ A moderate, high or critical result can be sent as a picture, for example to fam
 
 #### When the server is asleep
 
-The free Render plan stops the backend after 15 idle minutes, and starting it again takes about 3 minutes. `src/lib/api/serverWake.ts` handles this for the web app, the administrator console, and the extension:
+The free Render plan stops the backend after 15 idle minutes, and starting it again takes about a minute. `src/lib/api/serverWake.ts` handles this for the web app, the administrator console, and the extension:
 
 - If the server has not answered in the last 10 minutes, a request first waits until `GET /api/v1/health` answers. The request itself is sent once, so a scan is never counted twice.
 - After 3 seconds of waiting, a notice explains the delay. A scan submitted meanwhile runs by itself once the server is up, unless the user cancels it, edits the link, or leaves the page.

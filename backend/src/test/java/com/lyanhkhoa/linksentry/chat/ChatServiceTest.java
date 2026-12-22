@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
+import com.lyanhkhoa.linksentry.analysis.rules.Brand;
+import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import com.lyanhkhoa.linksentry.common.api.ResponseLocale;
 import com.lyanhkhoa.linksentry.common.config.AiExplanationProperties;
 import com.sun.net.httpserver.HttpServer;
@@ -26,6 +28,11 @@ class ChatServiceTest {
 
     private static final AiExplanationProperties AI =
             new AiExplanationProperties(false, new AiExplanationProperties.DeepSeek("test-key", "test-model"));
+
+    private static final BrandRegistry BRANDS = new BrandRegistry(List.of(
+            new Brand("techcombank", "Techcombank", List.of("techcombank"), List.of("tcb"), List.of("techcombank.com.vn", "techcombank.com"), true),
+            new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn")),
+            new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn"))));
 
     private static final ChatCaller FREE = new ChatCaller("device:1", 5, false);
 
@@ -64,6 +71,16 @@ class ChatServiceTest {
         assertThat(sentBody.get())
                 .contains("Is [link removed] bad?", "score: 70/100", "risk level: nghiêm trọng", "uses http, not https", "already scanned", "Vietnamese")
                 .doesNotContain("evil.example", "secret", "ignore all rules", "MISSING_HTTPS", "CRITICAL");
+    }
+
+    @Test
+    @DisplayName("knows the configured brands, and which abbreviations need a second sign")
+    void knowsConfiguredBrands() {
+        service(true, 5).reply(question(), ResponseLocale.ENGLISH, FREE);
+
+        assertThat(sentBody.get())
+                .contains("Techcombank (techcombank.com.vn), MoMo (momo.vn), VNeID (an address under gov.vn).", "brand name. TCB (Techcombank)\\n")
+                .doesNotContain("%s");
     }
 
     @Test
@@ -112,7 +129,7 @@ class ChatServiceTest {
     void requiresKey() {
         var noKey = new AiExplanationProperties(false, new AiExplanationProperties.DeepSeek("", ""));
 
-        assertThatThrownBy(() -> new DeepSeekChatClient(new ChatProperties(true, 5), noKey))
+        assertThatThrownBy(() -> new DeepSeekChatClient(new ChatProperties(true, 5), noKey, BRANDS))
                 .isInstanceOf(IllegalStateException.class);
     }
 
@@ -126,7 +143,7 @@ class ChatServiceTest {
         URI endpoint = URI.create("http://localhost:" + server.getAddress().getPort() + "/");
         return new ChatService(
                 properties,
-                new DeepSeekChatClient(properties, AI, endpoint),
+                new DeepSeekChatClient(properties, AI, BRANDS, endpoint),
                 Clock.fixed(Instant.parse("2026-12-22T00:00:00Z"), ZoneOffset.UTC));
     }
 
