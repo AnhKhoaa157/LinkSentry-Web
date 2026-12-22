@@ -147,6 +147,20 @@ html.dark {
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps what is scrolled into view clear of the sticky header, which wraps on small screens. */
+    scroll-padding-top: 4.75rem;
+  }
+
+  @media (max-width: 1080px) {
+    html {
+      scroll-padding-top: 7.75rem;
+    }
+  }
+
+  @media (max-width: 375px) {
+    html {
+      scroll-padding-top: 12.5rem;
+    }
   }
 
   body {
@@ -211,6 +225,10 @@ html.dark {
     border-color: color-mix(in srgb, var(--border-default) 88%, transparent);
     background: color-mix(in srgb, var(--surface-panel) 88%, transparent);
     box-shadow: 0 6px 24px rgb(20 36 59 / 4%);
+  }
+
+  .server-wake {
+    background: color-mix(in srgb, var(--warning) 12%, var(--surface-panel));
   }
 
   .site-header__inner {

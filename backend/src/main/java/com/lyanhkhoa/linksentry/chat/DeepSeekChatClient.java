@@ -49,7 +49,7 @@ public class DeepSeekChatClient {
             Map.entry("MISSING_HTTPS", "the link uses http, not https"),
             Map.entry("PUNYCODE_HOST", "the hostname uses Punycode, which can display lookalike letters"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "the host is a private or special-use address"),
-            Map.entry("SUSPICIOUS_KEYWORDS", "the hostname uses a sensitive word such as login or verify, or a Vietnamese scam phrase such as xac-minh or trung-thuong"),
+            Map.entry("SUSPICIOUS_KEYWORDS", "a subdomain uses a sensitive word such as login or verify, or any part of the hostname uses a Vietnamese scam phrase such as xac-minh or trung-thuong"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "the hostname imitates a Vietnamese government address but is not under .gov.vn"),
             Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone"),
             Map.entry("FREE_HOSTING_PAGE", "the page is on a free website host where anyone can publish; a weak signal alone"),
@@ -65,8 +65,9 @@ public class DeepSeekChatClient {
             Politely decline anything else in one sentence.
 
             Facts about LinkSentry:
-            - A visitor pastes a link into the Scanner on the home page. LinkSentry reads it
-              as text only. It never opens the link, resolves DNS, or follows redirects.
+            - A visitor pastes a link, or a whole message with links in it, into the Scanner
+              on the home page. Only the links leave the visitor's device. LinkSentry reads
+              a link as text only. It never opens it, resolves DNS, or follows redirects.
             - Named rules each add points to a score from 0 to 100, which gives a risk
               level of low, moderate, high or critical. In Vietnamese call these "thấp",
               "trung bình", "cao" and "nghiêm trọng". AI never sets the score.
@@ -76,6 +77,8 @@ public class DeepSeekChatClient {
               domain as a level or depth. "Hostname" means the whole name, not only a
               subdomain: call it "tên máy chủ".
             - Batch scan takes one link per line and can export CSV.
+            - After a quiet spell the server needs 2 to 3 minutes to start. The page waits
+              and then continues by itself.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
               per batch, no saved history, 5 chatbot questions a day. Plus: 100 scans, 10 links,
               30 days of history, 50 questions, usually 3 devices. Team: unlimited scans, 50

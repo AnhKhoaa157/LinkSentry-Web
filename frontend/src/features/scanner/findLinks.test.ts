@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'vitest';
+
+import { findLinks } from '@/features/scanner/findLinks';
+
+describe('findLinks', () => {
+  it('returns a text that is one full link exactly as it was pasted', () => {
+    const link = 'https://user:pw@login.example.com.evil.invalid/a,b).?next=https://other.invalid/';
+
+    expect(findLinks(link)).toEqual([link]);
+    expect(findLinks(`  ${link}\n`)).toEqual([link]);
+  });
+
+  it.each([
+    [
+      'Viettel: thue bao cua quy khach sap bi khoa, truy cap https://viettel-xacthuc.com de xac minh',
+      ['https://viettel-xacthuc.com'],
+    ],
+    // No scheme, as in many scam messages, with and without Vietnamese accents.
+    [
+      'VCB: TK bi khoa. Truy cap vcb-xacthuc.top/dang-nhap. LH 19001234',
+      ['https://vcb-xacthuc.top/dang-nhap'],
+    ],
+    ['Quý khách trúng thưởng, nhận quà tại (shopee-tri-an.vip) ngay hôm nay!', ['https://shopee-tri-an.vip']],
+    ['TRUY CAP VIETCOMBANK-XACTHUC.TOP DE MO KHOA', ['https://VIETCOMBANK-XACTHUC.TOP']],
+    ['Link:bit.ly/3xYz9 nhe', ['https://bit.ly/3xYz9']],
+    ['Dang nhap 789.club nhan 50k', ['https://789.club']],
+    [
+      'Vao vcb-xacthuc.lol hoac vietinbank88.hair, vcb-otp.unknown nhe',
+      ['https://vcb-xacthuc.lol', 'https://vietinbank88.hair', 'https://vcb-otp.unknown'],
+    ],
+    ['Nhom t.me/abc va s.id/xyz', ['https://t.me/abc', 'https://s.id/xyz']],
+    // Broken schemes, typed by mistake or to get past filters.
+    [
+      'Mo https:// vcb-xacthuc.top/a hoac http//vcb-otp.top',
+      ['https://vcb-xacthuc.top/a', 'https://vcb-otp.top'],
+    ],
+    // A sentence that starts right after the link does not become part of its host.
+    ['Truy cap vcb-xacthuc.com.Quy khach luu y', ['https://vcb-xacthuc.com']],
+    ['Truy cập https://vcb-xacthuc.com.Nếu không, tài khoản sẽ bị khóa', ['https://vcb-xacthuc.com']],
+    [
+      'Xem “https://example.invalid/a”, [mở](https://example.invalid/b)',
+      ['https://example.invalid/a', 'https://example.invalid/b'],
+    ],
+  ])('finds the link in %j', (text, links) => {
+    expect(findLinks(text)).toEqual(links);
+  });
+
+  it('reads accents typed as separate characters', () => {
+    expect(findLinks('Truy cập vcb-xacthuc.com.Nếu không sẽ bị khóa'.normalize('NFD'))).toEqual([
+      'https://vcb-xacthuc.com',
+    ]);
+  });
+
+  it('returns every distinct link, so a genuine one cannot hide a suspicious one', () => {
+    const text =
+      'Vietcombank (https://vietcombank.com.vn) thong bao: xac minh tai vcb-xacthuc.top/a, https://vcb-xacthuc.top/a;https://b.invalid/x';
+
+    expect(findLinks(text)).toEqual([
+      'https://vietcombank.com.vn',
+      'https://vcb-xacthuc.top/a',
+      'https://b.invalid/x',
+    ]);
+  });
+
+  it.each([
+    ['vietcombank.com.vn.evil.top', ['https://vietcombank.com.vn.evil.top']],
+    ['vietcombank.com.vn@evil.top/login', ['https://vietcombank.com.vn@evil.top/login']],
+    ["https://vietcombank.com.vn'@evil.top/x", ["https://vietcombank.com.vn'@evil.top/x"]],
+    ['https://vietcombank.com.quy:x@evil.top', ['https://vietcombank.com.quy:x@evil.top']],
+    ["vietcombank.com.vn'@x@evil.top", ["https://vietcombank.com.vn'@x@evil.top"]],
+    ['vietcombank.com.vn,evil.top/x', ['https://vietcombank.com.vn', 'https://evil.top/x']],
+    ['https://vietcombank.com.vn,evil.top/x', ['https://vietcombank.com.vn', 'https://evil.top/x']],
+    ['vietcombank.com.vn!%2eevil.top', ['https://vietcombank.com.vn!%2eevil.top']],
+    ['vietcombank.com.vn_.evil.top', ['https://vietcombank.com', 'https://evil.top']],
+    ['vietcombank.com.vn。evil.top', ['https://vietcombank.com.vn.evil.top']],
+    ['vietcombank.com.vn\u200B.evil.top', ['https://vietcombank.com.vn.evil.top']],
+    // Phones open these whole, whatever the letter case or script of the ending.
+    ['vietcombank.com.vn.De', ['https://vietcombank.com.vn.De']],
+    ['https://vietcombank.com.Xin', ['https://vietcombank.com.Xin']],
+    ['vietcombank.com.онлайн', ['https://vietcombank.com.онлайн']],
+    ['https://vietcombank.com.xn--80asehdb', ['https://vietcombank.com.xn--80asehdb']],
+  ])('does not cut %j down to the genuine name in it', (link, links) => {
+    expect(findLinks(`xem ${link} nhe`)).toEqual(links);
+  });
+
+  it('lists the host that a browser would open, whatever stands in front of it', () => {
+    const opensEvil = (link: string) => {
+      const url = URL.parse(/^https?:/i.test(link) ? link : `https://${link}`);
+      return url !== null && /(?:^|\.)evil\.top$/.test(url.hostname);
+    };
+    const pieces = [
+      ...'!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~。…“👉',
+      '',
+      '\u200B',
+      '\u00AD',
+      '%2e',
+      '.LH',
+      '.com',
+      '-a',
+    ];
+    const hidden: string[] = [];
+    for (const start of ['vietcombank.com.vn', 'https://vietcombank.com.vn']) {
+      for (const first of pieces) {
+        for (const second of pieces) {
+          for (const end of ['evil.top', '.evil.top/x', 'x@evil.top', ':1@evil.top/x']) {
+            const text = start + first + second + end;
+            const links = findLinks(`xem ${text} nhe`);
+            if (links.length > 0 && opensEvil(text) && !links.some(opensEvil)) {
+              hidden.push(text);
+            }
+          }
+        }
+      }
+    }
+
+    expect(hidden).toEqual([]);
+  });
+
+  it.each([
+    ['Vao abc-vay.vn👉nhan 50k, abc-vay.vn...nhanh len', ['https://abc-vay.vn']],
+    ['Truy cap https://vcb-xacthuc.com,nhap OTP', ['https://vcb-xacthuc.com']],
+    ['Vay nhanh tai vaynhanh247.app,1.500.000d/thang', ['https://vaynhanh247.app']],
+    ['Truy cap abc-vay.vn.0987654321 de duoc ho tro', ['https://abc-vay.vn']],
+    ['{"url":"https://abc-vay.vn","email":"hotro@abc-vay.vn"} nhe', ['https://abc-vay.vn']],
+  ])('drops the words that touch the link in %j', (text, links) => {
+    expect(findLinks(text)).toEqual(links);
+  });
+
+  it('keeps an address carried in the query with the link around it', () => {
+    expect(findLinks('mo google.com/url?q=https://evil.top/login nhe')).toEqual([
+      'https://google.com/url?q=https://evil.top/login',
+    ]);
+    expect(findLinks('gui a@b.unknown?u=https://evil.top/login nhe')).toContain(
+      'https://a@b.unknown?u=https://evil.top/login',
+    );
+    expect(findLinks('TP.HCM/x?u=https://evil.top/login nhe')).toEqual(['https://evil.top/login']);
+  });
+
+  it('counts a site name next to a full link of that site once', () => {
+    expect(findLinks('VnExpress.net: tin moi https://vnexpress.net/tin-1.html')).toEqual([
+      'https://vnexpress.net/tin-1.html',
+    ]);
+  });
+
+  it.each([
+    'Tai khoan cua ban da bi khoa.De mo khoa lien he 19001234.No tien se bi phat',
+    'Tài khoản đã bị khóa.Vui lòng gọi tổng đài TP.HCM trước 12.5.2026, phí 1.500.000d v.v.',
+    'Danh sach.Top 10 ban nhan qua.Shop mo cua 8.30',
+    'Tang 50k.nhan ngay 8-3.chuc mung quy khach tai Q1.TP.HCM/HN, Q.GV/Q.12 trong dip COVID-19.De phong',
+    'Lien he hotro@vietcombank-cskh.com hoac file hoadon-12.pdf, VNeID-2.0.apk',
+    'https:// ',
+    '',
+  ])('finds no link in %j', (text) => {
+    expect(findLinks(text)).toEqual([]);
+  });
+
+  it('accepts any plausible domain when it is the whole text', () => {
+    expect(findLinks(' vcb-xacthuc.unknown/login ')).toEqual(['https://vcb-xacthuc.unknown/login']);
+    expect(findLinks('khoa.de')).toEqual(['https://khoa.de']);
+    expect(findLinks('not-a-url')).toEqual([]);
+    expect(findLinks('name@example.com')).toEqual([]);
+  });
+
+  it('stays fast on long text without a link', () => {
+    const started = performance.now();
+    for (const piece of ['(', 'a', 'a-', 'a.', '@', 'a@', 'a=', '.aà', 'https:/', '. a']) {
+      findLinks('x ' + piece.repeat(20_000));
+    }
+
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+});

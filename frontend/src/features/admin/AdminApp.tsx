@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 
+import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { AdminProtectedRoute } from '@/features/admin/components/AdminProtectedRoute';
 import { AdminAuthProvider } from '@/features/admin/context/AdminAuthProvider';
 import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage';
@@ -15,6 +16,7 @@ export function AdminApp() {
   return (
     <LocaleProvider>
       <AdminAuthProvider>
+        <ServerWakeNotice />
         <Routes>
           <Route path="login" element={<AdminLoginPage />} />
           <Route

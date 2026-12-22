@@ -28,7 +28,7 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
   const [licenseExpiresAt, setLicenseExpiresAt] = useState<string | null>(null);
   const [tier, setTier] = useState<LicenseTier | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const hasInitialized = useRef(false);
+  const setup = useRef<Promise<void> | null>(null);
 
   const bootstrap = useCallback(async () => {
     const response = await bootstrapDevice(clientLabel);
@@ -58,30 +58,28 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
     }
   }, [bootstrap]);
 
-  useEffect(() => {
-    // Bootstrap creates a device row as a side effect, so it must run at most once
-    // per real mount — this guard, not the dependency array, is what protects that
-    // in React's development Strict Mode double-invoke.
-    if (hasInitialized.current) {
-      return;
-    }
-    hasInitialized.current = true;
-
-    void (async () => {
-      const stored = await deviceCredentialStorage.get();
-      if (stored === null) {
-        await bootstrap().catch(() => {
-          // Leave state null; the UI shows a safe loading/unknown fallback rather
-          // than retrying in a loop.
-        });
+  // Bootstrap creates a device row as a side effect, so every caller shares one setup, including
+  // React's development Strict Mode double-invoke. Only a failed one runs again, on demand.
+  const ensureReady = useCallback(() => {
+    setup.current ??= (async () => {
+      if ((await deviceCredentialStorage.get()) === null) {
+        await bootstrap();
       } else {
         await checkStatus();
       }
-      setIsLoading(false);
-    })();
-    // Runs once per mount by design; see the hasInitialized guard above.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    })().catch((error: unknown) => {
+      setup.current = null;
+      throw error;
+    });
+    return setup.current;
+  }, [bootstrap, checkStatus]);
+
+  useEffect(() => {
+    // After a failure, state stays null and the UI shows a safe unknown fallback.
+    void ensureReady()
+      .catch(() => undefined)
+      .finally(() => setIsLoading(false));
+  }, [ensureReady]);
 
   const refresh = useCallback(async () => {
     await checkStatus();
@@ -95,9 +93,10 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
       isLoading,
       isLicensed: state === 'LICENSED',
       accessTier: state === null ? null : state === 'LICENSED' ? (tier ?? 'PLUS') : 'FREE',
+      ensureReady,
       refresh,
     }),
-    [state, activationCode, licenseExpiresAt, tier, isLoading, refresh],
+    [state, activationCode, licenseExpiresAt, tier, isLoading, ensureReady, refresh],
   );
 
   return <LicenseContext.Provider value={value}>{children}</LicenseContext.Provider>;

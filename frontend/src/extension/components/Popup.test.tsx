@@ -5,7 +5,9 @@ import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Popup } from '@/extension/components/Popup';
+import { bootstrapDevice } from '@/features/license/api/device';
 import { LicenseProvider } from '@/features/license/context/LicenseProvider';
+import type { DeviceBootstrapResponse } from '@/features/license/schemas/deviceResponse';
 import { apiClient } from '@/lib/api/client';
 import { createQueryClient } from '@/lib/api/queryClient';
 import { env } from '@/lib/config/env';
@@ -295,6 +297,30 @@ describe('Popup', () => {
     postSpy.mockReset();
   });
 
+  it('sets the installation up before it scans a link handed over by the context menu', async () => {
+    let finishSetup: ((response: DeviceBootstrapResponse) => void) | undefined;
+    vi.mocked(bootstrapDevice).mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishSetup = resolve;
+      }),
+    );
+    const { session } = stubActiveTabWithPendingLink(SCAN_URL, {
+      url: SCAN_URL,
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
+
+    renderWithProviders(<Popup />);
+    await waitFor(() => expect(session.remove).toHaveBeenCalled());
+    await waitFor(() => expect(scanButton()).toHaveTextContent(/scanning/i));
+    expect(postSpy).not.toHaveBeenCalled();
+
+    // Without a credential the trial scan would be refused.
+    finishSetup?.({ deviceId: 'device-1', activationCode: 'AAAA-BBBB', credential: 'credential-1' });
+    expect(await screen.findByText('Showing the result for the link you selected.')).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledOnce();
+  });
+
   it('ignores an expired context-menu hand-off and waits for an explicit click', async () => {
     const { session } = stubActiveTabWithPendingLink(SCAN_URL, { url: SCAN_URL, expiresAt: Date.now() - 1 });
     const postSpy = vi.spyOn(apiClient, 'post');
@@ -531,7 +557,7 @@ describe('Popup', () => {
     await waitFor(() => expect(scanButton()).toBeEnabled());
     await user.click(scanButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry api/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry server/i);
   });
 
   it('never logs the raw tab URL or its sensitive parts to the console, success or failure', async () => {

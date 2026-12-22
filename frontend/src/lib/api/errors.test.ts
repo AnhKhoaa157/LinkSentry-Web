@@ -9,7 +9,7 @@ describe('normalizeApiError', () => {
 
     expect(result.isNetworkError).toBe(true);
     expect(result.code).toBe('NETWORK_ERROR');
-    expect(result.message).toMatch(/could not reach the linksentry api/i);
+    expect(result.message).toMatch(/could not reach the linksentry server/i);
   });
 
   it('passes through the backend error envelope, including field errors', () => {

@@ -4,6 +4,7 @@ import { containsLink } from '@/features/chat/containsLink';
 import { postChat, type ChatResult, type ChatTurn } from '@/features/chat/postChat';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import { normalizeApiError } from '@/lib/api/errors';
+import { useServerWakingSince } from '@/lib/api/serverWake';
 import { localizeApiError } from '@/lib/i18n/messages';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -39,6 +40,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
   const [entries, setEntries] = useState<readonly Entry[]>([]);
   const [draft, setDraft] = useState('');
   const [isPending, setIsPending] = useState(false);
+  const isServerWaking = useServerWakingSince() !== null;
   const nextId = useRef(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -139,7 +141,11 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
                 {item.content}
               </p>
             ))}
-            {isPending ? <p className="chat-bubble body-muted">{t('chat.thinking')}</p> : null}
+            {isPending ? (
+              <p className="chat-bubble body-muted">
+                {t(isServerWaking ? 'server.waiting' : 'chat.thinking')}
+              </p>
+            ) : null}
 
             {entries.length === 0 && result === null ? (
               <ul className="flex flex-col items-start gap-2" aria-label={t('chat.faqLabel')}>

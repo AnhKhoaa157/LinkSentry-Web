@@ -71,6 +71,7 @@ function licenseValue(state: DeviceState | null, isLicensed: boolean): LicenseCo
     isLoading: false,
     isLicensed,
     accessTier: isLicensed ? 'PLUS' : 'FREE',
+    ensureReady: vi.fn().mockResolvedValue(undefined),
     refresh: vi.fn().mockResolvedValue(undefined),
   };
 }

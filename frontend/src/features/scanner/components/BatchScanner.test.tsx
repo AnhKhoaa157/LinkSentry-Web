@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { bootstrapDevice } from '@/features/license/api/device';
 import { apiClient } from '@/lib/api/client';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -179,6 +180,26 @@ describe('BatchScanner', () => {
       '/license',
     );
     expect(postSpy).toHaveBeenCalledOnce();
+  });
+
+  it('repeats a failed installation setup before it sends the batch, then shows the results', async () => {
+    vi.mocked(bootstrapDevice).mockRejectedValueOnce(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    const postSpy = vi
+      .spyOn(apiClient, 'post')
+      .mockResolvedValueOnce({ data: batchResponse([completeItem(0, 'https://redacted.invalid/first')]) });
+    const user = userEvent.setup();
+
+    renderWithProviders(
+      <BatchScanner initialInput="https://private.invalid/first" onPendingChange={vi.fn()} />,
+    );
+    await waitFor(() => expect(startButton()).toBeEnabled());
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    await user.click(startButton());
+
+    expect(await screen.findByText('https://redacted.invalid/first')).toBeInTheDocument();
+    expect(bootstrapDevice).toHaveBeenCalledTimes(2);
+    expect(bootstrapDevice).toHaveBeenCalledBefore(postSpy);
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
   });
 
   it('marks every valid line failed when the batch request itself fails', async () => {

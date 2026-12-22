@@ -70,11 +70,20 @@ export const en = {
   'scanner.eyebrow': 'Text-only scanner',
   'scanner.formTitle': 'Scan a URL before you trust it',
   'scanner.label': 'Suspicious URL',
-  'scanner.hint': 'Paste a link to analyse its structure. LinkSentry never visits it.',
+  'scanner.hint':
+    'Paste a link, or a whole message that contains one. LinkSentry reads the link as text and never visits it.',
   'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
   'scanner.submit': 'Analyze URL',
   'scanner.analyzing': 'Analyzing…',
   'scanner.initializing': 'Preparing this installation…',
+  'scanner.queued': 'Your link will be scanned as soon as the server is ready.',
+  'scanner.cancel': 'Cancel',
+  'scanner.noLink':
+    'No link found. Paste a link such as https://example.com, or a whole message that contains one.',
+  'scanner.message.oneLink':
+    'This link comes from your message. Only the link is sent; the rest never leaves your device. If the message has another link, paste that one separately.',
+  'scanner.message.manyLinks':
+    'Your message has {count} links. A scam message can put a genuine link next to a fake one, so scan them all. Only these links are sent; the rest never leaves your device.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
   'scanner.resultHeading': 'Analysis result',
@@ -192,7 +201,13 @@ export const en = {
   'explain.disclaimer':
     'This context is based on lexical signals only. LinkSentry never visits the link, so it is advisory, not a verdict.',
 
-  'errors.network': 'Could not reach the LinkSentry API. Check that the backend is running.',
+  'server.starting':
+    'The server is starting again, which usually takes 2 to 3 minutes. Keep this page open and it will continue by itself.',
+  'server.offline': 'You are offline. This page will continue by itself once you are back online.',
+  'server.waited': 'Waited {time}',
+  'server.waiting': 'Waiting for the server…',
+
+  'errors.network': 'Could not reach the LinkSentry server. Check your connection and try again.',
   'errors.unexpected': 'Something went wrong. Please try again.',
   'errors.invalidUrl': 'The submitted value is not a supported HTTP or HTTPS URL.',
   'errors.rateLimited': 'Too many scan requests. Wait a moment before trying again.',

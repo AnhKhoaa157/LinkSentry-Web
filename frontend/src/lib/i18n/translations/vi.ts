@@ -67,11 +67,19 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.formTitle': 'Quét URL trước khi tin tưởng',
   'scanner.label': 'URL cần phân tích',
   'scanner.hint':
-    'Dán địa chỉ dưới dạng văn bản. LinkSentry chấp nhận http:// và https:// tối đa 2.048 ký tự và không bao giờ mở chúng.',
+    'Dán một link, hoặc cả tin nhắn có chứa link. LinkSentry chỉ đọc link dưới dạng văn bản và không bao giờ mở nó.',
   'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
   'scanner.submit': 'Phân tích URL',
   'scanner.analyzing': 'Đang phân tích…',
   'scanner.initializing': 'Đang chuẩn bị cài đặt…',
+  'scanner.queued': 'Link sẽ được quét ngay khi máy chủ sẵn sàng.',
+  'scanner.cancel': 'Hủy',
+  'scanner.noLink':
+    'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, hoặc cả tin nhắn có chứa link.',
+  'scanner.message.oneLink':
+    'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',
+  'scanner.message.manyLinks':
+    'Tin nhắn có {count} link. Tin lừa đảo có thể để link thật cạnh link giả, nên hãy quét tất cả. Chỉ các link này được gửi đi, phần còn lại không rời thiết bị của bạn.',
   'scanner.shared.receiving': 'Đang nhận liên kết bạn đã chia sẻ…',
   'scanner.shared.missing':
     'Không nhận được liên kết web từ nội dung bạn chia sẻ. Hãy dán liên kết vào ô bên dưới.',
@@ -193,7 +201,13 @@ export const vi: Record<TranslationKey, string> = {
   'explain.disclaimer':
     'Thông tin này chỉ dựa trên các tín hiệu từ vựng. LinkSentry không truy cập liên kết, vì vậy đây chỉ là tư vấn, không phải kết luận.',
 
-  'errors.network': 'Không thể kết nối API LinkSentry. Hãy kiểm tra backend đang hoạt động.',
+  'server.starting':
+    'Máy chủ đang khởi động lại, thường mất 2 đến 3 phút. Bạn cứ để trang mở, web sẽ tự chạy tiếp.',
+  'server.offline': 'Bạn đang mất mạng. Web sẽ tự chạy tiếp khi có mạng trở lại.',
+  'server.waited': 'Đã chờ {time}',
+  'server.waiting': 'Đang chờ máy chủ…',
+
+  'errors.network': 'Không kết nối được máy chủ LinkSentry. Hãy kiểm tra mạng rồi thử lại.',
   'errors.unexpected': 'Đã xảy ra lỗi. Vui lòng thử lại.',
   'errors.invalidUrl': 'Giá trị đã gửi không phải URL HTTP hoặc HTTPS được hỗ trợ.',
   'errors.rateLimited': 'Có quá nhiều yêu cầu quét. Vui lòng đợi một chút rồi thử lại.',
