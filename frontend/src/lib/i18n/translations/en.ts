@@ -521,6 +521,7 @@ export const en = {
   'history.rule.suspiciousKeywords': 'Sensitive-looking hostname words',
   'history.rule.freeHostingPage': 'Page on a free website host',
   'history.rule.brandOnFreeHosting': 'Free website page names a known brand',
+  'history.rule.chatOrFormLink': 'Chat or form that anyone can create',
   'history.rule.randomLookingDomain': 'Domain name looks randomly generated',
   'history.rule.suspiciousRedirectTarget': 'Link carries another address with warning signs',
   'history.rule.impersonationWithLure': 'Imitated name combined with a sensitive request',

@@ -37,6 +37,7 @@ class ReleaseRegressionInvariantTest {
             Map.entry("FAKE_VN_DOMAIN_ENDING", "https://example.vn-abc.net/"),
             Map.entry("FREE_HOSTING_PAGE", "https://example.pages.dev/"),
             Map.entry("BRAND_ON_FREE_HOSTING", "https://sites.google.com/view/vietcombank"),
+            Map.entry("CHAT_OR_FORM_LINK", "https://t.me/example"),
             Map.entry("RANDOM_LOOKING_DOMAIN", "https://a8f3k2j9x7q1.com/"),
             Map.entry("SUSPICIOUS_REDIRECT_TARGET", "https://example.com/?url=https://example.top/"),
             Map.entry("IMPERSONATION_WITH_LURE", "https://vietcombank.evil-domain.net/login"),

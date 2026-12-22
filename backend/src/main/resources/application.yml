@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.8.0}
+    version: ${ENGINE_VERSION:0.9.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -208,7 +208,7 @@ linksentry:
       # domains from the registry below are added to this list.
       trusted-domains: gov.vn,edu.vn,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
     known-url-shorteners:
-      domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy
+      domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy,bom.to,bom.so,by.com.vn,megaurl.in,s.id,tiny.cc,t.ly,lnkd.in,tr.ee,short.gy,dub.sh,clck.ru,vk.cc,shorturl.asia,goo.su,surl.li,ouo.io,v.gd,gg.gg,u.to,qrco.de,n9.cl
     fake-government-domain:
       agency-tokens: dichvucong,vneid,bocongan,congan,csgt,bhxh,baohiemxahoi,vssid,chinhphu,gdt,thuedientu,tongcucthue,cucthue,sbv,nganhangnhanuoc,toaan,vienkiemsat,vksnd
     often-abused-tld:
@@ -216,6 +216,10 @@ linksentry:
     free-hosting:
       domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co
       path-hosts: sites.google.com,telegra.ph
+    chat-or-form:
+      # A hostname, a hostname with the start of a path, or a dot and a domain that gives
+      # each user a subdomain.
+      addresses: t.me,.t.me,telegram.me,zalo.me,m.me,wa.me,chat.whatsapp.com,discord.gg,discord.com/invite,signal.me,signal.group,docs.google.com/forms,forms.gle,forms.office.com,forms.cloud.microsoft,form.jotform.com,.typeform.com,tally.so/r
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.

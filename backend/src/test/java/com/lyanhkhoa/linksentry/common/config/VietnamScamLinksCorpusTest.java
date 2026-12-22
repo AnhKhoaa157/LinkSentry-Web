@@ -20,7 +20,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  */
 class VietnamScamLinksCorpusTest {
 
-    private static final List<String> WEAK_ALONE = List.of("OFTEN_ABUSED_TLD", "FREE_HOSTING_PAGE");
+    private static final List<String> WEAK_ALONE = List.of("OFTEN_ABUSED_TLD", "FREE_HOSTING_PAGE", "CHAT_OR_FORM_LINK");
 
     private final UrlAnalyzer analyzer = RuleEngineEvaluation.productionEngine().analyzer();
 

@@ -58,6 +58,7 @@ public class DeepSeekChatClient {
             Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone"),
             Map.entry("FREE_HOSTING_PAGE", "the page is on a free website host where anyone can publish; a weak signal alone"),
             Map.entry("BRAND_ON_FREE_HOSTING", "a page on a free website host has a known brand in its page name"),
+            Map.entry("CHAT_OR_FORM_LINK", "the link opens a chat, a group or an online form, such as on Telegram, Zalo or Google Forms, that anyone can create under any name; a weak signal alone"),
             Map.entry("RANDOM_LOOKING_DOMAIN", "the registered domain mixes letters and digits as if randomly generated"),
             Map.entry("SUSPICIOUS_REDIRECT_TARGET", "the link carries a second address, which it may forward to, that has warning signs; it adds more points when that address imitates a brand"),
             Map.entry("IMPERSONATION_WITH_LURE", "an imitated brand or government name is combined with a sign-in, verification, payment or prize word anywhere in the hostname or path; it adds more points on a cheap, free or random-looking address")));

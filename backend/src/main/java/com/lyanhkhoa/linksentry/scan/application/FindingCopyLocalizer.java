@@ -33,6 +33,7 @@ public final class FindingCopyLocalizer {
             Map.entry("OFTEN_ABUSED_TLD", "Domain ending is often abused"),
             Map.entry("FREE_HOSTING_PAGE", "Page on a free website host"),
             Map.entry("BRAND_ON_FREE_HOSTING", "Free website page names a known brand"),
+            Map.entry("CHAT_OR_FORM_LINK", "Chat or form that anyone can create"),
             Map.entry("RANDOM_LOOKING_DOMAIN", "Domain name looks randomly generated"),
             Map.entry("SUSPICIOUS_REDIRECT_TARGET", "Link carries another address with warning signs"),
             Map.entry("IMPERSONATION_WITH_LURE", "Imitated name combined with a sensitive request"),
@@ -119,6 +120,11 @@ public final class FindingCopyLocalizer {
                     new FindingCopy(
                             "Trang web miễn phí mang tên một thương hiệu",
                             "Trang này nằm trên dịch vụ tạo web miễn phí, nơi ai cũng có thể tự đặt tên trang, và tên trang có chứa một thương hiệu đã biết. Các tổ chức thường dùng tên miền riêng của mình. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua tên miền chính thức của thương hiệu trước.")),
+            Map.entry(
+                    "CHAT_OR_FORM_LINK",
+                    new FindingCopy(
+                            "Cuộc trò chuyện hoặc biểu mẫu mà ai cũng tạo được",
+                            "Link này mở một cuộc trò chuyện, nhóm chat hoặc biểu mẫu trên một dịch vụ mà ai cũng có thể tạo với tên và ảnh tuỳ ý. Tên miền là của dịch vụ, nên không cho biết ai đứng sau link. Đừng đưa mật khẩu, mã OTP hoặc thông tin thẻ ở đó. Nhiều người bình thường cũng dùng link như vậy, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
             Map.entry(
                     "RANDOM_LOOKING_DOMAIN",
                     new FindingCopy(
