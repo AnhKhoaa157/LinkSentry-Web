@@ -45,6 +45,22 @@ describe('findLinks', () => {
     expect(findLinks(text)).toEqual(links);
   });
 
+  it.each([
+    ['hxxps://vcb-xacthuc[.]top/dang-nhap', ['https://vcb-xacthuc.top/dang-nhap']],
+    ['hXXp[:]//login.vcb-xacthuc(.)com[.]vn', ['http://login.vcb-xacthuc.com.vn']],
+    ['vcb-rewards[.]com', ['https://vcb-rewards.com']],
+    ['https[:]//vcb-xacthuc.top/a', ['https://vcb-xacthuc.top/a']],
+    [
+      'Cảnh báo: đừng bấm vcb-xacthuc[dot]top, hxxp://vtb-otp{.}vip/a nhé',
+      ['https://vcb-xacthuc.top', 'http://vtb-otp.vip/a'],
+    ],
+    // The host stays whole, as anywhere else.
+    ['https://vietcombank.com.vn[.]evil.top/a', ['https://vietcombank.com.vn.evil.top/a']],
+    ['Danh sách [.] và (dot) không phải link', []],
+  ])('reads a link that someone wrote so that no app opens it: %s', (text, expected) => {
+    expect(findLinks(text)).toEqual(expected);
+  });
+
   it('reads accents typed as separate characters', () => {
     expect(findLinks('Truy cập vcb-xacthuc.com.Nếu không sẽ bị khóa'.normalize('NFD'))).toEqual([
       'https://vcb-xacthuc.com',

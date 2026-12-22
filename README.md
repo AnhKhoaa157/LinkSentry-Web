@@ -722,7 +722,7 @@ The frontend uses React, TypeScript, and Vite. It has a shared Axios client, Tan
 
 #### Pasting a whole message
 
-The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent.
+The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`.
 
 - A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, as in `vietcombank.com.vn'@x@evil.top`, that text stays whole.
