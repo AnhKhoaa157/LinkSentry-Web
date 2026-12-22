@@ -78,7 +78,7 @@ final class AnalyzerFixture {
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
                     + "doi-diem,diem-thuong,reward,rewards,priority,find-my,"
-                    + "activate,kich-hoat,airdrop,claim,restore,recovery")
+                    + "activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam")
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
@@ -221,7 +221,12 @@ final class AnalyzerFixture {
             new Brand("pancakeswap", "PancakeSwap", List.of("pancakeswap"), List.of(), List.of("pancakeswap.finance"), 1),
             new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1),
             new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0),
-            new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0));
+            new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0),
+            new Brand("google", "Google", List.of("google", "googlevn"), List.of("gmail", "youtube"), List.of("google.com", "google.*", "*.google", "youtube.com", "youtube.*", "gmail.com", "google.org", "google.net", "google.dev", "google-analytics.com", "google.github.io"), 0),
+            new Brand("microsoft", "Microsoft", List.of("microsoft", "microsoftonline", "office365"), List.of("outlook", "hotmail"), List.of("microsoft.com", "microsoft.*", "*.microsoft", "microsoft.net", "microsoftonline.com", "microsoftonline.*", "office.com", "office365.com", "office365.us", "office365.*", "live.com", "outlook.com", "outlook.*", "hotmail.com", "microsoft365.com", "microsoft.github.io"), 1),
+            new Brand("amazon", "Amazon", List.of("amazonvn", "amazonvietnam"), List.of("amazon"), List.of("amazon.com", "amazon.*", "*.amazon", "amazon.jobs", "amazon.dev", "amazon.work", "aboutamazon.com", "amazon-corp.com"), 0),
+            new Brand("walletconnect", "WalletConnect", List.of("walletconnect"), List.of(), List.of("walletconnect.com", "walletconnect.network", "walletconnect.org"), 1),
+            new Brand("kucoin", "KuCoin", List.of("kucoin"), List.of(), List.of("kucoin.com"), 0));
 
     private AnalyzerFixture() {
     }

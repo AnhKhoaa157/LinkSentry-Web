@@ -1,12 +1,18 @@
 package com.lyanhkhoa.linksentry.analysis.rules;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class BrandTest {
+
+    private static final Brand GOOGLE = new Brand(
+            "google", "Google", List.of("google"), List.of("google.com", "google.*", "*.google"));
 
     @Test
     @DisplayName("rejects a blank id")
@@ -92,6 +98,29 @@ class BrandTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() ->
                         new Brand("vietcombank", "Vietcombank", List.of("vietcombank"), List.of("not a domain")));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"google.vn", "google.com.vn", "google.co.uk", "gemini.google"})
+    @DisplayName("owns its name under any country and under an ending of its own")
+    void ownsNamesCoveredByAWildcard(String domain) {
+        assertThat(GOOGLE.owns(domain)).isTrue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"google.id.vn", "google.io.vn", "google.top", "google.evil.vn", "mygoogle.vn", "evilgoogle"})
+    @DisplayName("does not own its name under an ending that anyone can register")
+    void doesNotOwnOtherNames(String domain) {
+        assertThat(GOOGLE.owns(domain)).isFalse();
+    }
+
+    @Test
+    @DisplayName("shows a reader three real domains at most")
+    void showsAFewDomains() {
+        Brand brand = new Brand(
+                "x", "X", List.of("xbrand"), List.of("a.vn", "xbrand.*", "*.xbrand", "b.vn", "c.vn", "d.vn"));
+
+        assertThat(brand.mainDomains()).isEqualTo("a.vn, b.vn, c.vn");
     }
 
     @Test

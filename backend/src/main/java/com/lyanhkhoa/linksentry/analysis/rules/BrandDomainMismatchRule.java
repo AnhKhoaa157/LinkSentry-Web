@@ -94,7 +94,7 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                 continue;
             }
             String evidence = brand.displayName() + " official domain(s): "
-                    + String.join(", ", brand.officialDomains());
+                    + brand.mainDomains();
             return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION, evidence));
         }
 

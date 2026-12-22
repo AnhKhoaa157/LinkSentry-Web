@@ -161,7 +161,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
             Optional<Signal> signal = findLookalikeSignal(labels, brand);
             if (signal.isPresent()) {
                 String evidence = brand.displayName() + " official domain(s): "
-                        + String.join(", ", brand.officialDomains()) + "; signal: " + signal.get().label;
+                        + brand.mainDomains() + "; signal: " + signal.get().label;
                 return Optional.of(RuleFinding.of(
                         RULE_ID, signal.get().severity, signal.get().points, TITLE, EXPLANATION, evidence));
             }

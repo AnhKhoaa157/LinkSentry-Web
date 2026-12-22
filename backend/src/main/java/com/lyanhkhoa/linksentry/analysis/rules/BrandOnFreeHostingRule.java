@@ -61,6 +61,6 @@ public final class BrandOnFreeHostingRule implements AnalysisRule {
                 .filter(brand -> brand.tokens().stream().anyMatch(words::contains))
                 .findFirst()
                 .map(brand -> RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION,
-                        brand.displayName() + " official domain(s): " + String.join(", ", brand.officialDomains())));
+                        brand.displayName() + " official domain(s): " + brand.mainDomains()));
     }
 }
