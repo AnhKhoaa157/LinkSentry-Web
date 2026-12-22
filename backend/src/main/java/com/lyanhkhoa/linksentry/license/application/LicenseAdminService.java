@@ -1,6 +1,5 @@
 package com.lyanhkhoa.linksentry.license.application;
 
-import com.lyanhkhoa.linksentry.common.config.LicenseProperties;
 import com.lyanhkhoa.linksentry.license.api.CreateLicenseRequest;
 import com.lyanhkhoa.linksentry.license.api.DeviceLookupResponse;
 import com.lyanhkhoa.linksentry.license.api.DeviceSummaryResponse;
@@ -13,6 +12,7 @@ import com.lyanhkhoa.linksentry.license.domain.DeviceRepository;
 import com.lyanhkhoa.linksentry.license.domain.DeviceState;
 import com.lyanhkhoa.linksentry.license.domain.License;
 import com.lyanhkhoa.linksentry.license.domain.LicenseRepository;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.security.DeviceCredentialService;
 import java.time.Clock;
 import java.time.Instant;
@@ -33,27 +33,25 @@ public class LicenseAdminService {
     private final LicenseRepository licenseRepository;
     private final DeviceRepository deviceRepository;
     private final DeviceLicenseAssignmentRepository assignmentRepository;
-    private final LicenseProperties licenseProperties;
     private final Clock clock;
 
     public LicenseAdminService(
             LicenseRepository licenseRepository,
             DeviceRepository deviceRepository,
             DeviceLicenseAssignmentRepository assignmentRepository,
-            LicenseProperties licenseProperties,
             Clock clock) {
         this.licenseRepository = licenseRepository;
         this.deviceRepository = deviceRepository;
         this.assignmentRepository = assignmentRepository;
-        this.licenseProperties = licenseProperties;
         this.clock = clock;
     }
 
     @Transactional
     public LicenseResponse create(CreateLicenseRequest request) {
-        int maxDevices = request.maxDevices() != null ? request.maxDevices() : licenseProperties.defaultMaxDevices();
-        License license =
-                new License(UUID.randomUUID(), request.label(), request.expiresAt(), maxDevices, null, Instant.now(clock));
+        LicenseTier tier = request.tier() != null ? request.tier() : LicenseTier.PLUS;
+        int maxDevices = request.maxDevices() != null ? request.maxDevices() : tier.defaultMaxDevices();
+        License license = new License(
+                UUID.randomUUID(), request.label(), tier, request.expiresAt(), maxDevices, null, Instant.now(clock));
         licenseRepository.save(license);
         return toResponse(license, List.of());
     }
@@ -70,6 +68,7 @@ public class LicenseAdminService {
                 .map(license -> new LicenseSummaryResponse(
                         license.licenseId(),
                         license.label(),
+                        license.tier(),
                         license.expiresAt(),
                         license.maxDevices(),
                         license.isRevoked(),
@@ -82,6 +81,15 @@ public class LicenseAdminService {
     public LicenseResponse extend(UUID licenseId, Instant expiresAt) {
         License license = licenseRepository.findById(licenseId).orElseThrow(LicenseNotFoundException::new);
         licenseRepository.updateExpiry(license.licenseId(), expiresAt);
+        return get(licenseId);
+    }
+
+    /** Raises the device cap to the new tier's default when it is lower; never takes devices away. */
+    @Transactional
+    public LicenseResponse changeTier(UUID licenseId, LicenseTier tier) {
+        License license = licenseRepository.findById(licenseId).orElseThrow(LicenseNotFoundException::new);
+        licenseRepository.updateTier(
+                license.licenseId(), tier, Math.max(license.maxDevices(), tier.defaultMaxDevices()));
         return get(licenseId);
     }
 
@@ -175,6 +183,7 @@ public class LicenseAdminService {
         return new LicenseResponse(
                 license.licenseId(),
                 license.label(),
+                license.tier(),
                 license.expiresAt(),
                 license.maxDevices(),
                 license.isRevoked(),

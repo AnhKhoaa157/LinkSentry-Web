@@ -280,7 +280,7 @@ class ScanServiceTest {
                         RiskLevel.HIGH, 1L,
                         RiskLevel.CRITICAL, 1L),
                 List.of(new ScanHistoryFindingCount("MISSING_HTTPS", 2))));
-        when(historyService.retentionDays()).thenReturn(30);
+        when(historyService.retentionDays(OWNER_ID)).thenReturn(30);
         ScanService service = new ScanService(
                 fixedAnalyzer(), new EngineProperties("0.1.0"), fixedClock, historyService);
 

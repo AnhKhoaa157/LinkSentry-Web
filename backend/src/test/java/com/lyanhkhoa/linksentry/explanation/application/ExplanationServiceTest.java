@@ -319,7 +319,8 @@ class ExplanationServiceTest {
         AiExplanationProperties properties = enabled
                 ? new AiExplanationProperties(true, new AiExplanationProperties.DeepSeek("test-key", "test-model"))
                 : new AiExplanationProperties(false, null);
-        ScanHistoryService historyService = new ScanHistoryService(repository, new HistoryProperties(30), clock);
+        ScanHistoryService historyService = new ScanHistoryService(
+                repository, mock(com.lyanhkhoa.linksentry.license.domain.LicenseRepository.class), new HistoryProperties(30, 90), clock);
         return new ExplanationService(properties, provider, historyService);
     }
 

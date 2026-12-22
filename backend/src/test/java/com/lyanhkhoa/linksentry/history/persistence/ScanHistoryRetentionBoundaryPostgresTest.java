@@ -2,6 +2,7 @@ package com.lyanhkhoa.linksentry.history.persistence;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.history.application.ScanHistoryRetentionService;
 import com.lyanhkhoa.linksentry.history.application.ScanHistoryService;
@@ -100,7 +101,7 @@ class ScanHistoryRetentionBoundaryPostgresTest {
 
     @BeforeEach
     void createOwner() {
-        licenseRepository.save(new License(OWNER_ID, "retention-test", null, 2, null, FIXED_NOW));
+        licenseRepository.save(new License(OWNER_ID, "retention-test", LicenseTier.PLUS, null, 2, null, FIXED_NOW));
     }
 
     @Test
@@ -140,6 +141,19 @@ class ScanHistoryRetentionBoundaryPostgresTest {
         retentionService.purgeExpired();
 
         assertThat(rowCount(scanId)).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("a Team license keeps a record that a Plus license would lose")
+    void teamLicenseKeepsRecordsLonger() {
+        licenseRepository.updateTier(OWNER_ID, LicenseTier.TEAM, 20);
+        UUID scanId = UUID.randomUUID();
+        historyService.save(snapshot(scanId, CUTOFF.minusSeconds(1)));
+
+        retentionService.purgeExpired();
+
+        assertThat(rowCount(scanId)).isEqualTo(1);
+        assertThat(historyService.findRetained(scanId, OWNER_ID)).isPresent();
     }
 
     private Integer rowCount(UUID scanId) {

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.admin.application.AdminAuthService;
 import com.lyanhkhoa.linksentry.admin.domain.AdminIdentity;
 import com.lyanhkhoa.linksentry.license.api.LicenseSummaryResponse;
@@ -55,6 +56,7 @@ class AdminRouteAuthorizationTest {
         given(licenseAdminService.list()).willReturn(List.of(new LicenseSummaryResponse(
                 LICENSE_ID,
                 "Operations",
+                LicenseTier.TEAM,
                 null,
                 2,
                 false,
@@ -100,7 +102,7 @@ class AdminRouteAuthorizationTest {
     @DisplayName("a licensed device credential cannot access admin data")
     void licensedDeviceCredentialIsRejected() throws Exception {
         given(deviceService.authenticate(DEVICE_CREDENTIAL))
-                .willReturn(Optional.of(new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX)));
+                .willReturn(Optional.of(new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX, LicenseTier.TEAM)));
 
         mockMvc.perform(get("/api/v1/admin/licenses")
                         .header(HttpHeaders.AUTHORIZATION, "Device " + DEVICE_CREDENTIAL))

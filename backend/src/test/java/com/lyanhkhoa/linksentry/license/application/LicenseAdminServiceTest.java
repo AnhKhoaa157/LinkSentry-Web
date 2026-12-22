@@ -10,7 +10,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.lyanhkhoa.linksentry.common.config.LicenseProperties;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.api.CreateLicenseRequest;
 import com.lyanhkhoa.linksentry.license.api.LicenseResponse;
 import com.lyanhkhoa.linksentry.license.domain.Device;
@@ -38,24 +38,41 @@ class LicenseAdminServiceTest {
     private final DeviceRepository deviceRepository = mock(DeviceRepository.class);
     private final DeviceLicenseAssignmentRepository assignmentRepository = mock(DeviceLicenseAssignmentRepository.class);
     private final LicenseAdminService service = new LicenseAdminService(
-            licenseRepository, deviceRepository, assignmentRepository,
-            new LicenseProperties(2, java.time.Duration.ofDays(30)), CLOCK);
+            licenseRepository, deviceRepository, assignmentRepository, CLOCK);
 
     @Test
-    @DisplayName("create uses the configured default device cap when maxDevices is omitted")
-    void createUsesConfiguredDefaultMaxDevices() {
-        LicenseResponse response = service.create(new CreateLicenseRequest("label", null, null));
+    @DisplayName("create defaults to Plus and its device cap")
+    void createDefaultsToPlus() {
+        LicenseResponse response = service.create(new CreateLicenseRequest("label", null, null, null));
 
-        assertThat(response.maxDevices()).isEqualTo(2);
+        assertThat(response.tier()).isEqualTo(LicenseTier.PLUS);
+        assertThat(response.maxDevices()).isEqualTo(3);
         assertThat(response.revoked()).isFalse();
         assertThat(response.devices()).isEmpty();
         verify(licenseRepository).save(any(License.class));
     }
 
     @Test
-    @DisplayName("create honors an explicit maxDevices over the configured default")
+    @DisplayName("changeTier raises a lower device cap and never reduces a higher one")
+    void changeTierUpdatesTier() {
+        UUID licenseId = UUID.randomUUID();
+        when(licenseRepository.findById(licenseId))
+                .thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.PLUS, null, 2, null, NOW)));
+
+        service.changeTier(licenseId, LicenseTier.TEAM);
+
+        verify(licenseRepository).updateTier(licenseId, LicenseTier.TEAM, 20);
+
+        when(licenseRepository.findById(licenseId))
+                .thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.TEAM, null, 20, null, NOW)));
+        service.changeTier(licenseId, LicenseTier.PLUS);
+        verify(licenseRepository).updateTier(licenseId, LicenseTier.PLUS, 20);
+    }
+
+    @Test
+    @DisplayName("create honors an explicit maxDevices over the tier default")
     void createHonorsExplicitMaxDevices() {
-        LicenseResponse response = service.create(new CreateLicenseRequest("label", null, 5));
+        LicenseResponse response = service.create(new CreateLicenseRequest("label", null, 5, null));
 
         assertThat(response.maxDevices()).isEqualTo(5);
     }
@@ -64,7 +81,7 @@ class LicenseAdminServiceTest {
     @DisplayName("grantDevice succeeds for the first two devices under the default cap, and rejects a third")
     void grantDeviceEnforcesDefaultCapOfTwo() {
         UUID licenseId = UUID.randomUUID();
-        License license = new License(licenseId, "label", null, 2, null, NOW);
+        License license = new License(licenseId, "label", LicenseTier.TEAM, null, 2, null, NOW);
         // grantDevice locks via findByIdForUpdate, but its final `get(licenseId)` call (to
         // build the response) legitimately uses the plain findById — both must be stubbed.
         when(licenseRepository.findByIdForUpdate(licenseId)).thenReturn(Optional.of(license));
@@ -99,7 +116,7 @@ class LicenseAdminServiceTest {
     @DisplayName("grantDevice locks the license row for update rather than using the plain unlocked lookup")
     void grantDeviceUsesPessimisticLock() {
         UUID licenseId = UUID.randomUUID();
-        License license = new License(licenseId, "l", null, 2, null, NOW);
+        License license = new License(licenseId, "l", LicenseTier.TEAM, null, 2, null, NOW);
         Device device = deviceWithCode(ACTIVATION_CODE);
         when(licenseRepository.findByIdForUpdate(licenseId)).thenReturn(Optional.of(license));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(license));
@@ -121,7 +138,7 @@ class LicenseAdminServiceTest {
     void grantDeviceRejectsUnknownCode() {
         UUID licenseId = UUID.randomUUID();
         when(licenseRepository.findByIdForUpdate(licenseId))
-                .thenReturn(Optional.of(new License(licenseId, "l", null, 2, null, NOW)));
+                .thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.TEAM, null, 2, null, NOW)));
         when(deviceRepository.findByActivationCode(any())).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.grantDevice(licenseId, "unknown-code"))
@@ -135,7 +152,7 @@ class LicenseAdminServiceTest {
         UUID licenseId = UUID.randomUUID();
         Device device = deviceWithCode(ACTIVATION_CODE);
         when(licenseRepository.findByIdForUpdate(licenseId))
-                .thenReturn(Optional.of(new License(licenseId, "l", null, 2, null, NOW)));
+                .thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.TEAM, null, 2, null, NOW)));
         when(deviceRepository.findByActivationCode(ACTIVATION_CODE)).thenReturn(Optional.of(device));
         when(assignmentRepository.findActiveByDeviceId(device.deviceId())).thenReturn(Optional.of(
                 new DeviceLicenseAssignment(UUID.randomUUID(), UUID.randomUUID(), device.deviceId(), NOW, null)));
@@ -150,7 +167,7 @@ class LicenseAdminServiceTest {
     void grantDeviceRejectsRevokedLicense() {
         UUID licenseId = UUID.randomUUID();
         when(licenseRepository.findByIdForUpdate(licenseId))
-                .thenReturn(Optional.of(new License(licenseId, "l", null, 2, NOW.minusSeconds(1), NOW.minusSeconds(100))));
+                .thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.TEAM, null, 2, NOW.minusSeconds(1), NOW.minusSeconds(100))));
 
         assertThatThrownBy(() -> service.grantDevice(licenseId, ACTIVATION_CODE)).isInstanceOf(LicenseRevokedException.class);
         verify(deviceRepository, never()).findByActivationCode(any());
@@ -160,7 +177,7 @@ class LicenseAdminServiceTest {
     @DisplayName("grantDevice normalizes the submitted activation code before lookup")
     void grantDeviceNormalizesActivationCode() {
         UUID licenseId = UUID.randomUUID();
-        License license = new License(licenseId, "l", null, 2, null, NOW);
+        License license = new License(licenseId, "l", LicenseTier.TEAM, null, 2, null, NOW);
         Device device = deviceWithCode(ACTIVATION_CODE);
         when(licenseRepository.findByIdForUpdate(licenseId)).thenReturn(Optional.of(license));
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(license));
@@ -201,7 +218,7 @@ class LicenseAdminServiceTest {
     @DisplayName("revokeLicense revokes an active license and is idempotent for an already-revoked one")
     void revokeLicenseIsIdempotent() {
         UUID licenseId = UUID.randomUUID();
-        when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(new License(licenseId, "l", null, 2, null, NOW)));
+        when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(new License(licenseId, "l", LicenseTier.TEAM, null, 2, null, NOW)));
 
         service.revokeLicense(licenseId);
 
@@ -222,9 +239,9 @@ class LicenseAdminServiceTest {
     void extendUpdatesOnlyExpiry() {
         UUID licenseId = UUID.randomUUID();
         Instant newExpiry = NOW.plusSeconds(86_400);
-        License original = new License(licenseId, "label", null, 2, null, NOW);
+        License original = new License(licenseId, "label", LicenseTier.TEAM, null, 2, null, NOW);
         when(licenseRepository.findById(licenseId)).thenReturn(Optional.of(original))
-                .thenReturn(Optional.of(new License(licenseId, "label", newExpiry, 2, null, NOW)));
+                .thenReturn(Optional.of(new License(licenseId, "label", LicenseTier.TEAM, newExpiry, 2, null, NOW)));
 
         LicenseResponse response = service.extend(licenseId, newExpiry);
 

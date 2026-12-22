@@ -196,6 +196,8 @@ export const en = {
   'errors.unexpected': 'Something went wrong. Please try again.',
   'errors.invalidUrl': 'The submitted value is not a supported HTTP or HTTPS URL.',
   'errors.rateLimited': 'Too many scan requests. Wait a moment before trying again.',
+  'errors.licenseScanLimit':
+    'This license has used all of its scans for the last 24 hours. Try again later or ask your administrator.',
   'errors.trialExhausted':
     'Your free trial scan allowance is used up for now. Get a license to keep scanning.',
   'errors.trialDeviceRequired':
@@ -356,7 +358,7 @@ export const en = {
     'No. LinkSentry reads the link as text only. It never opens the page, looks up DNS, or follows redirects.',
   'chat.faq.license.q': 'What does a license give me?',
   'chat.faq.license.a':
-    'Without a license you get a few trial scans per 24 hours and results are not saved. A license saves your scan history. Activate one with a code from an administrator on the License page.',
+    'Free gives you 5 scans per 24 hours and results are not saved. Plus gives 100 scans and 30 days of history. Team gives unlimited scans and 90 days. Activate one with a code from an administrator on the License page.',
   'chat.faq.clicked.q': 'I already opened a suspicious link. What now?',
   'chat.faq.clicked.a':
     'Close the page and do not enter anything or install files. If you typed a password, change it from the official site and turn on two-step verification. If you shared bank details, call your bank on its official number.',
@@ -370,6 +372,8 @@ export const en = {
   'chat.privacy': 'AI answers can be wrong. Your messages go to DeepSeek, so leave out personal information.',
   'chat.linkNotice':
     'I do not take links here, so this message was not sent. Paste it into the scanner on the home page, then choose “Ask the assistant” on the result.',
+  'chat.limitReached':
+    'You have used all of today’s questions. The common questions still work, and a license raises the limit.',
   'chat.askAboutResult': 'Ask the assistant',
   'chat.unavailable': 'The assistant is not available right now. The common questions still work.',
   'methodology.signalsHeading': 'Signals used today',
@@ -410,6 +414,18 @@ export const en = {
   'license.steps.grant.body': 'An administrator attaches this installation to the right license.',
   'license.steps.check.title': 'Check the status',
   'license.steps.check.body': 'The server confirms this installation’s access and expiry.',
+  'license.tiers.heading': 'License types',
+  'license.tiers.intro':
+    'Scores and findings are the same for everyone. A license only raises the limits, shared by all of its devices.',
+  'license.tiers.current': 'Yours',
+  'license.tiers.scans': 'Scans per 24 hours',
+  'license.tiers.batch': 'Links per batch',
+  'license.tiers.history': 'Saved history',
+  'license.tiers.chats': 'Assistant questions per day',
+  'license.tiers.devices': 'Devices',
+  'license.tiers.unlimited': 'Unlimited',
+  'license.tiers.none': 'None',
+  'license.tiers.days': '{days} days',
   'license.back': 'Back to scanner',
   'license.checking': 'Checking this installation…',
   'license.state.pending': 'Trial',
@@ -418,7 +434,7 @@ export const en = {
   'license.state.revoked': 'Revoked',
   'license.description.pending':
     'This installation has not been granted a license yet. It can still scan under the free trial allowance.',
-  'license.description.licensed': 'This installation currently has full access.',
+  'license.description.licensed': 'This installation has an active license.',
   'license.description.expired':
     'This installation’s license has expired. It has fallen back to the free trial allowance.',
   'license.description.revoked':
@@ -479,9 +495,11 @@ export const en = {
   'admin.management.expiry': 'Expiry',
   'admin.management.expiryOptional': 'optional',
   'admin.management.expiryHint': 'Leave blank for no expiry.',
+  'admin.management.tier': 'License type',
+  'admin.management.feedbackTierChanged': 'License type updated.',
   'admin.management.maxDevices': 'Maximum devices',
   'admin.management.maxDevicesOptional': 'optional',
-  'admin.management.maxDevicesHint': 'Blank uses the backend default.',
+  'admin.management.maxDevicesHint': 'Blank uses {limit}, the default for this type.',
   'admin.management.create': 'Create license',
   'admin.management.creating': 'Creating…',
   'admin.management.allLicenses': 'All licenses',

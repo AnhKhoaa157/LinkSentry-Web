@@ -20,8 +20,9 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Explainable rule engine | Implemented | 12 rules; each finding includes its points and explanation |
 | IDNA/Unicode normalization | Implemented | ICU4J UTS #46 with Unicode/UTS #46 data `17.0.0` |
 | Device licensing | Implemented | No end-user account; licenses are granted by an administrator |
-| M6 persistent trial quota | Implemented in the current code | At most 3 scans per 24 hours for each unlicensed device |
-| Private scan history | Implemented | Devices under the same license share retained history; default retention is 30 days |
+| M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
+| License types | Implemented | Free (no license), Plus, and Team; see [License types](#license-types) |
+| Private scan history | Implemented | Devices under the same license share retained history; 30 days for Plus, 90 for Team |
 | Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus a right-click "Check this link" menu item |
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
 | Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
@@ -254,11 +255,30 @@ M6 outcomes:
 | Situation | HTTP | Code |
 | --- | --- | --- |
 | Missing, malformed, or unknown device credential | `401` | `TRIAL_DEVICE_REQUIRED` |
-| Device has already used 3 admissions in the rolling 24-hour window | `429` | `ANONYMOUS_TRIAL_EXHAUSTED` |
+| Device has already used 5 admissions in the rolling 24-hour window | `429` | `ANONYMOUS_TRIAL_EXHAUSTED` |
 | Database, locking, or persistence failure during admission | `503` | `TRIAL_QUOTA_UNAVAILABLE` |
 | Licensed device | Trial quota does not apply | General rate limit still applies |
 
 M6 does not store the raw URL, credential, IP address, query, fragment, or user-agent in `device_trial_scan_event`. The table contains only `event_id`, `device_id`, and `admitted_at`. Old events are swept periodically. This is a safety quota, not fraud detection, device attestation, or a replacement for a WAF or gateway.
+
+### License types
+
+Scores and findings are the same for everyone. Only the volume differs, and all
+devices on a license share its limits.
+
+| | Free (no license) | Plus | Team |
+| --- | --- | --- | --- |
+| Scans per rolling 24 hours | 5 | 100 | Unlimited |
+| Links per batch | 3 | 10 | 50 |
+| Saved history | None | 30 days | 90 days |
+| Chatbot questions per UTC day | 5 per device | 50 | 200 |
+| Default device cap | 1 | 3 | 20 |
+
+Limits live in `LicenseTier.java`, except the Free scan quota and the history
+days, which are environment variables. `frontend/src/features/license/tiers.ts`
+repeats them for display. Licenses created before types existed became Team.
+Over the limit, the API returns `429 LICENSE_SCAN_LIMIT_REACHED`,
+`429 CHAT_LIMIT_REACHED`, or `400 BATCH_LIMIT_EXCEEDED`.
 
 ### Flow D - Analyze one URL
 
@@ -477,6 +497,7 @@ Base path: `/api/v1`.
 | `GET` | `/api/v1/admin/licenses/{licenseId}` | Admin | Read a license and its active devices |
 | `POST` | `/api/v1/admin/licenses/{licenseId}/devices` | Admin | Grant an activation code |
 | `POST` | `/api/v1/admin/licenses/{licenseId}/extend` | Admin | Change expiry |
+| `POST` | `/api/v1/admin/licenses/{licenseId}/tier` | Admin | Change the license type (`PLUS` or `TEAM`) |
 | `POST` | `/api/v1/admin/licenses/{licenseId}/revoke` | Admin | Revoke the whole license |
 | `GET` | `/api/v1/admin/devices/by-code/{activationCode}` | Admin | Look up a device by activation code |
 | `GET` | `/api/v1/admin/devices/{deviceId}` | Admin | Look up a device by UUID |
@@ -786,11 +807,11 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `ENGINE_VERSION` | `0.1.0` | Version returned in every scan |
-| `HISTORY_RETENTION_DAYS` | `30` | Number of days to retain scans |
-| `LICENSE_DEFAULT_MAX_DEVICES` | `2` | Default device cap per license |
+| `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
+| `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
 | `ANONYMOUS_TRIAL_ENABLED` | `true` | Enable the M6 trial gate |
-| `ANONYMOUS_TRIAL_MAX_SCANS` | `3` | Trial admissions in the rolling window |
+| `ANONYMOUS_TRIAL_MAX_SCANS` | `5` | Trial admissions in the rolling window |
 | `ANONYMOUS_TRIAL_WINDOW` | `24h` | Rolling quota window |
 | `RATE_LIMIT_ENABLED` | `true` | Enable general token buckets |
 | `CLIENT_ADDRESS_HEADER` | empty (`CF-Connecting-IP` in `prod`) | Edge header holding the visitor's IP for rate limiting; leave empty without Cloudflare |

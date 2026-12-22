@@ -200,7 +200,7 @@ class AnonymousTrialPostgresIntegrationTest {
         String activationCode = bootstrap.read("$.activationCode", String.class);
         String credential = bootstrap.read("$.credential", String.class);
         UUID licenseId = licenseAdminService
-                .create(new CreateLicenseRequest("revoked-device-test-" + UUID.randomUUID(), null, null))
+                .create(new CreateLicenseRequest("revoked-device-test-" + UUID.randomUUID(), null, null, null))
                 .licenseId();
         licenseAdminService.grantDevice(licenseId, activationCode);
         var deviceId = licenseAdminService.findDeviceByActivationCode(activationCode).deviceId();
@@ -222,7 +222,7 @@ class AnonymousTrialPostgresIntegrationTest {
         String activationCode = bootstrap.read("$.activationCode", String.class);
         String credential = bootstrap.read("$.credential", String.class);
         UUID licenseId = licenseAdminService
-                .create(new CreateLicenseRequest("trial-bypass-test-" + UUID.randomUUID(), null, null))
+                .create(new CreateLicenseRequest("trial-bypass-test-" + UUID.randomUUID(), null, null, null))
                 .licenseId();
         licenseAdminService.grantDevice(licenseId, activationCode);
         String authorizationHeader = "Device " + credential;
@@ -252,7 +252,7 @@ class AnonymousTrialPostgresIntegrationTest {
         mockMvc.perform(scanRequest(credential, "https://example.com/account")).andExpect(status().isTooManyRequests());
 
         UUID licenseId = licenseAdminService
-                .create(new CreateLicenseRequest("post-exhaustion-license-" + UUID.randomUUID(), null, null))
+                .create(new CreateLicenseRequest("post-exhaustion-license-" + UUID.randomUUID(), null, null, null))
                 .licenseId();
         licenseAdminService.grantDevice(licenseId, activationCode);
 

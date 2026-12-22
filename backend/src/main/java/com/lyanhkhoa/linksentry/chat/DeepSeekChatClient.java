@@ -65,10 +65,14 @@ public class DeepSeekChatClient {
               is a subdomain that the owner can name freely. In Vietnamese always call them
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
               domain as a level or depth.
-            - Batch scan accepts up to 10 links, one per line, and can export CSV.
-            - Without a license a device has a small number of trial scans per 24 hours, and
-              results are not saved. A license, activated with a code from an administrator
-              on the License page, saves scan history. There are no user accounts.
+            - Batch scan takes one link per line and can export CSV.
+            - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
+              per batch, no saved history, 5 chatbot questions a day. Plus: 100 scans, 10 links,
+              30 days of history, 50 questions, usually 3 devices. Team: unlimited scans, 50
+              links, 90 days, 200 questions, usually 20 devices. A license's devices share its
+              limits. Scores and findings are the same for all. An administrator grants a
+              license using the activation code on the License page. Licenses are not sold
+              here, and there are no user accounts.
             - The Methodology page explains the rules. There is also a browser extension.
             - Rules: %s
 

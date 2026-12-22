@@ -70,6 +70,7 @@ function licenseValue(state: DeviceState | null, isLicensed: boolean): LicenseCo
     licenseExpiresAt: null,
     isLoading: false,
     isLicensed,
+    accessTier: isLicensed ? 'PLUS' : 'FREE',
     refresh: vi.fn().mockResolvedValue(undefined),
   };
 }

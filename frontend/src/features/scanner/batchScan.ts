@@ -2,8 +2,6 @@ import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { NormalizedApiError } from '@/lib/api/errors';
 
-export const MAX_BATCH_SCAN_URLS = 10;
-
 export interface ParsedBatchScanLine {
   readonly lineNumber: number;
   readonly url: string | null;
@@ -18,7 +16,7 @@ export interface ParsedBatchScanInput {
 }
 
 /** Splits plain text into independently validated, non-empty URL lines. */
-export function parseBatchScanInput(value: string): ParsedBatchScanInput {
+export function parseBatchScanInput(value: string, limit: number): ParsedBatchScanInput {
   const nonEmptyLines = value
     .split(/\r\n|\n|\r/)
     .map((line, index) => ({ lineNumber: index + 1, url: line.trim() }))
@@ -27,7 +25,7 @@ export function parseBatchScanInput(value: string): ParsedBatchScanInput {
   if (nonEmptyLines.length === 0) {
     return { lines: [], error: 'empty' };
   }
-  if (nonEmptyLines.length > MAX_BATCH_SCAN_URLS) {
+  if (nonEmptyLines.length > limit) {
     return { lines: [], error: 'tooMany' };
   }
 

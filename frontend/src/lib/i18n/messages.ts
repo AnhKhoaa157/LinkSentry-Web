@@ -15,6 +15,8 @@ const API_ERROR_KEYS: Partial<Record<string, TranslationKey>> = {
   FORBIDDEN: 'errors.forbidden',
   AI_EXPLANATION_UNAVAILABLE: 'errors.aiUnavailable',
   CHAT_UNAVAILABLE: 'chat.unavailable',
+  CHAT_LIMIT_REACHED: 'chat.limitReached',
+  LICENSE_SCAN_LIMIT_REACHED: 'errors.licenseScanLimit',
 };
 
 /**

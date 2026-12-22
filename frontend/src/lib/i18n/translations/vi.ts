@@ -197,6 +197,8 @@ export const vi: Record<TranslationKey, string> = {
   'errors.unexpected': 'Đã xảy ra lỗi. Vui lòng thử lại.',
   'errors.invalidUrl': 'Giá trị đã gửi không phải URL HTTP hoặc HTTPS được hỗ trợ.',
   'errors.rateLimited': 'Có quá nhiều yêu cầu quét. Vui lòng đợi một chút rồi thử lại.',
+  'errors.licenseScanLimit':
+    'Giấy phép này đã dùng hết lượt quét trong 24 giờ qua. Hãy thử lại sau hoặc hỏi quản trị viên.',
   'errors.trialExhausted': 'Hạn mức quét thử miễn phí hiện đã hết. Hãy cấp giấy phép để tiếp tục quét.',
   'errors.trialDeviceRequired': 'Cài đặt này chưa sẵn sàng để quét. Hãy thử lại sau khi khởi tạo xong.',
   'errors.trialQuotaUnavailable': 'Hạn mức quét thử tạm thời không khả dụng. Vui lòng thử lại sau.',
@@ -356,7 +358,7 @@ export const vi: Record<TranslationKey, string> = {
     'Không. LinkSentry chỉ đọc liên kết dưới dạng văn bản, không mở trang, không tra DNS và không đi theo chuyển hướng.',
   'chat.faq.license.q': 'Có license thì được gì?',
   'chat.faq.license.a':
-    'Khi chưa có license, bạn có vài lượt quét thử mỗi 24 giờ và kết quả không được lưu. License giúp lưu lịch sử quét. Bạn kích hoạt bằng mã do quản trị viên cấp ở trang License.',
+    'Free có 5 lượt quét mỗi 24 giờ và không lưu kết quả. Plus có 100 lượt và lưu lịch sử 30 ngày. Team quét không giới hạn và lưu 90 ngày. Bạn kích hoạt bằng mã do quản trị viên cấp ở trang License.',
   'chat.faq.clicked.q': 'Tôi lỡ mở liên kết đáng ngờ thì làm gì?',
   'chat.faq.clicked.a':
     'Đóng trang, không nhập thông tin và không cài tệp nào. Nếu đã nhập mật khẩu, hãy đổi ngay trên trang chính thức và bật xác minh hai bước. Nếu đã cung cấp thông tin ngân hàng, hãy gọi số chính thức của ngân hàng.',
@@ -370,6 +372,8 @@ export const vi: Record<TranslationKey, string> = {
   'chat.privacy': 'AI có thể trả lời sai. Tin nhắn được gửi tới DeepSeek, đừng nhập thông tin cá nhân.',
   'chat.linkNotice':
     'Mình không nhận liên kết ở đây nên tin nhắn này chưa được gửi đi. Hãy dán vào ô quét ở trang chủ, rồi chọn “Hỏi trợ lý” ở phần kết quả.',
+  'chat.limitReached':
+    'Bạn đã dùng hết câu hỏi hôm nay. Bạn vẫn xem được các câu hỏi thường gặp, và giấy phép giúp tăng hạn mức.',
   'chat.askAboutResult': 'Hỏi trợ lý',
   'chat.unavailable': 'Trợ lý hiện chưa sẵn sàng. Bạn vẫn xem được các câu hỏi thường gặp.',
   'methodology.signalsHeading': 'Các tín hiệu đang dùng',
@@ -409,6 +413,18 @@ export const vi: Record<TranslationKey, string> = {
   'license.steps.grant.body': 'Quản trị viên gắn cài đặt này với giấy phép phù hợp.',
   'license.steps.check.title': 'Kiểm tra trạng thái',
   'license.steps.check.body': 'Trạng thái và thời hạn được máy chủ xác nhận.',
+  'license.tiers.heading': 'Các loại giấy phép',
+  'license.tiers.intro':
+    'Điểm số và cảnh báo giống nhau cho mọi người. Giấy phép chỉ nâng hạn mức, dùng chung cho mọi thiết bị của giấy phép đó.',
+  'license.tiers.current': 'Của bạn',
+  'license.tiers.scans': 'Lượt quét mỗi 24 giờ',
+  'license.tiers.batch': 'Liên kết mỗi lần quét hàng loạt',
+  'license.tiers.history': 'Lưu lịch sử',
+  'license.tiers.chats': 'Câu hỏi cho trợ lý mỗi ngày',
+  'license.tiers.devices': 'Số thiết bị',
+  'license.tiers.unlimited': 'Không giới hạn',
+  'license.tiers.none': 'Không',
+  'license.tiers.days': '{days} ngày',
   'license.back': 'Quay lại trình quét',
   'license.checking': 'Đang kiểm tra cài đặt này…',
   'license.state.pending': 'Dùng thử',
@@ -417,7 +433,7 @@ export const vi: Record<TranslationKey, string> = {
   'license.state.revoked': 'Đã thu hồi',
   'license.description.pending':
     'Cài đặt này chưa được cấp giấy phép. Vẫn có thể quét trong hạn mức dùng thử miễn phí.',
-  'license.description.licensed': 'Cài đặt này hiện có toàn quyền truy cập.',
+  'license.description.licensed': 'Cài đặt này đang có giấy phép hoạt động.',
   'license.description.expired':
     'Giấy phép của cài đặt này đã hết hạn. Đã chuyển về hạn mức dùng thử miễn phí.',
   'license.description.revoked': 'Cài đặt này đã bị thu hồi. Đã chuyển về hạn mức dùng thử miễn phí.',
@@ -477,9 +493,11 @@ export const vi: Record<TranslationKey, string> = {
   'admin.management.expiry': 'Ngày hết hạn',
   'admin.management.expiryOptional': 'không bắt buộc',
   'admin.management.expiryHint': 'Để trống nếu không hết hạn.',
+  'admin.management.tier': 'Loại giấy phép',
+  'admin.management.feedbackTierChanged': 'Đã đổi loại giấy phép.',
   'admin.management.maxDevices': 'Số thiết bị tối đa',
   'admin.management.maxDevicesOptional': 'không bắt buộc',
-  'admin.management.maxDevicesHint': 'Để trống sẽ dùng mặc định backend.',
+  'admin.management.maxDevicesHint': 'Để trống sẽ dùng {limit}, mặc định của loại này.',
   'admin.management.create': 'Tạo giấy phép',
   'admin.management.creating': 'Đang tạo…',
   'admin.management.allLicenses': 'Tất cả giấy phép',

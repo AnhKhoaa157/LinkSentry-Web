@@ -1,22 +1,25 @@
 package com.lyanhkhoa.linksentry.history.application;
 
-import com.lyanhkhoa.linksentry.common.config.HistoryProperties;
 import com.lyanhkhoa.linksentry.analysis.domain.AnalysisRule;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
+import com.lyanhkhoa.linksentry.common.config.HistoryProperties;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistory;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryCursor;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryFilter;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryInsightsAggregate;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryRepository;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistorySummary;
+import com.lyanhkhoa.linksentry.license.domain.License;
+import com.lyanhkhoa.linksentry.license.domain.LicenseRepository;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Optional;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,24 +49,30 @@ public class ScanHistoryService {
             "SUSPICIOUS_KEYWORDS");
 
     private final ScanHistoryRepository repository;
+    private final LicenseRepository licenseRepository;
     private final HistoryProperties historyProperties;
     private final Clock clock;
     private final Set<String> serverRuleIds;
 
     public ScanHistoryService(
-            ScanHistoryRepository repository, HistoryProperties historyProperties, Clock clock) {
-        this(repository, historyProperties, clock, DEFAULT_SERVER_RULE_IDS);
+            ScanHistoryRepository repository,
+            LicenseRepository licenseRepository,
+            HistoryProperties historyProperties,
+            Clock clock) {
+        this(repository, licenseRepository, historyProperties, clock, DEFAULT_SERVER_RULE_IDS);
     }
 
     /** Spring wiring uses the actual configured analysis rule list as the validation catalog. */
     @Autowired
     public ScanHistoryService(
             ScanHistoryRepository repository,
+            LicenseRepository licenseRepository,
             HistoryProperties historyProperties,
             Clock clock,
             List<AnalysisRule> analysisRules) {
         this(
                 repository,
+                licenseRepository,
                 historyProperties,
                 clock,
                 analysisRules.stream().map(AnalysisRule::id).toList());
@@ -71,10 +80,12 @@ public class ScanHistoryService {
 
     private ScanHistoryService(
             ScanHistoryRepository repository,
+            LicenseRepository licenseRepository,
             HistoryProperties historyProperties,
             Clock clock,
             Collection<String> serverRuleIds) {
         this.repository = repository;
+        this.licenseRepository = licenseRepository;
         this.historyProperties = historyProperties;
         this.clock = clock;
         this.serverRuleIds = Set.copyOf(new LinkedHashSet<>(serverRuleIds));
@@ -93,7 +104,8 @@ public class ScanHistoryService {
         if (ownerLicenseId == null) {
             return Optional.empty();
         }
-        return repository.findRetained(scanId, ownerLicenseId, retainedSince());
+        return repository.findRetained(
+                scanId, ownerLicenseId, retainedSince(Instant.now(clock), retentionDays(ownerLicenseId)));
     }
 
     /** Returns one private, retention-aware page for the caller's license. */
@@ -118,19 +130,21 @@ public class ScanHistoryService {
         if (ownerLicenseId == null) {
             return new ScanHistoryPage(List.of(), null, historyProperties.retentionDays());
         }
+        int retentionDays = retentionDays(ownerLicenseId);
+        Instant retainedSince = retainedSince(Instant.now(clock), retentionDays);
 
         Optional<ScanHistoryCursor> cursor = rawCursor == null
                 ? Optional.empty()
                 : Optional.of(ScanHistoryCursorCodec.decode(rawCursor));
         List<ScanHistorySummary> candidates = filter.equals(ScanHistoryFilter.none())
-                ? repository.findRetainedPage(ownerLicenseId, retainedSince(), cursor, pageSize + 1)
-                : repository.findRetainedPage(ownerLicenseId, retainedSince(), filter, cursor, pageSize + 1);
+                ? repository.findRetainedPage(ownerLicenseId, retainedSince, cursor, pageSize + 1)
+                : repository.findRetainedPage(ownerLicenseId, retainedSince, filter, cursor, pageSize + 1);
         boolean hasNextPage = candidates.size() > pageSize;
         List<ScanHistorySummary> items = hasNextPage
                 ? List.copyOf(candidates.subList(0, pageSize))
                 : List.copyOf(candidates);
         String nextCursor = hasNextPage ? cursorFor(items.getLast()) : null;
-        return new ScanHistoryPage(items, nextCursor, historyProperties.retentionDays());
+        return new ScanHistoryPage(items, nextCursor, retentionDays);
     }
 
     /** Returns retained aggregate counts for the caller's license and requested window. */
@@ -146,7 +160,7 @@ public class ScanHistoryService {
         }
         return repository.findRetainedInsights(
                 ownerLicenseId,
-                retainedSince(now),
+                retainedSince(now, retentionDays(ownerLicenseId)),
                 now,
                 now.minus(windowDays, ChronoUnit.DAYS),
                 now.minus(7, ChronoUnit.DAYS),
@@ -154,8 +168,13 @@ public class ScanHistoryService {
                 serverRuleIds);
     }
 
-    public int retentionDays() {
-        return historyProperties.retentionDays();
+    /** Days of history the license's tier keeps. */
+    @Transactional(readOnly = true)
+    public int retentionDays(UUID ownerLicenseId) {
+        LicenseTier tier = ownerLicenseId == null
+                ? LicenseTier.PLUS
+                : licenseRepository.findById(ownerLicenseId).map(License::tier).orElse(LicenseTier.PLUS);
+        return historyProperties.retentionDays(tier);
     }
 
     private ScanHistoryFilter parseFilter(String rawRiskLevel, String rawRuleId) {
@@ -202,11 +221,7 @@ public class ScanHistoryService {
         return ScanHistoryCursorCodec.encode(new ScanHistoryCursor(summary.analyzedAt(), summary.scanId()));
     }
 
-    private Instant retainedSince() {
-        return retainedSince(Instant.now(clock));
-    }
-
-    private Instant retainedSince(Instant now) {
-        return now.minus(historyProperties.retentionDays(), ChronoUnit.DAYS);
+    private static Instant retainedSince(Instant now, int retentionDays) {
+        return now.minus(retentionDays, ChronoUnit.DAYS);
     }
 }

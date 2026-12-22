@@ -9,8 +9,8 @@ import org.springframework.validation.annotation.Validated;
  * key and model of {@code linksentry.ai-explanation.deepseek}.
  *
  * @param enabled    turns the chatbot on; requires a DeepSeek key and model
- * @param dailyLimit provider calls allowed per UTC day across all visitors, so a
- *                   public endpoint has a bounded cost
+ * @param dailyLimit provider calls allowed per UTC day across all visitors without
+ *                   a license, so a public endpoint has a bounded cost
  */
 @Validated
 @ConfigurationProperties(prefix = "linksentry.chat")

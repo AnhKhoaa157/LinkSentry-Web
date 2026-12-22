@@ -1,5 +1,6 @@
 package com.lyanhkhoa.linksentry.history.persistence;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -188,6 +189,21 @@ public interface SpringDataScanHistoryRepository extends JpaRepository<ScanHisto
             @Param("maxResults") int maxResults);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
-    @Query("delete from ScanHistoryEntity scan where scan.analyzedAt < :cutoff")
-    int deleteOlderThan(@Param("cutoff") Instant cutoff);
+    @Query("""
+            delete from ScanHistoryEntity scan
+            where scan.analyzedAt < :cutoff
+              and scan.ownerLicenseId in (
+                select license.licenseId from LicenseEntity license where license.tier = :tier)
+            """)
+    int deleteOlderThan(@Param("cutoff") Instant cutoff, @Param("tier") LicenseTier tier);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("delete from ScanHistoryEntity scan where scan.analyzedAt < :cutoff and scan.ownerLicenseId is null")
+    int deleteUnownedOlderThan(@Param("cutoff") Instant cutoff);
+
+    @Query("""
+            select count(scan) from ScanHistoryEntity scan
+            where scan.ownerLicenseId = :ownerLicenseId and scan.analyzedAt >= :since
+            """)
+    long countSince(@Param("ownerLicenseId") UUID ownerLicenseId, @Param("since") Instant since);
 }

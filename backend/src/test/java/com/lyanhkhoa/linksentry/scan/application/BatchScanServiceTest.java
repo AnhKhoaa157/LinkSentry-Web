@@ -10,6 +10,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.BeforeEach;
 import com.lyanhkhoa.linksentry.analysis.domain.InvalidUrlException;
 import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.common.api.ResponseLocale;
@@ -40,14 +41,41 @@ class BatchScanServiceTest {
 
     private final ScanService scanService = mock(ScanService.class);
     private final TrialScanAdmission trialAdmission = mock(TrialScanAdmission.class);
+    private final LicenseScanQuota licenseScanQuota = mock(LicenseScanQuota.class);
     private final Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
     private final BatchScanService service = new BatchScanService(
             scanService,
             trialAdmission,
             new AnonymousTrialProperties(true, 3, java.time.Duration.ofDays(1)),
+            licenseScanQuota,
             validator,
             new EngineProperties("0.1.0"),
             Clock.fixed(NOW, ZoneOffset.UTC));
+
+    @BeforeEach
+    void unlimitedByDefault() {
+        when(licenseScanQuota.remaining(any())).thenReturn(Long.MAX_VALUE);
+    }
+
+    @Test
+    @DisplayName("a license near its daily limit completes what is left, then stops")
+    void licenseQuotaStopsRemainingItems() {
+        when(licenseScanQuota.remaining(LICENSE_ID)).thenReturn(1L);
+        when(scanService.scan("https://first.invalid/", LICENSE_ID, ResponseLocale.ENGLISH))
+                .thenReturn(scanResponse("https://first.invalid/"));
+
+        List<BatchScanResponse.Item> results = service.scan(
+                        List.of("https://first.invalid/", "https://second.invalid/", "https://third.invalid/"),
+                        LICENSE_ID,
+                        null,
+                        ResponseLocale.ENGLISH)
+                .data()
+                .results();
+
+        assertThat(results).extracting(BatchScanResponse.Item::status).containsExactly(
+                BatchScanResponse.Status.COMPLETE, BatchScanResponse.Status.FAILED, BatchScanResponse.Status.SKIPPED);
+        assertThat(results.get(1).error().code()).isEqualTo("LICENSE_SCAN_LIMIT_REACHED");
+    }
 
     @Test
     @DisplayName("trial items are admitted and scanned sequentially, then later items are skipped at quota")
@@ -169,6 +197,7 @@ class BatchScanServiceTest {
                 scanService,
                 trialAdmission,
                 new AnonymousTrialProperties(false, 3, java.time.Duration.ofDays(1)),
+                licenseScanQuota,
                 validator,
                 new EngineProperties("0.1.0"),
                 Clock.fixed(NOW, ZoneOffset.UTC));

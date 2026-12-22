@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { LicensePage } from '@/pages/LicensePage';
@@ -16,6 +16,14 @@ describe('LicensePage', () => {
     expect(screen.getByText(/no end-user accounts or passwords/i)).toBeInTheDocument();
     // The default bootstrap mock (test/setup.ts) returns this activation code.
     expect(await screen.findByText('TEST-CODE')).toBeInTheDocument();
+  });
+
+  it('compares the license types and marks the one in use', async () => {
+    renderWithProviders(<LicensePage />);
+
+    expect(await screen.findByRole('region', { name: 'Free' })).toHaveTextContent('Scans per 24 hours5');
+    await waitFor(() => expect(screen.getByRole('region', { name: 'Free' })).toHaveTextContent('Yours'));
+    expect(screen.getByRole('region', { name: 'Team' })).toHaveTextContent('Unlimited');
   });
 
   it('links back to the scanner', () => {

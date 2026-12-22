@@ -1,12 +1,13 @@
 package com.lyanhkhoa.linksentry.common.exception;
 
-import com.lyanhkhoa.linksentry.chat.ChatUnavailableException;
 import com.lyanhkhoa.linksentry.admin.application.InvalidAdminCredentialsException;
 import com.lyanhkhoa.linksentry.analysis.domain.InvalidUrlException;
+import com.lyanhkhoa.linksentry.chat.ChatLimitException;
+import com.lyanhkhoa.linksentry.chat.ChatUnavailableException;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
 import com.lyanhkhoa.linksentry.explanation.application.ExplanationUnavailableException;
-import com.lyanhkhoa.linksentry.history.application.ScanNotFoundException;
 import com.lyanhkhoa.linksentry.history.application.InvalidScanHistoryRequestException;
+import com.lyanhkhoa.linksentry.history.application.ScanNotFoundException;
 import com.lyanhkhoa.linksentry.license.application.DeviceAlreadyAssignedException;
 import com.lyanhkhoa.linksentry.license.application.DeviceAssignmentNotFoundException;
 import com.lyanhkhoa.linksentry.license.application.DeviceLimitExceededException;
@@ -14,6 +15,8 @@ import com.lyanhkhoa.linksentry.license.application.DeviceNotFoundException;
 import com.lyanhkhoa.linksentry.license.application.InvalidDeviceCredentialException;
 import com.lyanhkhoa.linksentry.license.application.LicenseNotFoundException;
 import com.lyanhkhoa.linksentry.license.application.LicenseRevokedException;
+import com.lyanhkhoa.linksentry.scan.application.BatchLimitException;
+import com.lyanhkhoa.linksentry.scan.application.LicenseScanLimitException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -227,6 +230,25 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .body(ErrorResponse.of("CHAT_UNAVAILABLE", "The chatbot is not available right now.", traceId));
+    }
+
+    @ExceptionHandler(ChatLimitException.class)
+    public ResponseEntity<ErrorResponse> handleChatLimit(ChatLimitException exception) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(ErrorResponse.of(
+                        "CHAT_LIMIT_REACHED", "You have used today's chatbot questions.", newTraceId()));
+    }
+
+    @ExceptionHandler(LicenseScanLimitException.class)
+    public ResponseEntity<ErrorResponse> handleLicenseScanLimit(LicenseScanLimitException exception) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(ErrorResponse.of(LicenseScanLimitException.CODE, exception.getMessage(), newTraceId()));
+    }
+
+    @ExceptionHandler(BatchLimitException.class)
+    public ResponseEntity<ErrorResponse> handleBatchLimit(BatchLimitException exception) {
+        return ResponseEntity.badRequest()
+                .body(ErrorResponse.of("BATCH_LIMIT_EXCEEDED", exception.getMessage(), newTraceId()));
     }
 
     /** Unparseable or absent request body. */

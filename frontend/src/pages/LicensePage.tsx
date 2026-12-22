@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 
 import { Card } from '@/components/ui/Card';
 import type { TranslationKey } from '@/lib/i18n/translations';
+import { TierComparison } from '@/features/license/components/TierComparison';
 import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCard';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -23,6 +24,8 @@ export function LicensePage() {
       </header>
 
       <LicenseStatusCard />
+
+      <TierComparison />
 
       <section className="license-steps grid gap-4 md:grid-cols-3" aria-label={t('license.steps.heading')}>
         {activationSteps.map(([titleKey, bodyKey], index) => (

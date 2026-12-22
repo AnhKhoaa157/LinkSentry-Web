@@ -9,13 +9,14 @@ import com.lyanhkhoa.linksentry.history.domain.ScanHistoryInsightsAggregate;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistoryRepository;
 import com.lyanhkhoa.linksentry.history.domain.ScanHistorySummary;
 import com.lyanhkhoa.linksentry.history.domain.StoredFinding;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
 /** JPA adapter that keeps persistence details out of the history application layer. */
@@ -104,8 +105,18 @@ public class JpaScanHistoryRepositoryAdapter implements ScanHistoryRepository {
     }
 
     @Override
-    public long deleteOlderThan(Instant cutoff) {
-        return repository.deleteOlderThan(cutoff);
+    public long countSince(UUID ownerLicenseId, Instant since) {
+        return repository.countSince(ownerLicenseId, since);
+    }
+
+    @Override
+    public long deleteOlderThan(Instant cutoff, LicenseTier tier) {
+        return repository.deleteOlderThan(cutoff, tier);
+    }
+
+    @Override
+    public long deleteUnownedOlderThan(Instant cutoff) {
+        return repository.deleteUnownedOlderThan(cutoff);
     }
 
     private static ScanHistorySummary toSummary(

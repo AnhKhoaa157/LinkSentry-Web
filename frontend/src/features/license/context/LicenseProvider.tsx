@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { bootstrapDevice, getDeviceStatus } from '@/features/license/api/device';
 import { LicenseContext, type LicenseContextValue } from '@/features/license/context/LicenseContext';
 import type { DeviceState } from '@/features/license/schemas/deviceResponse';
+import type { LicenseTier } from '@/features/license/tiers';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { normalizeApiError } from '@/lib/api/errors';
 
@@ -25,6 +26,7 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
   const [state, setState] = useState<DeviceState | null>(null);
   const [activationCode, setActivationCode] = useState<string | null>(null);
   const [licenseExpiresAt, setLicenseExpiresAt] = useState<string | null>(null);
+  const [tier, setTier] = useState<LicenseTier | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const hasInitialized = useRef(false);
 
@@ -34,6 +36,7 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
     setState('PENDING');
     setActivationCode(response.activationCode);
     setLicenseExpiresAt(null);
+    setTier(null);
   }, [clientLabel]);
 
   const checkStatus = useCallback(async () => {
@@ -42,6 +45,7 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
       setState(response.state);
       setActivationCode(response.activationCode);
       setLicenseExpiresAt(response.licenseExpiresAt);
+      setTier(response.tier ?? null);
     } catch (error) {
       const apiError = normalizeApiError(error);
       if (apiError.code === 'INVALID_DEVICE_CREDENTIAL') {
@@ -90,9 +94,10 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
       licenseExpiresAt,
       isLoading,
       isLicensed: state === 'LICENSED',
+      accessTier: state === null ? null : state === 'LICENSED' ? (tier ?? 'PLUS') : 'FREE',
       refresh,
     }),
-    [state, activationCode, licenseExpiresAt, isLoading, refresh],
+    [state, activationCode, licenseExpiresAt, tier, isLoading, refresh],
   );
 
   return <LicenseContext.Provider value={value}>{children}</LicenseContext.Provider>;

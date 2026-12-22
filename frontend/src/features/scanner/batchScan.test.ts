@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  buildBatchScanCsv,
-  MAX_BATCH_SCAN_URLS,
-  parseBatchScanInput,
-  shouldStopBatchAfter,
-} from '@/features/scanner/batchScan';
+import { buildBatchScanCsv, parseBatchScanInput, shouldStopBatchAfter } from '@/features/scanner/batchScan';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import type { NormalizedApiError } from '@/lib/api/errors';
 
@@ -40,7 +35,7 @@ function scanResponse(input: string): ScanData {
 
 describe('parseBatchScanInput', () => {
   it('ignores blank lines, trims each entry, and preserves source line numbers', () => {
-    expect(parseBatchScanInput('\n  https://one.example.invalid/a  \r\nnot a URL\n')).toEqual({
+    expect(parseBatchScanInput('\n  https://one.example.invalid/a  \r\nnot a URL\n', 3)).toEqual({
       error: null,
       lines: [
         { lineNumber: 2, url: 'https://one.example.invalid/a', validationMessage: null },
@@ -50,13 +45,12 @@ describe('parseBatchScanInput', () => {
   });
 
   it('rejects empty input and batches over the maximum before any request is made', () => {
-    expect(parseBatchScanInput(' \n\r\n')).toEqual({ lines: [], error: 'empty' });
+    expect(parseBatchScanInput(' \n\r\n', 3)).toEqual({ lines: [], error: 'empty' });
 
-    const tooMany = Array.from(
-      { length: MAX_BATCH_SCAN_URLS + 1 },
-      (_, index) => 'https://example-' + index + '.invalid',
-    ).join('\n');
-    expect(parseBatchScanInput(tooMany)).toEqual({ lines: [], error: 'tooMany' });
+    const tooMany = Array.from({ length: 4 }, (_, index) => 'https://example-' + index + '.invalid').join(
+      '\n',
+    );
+    expect(parseBatchScanInput(tooMany, 3)).toEqual({ lines: [], error: 'tooMany' });
   });
 });
 

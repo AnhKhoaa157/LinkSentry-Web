@@ -1,5 +1,6 @@
 package com.lyanhkhoa.linksentry.history.domain;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -54,6 +55,12 @@ public interface ScanHistoryRepository {
             Instant previous7DaysSince,
             Set<String> serverRuleIds);
 
-    /** Deletes records strictly older than the supplied retention cutoff. */
-    long deleteOlderThan(Instant cutoff);
+    /** Counts a license's scans analysed at or after {@code since}. */
+    long countSince(UUID ownerLicenseId, Instant since);
+
+    /** Deletes records owned by licenses of {@code tier} that are strictly older than the cutoff. */
+    long deleteOlderThan(Instant cutoff, LicenseTier tier);
+
+    /** Deletes records without an owning license that are strictly older than the cutoff. */
+    long deleteUnownedOlderThan(Instant cutoff);
 }

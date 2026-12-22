@@ -1,11 +1,14 @@
 import { z } from 'zod';
 
+import { licenseTierSchema } from '@/features/license/tiers';
+
 const instantSchema = z.string().min(1);
 
 export const createLicenseRequestSchema = z.object({
   label: z.string().trim().min(1, 'validation.license.label').max(200),
   expiresAt: instantSchema.nullable(),
   maxDevices: z.number().int().min(1).optional(),
+  tier: licenseTierSchema,
 });
 
 export const grantDeviceRequestSchema = z.object({
@@ -27,6 +30,7 @@ export const licenseSummarySchema = z.object({
   licenseId: z.string().min(1),
   label: z.string(),
   expiresAt: instantSchema.nullable(),
+  tier: licenseTierSchema,
   maxDevices: z.number().int().min(1),
   revoked: z.boolean(),
   createdAt: instantSchema,
@@ -37,6 +41,7 @@ export const licenseResponseSchema = z.object({
   licenseId: z.string().min(1),
   label: z.string(),
   expiresAt: instantSchema.nullable(),
+  tier: licenseTierSchema,
   maxDevices: z.number().int().min(1),
   revoked: z.boolean(),
   createdAt: instantSchema,

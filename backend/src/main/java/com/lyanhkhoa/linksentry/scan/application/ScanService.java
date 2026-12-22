@@ -170,7 +170,7 @@ public class ScanService {
                         insights.previous7Days(),
                         insights.riskDistribution(),
                         topFindings),
-                new ScanInsightsResponse.Meta(historyService.retentionDays()));
+                new ScanInsightsResponse.Meta(historyService.retentionDays(ownerLicenseId)));
     }
 
     private static Optional<ScanInsightsResponse.TopFinding> toTopFinding(

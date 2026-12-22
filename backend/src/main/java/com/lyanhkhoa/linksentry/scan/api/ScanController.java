@@ -2,8 +2,12 @@ package com.lyanhkhoa.linksentry.scan.api;
 
 import com.lyanhkhoa.linksentry.common.api.ResponseLocale;
 import com.lyanhkhoa.linksentry.common.trial.AnonymousTrialFilter;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.license.security.LicensedDeviceContext;
+import com.lyanhkhoa.linksentry.scan.application.BatchLimitException;
 import com.lyanhkhoa.linksentry.scan.application.BatchScanService;
+import com.lyanhkhoa.linksentry.scan.application.LicenseScanLimitException;
+import com.lyanhkhoa.linksentry.scan.application.LicenseScanQuota;
 import com.lyanhkhoa.linksentry.scan.application.ScanService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,10 +41,13 @@ public class ScanController {
 
     private final ScanService scanService;
     private final BatchScanService batchScanService;
+    private final LicenseScanQuota licenseScanQuota;
 
-    public ScanController(ScanService scanService, BatchScanService batchScanService) {
+    public ScanController(
+            ScanService scanService, BatchScanService batchScanService, LicenseScanQuota licenseScanQuota) {
         this.scanService = scanService;
         this.batchScanService = batchScanService;
+        this.licenseScanQuota = licenseScanQuota;
     }
 
     @PostMapping
@@ -55,13 +62,16 @@ public class ScanController {
         // there is nothing to reject, unlike the strictly device-scoped routes below.
         LicensedDeviceContext device = optionalLicensedDevice(authentication);
         ResponseLocale locale = ResponseLocale.negotiate(acceptLanguage);
+        if (device != null && licenseScanQuota.remaining(device.licenseId()) == 0) {
+            throw new LicenseScanLimitException();
+        }
         return scanService.scan(request.url(), device == null ? null : device.licenseId(), locale);
     }
 
     @PostMapping("/batch")
     @Operation(
-            summary = "Analyse up to ten URLs and return an outcome for each item",
-            description = "Treats submitted URLs as text only; trial quota admission is applied once per item.")
+            summary = "Analyse several URLs, up to the caller's tier limit, and return an outcome for each item",
+            description = "Treats submitted URLs as text only; scan quota is applied once per item.")
     public BatchScanResponse scanBatch(
             @Valid @RequestBody BatchScanRequest request,
             @RequestHeader(value = HttpHeaders.ACCEPT_LANGUAGE, required = false) String acceptLanguage,
@@ -69,6 +79,10 @@ public class ScanController {
                     UUID trialDeviceId,
             Authentication authentication) {
         LicensedDeviceContext device = optionalLicensedDevice(authentication);
+        int batchLimit = device == null ? LicenseTier.FREE_BATCH_LIMIT : device.tier().batchLimit();
+        if (request.urls().size() > batchLimit) {
+            throw new BatchLimitException(batchLimit);
+        }
         ResponseLocale locale = ResponseLocale.negotiate(acceptLanguage);
         return batchScanService.scan(
                 request.urls(), device == null ? null : device.licenseId(), trialDeviceId, locale);

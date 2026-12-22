@@ -9,6 +9,7 @@ import { createQueryClient } from '@/lib/api/queryClient';
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 
 vi.mock('@/features/admin/api/adminLicenses', () => ({
+  changeAdminLicenseTier: vi.fn(),
   createAdminLicense: vi.fn(),
   extendAdminLicense: vi.fn(),
   getAdminDeviceByActivationCode: vi.fn(),
@@ -23,6 +24,7 @@ const licenseSummary = {
   licenseId: 'license-1',
   label: 'Acme operations',
   expiresAt: '2027-08-20T23:59:59Z',
+  tier: 'PLUS' as const,
   maxDevices: 2,
   revoked: false,
   createdAt: '2026-08-20T00:00:00Z',
@@ -33,6 +35,7 @@ const licenseDetail = {
   licenseId: 'license-1',
   label: 'Acme operations',
   expiresAt: '2027-08-20T23:59:59Z',
+  tier: 'PLUS' as const,
   maxDevices: 2,
   revoked: false,
   createdAt: '2026-08-20T00:00:00Z',
@@ -63,6 +66,7 @@ describe('AdminLicenseManagement', () => {
     vi.mocked(adminLicenseApi.listAdminLicenses).mockResolvedValue([licenseSummary]);
     vi.mocked(adminLicenseApi.getAdminLicense).mockResolvedValue(licenseDetail);
     vi.mocked(adminLicenseApi.createAdminLicense).mockResolvedValue(licenseDetail);
+    vi.mocked(adminLicenseApi.changeAdminLicenseTier).mockResolvedValue(licenseDetail);
     vi.mocked(adminLicenseApi.grantAdminDevice).mockResolvedValue(licenseDetail);
     vi.mocked(adminLicenseApi.extendAdminLicense).mockResolvedValue(licenseDetail);
     vi.mocked(adminLicenseApi.revokeAdminLicense).mockResolvedValue(undefined);
@@ -83,6 +87,8 @@ describe('AdminLicenseManagement', () => {
     await user.type(screen.getByLabelText('Label'), 'New customer');
     fireEvent.change(screen.getByLabelText(/Expiry \(optional\)/), { target: { value: '2028-08-20' } });
     await user.type(screen.getByLabelText(/Maximum devices \(optional\)/), '3');
+    const [createTier, licenseTier] = screen.getAllByLabelText('License type');
+    await user.selectOptions(createTier!, 'TEAM');
     await user.click(screen.getByRole('button', { name: 'Create license' }));
 
     await waitFor(() =>
@@ -90,10 +96,16 @@ describe('AdminLicenseManagement', () => {
         {
           label: 'New customer',
           expiresAt: '2028-08-20T23:59:59Z',
+          tier: 'TEAM',
           maxDevices: 3,
         },
         expect.anything(),
       ),
+    );
+
+    await user.selectOptions(licenseTier!, 'TEAM');
+    await waitFor(() =>
+      expect(adminLicenseApi.changeAdminLicenseTier).toHaveBeenCalledWith('license-1', 'TEAM'),
     );
 
     await user.type(screen.getByLabelText('Pasted activation code'), 'K7H9-QX3P');

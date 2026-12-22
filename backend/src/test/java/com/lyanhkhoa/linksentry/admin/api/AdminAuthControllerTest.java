@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.lyanhkhoa.linksentry.admin.application.AdminAuthService;
 import com.lyanhkhoa.linksentry.admin.application.InvalidAdminCredentialsException;
 import com.lyanhkhoa.linksentry.common.exception.GlobalExceptionHandler;
@@ -87,7 +88,7 @@ class AdminAuthControllerTest {
     @Test
     @DisplayName("a licensed device's own principal is rejected from the current-session route with a clean 403")
     void licensedDevicePrincipalCannotReadSession() throws Exception {
-        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX);
+        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX, LicenseTier.TEAM);
 
         mockMvc.perform(get("/api/v1/admin-auth/session")
                         .principal(new UsernamePasswordAuthenticationToken(device, null)))
@@ -100,7 +101,7 @@ class AdminAuthControllerTest {
     @Test
     @DisplayName("a licensed device's own principal is rejected from the logout route with a clean 403")
     void licensedDevicePrincipalCannotLogout() throws Exception {
-        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX);
+        LicensedDeviceContext device = new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), Instant.MAX, LicenseTier.TEAM);
 
         mockMvc.perform(post("/api/v1/admin-auth/logout")
                         .principal(new UsernamePasswordAuthenticationToken(device, null)))

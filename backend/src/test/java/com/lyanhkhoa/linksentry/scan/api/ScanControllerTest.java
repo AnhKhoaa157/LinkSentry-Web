@@ -13,6 +13,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.lyanhkhoa.linksentry.scan.application.LicenseScanQuota;
+import com.lyanhkhoa.linksentry.license.security.LicensedDeviceContext;
+import com.lyanhkhoa.linksentry.license.domain.LicenseTier;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lyanhkhoa.linksentry.admin.domain.AdminIdentity;
@@ -66,6 +69,44 @@ class ScanControllerTest {
 
     @MockitoBean
     private BatchScanService batchScanService;
+
+    @MockitoBean
+    private LicenseScanQuota licenseScanQuota;
+
+    @Test
+    @DisplayName("a license that has used its daily scans gets a safe 429 without a scan")
+    void licenseScanLimit() throws Exception {
+        LicensedDeviceContext device =
+                new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), null, LicenseTier.PLUS);
+        given(licenseScanQuota.remaining(device.licenseId())).willReturn(0L);
+
+        mockMvc.perform(post("/api/v1/scans")
+                        .principal(UsernamePasswordAuthenticationToken.authenticated(device, null, List.of()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"url\":\"https://example.com\"}"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.code").value("LICENSE_SCAN_LIMIT_REACHED"));
+        verifyNoInteractions(scanService);
+    }
+
+    @Test
+    @DisplayName("the batch size limit follows the caller's tier")
+    void batchLimitFollowsTier() throws Exception {
+        LicensedDeviceContext plus =
+                new LicensedDeviceContext(UUID.randomUUID(), UUID.randomUUID(), null, LicenseTier.PLUS);
+        String fourUrls = "{\"urls\":[\"https://a.com\",\"https://b.com\",\"https://c.com\",\"https://d.com\"]}";
+
+        mockMvc.perform(post("/api/v1/scans/batch").contentType(MediaType.APPLICATION_JSON).content(fourUrls))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("BATCH_LIMIT_EXCEEDED"));
+        verifyNoInteractions(batchScanService);
+
+        mockMvc.perform(post("/api/v1/scans/batch")
+                        .principal(UsernamePasswordAuthenticationToken.authenticated(plus, null, List.of()))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(fourUrls))
+                .andExpect(status().isOk());
+    }
 
     @Test
     @DisplayName("batch scan returns a safe per-item result and the engine version")
@@ -126,7 +167,7 @@ class ScanControllerTest {
                 .andExpect(jsonPath("$.fieldErrors.urls").exists());
 
         String tooManyUrls = objectMapper.writeValueAsString(java.util.Map.of(
-                "urls", java.util.Collections.nCopies(11, "https://example.invalid")));
+                "urls", java.util.Collections.nCopies(51, "https://example.invalid")));
         mockMvc.perform(post("/api/v1/scans/batch")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(tooManyUrls))
