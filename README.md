@@ -30,6 +30,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
+| Quiz "Real link or fake link?" | Implemented | Ten links at `/quiz`, each answer explained by the registered domain; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -660,6 +661,7 @@ Main routes:
 
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
+- `/quiz` - ten links to tell apart. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
 - `/scans/{scanId}` - private retained scan.

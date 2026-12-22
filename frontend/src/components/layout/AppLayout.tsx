@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router';
+import { useEffect } from 'react';
+import { Outlet, useLocation, useNavigationType } from 'react-router';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -12,6 +13,16 @@ import { LicenseProvider } from '@/features/license/context/LicenseProvider';
  * renders (including the header's status badge), without reaching `/admin`'s separate console.
  */
 export function AppLayout() {
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+
+  // A link opens the next page at its top; the browser itself restores the place on Back.
+  useEffect(() => {
+    if (navigationType !== 'POP') {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, navigationType]);
+
   return (
     <LicenseProvider clientLabel="web">
       <ChatProvider>
