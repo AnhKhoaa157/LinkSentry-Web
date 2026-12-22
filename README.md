@@ -721,7 +721,7 @@ The scanner accepts a link or a whole message, such as an SMS. `src/features/sca
 
 #### Scanning a QR code
 
-Below the link field, **Use the camera** and **Choose an image** read a QR code. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
+Below the link field, **Use the camera** and **Choose an image** read a QR code. A screenshot can also be pasted anywhere on the page. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
 
 - A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
 - The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript because the CSP blocks WebAssembly. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.

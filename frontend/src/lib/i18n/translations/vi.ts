@@ -244,6 +244,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.qr.camera': 'Dùng camera',
   'scanner.qr.stopCamera': 'Tắt camera',
   'scanner.qr.image': 'Chọn ảnh',
+  'scanner.qr.paste': 'hoặc dán ảnh chụp màn hình (Ctrl+V)',
   'scanner.qr.videoLabel': 'Hình từ camera',
   'scanner.qr.aim': 'Đưa camera vào mã QR. Hình được đọc ngay trên thiết bị của bạn, không gửi đi đâu.',
   'scanner.qr.reading': 'Đang đọc mã QR…',
@@ -259,7 +260,8 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.qr.error.camera':
     'Không dùng được camera. Có thể ứng dụng khác đang dùng nó. Hãy thử lại, hoặc chọn ảnh có mã.',
   'scanner.qr.error.badImage': 'Không mở được ảnh này. Hãy thử ảnh khác, ví dụ ảnh chụp màn hình.',
-  'scanner.qr.error.noCode': 'Không tìm thấy mã QR trong ảnh. Hãy chọn ảnh thấy rõ toàn bộ mã.',
+  'scanner.qr.error.noCode':
+    'Không tìm thấy mã QR trong ảnh. Hãy chọn ảnh thấy rõ toàn bộ mã. LinkSentry chưa đọc được chữ trong ảnh: nếu ảnh có link, hãy gõ link đó vào ô.',
   'scanner.shared.receiving': 'Đang nhận liên kết bạn đã chia sẻ…',
   'scanner.shared.missing':
     'Không nhận được liên kết web từ nội dung bạn chia sẻ. Hãy dán liên kết vào ô bên dưới.',

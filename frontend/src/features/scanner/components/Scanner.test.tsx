@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -144,6 +144,25 @@ describe('Scanner', () => {
     expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
     expect(urlInput()).toHaveValue(SHARED_URL);
     expect(screen.getByText(/this link was read from the QR code/i)).toBeInTheDocument();
+  });
+
+  it('scans the link in a pasted screenshot, but leaves pasted text and the batch tab alone', async () => {
+    vi.mocked(readQrFromImage).mockClear().mockResolvedValue(SHARED_URL);
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    const paste = (text: string) =>
+      fireEvent.paste(document.body, { clipboardData: { files: [qrImage()], getData: () => text } });
+    renderWithProviders(<Scanner />);
+
+    paste('Text that came with a picture of itself');
+    await user.click(screen.getByRole('button', { name: 'Batch scan' }));
+    paste('');
+    expect(readQrFromImage).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Single URL' }));
+    paste('');
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
   });
 
   it('explains a transfer code instead of scanning it, and clears the earlier result', async () => {
