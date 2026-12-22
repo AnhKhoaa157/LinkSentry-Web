@@ -29,6 +29,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
 | One-tap paste | Implemented | On touch screens; the clipboard is read only on that tap, and only the links found in it are sent |
+| Readable foreign letters | Implemented | An `xn--` domain is also shown as it reads, with the letters outside a–z marked |
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 30, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |

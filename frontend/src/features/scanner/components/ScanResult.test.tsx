@@ -62,8 +62,31 @@ describe('ScanResult', () => {
     expect(screen.getByText('Critical risk')).toBeInTheDocument();
     expect(screen.getByText('login.example.com.')).toBeInTheDocument();
     expect(screen.getAllByText('security-check.invalid')).toHaveLength(2);
+    expect(screen.queryByText('This name reads as:')).not.toBeInTheDocument();
     expect(screen.getByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
     expect(screen.getByText('Unusually deep subdomain structure')).toBeInTheDocument();
+  });
+
+  it('marks the unusual letters of a host, and keeps its registered domain', () => {
+    const { container } = renderWithProviders(
+      <ScanResult
+        data={{
+          ...baseData,
+          normalized: {
+            ...baseData.normalized,
+            // Both have a Cyrillic "а".
+            host: 'login.binаnce.com',
+            asciiHost: 'login.xn--binnce-5nf.com',
+            registrableDomain: 'xn--binnce-5nf.com',
+          },
+        }}
+      />,
+    );
+
+    expect(screen.getAllByText('xn--binnce-5nf.com')).toHaveLength(2);
+    expect(screen.getByText('This name reads as:').nextElementSibling).toHaveTextContent('login.binаnce.com');
+    expect([...container.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['а']);
+    expect(screen.queryByText(/no registered domain could be determined/i)).not.toBeInTheDocument();
   });
 
   it('renders the APK finding as inert backend-owned text', () => {
