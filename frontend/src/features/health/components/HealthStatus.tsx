@@ -14,16 +14,18 @@ export function HealthStatus() {
     ? t('health.checking')
     : isError
       ? t('health.offline')
-      : (data?.status ?? t('health.unknown'));
+      : data.status === 'UP'
+        ? t('health.online')
+        : data.status;
   const state = isPending ? 'pending' : isError ? 'offline' : 'online';
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4" aria-live="polite">
       <p className="flex items-center gap-3 text-sm">
         <StatusDot state={state} />
-        <span className="text-content-secondary font-medium">{t('health.api')}</span>
-        <span className="text-content-primary font-bold">{label}</span>
-        {data ? <span className="body-muted font-mono text-xs">{data.service}</span> : null}
+        <span className="body-muted">
+          {t('health.api')} {label}
+        </span>
       </p>
 
       {isError ? (

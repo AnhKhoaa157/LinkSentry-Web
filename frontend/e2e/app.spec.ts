@@ -4,8 +4,8 @@ import encodeQR from 'qr';
 import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
 
 async function submit(page: Page, text: string) {
-  await page.getByLabel('URL cần phân tích', { exact: true }).fill(text);
-  await page.getByRole('button', { name: 'Phân tích URL' }).click();
+  await page.getByLabel('Link hoặc tin nhắn', { exact: true }).fill(text);
+  await page.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
 }
 
 test('scans one link, and never opens it', async ({ page, api }) => {
@@ -26,7 +26,7 @@ test('finds the links in a whole message and sends only them', async ({ page, ap
 
   await submit(page, `Vietcombank kính báo: xem ${OFFICIAL} rồi xác minh tại ${SUSPICIOUS} trước 17h.`);
   await expect(page.getByText('Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.')).toBeVisible();
-  await page.getByRole('button', { name: 'Quét các URL' }).click();
+  await page.getByRole('button', { name: 'Kiểm tra tất cả' }).click();
 
   await expect(page.getByText(/Đã hoàn tất 2\/2/)).toBeVisible();
   expect(api.postsTo('/scans/batch')).toEqual([{ urls: [OFFICIAL, SUSPICIOUS] }]);
@@ -168,8 +168,8 @@ test('scans a link shared from another app without putting it in the address', a
 
 test('leaves the keyboard focus on the button that was pressed', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('URL cần phân tích', { exact: true }).fill(SUSPICIOUS);
-  const button = page.getByRole('button', { name: 'Phân tích URL' });
+  await page.getByLabel('Link hoặc tin nhắn', { exact: true }).fill(SUSPICIOUS);
+  const button = page.getByRole('button', { name: 'Kiểm tra', exact: true });
 
   await button.press('Enter');
 

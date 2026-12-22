@@ -36,14 +36,29 @@ describe('application shell', () => {
     );
   });
 
-  it('exposes the main navigation with both routes', () => {
+  it('leads to every page from the header or the footer', () => {
     renderWithProviders(<AppRoutes />, { route: '/' });
 
     const nav = screen.getByRole('navigation', { name: /main/i });
 
     expect(nav).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Scanner' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Methodology' })).toHaveAttribute('href', '/methodology');
+    for (const [name, path] of [
+      ['Scanner', '/'],
+      ['Help', '/help'],
+      ['Quiz', '/quiz'],
+      ['Methodology', '/methodology'],
+    ] as const) {
+      expect(within(nav).getByRole('link', { name })).toHaveAttribute('href', path);
+    }
+    // Phones hide the last pages of the navigation, so the footer has them too.
+    const footer = screen.getByRole('navigation', { name: 'More pages' });
+    for (const [name, path] of [
+      ['Methodology', '/methodology'],
+      ['License', '/license'],
+      ['Admin', '/admin'],
+    ] as const) {
+      expect(within(footer).getByRole('link', { name })).toHaveAttribute('href', path);
+    }
   });
 
   it('renders the methodology page on its route', () => {

@@ -48,8 +48,8 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const batchInput = () => screen.getByLabelText(/URLs to analyze/i);
-const startButton = () => screen.getByRole('button', { name: /scan URLs/i });
+const batchInput = () => screen.getByLabelText('Links to check');
+const startButton = () => screen.getByRole('button', { name: 'Check them all' });
 
 describe('BatchScanner', () => {
   beforeEach(() => {
@@ -98,7 +98,7 @@ describe('BatchScanner', () => {
     expect(batchInput()).toHaveValue(
       'https://private.invalid/first?token=raw-secret\nhttps://private.invalid/second',
     );
-    expect(screen.getByRole('list', { name: 'Batch results' })).not.toHaveTextContent('raw-secret');
+    expect(screen.getByRole('list', { name: 'Results for each link' })).not.toHaveTextContent('raw-secret');
   });
 
   it('marks a client-invalid line and maps batch outcomes back to their original lines', async () => {
@@ -138,7 +138,7 @@ describe('BatchScanner', () => {
     await waitFor(() => expect(startButton()).toBeEnabled());
     await user.click(startButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Enter no more than 3 URLs at a time.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Enter no more than 3 links at a time.');
     expect(postSpy).not.toHaveBeenCalled();
   });
 

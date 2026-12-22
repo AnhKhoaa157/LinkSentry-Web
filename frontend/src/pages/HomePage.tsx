@@ -13,7 +13,7 @@ const boundaryKeys = [
   ['home.boundary.3.title', 'home.boundary.3.body'],
 ] as const satisfies ReadonlyArray<readonly [TranslationKey, TranslationKey]>;
 
-/** Landing page: product statement, scanner, boundary, and service health. */
+/** Landing page: the scanner first, then help, the quiz, how it works and whether the server answers. */
 export function HomePage() {
   const { t } = useLocale();
 
@@ -34,6 +34,19 @@ export function HomePage() {
       </section>
 
       <Scanner />
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card title={t('home.helpTitle')} description={t('home.helpDescription')}>
+          <Link to="/help" className="ui-button ui-button-secondary">
+            {t('home.helpLink')}
+          </Link>
+        </Card>
+        <Card title={t('home.quizTitle')} description={t('home.quizDescription')}>
+          <Link to="/quiz" className="ui-button ui-button-secondary">
+            {t('home.quizLink')}
+          </Link>
+        </Card>
+      </div>
 
       <section aria-labelledby="boundary-heading" className="home-boundary-section space-y-5">
         <div className="max-w-2xl space-y-3">
@@ -60,25 +73,11 @@ export function HomePage() {
           className="text-accent-strong inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4"
         >
           {t('home.methodologyLink')}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">→</span>
         </Link>
       </section>
 
-      <Card title={t('home.helpTitle')} description={t('home.helpDescription')}>
-        <Link to="/help" className="ui-button ui-button-secondary">
-          {t('home.helpLink')}
-        </Link>
-      </Card>
-
-      <Card title={t('home.quizTitle')} description={t('home.quizDescription')}>
-        <Link to="/quiz" className="ui-button ui-button-secondary">
-          {t('home.quizLink')}
-        </Link>
-      </Card>
-
-      <Card title={t('home.statusTitle')} description={t('home.statusDescription')}>
-        <HealthStatus />
-      </Card>
+      <HealthStatus />
     </div>
   );
 }

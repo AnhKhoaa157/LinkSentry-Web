@@ -13,13 +13,15 @@ import { cn } from '@/lib/utils/cn';
 export function SiteHeader() {
   const { t } = useLocale();
   const { isLicensed } = useLicense();
-  const navigation = [
+  const navigation: readonly { to: string; label: string; isWideOnly?: boolean }[] = [
     { to: '/', label: t('nav.home') },
     ...(isLicensed ? [{ to: '/history', label: t('nav.history') }] : []),
-    { to: '/methodology', label: t('nav.methodology') },
-    { to: '/license', label: t('nav.license') },
-    { to: '/admin', label: t('nav.admin') },
-  ] as const;
+    { to: '/help', label: t('nav.help') },
+    { to: '/quiz', label: t('nav.quiz') },
+    // A phone has no room for these two. The footer has them, and the badge opens the licence.
+    { to: '/methodology', label: t('nav.methodology'), isWideOnly: true },
+    { to: '/license', label: t('nav.license'), isWideOnly: true },
+  ];
 
   return (
     <header className="site-header sticky top-0 z-10 border-b backdrop-blur-xl">
@@ -29,7 +31,7 @@ export function SiteHeader() {
         <nav aria-label={t('nav.main')} className="site-header__navigation">
           <ul className="site-navigation">
             {navigation.map((item) => (
-              <li key={item.to}>
+              <li key={item.to} className={cn(item.isWideOnly && 'site-navigation__wide')}>
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}

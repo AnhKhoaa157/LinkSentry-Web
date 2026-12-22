@@ -112,7 +112,7 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
   return (
     <div ref={rootRef} className="mt-4">
       <div role="group" aria-label={t('scanner.qr.label')} className="flex flex-wrap items-center gap-2">
-        <p className="text-content-primary mr-1 text-sm font-bold">{t('scanner.qr.label')}</p>
+        <p className="text-content-primary mr-1 text-sm font-bold max-sm:w-full">{t('scanner.qr.label')}</p>
         {hasCamera() ? (
           <button type="button" onClick={toggleCamera} className="ui-button ui-button-secondary">
             {t(source === 'camera' ? 'scanner.qr.stopCamera' : 'scanner.qr.camera')}

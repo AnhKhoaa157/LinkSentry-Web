@@ -491,22 +491,6 @@ html.dark {
     opacity: 0.52;
   }
 
-  .scanner-panel__mode {
-    display: inline-flex;
-    min-height: 1.75rem;
-    align-items: center;
-    border: 1px solid var(--border-default);
-    border-radius: 999px;
-    padding: 0.25rem 0.7rem;
-    color: var(--content-muted);
-    background: color-mix(in srgb, var(--surface-panel) 90%, transparent);
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.07em;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
   .surface-panel {
     border: 1px solid var(--border-default);
     border-radius: var(--radius-panel);
@@ -869,9 +853,8 @@ html.dark {
 
   .history-dashboard-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
-    align-items: start;
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
   }
 
   .history-results-column,
@@ -1120,11 +1103,6 @@ html.dark {
     font-size: clamp(1.9rem, 9vw, 3.5rem);
   }
 
-  .home-page .scanner-panel__mode,
-  .home-page .scanner-panel__header .eyebrow {
-    display: none;
-  }
-
   .history-table-shell {
     overflow: visible;
     border: 0;
@@ -1161,6 +1139,7 @@ html.dark {
     display: grid;
     grid-template-columns: minmax(7rem, 0.85fr) minmax(0, 1.15fr);
     align-items: start;
+    justify-items: start;
     gap: 0.75rem;
     border: 0;
     padding: 0.55rem 0;
@@ -1208,6 +1187,10 @@ html.dark {
     justify-content: flex-start;
   }
 
+  .site-navigation__wide {
+    display: none;
+  }
+
   .site-navigation__link {
     min-height: 2.35rem;
     padding-inline: 0.75rem;
@@ -1223,10 +1206,6 @@ html.dark {
   .site-header__controls .theme-switcher {
     width: 2.2rem;
     height: 2.2rem;
-  }
-
-  .scanner-panel__mode {
-    max-width: 100%;
   }
 
   .admin-management-layout {
@@ -1245,10 +1224,6 @@ html.dark {
 
   .admin-stats-grid {
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  }
-
-  .history-dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1274,10 +1249,6 @@ html.dark {
 }
 
 @media (min-width: 681px) and (max-width: 900px) {
-  .history-dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .admin-management-layout {
     grid-template-columns: minmax(0, 1fr);
   }
