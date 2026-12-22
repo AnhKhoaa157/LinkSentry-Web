@@ -342,6 +342,36 @@ export const en = {
     'The registered domain here is evil-domain.xyz. Everything to its left is a subdomain controlled by whoever owns that registered domain.',
   'methodology.exampleSuffix':
     'This cannot be reduced to the last two labels: public suffixes such as com.vn and co.uk change where registration begins.',
+  'chat.title': 'LinkSentry assistant',
+  'chat.subtitle': 'Help with LinkSentry and your results',
+  'chat.open': 'Open help chat',
+  'chat.close': 'Close help chat',
+  'chat.greeting': 'Hi! Ask me how LinkSentry works or what a result means.',
+  'chat.faqLabel': 'Common questions',
+  'chat.faq.score.q': 'What does the score mean?',
+  'chat.faq.score.a':
+    'Each rule that matches adds fixed points, up to 100. A higher score means more risk signals in the link text. A low score only means no strong signal was found, not that the link is safe.',
+  'chat.faq.visit.q': 'Does LinkSentry open my link?',
+  'chat.faq.visit.a':
+    'No. LinkSentry reads the link as text only. It never opens the page, looks up DNS, or follows redirects.',
+  'chat.faq.license.q': 'What does a license give me?',
+  'chat.faq.license.a':
+    'Without a license you get a few trial scans per 24 hours and results are not saved. A license saves your scan history. Activate one with a code from an administrator on the License page.',
+  'chat.faq.clicked.q': 'I already opened a suspicious link. What now?',
+  'chat.faq.clicked.a':
+    'Close the page and do not enter anything or install files. If you typed a password, change it from the official site and turn on two-step verification. If you shared bank details, call your bank on its official number.',
+  'chat.thinking': 'Thinking…',
+  'chat.attached': 'Attached result: {score}/100',
+  'chat.detach': 'Remove attached result',
+  'chat.explainResult': 'Explain this result',
+  'chat.inputLabel': 'Your question',
+  'chat.placeholder': 'Ask a question…',
+  'chat.send': 'Send',
+  'chat.privacy': 'AI answers can be wrong. Your messages go to DeepSeek, so leave out personal information.',
+  'chat.linkNotice':
+    'I do not take links here, so this message was not sent. Paste it into the scanner on the home page, then choose “Ask the assistant” on the result.',
+  'chat.askAboutResult': 'Ask the assistant',
+  'chat.unavailable': 'The assistant is not available right now. The common questions still work.',
   'methodology.signalsHeading': 'Signals used today',
   'methodology.signalsIntro':
     'These are the deterministic signals the analyzer evaluates. Each fired finding explains its contribution.',

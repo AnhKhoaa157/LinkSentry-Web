@@ -1,3 +1,4 @@
+import { useChat } from '@/features/chat/ChatContext';
 import { DomainBreakdown } from '@/features/scanner/components/DomainBreakdown';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { NextSteps } from '@/features/scanner/components/NextSteps';
@@ -10,11 +11,12 @@ interface Props {
 }
 
 /**
- * A result hierarchy that puts the backend-owned risk state first, then shows
- * evidence and safe actions. The submitted value remains a plain text node.
+ * A result hierarchy that puts the backend-owned risk state first, then what to do
+ * about it, then the evidence. The submitted value remains a plain text node.
  */
 export function ScanResult({ data }: Props) {
   const { locale, t } = useLocale();
+  const chat = useChat();
   const analyzedDate = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -22,7 +24,10 @@ export function ScanResult({ data }: Props) {
 
   return (
     <section className="scan-result mt-7 space-y-5" aria-live="polite" aria-labelledby="scan-result-heading">
-      <div className="scan-result__score scanner-panel__score grid gap-5 rounded-[var(--radius-panel)] border p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+      <div
+        data-risk={data.riskLevel}
+        className="scan-result__score scanner-panel__score grid gap-5 rounded-[var(--radius-panel)] border p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7"
+      >
         <div>
           <p className="eyebrow">{t('scanner.scoreLabel')}</p>
           <div className="mt-2 flex flex-wrap items-end gap-3">
@@ -42,15 +47,37 @@ export function ScanResult({ data }: Props) {
         <div className="sm:text-right">
           <p className="body-muted text-xs">{t('scanner.analyzedAt', { date: analyzedDate })}</p>
           <p className="body-muted mt-1 text-xs">{t('scanner.serverOwned')}</p>
+          {chat ? (
+            <button
+              type="button"
+              className="ui-button ui-button-secondary mt-3"
+              onClick={() =>
+                chat.askAbout({
+                  score: data.score,
+                  riskLevel: data.riskLevel,
+                  ruleIds: data.findings.map((finding) => finding.ruleId),
+                })
+              }
+            >
+              {t('chat.askAboutResult')}
+            </button>
+          ) : null}
         </div>
       </div>
+
+      <NextSteps
+        riskLevel={data.riskLevel}
+        score={data.score}
+        registrableDomain={data.normalized.registrableDomain}
+        findings={data.findings}
+      />
 
       <div className="surface-inset p-4 sm:p-5">
         <p className="eyebrow">{t('scanner.analyzedLink')}</p>
         <p className="text-content-primary mt-2 font-mono text-sm leading-6 break-all">{data.input}</p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <DomainBreakdown normalized={data.normalized} />
 
         <section aria-labelledby="findings-heading">
@@ -70,13 +97,6 @@ export function ScanResult({ data }: Props) {
           </div>
         </section>
       </div>
-
-      <NextSteps
-        riskLevel={data.riskLevel}
-        score={data.score}
-        registrableDomain={data.normalized.registrableDomain}
-        findings={data.findings}
-      />
 
       <p className="body-muted text-xs leading-5">{t('scanner.limitBody')}</p>
     </section>

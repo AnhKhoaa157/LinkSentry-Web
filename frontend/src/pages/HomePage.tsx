@@ -19,10 +19,7 @@ export function HomePage() {
 
   return (
     <div className="home-page">
-      <section
-        className="home-hero grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]"
-        aria-labelledby="home-title"
-      >
+      <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__copy max-w-3xl space-y-5">
           <Badge tone="accent">{t('home.eyebrow')}</Badge>
           <h1 id="home-title" className="display-title text-content-primary">
@@ -30,19 +27,12 @@ export function HomePage() {
           </h1>
           <p className="body-secondary max-w-2xl text-base leading-7 sm:text-lg">{t('home.description')}</p>
         </div>
-
-        <aside className="home-hero__note surface-inset p-5" aria-label={t('common.staticAnalysisOnly')}>
-          <p className="eyebrow">{t('common.staticAnalysisOnly')}</p>
-          <p className="text-content-primary mt-3 text-sm font-bold">{t('home.boundary.1.title')}</p>
-          <p className="body-secondary mt-2 text-sm leading-6">{t('home.boundary.1.body')}</p>
-        </aside>
       </section>
 
       <Scanner />
 
       <section aria-labelledby="boundary-heading" className="home-boundary-section space-y-5">
         <div className="max-w-2xl space-y-3">
-          <p className="eyebrow">{t('common.staticAnalysisOnly')}</p>
           <h2 id="boundary-heading" className="section-title text-content-primary">
             {t('home.boundaryHeading')}
           </h2>

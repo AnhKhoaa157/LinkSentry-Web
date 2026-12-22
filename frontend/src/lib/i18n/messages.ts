@@ -14,6 +14,7 @@ const API_ERROR_KEYS: Partial<Record<string, TranslationKey>> = {
   UNAUTHORIZED: 'errors.unauthorized',
   FORBIDDEN: 'errors.forbidden',
   AI_EXPLANATION_UNAVAILABLE: 'errors.aiUnavailable',
+  CHAT_UNAVAILABLE: 'chat.unavailable',
 };
 
 /**

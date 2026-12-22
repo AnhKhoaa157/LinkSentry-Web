@@ -342,6 +342,36 @@ export const vi: Record<TranslationKey, string> = {
     'Tên miền đã đăng ký ở đây là evil-domain.xyz. Mọi phần bên trái là tên miền phụ do người sở hữu tên miền đó kiểm soát.',
   'methodology.exampleSuffix':
     'Không thể chỉ lấy hai nhãn cuối: hậu tố công khai như com.vn và co.uk thay đổi nơi bắt đầu đăng ký.',
+  'chat.title': 'Trợ lý LinkSentry',
+  'chat.subtitle': 'Giải đáp về LinkSentry và kết quả quét',
+  'chat.open': 'Mở khung chat trợ giúp',
+  'chat.close': 'Đóng khung chat trợ giúp',
+  'chat.greeting': 'Chào bạn! Hãy hỏi mình cách LinkSentry hoạt động hoặc ý nghĩa của kết quả.',
+  'chat.faqLabel': 'Câu hỏi thường gặp',
+  'chat.faq.score.q': 'Điểm số có nghĩa là gì?',
+  'chat.faq.score.a':
+    'Mỗi quy tắc khớp sẽ cộng một số điểm cố định, tối đa 100. Điểm càng cao thì liên kết càng có nhiều dấu hiệu rủi ro. Điểm thấp chỉ có nghĩa là chưa thấy dấu hiệu mạnh, không có nghĩa là liên kết an toàn.',
+  'chat.faq.visit.q': 'LinkSentry có mở liên kết của tôi không?',
+  'chat.faq.visit.a':
+    'Không. LinkSentry chỉ đọc liên kết dưới dạng văn bản, không mở trang, không tra DNS và không đi theo chuyển hướng.',
+  'chat.faq.license.q': 'Có license thì được gì?',
+  'chat.faq.license.a':
+    'Khi chưa có license, bạn có vài lượt quét thử mỗi 24 giờ và kết quả không được lưu. License giúp lưu lịch sử quét. Bạn kích hoạt bằng mã do quản trị viên cấp ở trang License.',
+  'chat.faq.clicked.q': 'Tôi lỡ mở liên kết đáng ngờ thì làm gì?',
+  'chat.faq.clicked.a':
+    'Đóng trang, không nhập thông tin và không cài tệp nào. Nếu đã nhập mật khẩu, hãy đổi ngay trên trang chính thức và bật xác minh hai bước. Nếu đã cung cấp thông tin ngân hàng, hãy gọi số chính thức của ngân hàng.',
+  'chat.thinking': 'Đang trả lời…',
+  'chat.attached': 'Kết quả đính kèm: {score}/100',
+  'chat.detach': 'Bỏ kết quả đính kèm',
+  'chat.explainResult': 'Giải thích kết quả này',
+  'chat.inputLabel': 'Câu hỏi của bạn',
+  'chat.placeholder': 'Nhập câu hỏi…',
+  'chat.send': 'Gửi',
+  'chat.privacy': 'AI có thể trả lời sai. Tin nhắn được gửi tới DeepSeek, đừng nhập thông tin cá nhân.',
+  'chat.linkNotice':
+    'Mình không nhận liên kết ở đây nên tin nhắn này chưa được gửi đi. Hãy dán vào ô quét ở trang chủ, rồi chọn “Hỏi trợ lý” ở phần kết quả.',
+  'chat.askAboutResult': 'Hỏi trợ lý',
+  'chat.unavailable': 'Trợ lý hiện chưa sẵn sàng. Bạn vẫn xem được các câu hỏi thường gặp.',
   'methodology.signalsHeading': 'Các tín hiệu đang dùng',
   'methodology.signalsIntro':
     'Đây là các tín hiệu xác định mà bộ phân tích đánh giá. Mỗi phát hiện giải thích đóng góp của nó.',

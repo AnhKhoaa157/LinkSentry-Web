@@ -26,7 +26,9 @@ export function LicenseBadge() {
   const { t } = useLocale();
 
   if (isLoading || state === null) {
-    return <span className="text-content-muted px-3 py-2 text-sm">{t('common.checking')}</span>;
+    return (
+      <span className="text-content-muted hidden px-3 py-2 text-sm sm:inline">{t('common.checking')}</span>
+    );
   }
 
   return (
