@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.9.0}
+    version: ${ENGINE_VERSION:0.10.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -223,7 +223,7 @@ linksentry:
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.
-      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
       fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet
@@ -643,6 +643,138 @@ linksentry:
         tokens: bybitvn
         short-names: bybit
         official-domains: bybit.com
+        typo-edits: 0
+      # Found by web search on 2026-12-22 without opening the sites; each source page is in
+      # brand-registry-evidence.csv. HSBC and Shinhan have many more country domains, so
+      # their bare names are short-names.
+      - id: bvbank
+        display-name: BVBank
+        tokens: bvbank
+        official-domains: bvbank.net.vn
+        typo-edits: 0
+      - id: bacabank
+        display-name: Bac A Bank
+        tokens: bacabank
+        official-domains: baca-bank.vn
+      - id: pgbank
+        display-name: PGBank
+        tokens: pgbank
+        official-domains: pgbank.com.vn
+        typo-edits: 0
+      - id: gpbank
+        display-name: GPBank
+        tokens: gpbank
+        official-domains: gpbank.com.vn
+        typo-edits: 0
+      - id: saigonbank
+        display-name: SAIGONBANK
+        tokens: saigonbank
+        official-domains: saigonbank.com.vn
+      - id: scb
+        display-name: SCB
+        tokens: scbvn,nganhangscb
+        short-names: scb
+        official-domains: scb.com.vn
+        typo-edits: 0
+      - id: vikkibank
+        display-name: Vikki Bank
+        tokens: vikkibank
+        official-domains: vikkibank.vn
+      - id: vcbneo
+        display-name: VCBNeo
+        tokens: vcbneo
+        official-domains: vcbneo.com.vn
+        typo-edits: 0
+      - id: mbv
+        display-name: MBV
+        tokens: mbvbank
+        short-names: mbv
+        official-domains: mbv.com.vn
+        typo-edits: 0
+      - id: coopbank
+        display-name: Co-opBank
+        tokens: coopbankvn
+        short-names: coopbank
+        official-domains: co-opbank.vn
+        typo-edits: 0
+      - id: shinhan
+        display-name: Shinhan
+        tokens: shinhanbank,shinhanfinance,shinhanvn
+        short-names: shinhan
+        official-domains: shinhan.com.vn,shinhanfinance.com.vn,shinhansec.com.vn,shinhan.com
+      - id: hsbc
+        display-name: HSBC
+        tokens: hsbcvn,hsbcvietnam
+        short-names: hsbc
+        official-domains: hsbc.com.vn,hsbc.com,hsbc.co.uk,hsbc.com.hk
+        typo-edits: 0
+      - id: mcredit
+        display-name: Mcredit
+        tokens: mcredit
+        official-domains: mcredit.com.vn
+        typo-edits: 0
+      - id: vndirect
+        display-name: VNDIRECT
+        tokens: vndirect
+        official-domains: vndirect.com.vn
+        typo-edits: 0
+      - id: ssi
+        display-name: Chứng khoán SSI
+        tokens: chungkhoanssi,ssivn
+        short-names: ssi
+        official-domains: ssi.com.vn
+        typo-edits: 0
+      - id: tcbs
+        display-name: TCBS
+        tokens: tcbs
+        official-domains: tcbs.com.vn
+        typo-edits: 0
+      - id: vetc
+        display-name: VETC
+        tokens: vetc
+        official-domains: vetc.com.vn
+        typo-edits: 0
+      - id: epass
+        display-name: ePass
+        tokens: epassvdtc,vdtc,giaothongso
+        short-names: epass
+        official-domains: giaothongso.com.vn,epass-vdtc.com.vn
+        typo-edits: 0
+      - id: grab
+        display-name: Grab
+        tokens: grabvn,grabfood
+        short-names: grab
+        official-domains: grab.com
+        typo-edits: 0
+      - id: whatsapp
+        display-name: WhatsApp
+        tokens: whatsappvn
+        short-names: whatsapp
+        official-domains: whatsapp.com,whatsapp.net,wa.me
+        typo-edits: 0
+      - id: uniswap
+        display-name: Uniswap
+        tokens: uniswap
+        official-domains: uniswap.org
+      - id: pancakeswap
+        display-name: PancakeSwap
+        tokens: pancakeswap
+        official-domains: pancakeswap.finance
+      - id: ledger
+        display-name: Ledger
+        tokens: ledgerlive,ledgerwallet
+        short-names: ledger
+        official-domains: ledger.com,ledgerwallet.com,ledger.fr
+      - id: trezor
+        display-name: Trezor
+        tokens: trezor
+        official-domains: trezor.io
+        typo-edits: 0
+      - id: kraken
+        display-name: Kraken
+        tokens: krakenvn
+        short-names: kraken
+        official-domains: kraken.com
         typo-edits: 0
 
 logging:

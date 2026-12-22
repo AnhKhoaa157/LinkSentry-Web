@@ -462,10 +462,35 @@ The current registry is manually curated local data containing:
 | Coinbase | `coinbase.com`, `coinbase-corp.com` |
 | OKX | `okx.com` |
 | Bybit | `bybit.com` |
+| BVBank | `bvbank.net.vn` |
+| Bac A Bank | `baca-bank.vn` |
+| PGBank | `pgbank.com.vn` |
+| GPBank | `gpbank.com.vn` |
+| SAIGONBANK | `saigonbank.com.vn` |
+| SCB | `scb.com.vn` |
+| Vikki Bank | `vikkibank.vn` |
+| VCBNeo | `vcbneo.com.vn` |
+| MBV | `mbv.com.vn` |
+| Co-opBank | `co-opbank.vn` |
+| Shinhan | `shinhan.com.vn`, `shinhanfinance.com.vn`, `shinhansec.com.vn`, `shinhan.com` |
+| HSBC | `hsbc.com.vn`, `hsbc.com`, `hsbc.co.uk`, `hsbc.com.hk` |
+| Mcredit | `mcredit.com.vn` |
+| VNDIRECT | `vndirect.com.vn` |
+| Chứng khoán SSI | `ssi.com.vn` |
+| TCBS | `tcbs.com.vn` |
+| VETC | `vetc.com.vn` |
+| ePass | `giaothongso.com.vn`, `epass-vdtc.com.vn` |
+| Grab | `grab.com` |
+| WhatsApp | `whatsapp.com`, `whatsapp.net`, `wa.me` |
+| Uniswap | `uniswap.org` |
+| PancakeSwap | `pancakeswap.finance` |
+| Ledger | `ledger.com`, `ledgerwallet.com`, `ledger.fr` |
+| Trezor | `trezor.io` |
+| Kraken | `kraken.com` |
 
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
-`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
+`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
 
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
@@ -477,7 +502,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX and Bybit, whose names others share.
+1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp and Kraken, whose names others share, and for the short names VCBNeo, Mcredit, TCBS and VETC.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
@@ -654,7 +679,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.9.0"
+    "engineVersion": "0.10.0"
   }
 }
 ```
@@ -955,7 +980,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.9.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.10.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
