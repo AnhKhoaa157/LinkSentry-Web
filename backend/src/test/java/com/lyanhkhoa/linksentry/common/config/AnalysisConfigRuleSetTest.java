@@ -22,6 +22,7 @@ class AnalysisConfigRuleSetTest {
                 new RulesProperties.FakeGovernmentDomain(List.of("vneid")),
                 new RulesProperties.OftenAbusedTld(List.of("top")),
                 new RulesProperties.FreeHosting(List.of("pages.dev"), List.of("sites.google.com")),
+                new RulesProperties.ChatOrForm(List.of("t.me")),
                 new RulesProperties.ImpersonationLures(List.of("login"), List.of("lucky")));
         BrandRegistry brandRegistry = new BrandRegistry(List.of(
                 new Brand("example", "Example", List.of("example"), List.of("example.com"))));
@@ -48,6 +49,7 @@ class AnalysisConfigRuleSetTest {
                         "OFTEN_ABUSED_TLD",
                         "FREE_HOSTING_PAGE",
                         "BRAND_ON_FREE_HOSTING",
+                        "CHAT_OR_FORM_LINK",
                         "RANDOM_LOOKING_DOMAIN",
                         "SUSPICIOUS_REDIRECT_TARGET",
                         "IMPERSONATION_WITH_LURE");

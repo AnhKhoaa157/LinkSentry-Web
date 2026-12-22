@@ -31,6 +31,7 @@ public record RulesProperties(
         @NotNull @Valid FakeGovernmentDomain fakeGovernmentDomain,
         @NotNull @Valid OftenAbusedTld oftenAbusedTld,
         @NotNull @Valid FreeHosting freeHosting,
+        @NotNull @Valid ChatOrForm chatOrForm,
         @NotNull @Valid ImpersonationLures impersonationLures) {
 
     /** @param maxLength longest submitted URL tolerated without a finding, in characters */
@@ -64,6 +65,9 @@ public record RulesProperties(
      */
     public record FreeHosting(
             @NotEmpty List<@NotEmpty String> domains, @NotEmpty List<@NotEmpty String> pathHosts) {}
+
+    /** @param addresses services where anyone can open a chat, group or form; see {@code ChatOrFormLinkRule} */
+    public record ChatOrForm(@NotEmpty List<@NotEmpty String> addresses) {}
 
     /**
      * @param words      words or hyphenated phrases that ask for something sensitive

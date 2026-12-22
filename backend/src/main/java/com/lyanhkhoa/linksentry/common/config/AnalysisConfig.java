@@ -11,6 +11,7 @@ import com.lyanhkhoa.linksentry.analysis.rules.BrandImpersonationApkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandLookalikeRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandOnFreeHostingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
+import com.lyanhkhoa.linksentry.analysis.rules.ChatOrFormLinkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
@@ -129,6 +130,7 @@ class AnalysisConfig {
                 abusedTld,
                 freeHostingPage,
                 brandOnFreeHosting,
+                new ChatOrFormLinkRule(rulesProperties.chatOrForm().addresses()),
                 randomDomain,
                 new SuspiciousRedirectTargetRule(
                         urlNormalizer,

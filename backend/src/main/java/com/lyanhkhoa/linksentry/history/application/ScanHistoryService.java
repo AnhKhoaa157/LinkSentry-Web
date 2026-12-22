@@ -52,6 +52,7 @@ public class ScanHistoryService {
             "SUSPICIOUS_KEYWORDS",
             "FREE_HOSTING_PAGE",
             "BRAND_ON_FREE_HOSTING",
+            "CHAT_OR_FORM_LINK",
             "RANDOM_LOOKING_DOMAIN",
             "SUSPICIOUS_REDIRECT_TARGET",
             "IMPERSONATION_WITH_LURE");

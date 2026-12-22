@@ -373,6 +373,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
 | `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com` | LOW | 5 | Alone it stays in the LOW band |
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com` or `telegra.ph` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
+| `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
 | `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
 | `SUSPICIOUS_REDIRECT_TARGET` | A query parameter holds an address that matches a host rule the link itself does not, or hides its host behind `@` | MEDIUM, or HIGH when that address imitates a brand or government name | 20, or 45 | Read as text, never opened, and never repeated in the finding |
 | `IMPERSONATION_WITH_LURE` | An imitated brand or government name together with a sign-in, verification, payment, or prize word | MEDIUM, or HIGH on an often-abused TLD, free host, or random-looking domain | 20, or 45 | Words are read in the host and path only once an impersonation rule matches |
@@ -653,7 +654,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.8.0"
+    "engineVersion": "0.9.0"
   }
 }
 ```
@@ -951,7 +952,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.8.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.9.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

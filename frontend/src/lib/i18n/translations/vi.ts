@@ -518,6 +518,7 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.suspiciousKeywords': 'Từ ngữ nhạy cảm trong tên máy chủ',
   'history.rule.freeHostingPage': 'Trang nằm trên dịch vụ tạo web miễn phí',
   'history.rule.brandOnFreeHosting': 'Trang web miễn phí mang tên một thương hiệu',
+  'history.rule.chatOrFormLink': 'Cuộc trò chuyện hoặc biểu mẫu mà ai cũng tạo được',
   'history.rule.randomLookingDomain': 'Tên miền trông như được tạo ngẫu nhiên',
   'history.rule.suspiciousRedirectTarget': 'Liên kết mang theo một địa chỉ khác có dấu hiệu đáng ngờ',
   'history.rule.impersonationWithLure': 'Mạo danh kèm yêu cầu nhạy cảm',

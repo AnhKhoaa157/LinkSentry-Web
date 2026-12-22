@@ -177,3 +177,9 @@ two-letters-mistyped|https://vietconbamk.com/|BRAND_LOOKALIKE_HOSTNAME
 mistyped-name-with-word|https://metemask-login.com/|BRAND_LOOKALIKE_HOSTNAME;IMPERSONATION_WITH_LURE
 brand-joined-to-wallet|https://metamaskwallet.io/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 ordinary-words-near-a-shop|https://dienmaythanh.com/|
+telegram-group|https://t.me/tuyen_ctv_online|CHAT_OR_FORM_LINK
+zalo-number|https://zalo.me/0900000000|CHAT_OR_FORM_LINK
+online-form|https://docs.google.com/forms/d/e/1FAIpQL/viewform|CHAT_OR_FORM_LINK
+vietnamese-shortener|https://by.com.vn/AbC12|KNOWN_URL_SHORTENER
+zalo-web-sign-in|https://chat.zalo.me/|
+shared-document|https://docs.google.com/document/d/abc/edit|

@@ -10,6 +10,7 @@ import com.lyanhkhoa.linksentry.analysis.rules.BrandImpersonationApkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandLookalikeRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandOnFreeHostingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
+import com.lyanhkhoa.linksentry.analysis.rules.ChatOrFormLinkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
@@ -50,7 +51,9 @@ final class AnalyzerFixture {
                     "billing");
     private static final List<String> KNOWN_SHORTENERS =
             List.of("bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "adf.ly", "rebrand.ly",
-                    "cutt.ly", "shorturl.at", "rb.gy");
+                    "cutt.ly", "shorturl.at", "rb.gy", "bom.to", "bom.so", "by.com.vn", "megaurl.in", "s.id", "tiny.cc", "t.ly",
+                    "lnkd.in", "tr.ee", "short.gy", "dub.sh", "clck.ru", "vk.cc", "shorturl.asia", "goo.su",
+                    "surl.li", "ouo.io", "v.gd", "gg.gg", "u.to", "qrco.de", "n9.cl");
 
     private static final List<String> SCAM_PHRASES =
             List.of("xac-minh", "nap-the", "trung-thuong", "hoan-tien", "phat-nguoi", "nhan-qua", "khoa-tai-khoan");
@@ -67,6 +70,10 @@ final class AnalyzerFixture {
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co")
                     .split(","));
     private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph");
+    private static final List<String> CHAT_OR_FORM = List.of(
+            ("t.me,.t.me,telegram.me,zalo.me,m.me,wa.me,chat.whatsapp.com,discord.gg,discord.com/invite,signal.me,"
+                    + "signal.group,docs.google.com/forms,forms.gle,forms.office.com,forms.cloud.microsoft,form.jotform.com,.typeform.com,tally.so/r")
+                    .split(","));
     private static final List<String> LURES = List.of(
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
@@ -240,6 +247,7 @@ final class AnalyzerFixture {
                 abusedTld,
                 freeHostingPage,
                 brandOnFreeHosting,
+                new ChatOrFormLinkRule(CHAT_OR_FORM),
                 randomDomain,
                 new SuspiciousRedirectTargetRule(
                         new DefaultUrlNormalizer(),

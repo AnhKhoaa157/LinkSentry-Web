@@ -22,6 +22,7 @@
  *   <li>{@code OFTEN_ABUSED_TLD}
  *   <li>{@code FREE_HOSTING_PAGE}
  *   <li>{@code BRAND_ON_FREE_HOSTING}
+ *   <li>{@code CHAT_OR_FORM_LINK}
  *   <li>{@code RANDOM_LOOKING_DOMAIN}
  *   <li>{@code SUSPICIOUS_REDIRECT_TARGET}
  *   <li>{@code IMPERSONATION_WITH_LURE}
