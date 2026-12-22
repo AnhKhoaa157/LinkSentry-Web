@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
 
+import {
+  drawResultImage,
+  mainReasons,
+  opensShareSheet,
+  sendResultImage,
+  unlinkedDomain,
+} from '@/features/scanner/resultImage';
 import type { Finding, RiskLevel } from '@/features/scanner/schemas/scanResponse';
 import type { Translate } from '@/lib/i18n/LocaleContext';
 import type { TranslationKey } from '@/lib/i18n/translations';
@@ -24,6 +31,12 @@ const RISK_LEVEL_WORD_KEY: Record<RiskLevel, TranslationKey> = {
   MODERATE: 'nextSteps.summary.riskLevelWord.moderate',
   HIGH: 'nextSteps.summary.riskLevelWord.high',
   CRITICAL: 'nextSteps.summary.riskLevelWord.critical',
+};
+
+const RISK_LABEL_KEY: Record<Exclude<RiskLevel, 'LOW'>, TranslationKey> = {
+  MODERATE: 'riskBadge.moderate',
+  HIGH: 'riskBadge.high',
+  CRITICAL: 'riskBadge.critical',
 };
 
 const HEADING_ID = 'next-steps-heading';
@@ -77,25 +90,27 @@ function buildSafeSummary(
   return lines.join('\n');
 }
 
-type CopyStatus = 'idle' | 'copied' | 'failed';
+/** What the last button did, named by the message that says so. */
+type Status = 'copySuccess' | 'copyFailure' | 'imageSaved' | 'imageFailure';
 
 interface Props {
   readonly riskLevel: RiskLevel;
   readonly score: number;
   readonly registrableDomain: string | null;
   readonly findings: readonly Finding[];
+  readonly analyzedAt: string;
 }
 
 /**
  * Guidance card shown right after the score.
  *
  * Props are deliberately narrow rather than the whole `ScanData`: this component
- * is the one that writes text to the clipboard, so the values it must never
+ * is the one that writes text to the clipboard and draws the picture, so the values it must never
  * disclose are values it is never handed.
  */
-export function NextSteps({ riskLevel, score, registrableDomain, findings }: Props) {
-  const { t } = useLocale();
-  const [status, setStatus] = useState<CopyStatus>('idle');
+export function NextSteps({ riskLevel, score, registrableDomain, findings, analyzedAt }: Props) {
+  const { locale, t } = useLocale();
+  const [status, setStatus] = useState<Status | null>(null);
 
   const summary = useMemo(
     () => buildSafeSummary(t, { riskLevel, score, registrableDomain, findings }),
@@ -109,17 +124,51 @@ export function NextSteps({ riskLevel, score, registrableDomain, findings }: Pro
   const [summarySnapshot, setSummarySnapshot] = useState(summary);
   if (summary !== summarySnapshot) {
     setSummarySnapshot(summary);
-    setStatus('idle');
+    setStatus(null);
   }
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(summary);
-      setStatus('copied');
+      setStatus('copySuccess');
     } catch {
       // No retry and no textarea fallback: a silent second attempt tells the
       // user nothing, and a DOM fallback is a place for text to leak.
-      setStatus('failed');
+      setStatus('copyFailure');
+    }
+  }
+
+  // A picture that says "low risk" would travel as proof that a link is safe, so there is none.
+  const imageLevel = riskLevel === 'LOW' ? null : riskLevel;
+
+  async function handleImage(level: Exclude<RiskLevel, 'LOW'>) {
+    setStatus(null);
+    const reasons = mainReasons(findings);
+    try {
+      const picture = await drawResultImage({
+        riskLevel: level,
+        score,
+        date: new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', { dateStyle: 'medium' }).format(
+          new Date(analyzedAt),
+        ),
+        domainLabel: t('resultImage.domain'),
+        domain:
+          registrableDomain === null
+            ? t('nextSteps.summary.domainUnknown')
+            : unlinkedDomain(registrableDomain),
+        levelLabel: t(RISK_LABEL_KEY[level]),
+        reasonsLabel: t('resultImage.reasons'),
+        reasons: reasons.titles,
+        moreReasons: reasons.more > 0 ? t('resultImage.moreReasons', { count: reasons.more }) : null,
+        action: t(RECOMMENDED_ACTION_KEY[level]),
+        note: t('resultImage.note'),
+        site: /^https?:$/.test(window.location.protocol)
+          ? t('resultImage.site', { site: window.location.host })
+          : null,
+      });
+      setStatus((await sendResultImage(picture)) === 'saved' ? 'imageSaved' : null);
+    } catch {
+      setStatus('imageFailure');
     }
   }
 
@@ -135,14 +184,23 @@ export function NextSteps({ riskLevel, score, registrableDomain, findings }: Pro
           {t('nextSteps.copyButton')}
         </button>
 
+        {imageLevel !== null ? (
+          <button
+            type="button"
+            onClick={() => void handleImage(imageLevel)}
+            className="ui-button ui-button-secondary"
+          >
+            {t(opensShareSheet() ? 'nextSteps.shareImage' : 'nextSteps.saveImage')}
+          </button>
+        ) : null}
+
         {/* Always mounted so the message is announced when its text changes, and
             polite because a failed copy is an inconvenience, not an emergency. */}
-        <p role="status" className={status === 'failed' ? 'text-danger text-sm' : 'body-secondary text-sm'}>
-          {status === 'copied'
-            ? t('nextSteps.copySuccess')
-            : status === 'failed'
-              ? t('nextSteps.copyFailure')
-              : ''}
+        <p
+          role="status"
+          className={status?.endsWith('Failure') ? 'text-danger text-sm' : 'body-secondary text-sm'}
+        >
+          {status === null ? '' : t(`nextSteps.${status}`)}
         </p>
       </div>
 

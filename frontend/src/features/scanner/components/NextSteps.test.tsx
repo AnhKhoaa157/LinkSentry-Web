@@ -2,8 +2,17 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { NextSteps } from '@/features/scanner/components/NextSteps';
+import { drawResultImage, opensShareSheet, sendResultImage } from '@/features/scanner/resultImage';
 import type { Finding, RiskLevel } from '@/features/scanner/schemas/scanResponse';
 import { renderWithProviders } from '@/test/renderWithProviders';
+
+// jsdom has no canvas and no share sheet; both are covered in resultImage.test.ts.
+vi.mock('@/features/scanner/resultImage', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/scanner/resultImage')>()),
+  drawResultImage: vi.fn(),
+  opensShareSheet: vi.fn(),
+  sendResultImage: vi.fn(),
+}));
 
 const findings: readonly Finding[] = [
   {
@@ -29,6 +38,7 @@ const baseProps = {
   score: 45,
   registrableDomain: 'security-check.invalid' as string | null,
   findings,
+  analyzedAt: '2026-08-16T12:00:00Z',
 };
 
 /**
@@ -231,5 +241,61 @@ describe('NextSteps copy status', () => {
     // One click, one attempt — no timer-driven second write.
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(writeText).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('NextSteps image', () => {
+  it('draws only allow-listed values, with the domain unlinked and the main reason first', async () => {
+    vi.mocked(drawResultImage).mockResolvedValue(new Blob());
+    vi.mocked(sendResultImage).mockResolvedValue('saved');
+    renderWithProviders(<NextSteps {...baseProps} findings={[...findings].reverse()} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save as an image' }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('Image saved to your downloads.'),
+    );
+    expect(drawResultImage).toHaveBeenCalledExactlyOnceWith({
+      riskLevel: 'HIGH',
+      score: 45,
+      date: 'Aug 16, 2026',
+      domainLabel: 'The registered domain of this link',
+      domain: 'security-check[.]invalid',
+      levelLabel: 'High risk',
+      reasonsLabel: 'Main reasons',
+      reasons: ['Subdomain uses a sensitive-sounding word', 'Connection is not encrypted'],
+      moreReasons: null,
+      action: expect.stringMatching(/^Avoid opening the link/) as string,
+      note: expect.stringMatching(/does not conclude that the link is safe or a scam/) as string,
+      site: `Check a link yourself: ${window.location.host}`,
+    });
+  });
+
+  it('offers no picture of a LOW result, which could be passed around as proof of safety', () => {
+    renderWithProviders(<NextSteps {...baseProps} riskLevel="LOW" />);
+
+    expect(screen.queryByRole('button', { name: /image/i })).not.toBeInTheDocument();
+  });
+
+  it('says nothing after the share sheet, which has its own message', async () => {
+    vi.mocked(opensShareSheet).mockReturnValue(true);
+    vi.mocked(drawResultImage).mockResolvedValue(new Blob());
+    vi.mocked(sendResultImage).mockResolvedValue('cancelled');
+    renderWithProviders(<NextSteps {...baseProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Share as an image' }));
+
+    await waitFor(() => expect(sendResultImage).toHaveBeenCalled());
+    expect(screen.getByRole('status')).toHaveTextContent('');
+  });
+
+  it('points to the summary when the picture cannot be created', async () => {
+    vi.mocked(opensShareSheet).mockReturnValue(false);
+    vi.mocked(drawResultImage).mockRejectedValue(new Error('no canvas'));
+    renderWithProviders(<NextSteps {...baseProps} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save as an image' }));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/Could not create the image/));
   });
 });

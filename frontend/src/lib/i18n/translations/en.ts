@@ -194,8 +194,12 @@ export const en = {
   'nextSteps.copyButton': 'Copy safe summary',
   'nextSteps.copySuccess': 'Summary copied.',
   'nextSteps.copyFailure': 'Could not copy the summary. Your browser blocked clipboard access.',
+  'nextSteps.shareImage': 'Share as an image',
+  'nextSteps.saveImage': 'Save as an image',
+  'nextSteps.imageSaved': 'Image saved to your downloads.',
+  'nextSteps.imageFailure': 'Could not create the image. Copy the summary instead.',
   'nextSteps.disclaimer':
-    'The summary contains the risk level, score, registered domain, and finding titles. It never includes the submitted link.',
+    'The summary and the image contain the risk level, score, registered domain, and finding titles. They never include the submitted link.',
   'nextSteps.summary.title': 'LinkSentry link analysis',
   'nextSteps.summary.riskLevelWord.low': 'Low',
   'nextSteps.summary.riskLevelWord.moderate': 'Moderate',
@@ -209,6 +213,13 @@ export const en = {
   'nextSteps.summary.recommendedAction': 'Recommended action: {action}',
   'nextSteps.summary.safetyNote':
     'Note: Lexical analysis inspects only the text of a link. It cannot prove that a destination is safe.',
+
+  'resultImage.domain': 'The registered domain of this link',
+  'resultImage.reasons': 'Main reasons',
+  'resultImage.moreReasons': 'and {count} more',
+  'resultImage.note':
+    'This score comes only from the text of the link. It does not conclude that the link is safe or a scam.',
+  'resultImage.site': 'Check a link yourself: {site}',
 
   'explain.button.idle': 'Explain this result',
   'explain.button.loading': 'Generating explanation…',

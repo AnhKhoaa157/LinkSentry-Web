@@ -289,6 +289,7 @@ export function Popup() {
             score={scanResponse.data.score}
             registrableDomain={scanResponse.data.normalized.registrableDomain}
             findings={scanResponse.data.findings}
+            analyzedAt={scanResponse.data.analyzedAt}
           />
 
           {/* AI advisory is only ever reachable for a licensed device: `scanId` is
