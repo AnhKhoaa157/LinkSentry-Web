@@ -25,8 +25,6 @@ export function LicensePage() {
 
       <LicenseStatusCard />
 
-      <TierComparison />
-
       <section className="license-steps grid gap-4 md:grid-cols-3" aria-label={t('license.steps.heading')}>
         {activationSteps.map(([titleKey, bodyKey], index) => (
           <Card key={titleKey} className="license-steps__card h-full">
@@ -38,6 +36,8 @@ export function LicensePage() {
       </section>
 
       <p className="body-muted text-xs leading-5">{t('license.pageFootnote')}</p>
+
+      <TierComparison />
 
       <Link to="/" className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4">
         {t('license.back')}
