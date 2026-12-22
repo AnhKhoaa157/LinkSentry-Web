@@ -591,7 +591,7 @@ describe('Popup', () => {
     resolveScan({ data: validScanResponse });
 
     await screen.findByText('55');
-    expect(scanButton()).toHaveFocus();
+    await waitFor(() => expect(scanButton()).toHaveFocus());
   });
 
   it('never renders an anchor, iframe, or script for the result', async () => {
