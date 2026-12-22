@@ -41,9 +41,11 @@ public class ScanHistoryService {
             "ENCODED_CHARACTERS",
             "EXCESSIVE_SUBDOMAINS",
             "EXCESSIVE_URL_LENGTH",
+            "FAKE_GOVERNMENT_DOMAIN",
             "IP_LITERAL_HOST",
             "KNOWN_URL_SHORTENER",
             "MISSING_HTTPS",
+            "OFTEN_ABUSED_TLD",
             "PUNYCODE_HOST",
             "SPECIAL_USE_OR_PRIVATE_HOST",
             "SUSPICIOUS_KEYWORDS");

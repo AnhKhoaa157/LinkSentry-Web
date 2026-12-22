@@ -17,7 +17,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Component | Status | Notes |
 | --- | --- | --- |
 | Static URL analysis | Implemented | Text-only; no fetch, DNS lookup, or redirect following |
-| Explainable rule engine | Implemented | 12 rules; each finding includes its points and explanation |
+| Explainable rule engine | Implemented | 14 rules; each finding includes its points and explanation |
 | IDNA/Unicode normalization | Implemented | ICU4J UTS #46 with Unicode/UTS #46 data `17.0.0` |
 | Device licensing | Implemented | No end-user account; licenses are granted by an administrator |
 | M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
@@ -144,7 +144,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 │                v                             │
 │  ScanService -> UrlAnalyzer                  │
 │                   │                          │
-│      Normalizer -> 12 Rules -> Scorer        │
+│      Normalizer -> 14 Rules -> Scorer        │
 │                   │                          │
 │             ScanResponse                     │
 │                │                             │
@@ -164,7 +164,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 
 ```text
 backend/src/main/java/com/lyanhkhoa/linksentry/
-├── analysis/       normalization, domain objects, 12 rules, scoring
+├── analysis/       normalization, domain objects, 14 rules, scoring
 ├── scan/           POST/GET scan use case and HTTP DTOs
 ├── history/        safe snapshot, owner filtering, retention
 ├── license/        device bootstrap, license, assignment, credential
@@ -344,7 +344,7 @@ Licensed scans create immutable snapshots in `scan_history` and `scan_history_fi
 
 Each rule is a separate class and returns at most one `RuleFinding` containing `ruleId`, `severity`, `points`, `title`, `explanation`, and optional evidence. `severity` is a descriptive label; `points` are what contribute to the score.
 
-### 5.1 The 12 current rules
+### 5.1 The 14 current rules
 
 | Rule ID | Detects | Severity | Points | Configuration/description |
 | --- | --- | ---: | ---: | --- |
@@ -353,13 +353,15 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `SPECIAL_USE_OR_PRIVATE_HOST` | Private, loopback, link-local, documentation, or other special-use IP | MEDIUM | 15 | Uses the local address table; does not check reachability |
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
-| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing` |
+| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn` are skipped |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup |
-| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM | 20 | One-character typo, hyphen collapse, or Unicode confusable |
+| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM | 20 | One-character typo, hyphen collapse, ASCII lookalike spelling, or Unicode confusable |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
 | `PUNYCODE_HOST` | A hostname label starts with `xn--` | MEDIUM | 15 | Punycode can be legitimate; this is only a review signal |
-| `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Does not decode content and ignores query/fragment |
+| `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
+| `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name) but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
+| `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
 
 The rule list and configuration are assembled in `common.config.AnalysisConfig`. Current thresholds and lists can be changed through `backend/src/main/resources/application.yml` instead of being hidden inside domain-class `if` statements.
 
@@ -379,14 +381,27 @@ The current registry is manually curated local data containing:
 | MoMo | `momo.vn` |
 | Shopee | `shopee.vn` |
 | Tiki | `tiki.vn` |
+| MB Bank | `mbbank.com.vn` |
+| VPBank | `vpbank.com.vn` |
+| VNeID | `gov.vn` |
+| Cổng Dịch vụ công | `gov.vn` |
+| Cục Cảnh sát giao thông | `csgt.vn`, `gov.vn` |
+| Bảo hiểm xã hội Việt Nam | `gov.vn` |
+| EVN | `evn.com.vn` |
+| Zalo | `zalo.me`, `zalo.vn` |
+| Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
+| Garena | `garena.vn`, `garena.com`, `napthe.vn` |
+| Lazada | `lazada.vn`, `lazada.com`, `lazada.sg`, `lazada.co.th`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.id` |
+| Giao Hàng Tiết Kiệm | `ghtk.vn`, `giaohangtietkiem.vn` |
 
-`BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the token occurs on the official registrable domain, the rule does not fire. If a brand is not in the registry, the rule cannot detect it.
+`BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN. If a brand is not in the registry, the rule cannot detect it.
 
-`BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses three bounded signals:
+`BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long.
+1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for MB Bank, VPBank, and Garena, whose names are one edit from ABBANK, TPBank, and arena.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Local Punycode decoding followed by a small explicit, hand-curated Latin/Cyrillic/Greek confusable map. Characters outside the map are ignored instead of guessed.
+4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
 
 `BRAND_DOMAIN_MISMATCH` and `BRAND_LOOKALIKE_HOSTNAME` do not read the path, query, fragment, credentials, DNS, or page content; `BRAND_IMPERSONATION_APK` reads only whether the path's final segment ends in `.apk`. Evidence names only the brand display name, official domain, and general signal type; it does not echo attacker-controlled hostnames or labels.
 
@@ -552,7 +567,7 @@ Abbreviated response:
         "ruleId": "SUSPICIOUS_KEYWORDS",
         "severity": "MEDIUM",
         "points": 20,
-        "title": "Subdomain uses a sensitive-sounding word",
+        "title": "Address uses a sensitive-sounding word",
         "explanation": "...",
         "evidence": null
       }
@@ -560,7 +575,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.1.0"
+    "engineVersion": "0.2.0"
   }
 }
 ```

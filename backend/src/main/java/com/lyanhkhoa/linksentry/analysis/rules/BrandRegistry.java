@@ -40,6 +40,15 @@ public final class BrandRegistry {
         this.brands = List.copyOf(brands);
     }
 
+    /**
+     * Whether a curated brand controls this registrable domain. The brand rules
+     * stay silent on such a domain, so {@code garena.momo.vn} — one brand's page
+     * about another — is not reported as impersonation.
+     */
+    boolean isOfficialDomain(String registrableDomain) {
+        return brands.stream().anyMatch(brand -> brand.owns(registrableDomain));
+    }
+
     /** Configured brands, in curated order. */
     public List<Brand> brands() {
         return brands;

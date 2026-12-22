@@ -333,7 +333,7 @@ describe('HistoryPage', () => {
     expect(firstRule).toHaveFocus();
 
     await user.keyboard('{End}');
-    expect(screen.getByRole('option', { name: 'Sensitive-looking subdomain words' })).toHaveFocus();
+    expect(screen.getByRole('option', { name: 'Sensitive-looking hostname words' })).toHaveFocus();
 
     await user.keyboard('{Escape}');
     expect(trigger).toHaveFocus();

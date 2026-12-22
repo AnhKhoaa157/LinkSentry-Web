@@ -33,6 +33,8 @@ class ReleaseRegressionInvariantTest {
             Map.entry("BRAND_IMPERSONATION_APK", "https://vietcombank.example.com/mobile.apk"),
             Map.entry("PUNYCODE_HOST", "https://xn--mnchen-3ya.example/"),
             Map.entry("ENCODED_CHARACTERS", "https://example.com/reset%20password"),
+            Map.entry("FAKE_GOVERNMENT_DOMAIN", "https://dichvucong-gov.example.com/"),
+            Map.entry("OFTEN_ABUSED_TLD", "https://example.top/"),
             Map.entry("KNOWN_URL_SHORTENER", "https://bit.ly/release"));
 
     private final UrlAnalyzer analyzer = AnalyzerFixture.productionAnalyzer();

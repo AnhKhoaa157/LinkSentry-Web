@@ -64,7 +64,7 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         Objects.requireNonNull(url, "url");
 
         String registrableDomain = url.registrableDomain();
-        if (registrableDomain == null) {
+        if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)) {
             return Optional.empty();
         }
 
@@ -74,9 +74,6 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
             boolean tokenMatched = brand.tokens().stream().anyMatch(hostTokens::contains);
             if (!tokenMatched) {
                 continue;
-            }
-            if (brand.officialDomains().contains(registrableDomain)) {
-                return Optional.empty();
             }
             String evidence = brand.displayName() + " official domain(s): "
                     + String.join(", ", brand.officialDomains());

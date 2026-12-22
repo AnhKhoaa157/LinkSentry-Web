@@ -13,9 +13,11 @@ import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
 import com.lyanhkhoa.linksentry.analysis.rules.IpLiteralHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.KnownUrlShortenerRule;
 import com.lyanhkhoa.linksentry.analysis.rules.MissingHttpsRule;
+import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
@@ -57,7 +59,7 @@ class AnalysisConfig {
     @Bean
     BrandRegistry brandRegistry(BrandRegistryProperties brandRegistryProperties) {
         List<Brand> brands = brandRegistryProperties.entries().stream()
-                .map(entry -> new Brand(entry.id(), entry.displayName(), entry.tokens(), entry.officialDomains()))
+                .map(entry -> new Brand(entry.id(), entry.displayName(), entry.tokens(), entry.officialDomains(), entry.typoMatching()))
                 .toList();
         return new BrandRegistry(brands);
     }
@@ -76,13 +78,18 @@ class AnalysisConfig {
                 new SpecialUseOrPrivateHostRule(),
                 new ExcessiveUrlLengthRule(rulesProperties.excessiveUrlLength().maxLength()),
                 new ExcessiveSubdomainsRule(rulesProperties.excessiveSubdomains().maxDepth()),
-                new SuspiciousKeywordsRule(rulesProperties.suspiciousKeywords().keywords()),
+                new SuspiciousKeywordsRule(
+                        rulesProperties.suspiciousKeywords().keywords(),
+                        rulesProperties.suspiciousKeywords().phrases(),
+                        rulesProperties.suspiciousKeywords().trustedDomains()),
                 new BrandDomainMismatchRule(brandRegistry),
                 new BrandLookalikeRule(brandRegistry),
                 new BrandImpersonationApkRule(brandRegistry),
                 new PunycodeHostRule(),
                 new EncodedCharactersRule(),
-                new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains()));
+                new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains()),
+                new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens()),
+                new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds()));
     }
 
     @Bean

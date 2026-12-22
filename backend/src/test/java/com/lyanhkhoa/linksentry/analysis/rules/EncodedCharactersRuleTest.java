@@ -7,6 +7,8 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class EncodedCharactersRuleTest {
 
@@ -45,6 +47,19 @@ class EncodedCharactersRuleTest {
         String explanation = rule.analyze(url).orElseThrow().explanation();
         assertThat(explanation).doesNotContain("/reset%2Dpassword");
         assertThat(explanation).doesNotContain("token=secret");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "/wiki/H%C3%A0_N%E1%BB%99i, false", // Vietnamese letters
+        "/a%CC%81, false", // combining accent
+        "/H%C3%A0%2Fx, true", // encoded ASCII next to a letter
+        "/a%C3, true", // invalid UTF-8
+        "/a%E2%80%AEgpj, true", // right-to-left override
+    })
+    @DisplayName("only letters outside ASCII are exempt")
+    void onlyNonAsciiLettersAreExempt(String path, boolean fires) {
+        assertThat(rule.analyze(urlWithPath(path)).isPresent()).isEqualTo(fires);
     }
 
     private static NormalizedUrl urlWithPath(String path) {

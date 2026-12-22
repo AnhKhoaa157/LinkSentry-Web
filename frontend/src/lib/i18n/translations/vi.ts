@@ -294,12 +294,14 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.encodedCharacters': 'Đường dẫn chứa ký tự được mã hóa',
   'history.rule.excessiveSubdomains': 'Cấu trúc tên miền phụ sâu bất thường',
   'history.rule.excessiveUrlLength': 'URL dài bất thường',
+  'history.rule.fakeGovernmentDomain': 'Bắt chước tên miền cơ quan nhà nước',
   'history.rule.ipLiteralHost': 'Dùng địa chỉ IP thay cho tên miền',
   'history.rule.knownUrlShortener': 'Dùng dịch vụ rút gọn URL đã biết',
   'history.rule.missingHttps': 'Thiếu HTTPS',
+  'history.rule.oftenAbusedTld': 'Đuôi tên miền hay bị lạm dụng',
   'history.rule.punycodeHost': 'Tên miền dùng mã hóa Punycode',
   'history.rule.specialUseOrPrivateHost': 'Địa chỉ IP riêng hoặc dành cho mục đích đặc biệt',
-  'history.rule.suspiciousKeywords': 'Từ nhạy cảm trong tên miền phụ',
+  'history.rule.suspiciousKeywords': 'Từ ngữ nhạy cảm trong tên máy chủ',
   'history.insights.eyebrow': 'Thông tin riêng tư cá nhân',
   'history.insights.title': 'Thông tin quét của bạn',
   'history.insights.description':
@@ -384,7 +386,7 @@ export const vi: Record<TranslationKey, string> = {
     'Tách tên miền có thể đăng ký khỏi các tên miền phụ mà người kiểm soát nó có thể tạo.',
   'methodology.signal.brand.title': 'Mạo danh thương hiệu',
   'methodology.signal.brand.body':
-    'Kiểm tra tên máy chủ có nhắc đến hoặc bắt chước một thương hiệu đã biết trên tên miền không thuộc thương hiệu đó, kể cả khi liên kết kết thúc bằng .apk.',
+    'Kiểm tra tên máy chủ có nhắc đến hoặc bắt chước một thương hiệu hay cơ quan nhà nước trên tên miền không thuộc nơi đó, kể cả khi liên kết kết thúc bằng .apk.',
   'methodology.signal.subdomain.title': 'Độ sâu tên miền phụ',
   'methodology.signal.subdomain.body':
     'Đếm các nhãn bên trái tên miền đã đăng ký. Cấu trúc sâu có thể làm tên quen thuộc trông đáng tin hơn.',
@@ -394,7 +396,7 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.signal.host.body': 'Kiểm tra địa chỉ IP, địa chỉ nội bộ hoặc dành riêng, và Punycode.',
   'methodology.signal.lexical.title': 'Mẫu từ vựng',
   'methodology.signal.lexical.body':
-    'Kiểm tra từ liên quan xác thực, cách che giấu, độ dài bất thường và mẫu rút gọn URL đã biết.',
+    'Kiểm tra từ ngữ về đăng nhập, xác minh, trúng thưởng hoặc hoàn tiền trong tên máy chủ, đuôi tên miền hay bị lạm dụng, cách che giấu, độ dài bất thường và dịch vụ rút gọn URL.',
   'methodology.limitTitle': 'Những điều công cụ không thể biết',
   'methodology.limit.1': 'Điểm thấp không phải bằng chứng liên kết an toàn.',
   'methodology.limit.2': 'Điểm cao không phải bằng chứng chắc chắn về mục đích xấu.',

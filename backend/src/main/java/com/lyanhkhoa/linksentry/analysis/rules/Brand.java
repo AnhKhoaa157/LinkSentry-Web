@@ -22,9 +22,15 @@ import java.util.regex.Pattern;
  *                         identify this brand; must be non-empty and unique within
  *                         this brand
  * @param officialDomains lowercase ASCII registrable domains this brand actually
- *                         controls; must be non-empty and unique within this brand
+ *                         controls; must be non-empty and unique within this brand. A
+ *                         reserved suffix such as {@code gov.vn} covers every domain
+ *                         registered under it
+ * @param typoMatching    whether {@link BrandLookalikeRule} may match this brand's
+ *                         tokens by one-character typo; off for a token that is one
+ *                         edit away from another real name
  */
-public record Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
+public record Brand(
+        String id, String displayName, List<String> tokens, List<String> officialDomains, boolean typoMatching) {
 
     private static final Pattern TOKEN_PATTERN = Pattern.compile("^[a-z0-9]+$");
     private static final Pattern DOMAIN_PATTERN = Pattern.compile("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$");
@@ -38,6 +44,11 @@ public record Brand(String id, String displayName, List<String> tokens, List<Str
     private static final Set<String> GENERIC_TOKEN_BLOCKLIST = Set.of(
             "bank", "secure", "login", "pay", "account", "verify", "update", "confirm", "signin", "password",
             "billing", "www", "mail", "app", "online", "web");
+
+    /** A brand whose tokens may be matched by one-character typo. */
+    public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
+        this(id, displayName, tokens, officialDomains, true);
+    }
 
     public Brand {
         Objects.requireNonNull(id, "id");
@@ -67,6 +78,12 @@ public record Brand(String id, String displayName, List<String> tokens, List<Str
                         "brand '" + id + "' token '" + token + "' is too generic to be a brand-matching token");
             }
         }
+    }
+
+    /** Whether {@code registrableDomain} is, or is registered under, an official domain. */
+    boolean owns(String registrableDomain) {
+        return officialDomains.stream()
+                .anyMatch(domain -> registrableDomain.equals(domain) || registrableDomain.endsWith("." + domain));
     }
 
     private static Set<String> dedupOrThrow(String brandId, String label, List<String> values, Pattern pattern) {

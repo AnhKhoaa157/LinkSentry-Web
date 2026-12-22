@@ -43,7 +43,7 @@ import org.junit.jupiter.params.provider.CsvFileSource;
  *       #everyConfiguredBrandHasBaselineCoverage()}).
  *   <li>{@code url} — the exact URL submitted to the analyzer. Kept synthetic and
  *       harmless: every host is either an official brand domain, a fictitious
- *       {@code *.xyz}/{@code *.info} domain, an RFC 5737 documentation IP literal
+ *       {@code *.net}/{@code *.info} domain, an RFC 5737 documentation IP literal
  *       (203.0.113.0/24), or the reserved {@code .example} TLD. Nothing is ever
  *       fetched, resolved, or rendered — the analyzer is a pure function over this
  *       string.
