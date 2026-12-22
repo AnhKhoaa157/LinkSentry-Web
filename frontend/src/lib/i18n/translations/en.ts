@@ -800,6 +800,7 @@ export const en = {
   'popup.web.configError':
     'The official LinkSentry Web address is not configured, so this action is unavailable.',
   'popup.result.label': 'Analysis result',
+  'popup.result.domain': 'Domain:',
   'popup.result.findingsHeading': 'Signals detected',
 } as const;
 

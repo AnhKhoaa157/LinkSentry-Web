@@ -774,17 +774,17 @@ export const vi: Record<TranslationKey, string> = {
   'popup.status.checking': 'Đang kiểm tra tab này…',
   'popup.status.ready': 'Sẵn sàng kiểm tra tab này.',
   'popup.status.unsupported':
-    'Không kiểm tra được tab này. Hãy mở một trang web http:// hoặc https:// thông thường rồi mở lại popup.',
+    'Không kiểm tra được tab này. Hãy mở một trang web http:// hoặc https:// thông thường rồi mở lại LinkSentry.',
   'popup.license.panelLabel': 'Trạng thái giấy phép',
   'popup.scan.button.scan': 'Kiểm tra tab này',
   'popup.scan.button.scanning': 'Đang kiểm tra…',
   'popup.scan.button.scanAgain': 'Kiểm tra lại',
-  'popup.web.open': 'Mở LinkSentry Web',
-  'popup.history.open': 'Xem lịch sử kiểm tra',
+  'popup.web.open': 'Mở trang web',
+  'popup.history.open': 'Xem lịch sử',
   'popup.history.description':
     'Trang web và tiện ích phải dùng cùng một giấy phép thì mới thấy chung lịch sử.',
-  'popup.web.configError':
-    'Địa chỉ web chính thức của LinkSentry chưa được cấu hình nên thao tác này không khả dụng.',
+  'popup.web.configError': 'Bản tiện ích này chưa có địa chỉ trang web LinkSentry nên chưa mở được.',
   'popup.result.label': 'Kết quả',
+  'popup.result.domain': 'Tên miền:',
   'popup.result.findingsHeading': 'Dấu hiệu tìm thấy',
 };

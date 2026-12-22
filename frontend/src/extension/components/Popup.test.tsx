@@ -209,7 +209,7 @@ describe('Popup', () => {
 
     await user.click(screen.getByRole('button', { name: 'VI' }));
 
-    expect(screen.getByRole('button', { name: 'Xem lịch sử kiểm tra' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Xem lịch sử' })).toBeInTheDocument();
     expect(
       screen.getByText('Trang web và tiện ích phải dùng cùng một giấy phép thì mới thấy chung lịch sử.'),
     ).toBeInTheDocument();

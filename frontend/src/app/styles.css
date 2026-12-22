@@ -422,10 +422,30 @@ html.dark {
     stroke-linejoin: round;
   }
 
-  @media (max-width: 40rem) {
+  /* Fits in the margin beside the page, so that it does not cover the edge of a card. */
+  @media (max-width: 90rem) {
+    .chat-widget {
+      right: max(0.4rem, env(safe-area-inset-right));
+    }
+
     .chat-launcher {
       width: 3rem;
       height: 3rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .chat-widget {
+      right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .chat-launcher {
+      transition: transform var(--motion-standard) ease;
+    }
+
+    /* There is no margin beside the text here, so the button would cover what is being read. */
+    .chat-launcher[data-aside]:not(:focus-visible) {
+      transform: translateY(calc(100% + 2rem));
     }
   }
 
@@ -435,6 +455,13 @@ html.dark {
     height: min(36rem, calc(100dvh - 6.5rem));
     flex-direction: column;
     overflow: hidden;
+  }
+
+  /* Leaves the menu in sight in a low window, where a phone needs every line. */
+  @media (min-width: 40.01rem) and (min-height: 32rem) {
+    .chat-panel {
+      height: min(36rem, calc(100dvh - 10rem));
+    }
   }
 
   /* Fully opaque: .surface-panel lets a little of the page show through. */

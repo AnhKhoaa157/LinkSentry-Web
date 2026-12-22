@@ -241,6 +241,13 @@ html.dark .popup-brand-mark {
   margin-top: 10px;
 }
 
+.popup-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
 .popup-primary-action,
 .popup-web-action {
   display: inline-flex;
@@ -362,15 +369,46 @@ html.dark .popup-brand-mark {
 }
 
 .popup-score-card {
+  --risk-tone: var(--accent);
+
   position: relative;
   overflow: hidden;
   padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border-default));
+  border: 1px solid color-mix(in srgb, var(--risk-tone) 45%, var(--border-default));
   border-radius: 16px;
   background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--risk-tone) 10%, transparent),
+      transparent 42%
+    ),
     var(--surface-panel);
   box-shadow: 0 14px 36px color-mix(in srgb, var(--content-primary) 7%, transparent);
+}
+
+.popup-score-card[data-risk='MODERATE'] {
+  --risk-tone: var(--warning);
+}
+
+.popup-score-card[data-risk='HIGH'] {
+  --risk-tone: var(--risk-high);
+}
+
+.popup-score-card[data-risk='CRITICAL'] {
+  --risk-tone: var(--danger);
+}
+
+.popup-score-domain {
+  margin: 10px 0 0;
+  color: var(--content-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.popup-score-domain b {
+  color: var(--content-primary);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
 }
 
 .popup-score-card__topline,
@@ -426,7 +464,7 @@ html.dark .popup-brand-mark {
   height: 100%;
   min-width: 2px;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--risk-tone);
   transition: width var(--motion-standard) ease;
 }
 

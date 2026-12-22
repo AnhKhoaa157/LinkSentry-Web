@@ -61,7 +61,6 @@ export function Popup() {
   const { locale, t } = useLocale();
   const [tabPhase, setTabPhase] = useState<TabPhase>('checking');
   const scanButtonRef = useRef<HTMLButtonElement>(null);
-  const outcomeRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
   const [scanSource, setScanSource] = useState<ScanSource>('tab');
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
@@ -164,8 +163,6 @@ export function Popup() {
   useEffect(() => {
     if (hasOutcome) {
       scanButtonRef.current?.focus({ preventScroll: true });
-      // The browser caps the popup's height, so a result starts below its edge.
-      outcomeRef.current?.scrollIntoView({ block: 'start' });
     }
   }, [hasOutcome, scanResponse, apiError]);
 
@@ -242,10 +239,6 @@ export function Popup() {
 
       <ServerWakeNotice />
 
-      <section className="popup-license-panel" aria-label={t('popup.license.panelLabel')}>
-        <LicenseStatusCard variant="compact" />
-      </section>
-
       <div className="popup-actions">
         <button
           ref={scanButtonRef}
@@ -267,26 +260,9 @@ export function Popup() {
                 : t('popup.scan.button.scan')}
           </span>
         </button>
-
-        <button type="button" onClick={() => openWebApp('')} className="popup-web-action">
-          <span>{t('popup.web.open')}</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-            <path d="M14 5h5v5M19 5l-8 8M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
-          </svg>
-        </button>
-
-        <button type="button" onClick={() => openWebApp('/history')} className="popup-web-action">
-          <span>{t('popup.history.open')}</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-            <circle cx="12" cy="12" r="8" />
-            <path d="M12 7v5l3 2" />
-          </svg>
-        </button>
-
-        <p className="body-secondary text-xs leading-5">{t('popup.history.description')}</p>
       </div>
 
-      <div ref={outcomeRef}>
+      <div>
         {webAppConfigError ? (
           <div role="alert" className="popup-error">
             <p>{t('popup.web.configError')}</p>
@@ -318,6 +294,28 @@ export function Popup() {
 
         {scanResponse ? <PopupResult data={scanResponse.data} /> : null}
       </div>
+
+      <div className="popup-links">
+        <button type="button" onClick={() => openWebApp('')} className="popup-web-action">
+          <span>{t('popup.web.open')}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <path d="M14 5h5v5M19 5l-8 8M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+          </svg>
+        </button>
+
+        <button type="button" onClick={() => openWebApp('/history')} className="popup-web-action">
+          <span>{t('popup.history.open')}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </button>
+      </div>
+      <p className="body-secondary mt-2 text-xs leading-5">{t('popup.history.description')}</p>
+
+      <section className="popup-license-panel" aria-label={t('popup.license.panelLabel')}>
+        <LicenseStatusCard variant="compact" />
+      </section>
     </main>
   );
 }

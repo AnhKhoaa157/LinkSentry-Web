@@ -35,6 +35,27 @@ interface Props {
   readonly onDetachResult: () => void;
 }
 
+/** Whether the visitor is reading on, scrolling down. Any move back up ends that. */
+function useIsReadingOn(): boolean {
+  const [isReadingOn, setIsReadingOn] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    function handleScroll() {
+      const moved = window.scrollY - last;
+      // Smaller moves come from an unsteady finger, or from the address bar of a phone browser.
+      if (Math.abs(moved) > 8) {
+        last = window.scrollY;
+        setIsReadingOn(moved > 0);
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return isReadingOn;
+}
+
 /** Corner help chat. Every message is rendered as plain text, never as markup or a link. */
 export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Props) {
   const { locale, t } = useLocale();
@@ -42,6 +63,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
   const [draft, setDraft] = useState('');
   const [isPending, setIsPending] = useState(false);
   const isServerWaking = useServerWakingSince() !== null;
+  const isReadingOn = useIsReadingOn();
   const nextId = useRef(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -243,6 +265,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
         aria-label={isOpen ? t('chat.close') : t('chat.open')}
         onClick={() => (isOpen ? close() : onOpenChange(true))}
         className="chat-launcher"
+        data-aside={!isOpen && isReadingOn ? '' : undefined}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 5h16v11H9l-5 4z" />
