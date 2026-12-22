@@ -66,7 +66,8 @@ final class AnalyzerFixture {
     private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph");
     private static final List<String> LURES = List.of(
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
-                    + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon")
+                    + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
+                    + "doi-diem,diem-thuong,reward,rewards,priority")
                     .split(","));
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
@@ -75,21 +76,36 @@ final class AnalyzerFixture {
     // order — order is significant for the multi-brand tie-break both brand rules
     // apply.
     private static final Brand VIETCOMBANK =
-            new Brand("vietcombank", "Vietcombank", List.of("vietcombank", "vcbdigibank"), List.of("vietcombank.com.vn"));
+            new Brand(
+                    "vietcombank",
+                    "Vietcombank",
+                    List.of("vietcombank", "vcbdigibank", "vcb"),
+                    List.of("vietcom"),
+                    List.of("vietcombank.com.vn"),
+                    true);
     private static final Brand TECHCOMBANK =
             new Brand(
                     "techcombank",
                     "Techcombank",
                     List.of("techcombank"),
-                    List.of("techcombank.com.vn", "techcombank.com"));
+                    List.of("techcom", "tcb"),
+                    List.of("techcombank.com.vn", "techcombank.com"),
+                    true);
     private static final Brand BIDV = new Brand("bidv", "BIDV", List.of("bidv"), List.of("bidv.com.vn"));
     private static final Brand VIETINBANK =
-            new Brand("vietinbank", "VietinBank", List.of("vietinbank"), List.of("vietinbank.vn"));
+            new Brand(
+                    "vietinbank", "VietinBank", List.of("vietinbank"), List.of("vietin", "vtb"), List.of("vietinbank.vn"), true);
     private static final Brand AGRIBANK =
             new Brand("agribank", "Agribank", List.of("agribank"), List.of("agribank.com.vn"));
     private static final Brand ACB = new Brand("acb", "ACB", List.of("acb"), List.of("acb.com.vn"));
     private static final Brand SACOMBANK =
-            new Brand("sacombank", "Sacombank", List.of("sacombank"), List.of("sacombank.com.vn", "isacombank.com.vn"));
+            new Brand(
+                    "sacombank",
+                    "Sacombank",
+                    List.of("sacombank"),
+                    List.of("stb"),
+                    List.of("sacombank.com.vn", "isacombank.com.vn"),
+                    true);
     private static final Brand MOMO = new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn"));
     private static final Brand SHOPEE = new Brand(
             "shopee",
@@ -99,18 +115,31 @@ final class AnalyzerFixture {
     private static final Brand TIKI = new Brand("tiki", "Tiki", List.of("tiki"), List.of("tiki.vn"));
 
     private static final List<Brand> ADDED_BRANDS = List.of(
-            new Brand("mbbank", "MB Bank", List.of("mbbank"), List.of("mbbank.com.vn"), false),
-            new Brand("vpbank", "VPBank", List.of("vpbank"), List.of("vpbank.com.vn"), false),
-            new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn"), true),
-            new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong"), List.of("gov.vn"), true),
-            new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn"), true),
-            new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid"), List.of("gov.vn"), true),
-            new Brand("evn", "EVN", List.of("evn"), List.of("evn.com.vn"), true),
-            new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai"), true),
-            new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net"), true),
-            new Brand("garena", "Garena", List.of("garena"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
-            new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id"), true),
-            new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of("ghtk.vn", "giaohangtietkiem.vn"), true));
+            new Brand("mbbank", "MB Bank", List.of("mbbank"), List.of("mbb"), List.of("mbbank.com.vn"), false),
+            new Brand("vpbank", "VPBank", List.of("vpbank"), List.of("vpb"), List.of("vpbank.com.vn"), false),
+            new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn")),
+            new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong"), List.of("gov.vn")),
+            new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn")),
+            new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid"), List.of("gov.vn")),
+            new Brand("evn", "EVN", List.of("evn"), List.of("evn.com.vn")),
+            new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
+            new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
+            new Brand("garena", "Garena", List.of("garena"), List.of(), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
+            new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id")),
+            new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of("ghtk.vn", "giaohangtietkiem.vn")),
+            new Brand("hdbank", "HDBank", List.of("hdbank"), List.of("hdb"), List.of("hdbank.com.vn", "hdbank.vn"), false),
+            new Brand("tpbank", "TPBank", List.of("tpbank"), List.of("tpb"), List.of("tpb.vn", "tpb.com.vn"), false),
+            new Brand("vib", "VIB", List.of("vib", "vibbank"), List.of("vib.com.vn")),
+            new Brand("napas", "NAPAS", List.of("napas"), List.of(), List.of("napas.com.vn"), false),
+            new Brand("vnpay", "VNPAY", List.of("vnpay"), List.of(), List.of("vnpay.vn"), false),
+            new Brand("zalopay", "Zalopay", List.of("zalopay"), List.of("zalopay.vn", "zalopay.com.vn")),
+            new Brand("viettel", "Viettel", List.of("viettel", "viettelpay", "viettelmoney", "viettelpost", "viettelstore", "vietteltelecom"), List.of(), List.of("viettel.vn", "viettel.com.vn", "vietteltelecom.vn", "viettelmoney.vn", "viettelpay.vn", "viettelpost.vn", "viettelpost.com.vn", "viettelstore.vn", "viettel-ca.vn"), false),
+            new Brand("mobifone", "MobiFone", List.of("mobifone"), List.of("mobifone.vn", "mobifone.com.vn")),
+            new Brand("vnpt", "VNPT", List.of("vnpt", "vinaphone"), List.of("vnpt.vn", "vnpt.com.vn", "vinaphone.com.vn", "vnpt-ca.vn", "vnpt-invoice.com.vn", "vnpt-technology.vn")),
+            new Brand("vnpost", "Bưu điện Việt Nam", List.of("vnpost", "vietnampost"), List.of(), List.of("vnpost.vn", "vietnampost.vn"), false),
+            new Brand("jtexpress", "J&T Express", List.of("jtexpress"), List.of(), List.of("jtexpress.vn", "jtexpress.com", "jtexpress.sg", "jtexpress.my", "jtexpress.ph", "jtexpress.co.th", "jtexpress.com.br", "jtexpress.com.cn"), false),
+            new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), false),
+            new Brand("netflix", "Netflix", List.of("netflix"), List.of("netflix.com", "netflix.net", "netflix.shop")));
 
     private AnalyzerFixture() {
     }
@@ -123,12 +152,12 @@ final class AnalyzerFixture {
     static List<AnalysisRule> productionRules() {
         BrandRegistry brandRegistry = productionBrandRegistry();
         AnalysisRule ipLiteral = new IpLiteralHostRule();
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry);
+        AnalysisRule abusedTld = new OftenAbusedTldRule(ABUSED_TLDS);
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, LURES);
         AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(KNOWN_SHORTENERS);
         AnalysisRule fakeGovernment = new FakeGovernmentDomainRule(AGENCY_TOKENS);
-        AnalysisRule abusedTld = new OftenAbusedTldRule(ABUSED_TLDS);
         AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
         AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
         AnalysisRule randomDomain = new RandomLookingDomainRule();

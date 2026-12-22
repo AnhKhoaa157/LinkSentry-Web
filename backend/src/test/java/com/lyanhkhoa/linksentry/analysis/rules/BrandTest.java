@@ -64,6 +64,21 @@ class BrandTest {
     }
 
     @Test
+    @DisplayName("rejects a malformed or repeated short name")
+    void rejectsInvalidShortNames() {
+        for (List<String> shortNames : List.of(List.of("VTB"), List.of("v-tb"), List.of("vtb", "vtb"))) {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> new Brand(
+                            "vietinbank",
+                            "VietinBank",
+                            List.of("vietinbank"),
+                            shortNames,
+                            List.of("vietinbank.vn"),
+                            true));
+        }
+    }
+
+    @Test
     @DisplayName("rejects an uppercase official domain")
     void rejectsUppercaseDomain() {
         assertThatIllegalArgumentException()

@@ -357,7 +357,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
 | `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
-| `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup |
+| `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup. Abbreviations that other organisations share need a second sign, see 5.2 |
 | `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM | 20 | One-character typo, hyphen collapse, ASCII lookalike spelling, or Unicode confusable |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
 | `PUNYCODE_HOST` | A hostname label starts with `xn--` | MEDIUM | 15 | Punycode can be legitimate; this is only a review signal |
@@ -401,12 +401,27 @@ The current registry is manually curated local data containing:
 | Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn` |
 | Lazada | `lazada.vn`, `lazada.com`, `lazada.sg`, `lazada.co.th`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.id` |
 | Giao Hàng Tiết Kiệm | `ghtk.vn`, `giaohangtietkiem.vn` |
+| HDBank | `hdbank.com.vn`, `hdbank.vn` |
+| TPBank | `tpb.vn`, `tpb.com.vn` |
+| VIB | `vib.com.vn` |
+| NAPAS | `napas.com.vn` |
+| VNPAY | `vnpay.vn` |
+| Zalopay | `zalopay.vn`, `zalopay.com.vn` |
+| Viettel | `viettel.vn`, `viettel.com.vn`, `vietteltelecom.vn`, `viettelmoney.vn`, `viettelpay.vn`, `viettelpost.vn`, `viettelpost.com.vn`, `viettelstore.vn`, `viettel-ca.vn` |
+| MobiFone | `mobifone.vn`, `mobifone.com.vn` |
+| VNPT, VinaPhone | `vnpt.vn`, `vnpt.com.vn`, `vinaphone.com.vn`, `vnpt-ca.vn`, `vnpt-invoice.com.vn`, `vnpt-technology.vn` |
+| Bưu điện Việt Nam | `vnpost.vn`, `vietnampost.vn` |
+| J&T Express | `jtexpress.vn`, `jtexpress.com`, `jtexpress.sg`, `jtexpress.my`, `jtexpress.ph`, `jtexpress.co.th`, `jtexpress.com.br`, `jtexpress.com.cn` |
+| TikTok | `tiktok.com`, `tiktokshop.com`, `tiktokv.com`, `tiktokcdn.com` |
+| Netflix | `netflix.com`, `netflix.net`, `netflix.shop` |
 
-`BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN. If a brand is not in the registry, the rule cannot detect it.
+`BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
+
+`vcb` counts as Vietcombank's name. Abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not.
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for MB Bank, VPBank, and Garena, whose names are one edit from ABBANK, TPBank, and arena.
+1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), and TikTok (TikTak).
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Local Punycode decoding followed by a small explicit, hand-curated Latin/Cyrillic/Greek confusable map. Characters outside the map are ignored instead of guessed.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
@@ -583,7 +598,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.3.0"
+    "engineVersion": "0.4.0"
   }
 }
 ```
@@ -965,7 +980,7 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 - Static analysis cannot see page content, reputation, redirect destinations, cloaking, or domain takeover.
 - The brand registry is not live and does not cover every brand.
 - Valid Punycode does not mean phishing.
-- Brand lookalike detection covers only the three bounded techniques above; multi-character typos or confusables outside the map may not be detected.
+- Brand lookalike detection covers only the four bounded techniques above; multi-character typos, confusables outside the map, or a name fused with other words, such as `vnpay01.com`, may not be detected.
 - Score and risk level are policy heuristics, not probabilities, and have no accuracy claim.
 - The general rate limiter is in-memory per instance; multiple replicas do not automatically create a global quota. Its per-visitor keys rely on the edge header (`CF-Connecting-IP`) in production.
 - The M6 persistent quota reduces replay after restart and provides concurrency control through PostgreSQL row locking, but it is not device attestation; copied browser storage can still clone a credential until it is revoked.

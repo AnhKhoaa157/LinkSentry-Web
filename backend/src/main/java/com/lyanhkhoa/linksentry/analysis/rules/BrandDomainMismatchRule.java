@@ -1,12 +1,14 @@
 package com.lyanhkhoa.linksentry.analysis.rules;
 
 import com.lyanhkhoa.linksentry.analysis.domain.AnalysisRule;
+import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 /**
  * Flags a hostname that names a known brand but is not registered to that brand.
@@ -23,6 +25,10 @@ import java.util.Set;
  * {@link Brand}'s curated tokens. The path, query, fragment, credentials, DNS,
  * page content, redirects and network data are never consulted — see
  * {@code docs/SECURITY_BOUNDARY.md}.
+ *
+ * <p>A brand's {@link Brand#shortNames()} belong to other organisations too, so one
+ * counts only on an often-abused domain ending or beside a bait word in its own label:
+ * {@code tcb-otp.com} names Techcombank, {@code tcb-bank.com.tw} does not.
  *
  * <p>When several configured brands match, exactly one is chosen — the first, in
  * {@link BrandRegistry} order, whose token matched — and only that brand's domains
@@ -49,9 +55,17 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                     + "credentials.";
 
     private final BrandRegistry registry;
+    private final AnalysisRule abusedTld;
+    private final LureWords lures;
 
-    public BrandDomainMismatchRule(BrandRegistry registry) {
+    /**
+     * @param abusedTld reports a domain ending that is cheap to register
+     * @param lures     words that ask for something sensitive, see {@link LureWords}
+     */
+    public BrandDomainMismatchRule(BrandRegistry registry, AnalysisRule abusedTld, List<String> lures) {
         this.registry = Objects.requireNonNull(registry, "registry");
+        this.abusedTld = Objects.requireNonNull(abusedTld, "abusedTld");
+        this.lures = new LureWords(lures);
     }
 
     @Override
@@ -68,11 +82,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
             return Optional.empty();
         }
 
-        Set<String> hostTokens = url.domainFeatures().hostTokens();
-
         for (Brand brand : registry.brands()) {
-            boolean tokenMatched = brand.tokens().stream().anyMatch(hostTokens::contains);
-            if (!tokenMatched) {
+            if (!names(url, brand)) {
                 continue;
             }
             String evidence = brand.displayName() + " official domain(s): "
@@ -81,5 +92,16 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         }
 
         return Optional.empty();
+    }
+
+    private boolean names(NormalizedUrl url, Brand brand) {
+        DomainFeatures host = url.domainFeatures();
+        if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)) {
+            return true;
+        }
+        return host.labels().stream()
+                .map(DomainFeatures.Label::value)
+                .filter(label -> Arrays.stream(label.split("-")).anyMatch(brand.shortNames()::contains))
+                .anyMatch(label -> lures.appearIn(label) || abusedTld.analyze(url).isPresent());
     }
 }

@@ -5,10 +5,8 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 /**
  * Adds weight when an impersonation signal and a sensitive request occur together
@@ -43,23 +41,18 @@ public final class ImpersonationWithLureRule implements AnalysisRule {
 
     private final List<AnalysisRule> impersonationRules;
     private final List<AnalysisRule> throwawayRules;
-    private final List<String> lures;
+    private final LureWords lures;
 
     /**
      * @param impersonationRules rules that report an imitated brand or government body
      * @param throwawayRules     rules that report an address which is cheap or free to abandon
-     * @param lures              lowercase words or hyphenated phrases, matched whole and
-     *                           with or without their hyphens
+     * @param lures              words that ask for something sensitive, see {@link LureWords}
      */
     public ImpersonationWithLureRule(
             List<AnalysisRule> impersonationRules, List<AnalysisRule> throwawayRules, List<String> lures) {
         this.impersonationRules = List.copyOf(impersonationRules);
         this.throwawayRules = List.copyOf(throwawayRules);
-        this.lures = lures.stream()
-                .flatMap(lure -> Stream.of(lure, lure.replace("-", "")))
-                .distinct()
-                .map(lure -> "-" + lure + "-")
-                .toList();
+        this.lures = new LureWords(lures);
     }
 
     @Override
@@ -70,10 +63,8 @@ public final class ImpersonationWithLureRule implements AnalysisRule {
     @Override
     public Optional<RuleFinding> analyze(NormalizedUrl url) {
         Objects.requireNonNull(url, "url");
-        String words = "-" + (url.asciiHost() + "/" + Objects.requireNonNullElse(url.path(), ""))
-                .toLowerCase(Locale.ROOT)
-                .replaceAll("[^a-z0-9]+", "-") + "-";
-        if (lures.stream().noneMatch(words::contains) || !anyFires(impersonationRules, url)) {
+        String hostAndPath = url.asciiHost() + "/" + Objects.requireNonNullElse(url.path(), "");
+        if (!lures.appearIn(hostAndPath) || !anyFires(impersonationRules, url)) {
             return Optional.empty();
         }
         return Optional.of(anyFires(throwawayRules, url)
