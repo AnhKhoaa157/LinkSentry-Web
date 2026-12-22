@@ -30,10 +30,12 @@ COPY --from=build --chown=linksentry:linksentry /workspace/app/ ./
 
 # Render's free instance has a small share of one CPU, so start-up work decides how
 # long a sleeping server takes to wake. TieredStopAtLevel=1 skips the expensive
-# optimising compiler. The garbage collector is fixed because the AOT cache must be
-# used with the settings it was made with. Xms gives that cache room to load: with the
-# default first heap size on a 512 MB instance, Java stops with an error instead.
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xms64m"
+# optimising compiler.
+#
+# The heap sizes are fixed because Java cannot see Render's 512 MB limit. Left alone it
+# plans a heap for the whole host, and above 32 GB it cannot use the AOT cache. Xms gives
+# the cache room to load. The collector must be the one the cache was made with.
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx320m -Djava.security.egd=file:/dev/./urandom -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 # The image is what Render deploys, so it defaults to the production profile.
 # Docker Compose overrides this with `local` for development.
 ENV SPRING_PROFILES_ACTIVE=prod
