@@ -1,7 +1,15 @@
+import { Link } from 'react-router';
+
 import { Brand } from '@/components/layout/Brand';
 import { useLocale } from '@/lib/i18n/useLocale';
 
-/** Footer carrying the product boundary and limitations disclaimer. */
+const pages = [
+  ['/methodology', 'nav.methodology'],
+  ['/license', 'nav.license'],
+  ['/admin', 'nav.admin'],
+] as const;
+
+/** What the product does not do, and the pages that few visitors need. */
 export function SiteFooter() {
   const { t } = useLocale();
 
@@ -10,9 +18,20 @@ export function SiteFooter() {
       <div className="page-container grid gap-5 py-7 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-7">
         <Brand />
         <p className="body-muted max-w-2xl leading-6">{t('footer.description')}</p>
-        <p className="text-content-secondary border-border-default bg-surface-panel rounded-full border px-3 py-2 font-mono text-[0.68rem] leading-5 sm:max-w-60">
-          {t('footer.staticOnly')}
-        </p>
+        <nav aria-label={t('nav.more')}>
+          <ul className="flex flex-wrap gap-x-5">
+            {pages.map(([to, label]) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="text-content-secondary hover:text-content-primary inline-flex min-h-9 items-center underline underline-offset-4"
+                >
+                  {t(label)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

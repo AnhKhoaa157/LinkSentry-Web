@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Locator } from '@playwright/test';
 
 import { expectAccessible, test } from './support.ts';
 
@@ -13,6 +13,13 @@ test('shows the history of a licensed installation, page by page and by risk', a
   await expect(scans).toHaveCount(1);
   await expect(page.locator('a[href*="xac-minh-tai-khoan"]')).toHaveCount(0);
   await expectAccessible(page);
+
+  // The list and the summary once shared the width, a word per line; the menu once took two rows.
+  const width = (locator: Locator) => locator.evaluate((element) => element.clientWidth);
+  const main = await width(page.getByRole('main'));
+  expect(await width(page.getByRole('region', { name: 'Phân bố mức rủi ro' }))).toBeGreaterThan(main * 0.4);
+  const menu = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  expect(await menu.evaluate((element) => element.clientHeight)).toBeLessThan(60);
 
   await page.getByRole('button', { name: 'Tải thêm' }).click();
   await expect(scans).toHaveCount(2);

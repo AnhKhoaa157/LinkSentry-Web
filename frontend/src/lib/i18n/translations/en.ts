@@ -7,7 +7,6 @@
  */
 export const en = {
   'common.appName': 'LinkSentry',
-  'common.staticAnalysisOnly': 'Static analysis only',
   'common.loading': 'Loading…',
   'common.checking': 'Checking…',
   'common.retry': 'Retry',
@@ -35,17 +34,19 @@ export const en = {
 
   'nav.home': 'Scanner',
   'nav.history': 'History',
+  'nav.help': 'Help',
+  'nav.quiz': 'Quiz',
   'nav.methodology': 'Methodology',
   'nav.license': 'License',
   'nav.admin': 'Admin',
   'nav.main': 'Main navigation',
+  'nav.more': 'More pages',
   'nav.homeAria': 'LinkSentry home',
   'nav.installationStatus': 'Installation status: {state}',
   'nav.openMenu': 'Open navigation',
 
   'footer.description':
-    'LinkSentry reads submitted URLs as text and explains the lexical signals it can detect. It cannot determine whether a destination is safe.',
-  'footer.staticOnly': 'Static analysis only — no submitted URL is ever visited.',
+    'LinkSentry only reads the text of a link and never opens it. A low score does not mean that a link is safe.',
 
   'home.eyebrow': 'Explainable link analysis',
   'app.title': 'LinkSentry: what looks wrong with this link?',
@@ -53,20 +54,19 @@ export const en = {
 
   'home.title': 'Pause before the click.',
   'home.description':
-    'Paste a suspicious URL and see the registered domain, risk signals, and practical next steps — without opening the destination.',
-  'home.boundaryHeading': 'A safer way to inspect a link',
-  'home.boundaryIntro':
-    'LinkSentry analyzes only the submitted text. That keeps the result deterministic and protects the destination from accidental navigation, while also making the limits clear.',
-  'home.boundary.1.title': 'The link is never visited',
+    'Paste a link or a whole message to see what looks wrong, why, and what to do next. LinkSentry never opens the link.',
+  'home.boundaryHeading': 'How does LinkSentry check a link?',
+  'home.boundaryIntro': 'It reads each part of the address closely, as you would before the click.',
+  'home.boundary.1.title': 'It never opens the link',
   'home.boundary.1.body':
-    'No page fetch, DNS lookup, redirect follow, download, or iframe preview. The submitted value stays in the analysis boundary.',
+    'No page load, no domain lookup, no redirects. The sender cannot tell that you checked.',
   'home.boundary.2.title': 'Every point has a reason',
   'home.boundary.2.body':
-    'The backend combines named rules and explicit points. LinkSentry does not invent a finding in the browser.',
-  'home.boundary.3.title': 'Results stay inert',
+    'Each signal is a fixed rule with its own points and explanation. AI never sets the score.',
+  'home.boundary.3.title': 'It never promises a safe link',
   'home.boundary.3.body':
-    'The target and evidence are presented as text, never as a link or another interactive destination.',
-  'home.methodologyLink': 'Read the methodology',
+    'A low score only means that no clear sign was found. Still ask who sent it, and why.',
+  'home.methodologyLink': 'See how the score works',
   'home.quizTitle': 'Real link or fake link?',
   'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
   'home.quizLink': 'Play the quiz',
@@ -197,16 +197,11 @@ export const en = {
   'quiz.why.brandInName':
     'Here the bank’s name is part of the registered domain, yet that proves nothing: anyone can register a new name with “vietinbank” in it. The bank’s own domain is vietinbank.vn.',
 
-  'home.statusTitle': 'Service status',
-  'home.statusDescription': 'Whether this page can currently reach the analysis API.',
-
-  'scanner.eyebrow': 'Text-only scanner',
-  'scanner.formTitle': 'Scan a URL before you trust it',
-  'scanner.label': 'Suspicious URL',
-  'scanner.hint':
-    'Paste a link, or a whole message that contains one. LinkSentry reads the link as text and never visits it.',
-  'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
-  'scanner.submit': 'Analyze URL',
+  'scanner.formTitle': 'Check a link',
+  'scanner.label': 'Link or message',
+  'scanner.hint': 'Paste a link, or a whole message that contains one. Only the link is sent to be scored.',
+  'scanner.placeholder': 'https://example.com/login',
+  'scanner.submit': 'Check',
   'scanner.unwrapped':
     'Facebook, Google or another site had wrapped this link. LinkSentry checks the real address inside it.',
   'scanner.paste': 'Paste and check',
@@ -297,19 +292,19 @@ export const en = {
   'scanner.limitBody':
     'Static analysis cannot inspect a destination, its reputation, its content, or where it redirects. No detected signal is not the same as a safe link.',
   'scanner.modeLabel': 'Scan mode',
-  'scanner.mode.single': 'Single URL',
-  'scanner.mode.batch': 'Batch scan',
-  'scanner.batch.label': 'URLs to analyze',
-  'scanner.batch.hint': 'Paste one URL per line. Up to {limit} URLs are accepted. Each stays plain text.',
+  'scanner.mode.single': 'One link',
+  'scanner.mode.batch': 'Several links',
+  'scanner.batch.label': 'Links to check',
+  'scanner.batch.hint': 'One link per line, up to {limit}.',
   'scanner.batch.placeholder': 'https://example.invalid/first\nhttps://example.invalid/second',
-  'scanner.batch.error.empty': 'Paste at least one URL.',
-  'scanner.batch.error.tooMany': 'Enter no more than {limit} URLs at a time.',
-  'scanner.batch.start': 'Scan URLs',
-  'scanner.batch.starting': 'Scanning URLs…',
-  'scanner.batch.resultsTitle': 'Batch results',
+  'scanner.batch.error.empty': 'Paste at least one link.',
+  'scanner.batch.error.tooMany': 'Enter no more than {limit} links at a time.',
+  'scanner.batch.start': 'Check them all',
+  'scanner.batch.starting': 'Checking links…',
+  'scanner.batch.resultsTitle': 'Results for each link',
   'scanner.batch.row': 'Line {number}',
-  'scanner.batch.progress': 'Processed {completed} of {total} valid URLs.',
-  'scanner.batch.resultsSummary': 'Completed {completed} of {total} valid URLs.',
+  'scanner.batch.progress': 'Processed {completed} of {total} valid links.',
+  'scanner.batch.resultsSummary': 'Completed {completed} of {total} valid links.',
   'scanner.batch.stopped':
     'Batch processing stopped at a service limit or error. Completed results are still available.',
   'scanner.batch.status.invalid': 'Invalid',
@@ -685,10 +680,11 @@ export const en = {
   'notFound.title': 'Page not found',
   'notFound.body': 'That page does not exist. It may have moved, or the address may be mistyped.',
 
-  'health.api': 'Backend API',
-  'health.checking': 'Checking…',
-  'health.offline': 'Offline',
-  'health.unknown': 'Unknown',
+  'health.api': 'Server',
+  'health.checking': 'checking…',
+  'health.online': 'online',
+  'health.offline': 'unreachable',
+  'health.unknown': 'unknown',
   'health.retry': 'Retry',
   'health.retrying': 'Retrying…',
 

@@ -3,7 +3,6 @@ import type { TranslationKey } from '@/lib/i18n/translations/en';
 /** Vietnamese dictionary kept key-complete with the English fallback dictionary. */
 export const vi: Record<TranslationKey, string> = {
   'common.appName': 'LinkSentry',
-  'common.staticAnalysisOnly': 'Chỉ phân tích tĩnh',
   'common.loading': 'Đang tải…',
   'common.checking': 'Đang kiểm tra…',
   'common.retry': 'Thử lại',
@@ -31,38 +30,39 @@ export const vi: Record<TranslationKey, string> = {
 
   'nav.home': 'Trình quét',
   'nav.history': 'Lịch sử',
+  'nav.help': 'Trợ giúp',
+  'nav.quiz': 'Trò chơi',
   'nav.methodology': 'Phương pháp',
   'nav.license': 'Giấy phép',
   'nav.admin': 'Quản trị',
   'nav.main': 'Điều hướng chính',
+  'nav.more': 'Trang khác',
   'nav.homeAria': 'Trang chính LinkSentry',
   'nav.installationStatus': 'Trạng thái cài đặt: {state}',
   'nav.openMenu': 'Mở điều hướng',
 
   'footer.description':
-    'LinkSentry đọc URL đã gửi dưới dạng văn bản và giải thích các tín hiệu từ vựng có thể phát hiện. Công cụ không thể xác định đích đến có an toàn hay không.',
-  'footer.staticOnly': 'Chỉ phân tích tĩnh — không URL nào được gửi bị truy cập.',
+    'LinkSentry chỉ đọc chữ trong link, không mở link. Điểm thấp không có nghĩa là link an toàn.',
 
-  'home.eyebrow': 'Phân tích liên kết có giải thích',
+  'home.eyebrow': 'Kiểm tra link, có giải thích',
   'app.title': 'LinkSentry: link này có gì đáng ngờ?',
   'app.skipToContent': 'Tới nội dung chính',
 
-  'home.title': 'Dừng lại trước khi nhấp.',
+  'home.title': 'Dừng lại trước khi bấm.',
   'home.description':
-    'Dán một URL đáng ngờ để xem tên miền đã đăng ký, tín hiệu rủi ro và bước xử lý thực tế — không mở đích đến.',
-  'home.boundaryHeading': 'Cách kiểm tra liên kết an toàn hơn',
-  'home.boundaryIntro':
-    'LinkSentry chỉ phân tích văn bản đã gửi. Điều này giữ kết quả xác định, ngăn điều hướng ngoài ý muốn và làm rõ các giới hạn.',
-  'home.boundary.1.title': 'Liên kết không bao giờ được truy cập',
+    'Dán link hoặc cả tin nhắn để xem có gì đáng ngờ, vì sao, và nên làm gì tiếp. LinkSentry không mở link.',
+  'home.boundaryHeading': 'LinkSentry kiểm tra thế nào?',
+  'home.boundaryIntro': 'LinkSentry đọc kỹ từng phần của địa chỉ, như khi bạn tự xem link trước khi bấm.',
+  'home.boundary.1.title': 'Không bao giờ mở link',
   'home.boundary.1.body':
-    'Không tải trang, tra DNS, theo chuyển hướng, tải tệp hay xem trước bằng iframe. Giá trị gửi luôn nằm trong ranh giới phân tích.',
-  'home.boundary.2.title': 'Mỗi điểm đều có lý do',
+    'Không tải trang, không tra tên miền, không đi theo chuyển hướng. Người gửi link không biết bạn đã kiểm tra.',
+  'home.boundary.2.title': 'Điểm nào cũng có lý do',
   'home.boundary.2.body':
-    'Backend kết hợp các quy tắc có tên và điểm số rõ ràng. Trình duyệt không tự tạo phát hiện.',
-  'home.boundary.3.title': 'Kết quả luôn không tương tác',
+    'Mỗi dấu hiệu là một quy tắc cố định, có số điểm và lời giải thích riêng. AI không chấm điểm.',
+  'home.boundary.3.title': 'Không hứa link an toàn',
   'home.boundary.3.body':
-    'Đích đến và bằng chứng chỉ được hiển thị như văn bản, không bao giờ là liên kết hay điểm đến tương tác.',
-  'home.methodologyLink': 'Đọc phương pháp phân tích',
+    'Điểm thấp chỉ có nghĩa là chưa thấy dấu hiệu rõ ràng. Vẫn nên xem ai gửi và vì sao họ gửi.',
+  'home.methodologyLink': 'Xem cách chấm điểm',
   'home.quizTitle': 'Link thật hay giả?',
   'home.quizDescription':
     'Mỗi lượt mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
@@ -193,16 +193,11 @@ export const vi: Record<TranslationKey, string> = {
   'quiz.why.brandInName':
     'Tên ngân hàng nằm ngay trong tên miền đã đăng ký, nhưng điều đó không chứng minh gì: ai cũng đăng ký được một tên mới có chữ “vietinbank”. Tên miền của ngân hàng là vietinbank.vn.',
 
-  'home.statusTitle': 'Trạng thái dịch vụ',
-  'home.statusDescription': 'Cho biết trang hiện có thể kết nối API phân tích hay không.',
-
-  'scanner.eyebrow': 'Trình quét chỉ đọc văn bản',
-  'scanner.formTitle': 'Quét URL trước khi tin tưởng',
-  'scanner.label': 'URL cần phân tích',
-  'scanner.hint':
-    'Dán một link, hoặc cả tin nhắn có chứa link. LinkSentry chỉ đọc link dưới dạng văn bản và không bao giờ mở nó.',
-  'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
-  'scanner.submit': 'Phân tích URL',
+  'scanner.formTitle': 'Kiểm tra link',
+  'scanner.label': 'Link hoặc tin nhắn',
+  'scanner.hint': 'Dán một link, hoặc cả tin nhắn có link. Chỉ link được gửi đi để chấm điểm.',
+  'scanner.placeholder': 'https://example.com/dang-nhap',
+  'scanner.submit': 'Kiểm tra',
   'scanner.unwrapped':
     'Link này do Facebook, Google hoặc một trang khác bọc lại. LinkSentry kiểm tra địa chỉ thật nằm bên trong.',
   'scanner.paste': 'Dán và kiểm tra',
@@ -294,20 +289,19 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.limitBody':
     'Phân tích tĩnh không kiểm tra đích đến, danh tiếng, nội dung hay chuyển hướng. Không phát hiện tín hiệu không đồng nghĩa liên kết an toàn.',
   'scanner.modeLabel': 'Chế độ quét',
-  'scanner.mode.single': 'Một URL',
-  'scanner.mode.batch': 'Quét hàng loạt',
-  'scanner.batch.label': 'Các URL cần phân tích',
-  'scanner.batch.hint':
-    'Dán mỗi URL trên một dòng. Có thể nhập tối đa {limit} URL. Mỗi dòng chỉ được xử lý dưới dạng văn bản.',
+  'scanner.mode.single': 'Một link',
+  'scanner.mode.batch': 'Nhiều link',
+  'scanner.batch.label': 'Các link cần kiểm tra',
+  'scanner.batch.hint': 'Mỗi dòng một link, tối đa {limit} link.',
   'scanner.batch.placeholder': 'https://example.invalid/thu-nhat\nhttps://example.invalid/thu-hai',
-  'scanner.batch.error.empty': 'Hãy dán ít nhất một URL.',
-  'scanner.batch.error.tooMany': 'Mỗi lần chỉ nhập tối đa {limit} URL.',
-  'scanner.batch.start': 'Quét các URL',
+  'scanner.batch.error.empty': 'Hãy dán ít nhất một link.',
+  'scanner.batch.error.tooMany': 'Mỗi lần chỉ được tối đa {limit} link.',
+  'scanner.batch.start': 'Kiểm tra tất cả',
   'scanner.batch.starting': 'Đang quét…',
-  'scanner.batch.resultsTitle': 'Kết quả quét hàng loạt',
+  'scanner.batch.resultsTitle': 'Kết quả của các link',
   'scanner.batch.row': 'Dòng {number}',
-  'scanner.batch.progress': 'Đã xử lý {completed}/{total} URL hợp lệ.',
-  'scanner.batch.resultsSummary': 'Đã hoàn tất {completed}/{total} URL hợp lệ.',
+  'scanner.batch.progress': 'Đã xử lý {completed}/{total} link hợp lệ.',
+  'scanner.batch.resultsSummary': 'Đã hoàn tất {completed}/{total} link hợp lệ.',
   'scanner.batch.stopped':
     'Đợt phân tích đã dừng do giới hạn hoặc lỗi dịch vụ. Các kết quả đã hoàn tất vẫn được giữ lại.',
   'scanner.batch.status.invalid': 'Không hợp lệ',
@@ -317,7 +311,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.batch.status.failed': 'Thất bại',
   'scanner.batch.status.skipped': 'Đã bỏ qua',
   'scanner.batch.export': 'Tải CSV',
-  'scanner.batch.csv.input': 'URL đã ẩn thông tin',
+  'scanner.batch.csv.input': 'Link đã ẩn thông tin',
   'scanner.batch.csv.riskLevel': 'Mức rủi ro',
   'scanner.batch.csv.score': 'Điểm',
   'scanner.batch.csv.findings': 'Số tín hiệu',
@@ -413,7 +407,7 @@ export const vi: Record<TranslationKey, string> = {
 
   'errors.network': 'Không kết nối được máy chủ LinkSentry. Hãy kiểm tra mạng rồi thử lại.',
   'errors.unexpected': 'Đã xảy ra lỗi. Vui lòng thử lại.',
-  'errors.invalidUrl': 'Giá trị đã gửi không phải URL HTTP hoặc HTTPS được hỗ trợ.',
+  'errors.invalidUrl': 'Đây không phải link web (http hoặc https).',
   'errors.rateLimited': 'Có quá nhiều yêu cầu quét. Vui lòng đợi một chút rồi thử lại.',
   'errors.licenseScanLimit':
     'Giấy phép này đã dùng hết lượt quét trong 24 giờ qua. Hãy thử lại sau hoặc hỏi quản trị viên.',
@@ -427,11 +421,11 @@ export const vi: Record<TranslationKey, string> = {
   'errors.genericLoad': 'Không thể tải bản quét đã lưu. Vui lòng thử lại sau.',
   'errors.adminUnauthorized': 'Phiên quản trị viên không còn khả dụng. Hãy đăng nhập lại.',
 
-  'validation.url.required': 'Nhập URL cần phân tích.',
-  'validation.url.maxLength': 'URL phải dài tối đa 2.048 ký tự.',
-  'validation.url.trim': 'Nhập URL không có khoảng trắng ở đầu hoặc cuối.',
-  'validation.url.scheme': 'Nhập URL bắt đầu bằng http:// hoặc https://.',
-  'validation.url.server': 'Nhập URL HTTP hoặc HTTPS hợp lệ.',
+  'validation.url.required': 'Hãy dán link cần kiểm tra.',
+  'validation.url.maxLength': 'Link chỉ được dài tối đa 2.048 ký tự.',
+  'validation.url.trim': 'Hãy bỏ khoảng trắng ở đầu và cuối link.',
+  'validation.url.scheme': 'Link phải bắt đầu bằng http:// hoặc https://.',
+  'validation.url.server': 'Hãy nhập một link web hợp lệ.',
   'validation.username.required': 'Nhập tên người dùng.',
   'validation.password.required': 'Nhập mật khẩu.',
   'validation.license.label': 'Nhập nhãn cho giấy phép này.',
@@ -681,10 +675,11 @@ export const vi: Record<TranslationKey, string> = {
   'notFound.title': 'Không tìm thấy trang',
   'notFound.body': 'Trang này không tồn tại. Có thể trang đã được chuyển hoặc địa chỉ bị nhập sai.',
 
-  'health.api': 'API backend',
-  'health.checking': 'Đang kiểm tra…',
-  'health.offline': 'Ngoại tuyến',
-  'health.unknown': 'Không rõ',
+  'health.api': 'Máy chủ',
+  'health.checking': 'đang kiểm tra…',
+  'health.online': 'đang hoạt động',
+  'health.offline': 'không kết nối được',
+  'health.unknown': 'không rõ',
   'health.retry': 'Thử lại',
   'health.retrying': 'Đang thử lại…',
 

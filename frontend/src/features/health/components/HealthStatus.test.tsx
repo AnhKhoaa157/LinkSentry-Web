@@ -21,8 +21,7 @@ describe('HealthStatus', () => {
 
     renderWithProviders(<HealthStatus />);
 
-    expect(await screen.findByText('UP')).toBeInTheDocument();
-    expect(screen.getByText('linksentry-api')).toBeInTheDocument();
+    expect(await screen.findByText('Server online')).toBeInTheDocument();
     // The state is in text, not only in the colour of the dot.
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
@@ -32,7 +31,7 @@ describe('HealthStatus', () => {
 
     renderWithProviders(<HealthStatus />);
 
-    expect(await screen.findByText('Offline')).toBeInTheDocument();
+    expect(await screen.findByText('Server unreachable')).toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry server/i);
     expect(screen.getByRole('button', { name: /retry/i })).toBeEnabled();
   });
@@ -55,7 +54,7 @@ describe('HealthStatus', () => {
 
     renderWithProviders(<HealthStatus />);
 
-    expect(await screen.findByText('Offline')).toBeInTheDocument();
+    expect(await screen.findByText('Server unreachable')).toBeInTheDocument();
     expect(await screen.findByRole('alert')).toHaveTextContent(/the request could not be completed/i);
   });
 
@@ -66,7 +65,7 @@ describe('HealthStatus', () => {
     renderWithProviders(<HealthStatus />);
 
     await waitFor(() => {
-      expect(screen.getByText('Offline')).toBeInTheDocument();
+      expect(screen.getByText('Server unreachable')).toBeInTheDocument();
     });
   });
 
@@ -75,6 +74,6 @@ describe('HealthStatus', () => {
 
     renderWithProviders(<HealthStatus />);
 
-    expect(screen.getByText('Checking…')).toBeInTheDocument();
+    expect(screen.getByText('Server checking…')).toBeInTheDocument();
   });
 });

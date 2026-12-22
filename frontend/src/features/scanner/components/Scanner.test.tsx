@@ -47,15 +47,14 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const HINT_TEXT =
-  'Paste a link, or a whole message that contains one. LinkSentry reads the link as text and never visits it.';
+const HINT_TEXT = 'Paste a link, or a whole message that contains one. Only the link is sent to be scored.';
 const NO_LINK_TEXT =
   'No link found. Paste a link such as https://example.com, or a whole message that contains one.';
 
-const urlInput = () => screen.getByLabelText(/suspicious url/i);
+const urlInput = () => screen.getByLabelText('Link or message');
 const qrImageInput = () => screen.getByLabelText('Choose an image', { selector: 'input' });
 const qrImage = () => new File(['pixels'], 'qr.png', { type: 'image/png' });
-const analyzeButton = () => screen.getByRole('button', { name: /analyze/i });
+const analyzeButton = () => screen.getByRole('button', { name: 'Check' });
 
 /**
  * Resolves `aria-describedby` into the text a screen reader would actually
@@ -202,11 +201,11 @@ describe('Scanner', () => {
     renderWithProviders(<Scanner />);
 
     paste('Text that came with a picture of itself');
-    await user.click(screen.getByRole('button', { name: 'Batch scan' }));
+    await user.click(screen.getByRole('button', { name: 'Several links' }));
     paste('');
     expect(readQrFromImage).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'Single URL' }));
+    await user.click(screen.getByRole('button', { name: 'One link' }));
     paste('');
     expect(await screen.findByText('25')).toBeInTheDocument();
     expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
@@ -640,13 +639,13 @@ describe('Scanner', () => {
 
     renderWithProviders(<Scanner />);
 
-    const singleMode = screen.getByRole('button', { name: 'Single URL' });
-    const batchMode = screen.getByRole('button', { name: 'Batch scan' });
+    const singleMode = screen.getByRole('button', { name: 'One link' });
+    const batchMode = screen.getByRole('button', { name: 'Several links' });
     expect(singleMode).toHaveAttribute('aria-pressed', 'true');
     expect(batchMode).toHaveAttribute('aria-pressed', 'false');
 
     await user.click(batchMode);
-    expect(screen.getByLabelText('URLs to analyze')).toBeVisible();
+    expect(screen.getByLabelText('Links to check')).toBeVisible();
     expect(batchMode).toHaveAttribute('aria-pressed', 'true');
 
     await user.click(singleMode);
@@ -680,8 +679,8 @@ describe('Scanner', () => {
     await user.click(analyzeButton());
 
     expect(screen.getByText(/your message has 2 links/i)).toHaveFocus();
-    expect(screen.getByLabelText('URLs to analyze')).toBeVisible();
-    expect(screen.getByLabelText('URLs to analyze')).toHaveValue(
+    expect(screen.getByLabelText('Links to check')).toBeVisible();
+    expect(screen.getByLabelText('Links to check')).toHaveValue(
       'https://vietcombank.com.vn\nhttps://vcb-xacthuc.top/a',
     );
     expect(postSpy).not.toHaveBeenCalled();
