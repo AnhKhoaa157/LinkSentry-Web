@@ -31,6 +31,10 @@ spring:
     enabled: true
     locations: classpath:db/migration
     baseline-on-migrate: true
+    # On a small instance the first TLS handshake can be slow enough for the
+    # database pooler to drop it. Retry instead of failing the whole startup.
+    connect-retries: 5
+    connect-retries-interval: 5s
 
 server:
   port: ${SERVER_PORT:8080}
