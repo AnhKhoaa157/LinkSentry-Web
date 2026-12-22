@@ -67,7 +67,8 @@ describe('Vercel deployment config', () => {
     expect(headerValue('X-Content-Type-Options')).toBe('nosniff');
     expect(headerValue('X-Frame-Options')).toBe('DENY');
     expect(headerValue('Referrer-Policy')).toBe('no-referrer');
-    expect(headerValue('Permissions-Policy')).toContain('camera=()');
+    // The QR reader needs the camera; nothing needs the microphone or the location.
+    expect(headerValue('Permissions-Policy')).toMatch(/^camera=\(self\), microphone=\(\), geolocation=\(\)/);
   });
 
   it('keeps index.html free of inline scripts, which the CSP would block', () => {

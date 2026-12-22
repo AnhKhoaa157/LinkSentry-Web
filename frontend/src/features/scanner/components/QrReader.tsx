@@ -1,0 +1,138 @@
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+
+import {
+  hasCamera,
+  QrError,
+  readQrFromCamera,
+  readQrFromImage,
+  type QrFailure,
+} from '@/features/scanner/qr/readQr';
+import { useLocale } from '@/lib/i18n/useLocale';
+
+const FAILURE_KEYS = {
+  load: 'scanner.qr.error.load',
+  denied: 'scanner.qr.error.denied',
+  noCamera: 'scanner.qr.error.noCamera',
+  camera: 'scanner.qr.error.camera',
+  badImage: 'scanner.qr.error.badImage',
+  noCode: 'scanner.qr.error.noCode',
+} as const satisfies Record<QrFailure, string>;
+
+/** Reads a QR code with the camera or from a chosen image, and hands over the text inside it. */
+export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (text: string) => void }) {
+  const { t } = useLocale();
+  const [source, setSource] = useState<'camera' | 'image' | null>(null);
+  const [failure, setFailure] = useState<QrFailure | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const readRef = useRef<AbortController | null>(null);
+
+  // Never leave the camera on where nobody can see that it is.
+  useEffect(() => {
+    function stopWhenHidden() {
+      if (document.hidden) {
+        readRef.current?.abort();
+      }
+    }
+    document.addEventListener('visibilitychange', stopWhenHidden);
+    return () => {
+      document.removeEventListener('visibilitychange', stopWhenHidden);
+      readRef.current?.abort();
+    };
+  }, []);
+
+  function read(from: 'camera' | 'image', run: (signal: AbortSignal) => Promise<string | null>) {
+    readRef.current?.abort();
+    const current = new AbortController();
+    readRef.current = current;
+    current.signal.addEventListener('abort', () => setSource(null), { once: true });
+    onStart();
+    setFailure(null);
+    setSource(from);
+    void run(current.signal)
+      .then(
+        (text) => {
+          if (text !== null && !current.signal.aborted) {
+            onRead(text);
+          }
+        },
+        (error: unknown) => {
+          if (!current.signal.aborted) {
+            setFailure(error instanceof QrError ? error.failure : from === 'camera' ? 'camera' : 'badImage');
+          }
+        },
+      )
+      .finally(() => {
+        // Also turns the camera off. A newer read has already done so.
+        if (readRef.current === current) {
+          current.abort();
+        }
+      });
+  }
+
+  function toggleCamera() {
+    if (source === 'camera') {
+      readRef.current?.abort();
+      return;
+    }
+    read('camera', async (signal) =>
+      videoRef.current === null ? null : readQrFromCamera(videoRef.current, signal),
+    );
+  }
+
+  function handleFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    // Lets the same picture be chosen again.
+    event.target.value = '';
+    if (file !== undefined) {
+      read('image', () => readQrFromImage(file));
+    }
+  }
+
+  return (
+    <div className="mt-4">
+      <div role="group" aria-label={t('scanner.qr.label')} className="flex flex-wrap items-center gap-2">
+        <p className="text-content-primary mr-1 text-sm font-bold">{t('scanner.qr.label')}</p>
+        {hasCamera() ? (
+          <button type="button" onClick={toggleCamera} className="ui-button ui-button-secondary">
+            {t(source === 'camera' ? 'scanner.qr.stopCamera' : 'scanner.qr.camera')}
+          </button>
+        ) : null}
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="ui-button ui-button-secondary"
+        >
+          {t('scanner.qr.image')}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          aria-label={t('scanner.qr.image')}
+          onChange={handleFile}
+          hidden
+        />
+      </div>
+
+      <div hidden={source !== 'camera'} className="mt-3">
+        <video
+          ref={videoRef}
+          muted
+          playsInline
+          aria-label={t('scanner.qr.videoLabel')}
+          className="bg-surface-inset max-h-[60vh] min-h-40 w-full max-w-md rounded-xl object-cover"
+        />
+      </div>
+
+      <p role="status" className="body-secondary text-sm leading-6 not-empty:mt-2">
+        {source === 'camera' ? t('scanner.qr.aim') : source === 'image' ? t('scanner.qr.reading') : null}
+      </p>
+      {failure !== null ? (
+        <p role="alert" className="text-danger mt-2 text-sm leading-6">
+          {t(FAILURE_KEYS[failure])}
+        </p>
+      ) : null}
+    </div>
+  );
+}

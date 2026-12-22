@@ -28,6 +28,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
+| QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -672,6 +673,14 @@ The scanner accepts a link or a whole message, such as an SMS. `src/features/sca
 - A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, as in `vietcombank.com.vn'@x@evil.top`, that text stays whole.
 - One link is filled in and scanned. Several links all go to the batch form, because a scam message can put a genuine link before the fake one.
+
+#### Scanning a QR code
+
+Below the link field, **Use the camera** and **Choose an image** read a QR code. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
+
+- A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
+- The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript because the CSP blocks WebAssembly. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
+- The camera turns off as soon as a code is read, on request, and when the page is hidden or left. `Permissions-Policy` allows the camera only for the site itself (`camera=(self)`).
 
 #### When the server is asleep
 

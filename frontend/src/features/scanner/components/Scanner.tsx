@@ -4,8 +4,10 @@ import { Link } from 'react-router';
 import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
+import { QrReader } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { findLinks } from '@/features/scanner/findLinks';
+import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
@@ -18,6 +20,9 @@ const NOTICE_KEYS = {
   receiving: 'scanner.shared.receiving',
   missing: 'scanner.shared.missing',
   extracted: 'scanner.message.oneLink',
+  qrLink: 'scanner.qr.link',
+  qrTransfer: 'scanner.qr.transfer',
+  qrOther: 'scanner.qr.other',
 } as const;
 
 const HINT_ID = 'scanner-url-hint';
@@ -166,6 +171,17 @@ export function Scanner() {
     setNotice(null);
   }
 
+  function handleQrText(text: string) {
+    const content = qrContent(text);
+    if (content === 'link') {
+      setUrl(text);
+      submitText(text);
+      setNotice('qrLink');
+    } else {
+      setNotice(content === 'transfer' ? 'qrTransfer' : 'qrOther');
+    }
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (window.matchMedia?.('(pointer: coarse)').matches) {
@@ -273,6 +289,9 @@ export function Scanner() {
                 {t(NOTICE_KEYS[notice])}
               </p>
             ) : null}
+
+            {/* Reading a code starts over, so what was typed or shown before goes away. */}
+            <QrReader onStart={() => handleChange('')} onRead={handleQrText} />
 
             {isPending && isServerWaking ? (
               <div className="mt-3 flex flex-wrap items-center gap-3">
