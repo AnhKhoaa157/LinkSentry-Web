@@ -348,13 +348,16 @@ export const en = {
   'methodology.signal.registered.title': 'Registered domain',
   'methodology.signal.registered.body':
     'Separates the domain that can be registered from subdomains that anyone controlling it can create.',
+  'methodology.signal.brand.title': 'Brand impersonation',
+  'methodology.signal.brand.body':
+    'Checks whether the hostname names or closely imitates a known brand on a domain that brand does not own, including when such a link ends in .apk.',
   'methodology.signal.subdomain.title': 'Subdomain depth',
   'methodology.signal.subdomain.body':
     'Counts labels to the left of the registered domain. Deep nesting can make a familiar name look more authoritative.',
   'methodology.signal.transport.title': 'Transport',
   'methodology.signal.transport.body': 'Checks whether the address uses HTTPS.',
   'methodology.signal.host.title': 'Host form',
-  'methodology.signal.host.body': 'Checks for IP literals, Punycode, and other host representations.',
+  'methodology.signal.host.body': 'Checks for IP literals, private or special-use addresses, and Punycode.',
   'methodology.signal.lexical.title': 'Lexical patterns',
   'methodology.signal.lexical.body':
     'Checks authentication-related words, obfuscation, unusual length, and known shortener patterns.',

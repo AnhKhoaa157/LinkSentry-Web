@@ -4,6 +4,7 @@ import { useLocale } from '@/lib/i18n/useLocale';
 
 const signals = [
   ['methodology.signal.registered.title', 'methodology.signal.registered.body'],
+  ['methodology.signal.brand.title', 'methodology.signal.brand.body'],
   ['methodology.signal.subdomain.title', 'methodology.signal.subdomain.body'],
   ['methodology.signal.transport.title', 'methodology.signal.transport.body'],
   ['methodology.signal.host.title', 'methodology.signal.host.body'],
@@ -25,7 +26,7 @@ export function MethodologyPage() {
       </header>
 
       <section aria-labelledby="example-heading" className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <p className="eyebrow">01</p>
           <h2 id="example-heading" className="section-title text-content-primary">
             {t('methodology.exampleHeading')}
@@ -33,7 +34,7 @@ export function MethodologyPage() {
           <p className="body-secondary text-sm leading-6">{t('methodology.exampleIntro')}</p>
         </div>
 
-        <div className="surface-panel p-5 sm:p-6">
+        <div className="surface-panel min-w-0 p-5 sm:p-6">
           <p className="border-border-default bg-surface-inset overflow-x-auto rounded-lg border px-4 py-4 font-mono text-sm whitespace-nowrap">
             login.vietcombank.com.vn.evil-domain.xyz
           </p>

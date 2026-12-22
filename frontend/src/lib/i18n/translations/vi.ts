@@ -348,13 +348,16 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.signal.registered.title': 'Tên miền đã đăng ký',
   'methodology.signal.registered.body':
     'Tách tên miền có thể đăng ký khỏi các tên miền phụ mà người kiểm soát nó có thể tạo.',
+  'methodology.signal.brand.title': 'Mạo danh thương hiệu',
+  'methodology.signal.brand.body':
+    'Kiểm tra tên máy chủ có nhắc đến hoặc bắt chước một thương hiệu đã biết trên tên miền không thuộc thương hiệu đó, kể cả khi liên kết kết thúc bằng .apk.',
   'methodology.signal.subdomain.title': 'Độ sâu tên miền phụ',
   'methodology.signal.subdomain.body':
     'Đếm các nhãn bên trái tên miền đã đăng ký. Cấu trúc sâu có thể làm tên quen thuộc trông đáng tin hơn.',
   'methodology.signal.transport.title': 'Kết nối',
   'methodology.signal.transport.body': 'Kiểm tra địa chỉ có dùng HTTPS hay không.',
   'methodology.signal.host.title': 'Dạng máy chủ',
-  'methodology.signal.host.body': 'Kiểm tra IP, Punycode và các dạng biểu diễn máy chủ khác.',
+  'methodology.signal.host.body': 'Kiểm tra địa chỉ IP, địa chỉ nội bộ hoặc dành riêng, và Punycode.',
   'methodology.signal.lexical.title': 'Mẫu từ vựng',
   'methodology.signal.lexical.body':
     'Kiểm tra từ liên quan xác thực, cách che giấu, độ dài bất thường và mẫu rút gọn URL đã biết.',
