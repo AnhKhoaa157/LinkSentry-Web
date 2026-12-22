@@ -58,6 +58,10 @@ export const en = {
   'home.quizTitle': 'Real link or fake link?',
   'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
   'home.quizLink': 'Play the quiz',
+  'home.installTitle': 'No need to copy links',
+  'home.installDescription':
+    'Install LinkSentry. When a strange message arrives, tap Share and choose LinkSentry to check its link.',
+  'home.installButton': 'Install LinkSentry',
   'help.eyebrow': 'After the click',
   'help.title': 'I clicked. What now?',
   'help.intro':

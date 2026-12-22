@@ -789,7 +789,7 @@ The free Render plan stops the backend after 15 idle minutes, and starting it ag
 
 #### Installing the app and sharing links into it
 
-The web app is an installable PWA (`public/manifest.webmanifest`). On Android, choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link, or the links in a shared message. iOS Safari does not support share targets.
+The web app is an installable PWA (`public/manifest.webmanifest`). On Android, tap **Install LinkSentry** on the home page, or choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link, or the links in a shared message. iOS Safari does not support share targets.
 
 What was shared never reaches a server log or the browser history:
 

@@ -401,7 +401,7 @@ describe('HistoryPage', () => {
 
     const ruleSelect = await screen.findByRole('button', { name: /^Dấu hiệu/ });
     await user.click(ruleSelect);
-    expect(screen.getByRole('option', { name: 'Thiếu HTTPS' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Kết nối không được mã hóa' })).toBeInTheDocument();
     expect(screen.queryByText('MISSING_HTTPS')).not.toBeInTheDocument();
   });
 
