@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * One curated brand entry in a {@link BrandRegistry}.
@@ -27,7 +28,10 @@ import java.util.regex.Pattern;
  * @param officialDomains lowercase ASCII registrable domains this brand actually
  *                         controls; must be non-empty and unique within this brand. A
  *                         reserved suffix such as {@code gov.vn} covers every domain
- *                         registered under it
+ *                         registered under it, and {@code google.*} covers the same name under
+ *                         any country: {@code google.vn}, {@code google.com.vn}, {@code google.co.uk}.
+ *                         Endings that anyone can register cheaply, as {@code id.vn}, are not covered.
+ *                         {@code *.google} covers an ending that the brand itself runs
  * @param typoEdits       how many edits {@link BrandLookalikeRule} may match this brand's
  *                         tokens by: normally one; none for a token that is one edit away
  *                         from another real name; two for a long, invented name, but not for
@@ -41,8 +45,13 @@ public record Brand(
         List<String> officialDomains,
         int typoEdits) {
 
+    private static final int MAX_DOMAINS_SHOWN = 3;
+
     private static final Pattern TOKEN_PATTERN = Pattern.compile("^[a-z0-9]+$");
-    private static final Pattern DOMAIN_PATTERN = Pattern.compile("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$");
+    private static final Pattern DOMAIN_PATTERN = Pattern.compile("^[a-z0-9]([a-z0-9-]*[a-z0-9])?((\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+|\\.\\*)$|^\\*\\.[a-z]{3,}$");
+
+    /** What {@code *} stands for in {@code google.*}. */
+    private static final Pattern COUNTRY_ENDING = Pattern.compile("^(?:com?\\.)?[a-z]{2}$");
 
     /**
      * Generic words rejected as a brand token at startup. A token this broad would
@@ -94,10 +103,26 @@ public record Brand(
         }
     }
 
+    /** The few official domains to show a reader; a brand may own dozens. */
+    String mainDomains() {
+        return officialDomains.stream()
+                .filter(domain -> !domain.contains("*"))
+                .limit(MAX_DOMAINS_SHOWN)
+                .collect(Collectors.joining(", "));
+    }
+
     /** Whether {@code registrableDomain} is, or is registered under, an official domain. */
     boolean owns(String registrableDomain) {
         return officialDomains.stream()
-                .anyMatch(domain -> registrableDomain.equals(domain) || registrableDomain.endsWith("." + domain));
+                .anyMatch(domain -> registrableDomain.equals(domain) || registrableDomain.endsWith("." + domain)
+                        || (domain.startsWith("*.") && registrableDomain.endsWith(domain.substring(1)))
+                        || (domain.endsWith(".*") && isUnderACountry(registrableDomain, domain)));
+    }
+
+    private static boolean isUnderACountry(String registrableDomain, String domain) {
+        String name = domain.substring(0, domain.length() - 1);
+        return registrableDomain.startsWith(name)
+                && COUNTRY_ENDING.matcher(registrableDomain.substring(name.length())).matches();
     }
 
     private static Set<String> dedupOrThrow(String brandId, String label, List<String> values, Pattern pattern) {

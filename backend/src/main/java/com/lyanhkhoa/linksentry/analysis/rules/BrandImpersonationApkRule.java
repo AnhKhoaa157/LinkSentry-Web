@@ -75,7 +75,7 @@ public final class BrandImpersonationApkRule implements AnalysisRule {
 
         Brand brand = matchedBrand.get();
         String evidence = brand.displayName() + " official domain(s): "
-                + String.join(", ", brand.officialDomains()) + "; signal: " + SIGNAL_DESCRIPTION;
+                + brand.mainDomains() + "; signal: " + SIGNAL_DESCRIPTION;
         return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION, evidence));
     }
 

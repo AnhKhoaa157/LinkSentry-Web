@@ -16,7 +16,7 @@ one-for-l|https://za1o-hotro.com/|BRAND_LOOKALIKE_HOSTNAME
 verify-account|https://xac-minh-tai-khoan.top/|OFTEN_ABUSED_TLD;SUSPICIOUS_KEYWORDS
 insurance-refund|https://hoan-tien-bhxh.site/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 zalo-vote|https://zalo-binhchon.xyz/vote|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;IMPERSONATION_WITH_LURE
-fake-job|https://tuyendung-cong-tac-vien-lazada.online/|BRAND_DOMAIN_MISMATCH
+fake-job|https://tuyendung-cong-tac-vien-lazada.online/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 abused-tld-alone-stays-low|https://example.xyz/|OFTEN_ABUSED_TLD
 official-public-service|https://dichvucong.hanoi.gov.vn/|
 official-police|https://dichvucong.bocongan.gov.vn/|
@@ -196,3 +196,11 @@ kenyan-coop-bank|https://www.co-opbank.co.ke/|
 hsbc-other-country|https://www.hsbc.fr/|
 grab-another-company|https://grabcad.com/|
 kraken-another-company|https://krakenbeer.com/|
+google-login|https://google-login-verify.top/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;IMPERSONATION_WITH_LURE
+google-in-front|https://accounts.google.com.dangnhap.top/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
+amazon-job|https://amazon-tuyendung.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+google-country|https://www.google.com.vn/|
+google-own-ending|https://gemini.google/|
+microsoft-own-ending|https://m365.cloud.microsoft/chat|
+amazon-river|https://amazon-rainforest.org/|
+amazon-country|https://www.amazon.co.jp/|

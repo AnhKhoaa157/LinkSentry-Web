@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.10.0}
+    version: ${ENGINE_VERSION:0.11.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -223,7 +223,7 @@ linksentry:
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.
-      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
       fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet
@@ -775,6 +775,35 @@ linksentry:
         tokens: krakenvn
         short-names: kraken
         official-domains: kraken.com
+        typo-edits: 0
+      # "google.*" stands for google.<country>, google.co.<country> and google.com.<country>,
+      # and "*.google" for every name under the ending that Google runs, as gemini.google.
+      # "Amazon" is also a river, so the bare name is a short name.
+      - id: google
+        display-name: Google
+        tokens: google,googlevn
+        short-names: gmail,youtube
+        official-domains: google.com,google.*,*.google,youtube.com,youtube.*,gmail.com,google.org,google.net,google.dev,google-analytics.com,google.github.io
+        typo-edits: 0
+      - id: microsoft
+        display-name: Microsoft
+        tokens: microsoft,microsoftonline,office365
+        short-names: outlook,hotmail
+        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,hotmail.com,microsoft365.com,microsoft.github.io
+      - id: amazon
+        display-name: Amazon
+        tokens: amazonvn,amazonvietnam
+        short-names: amazon
+        official-domains: amazon.com,amazon.*,*.amazon,amazon.jobs,amazon.dev,amazon.work,aboutamazon.com,amazon-corp.com
+        typo-edits: 0
+      - id: walletconnect
+        display-name: WalletConnect
+        tokens: walletconnect
+        official-domains: walletconnect.com,walletconnect.network,walletconnect.org
+      - id: kucoin
+        display-name: KuCoin
+        tokens: kucoin
+        official-domains: kucoin.com
         typo-edits: 0
 
 logging:

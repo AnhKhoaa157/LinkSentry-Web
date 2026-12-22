@@ -65,7 +65,8 @@ class BrandRegistryEvidenceTest {
         assertThat(split(negativeCasesRaw, ";"))
                 .containsExactlyInAnyOrder("official-apex", "official-subdomain", "path-only", "unrelated-host");
 
-        for (String officialDomain : officialDomains) {
+        for (String configured : officialDomains) {
+            String officialDomain = configured.replace("*.", "about.").replace(".*", ".co.uk");
             assertBrandRuleIds(
                     analyzer.analyze("https://" + officialDomain + "/"),
                     brandId + " apex " + officialDomain,
