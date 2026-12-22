@@ -74,7 +74,7 @@ public final class RuleEngineEvaluation {
 
         AnalysisConfig config = new AnalysisConfig();
         BrandRegistry brandRegistry = config.brandRegistry(brandProperties);
-        List<AnalysisRule> rules = config.analysisRules(rulesProperties, brandRegistry);
+        List<AnalysisRule> rules = config.analysisRules(rulesProperties, brandRegistry, config.urlNormalizer());
         UrlAnalyzer analyzer = config.urlAnalyzer(config.urlNormalizer(), rules, config.riskScorer());
         return new ProductionEngine(analyzer, rules.stream().map(AnalysisRule::id).toList());
     }

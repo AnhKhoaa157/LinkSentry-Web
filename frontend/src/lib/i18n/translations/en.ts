@@ -303,6 +303,11 @@ export const en = {
   'history.rule.punycodeHost': 'Punycode domain name',
   'history.rule.specialUseOrPrivateHost': 'Private or special-use address',
   'history.rule.suspiciousKeywords': 'Sensitive-looking hostname words',
+  'history.rule.freeHostingPage': 'Page on a free website host',
+  'history.rule.brandOnFreeHosting': 'Free website page names a known brand',
+  'history.rule.randomLookingDomain': 'Domain name looks randomly generated',
+  'history.rule.suspiciousRedirectTarget': 'Link carries another address with warning signs',
+  'history.rule.impersonationWithLure': 'Imitated name combined with a sensitive request',
   'history.insights.eyebrow': 'Private personal insights',
   'history.insights.title': 'Your scan insights',
   'history.insights.description':
@@ -354,7 +359,7 @@ export const en = {
   'chat.faqLabel': 'Common questions',
   'chat.faq.score.q': 'What does the score mean?',
   'chat.faq.score.a':
-    'Each rule that matches adds fixed points, up to 100. A higher score means more risk signals in the link text. A low score only means no strong signal was found, not that the link is safe.',
+    'Each rule that matches adds points, up to 100. A higher score means more risk signals in the link text. A low score only means no strong signal was found, not that the link is safe.',
   'chat.faq.visit.q': 'Does LinkSentry open my link?',
   'chat.faq.visit.a':
     'No. LinkSentry reads the link as text only. It never opens the page, looks up DNS, or follows redirects.',
@@ -396,7 +401,7 @@ export const en = {
   'methodology.signal.host.body': 'Checks for IP literals, private or special-use addresses, and Punycode.',
   'methodology.signal.lexical.title': 'Lexical patterns',
   'methodology.signal.lexical.body':
-    'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, obfuscation, unusual length, and known shorteners.',
+    'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, random-looking names, free website hosts, suspicious addresses embedded in the link, obfuscation, unusual length, and known shorteners.',
   'methodology.limitTitle': 'What this cannot tell you',
   'methodology.limit.1': 'A low score is not evidence that a link is safe.',
   'methodology.limit.2': 'A high score is not proof of malice.',

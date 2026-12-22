@@ -17,7 +17,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Component | Status | Notes |
 | --- | --- | --- |
 | Static URL analysis | Implemented | Text-only; no fetch, DNS lookup, or redirect following |
-| Explainable rule engine | Implemented | 14 rules; each finding includes its points and explanation |
+| Explainable rule engine | Implemented | 19 rules; each finding includes its points and explanation |
 | IDNA/Unicode normalization | Implemented | ICU4J UTS #46 with Unicode/UTS #46 data `17.0.0` |
 | Device licensing | Implemented | No end-user account; licenses are granted by an administrator |
 | M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
@@ -74,7 +74,7 @@ The URL is treated as **text** from beginning to end. Even when DeepSeek is enab
 - Accept only the `http` and `https` schemes; reject `javascript:`, `data:`, `file:`, `ftp:`, and all other schemes.
 - Reject embedded credentials such as `https://user:password@example.com`.
 - Keep raw input only for the minimum analysis scope. UI, logs, database records, and evidence use redacted representations.
-- Preserve query and fragment only as `queryPresent` and `fragmentPresent` booleans; never return or persist their contents.
+- Preserve query and fragment only as `queryPresent` and `fragmentPresent` booleans; never return or persist their contents. Only `SUSPICIOUS_REDIRECT_TARGET` reads the query, in memory, to look for an embedded address.
 - Preserve an explicit port in the display value, including explicit default ports `80` and `443`.
 - Persisted history contains only a safe response snapshot: redacted display value, normalized public fields, score, risk level, findings, engine version, timestamp, and owner license UUID.
 - Return a device credential only once during bootstrap; persist only its SHA-256 hash in the database.
@@ -144,7 +144,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 │                v                             │
 │  ScanService -> UrlAnalyzer                  │
 │                   │                          │
-│      Normalizer -> 14 Rules -> Scorer        │
+│      Normalizer -> 19 Rules -> Scorer        │
 │                   │                          │
 │             ScanResponse                     │
 │                │                             │
@@ -164,7 +164,7 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 
 ```text
 backend/src/main/java/com/lyanhkhoa/linksentry/
-├── analysis/       normalization, domain objects, 14 rules, scoring
+├── analysis/       normalization, domain objects, 19 rules, scoring
 ├── scan/           POST/GET scan use case and HTTP DTOs
 ├── history/        safe snapshot, owner filtering, retention
 ├── license/        device bootstrap, license, assignment, credential
@@ -344,7 +344,7 @@ Licensed scans create immutable snapshots in `scan_history` and `scan_history_fi
 
 Each rule is a separate class and returns at most one `RuleFinding` containing `ruleId`, `severity`, `points`, `title`, `explanation`, and optional evidence. `severity` is a descriptive label; `points` are what contribute to the score.
 
-### 5.1 The 14 current rules
+### 5.1 The 19 current rules
 
 | Rule ID | Detects | Severity | Points | Configuration/description |
 | --- | --- | ---: | ---: | --- |
@@ -353,7 +353,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `SPECIAL_USE_OR_PRIVATE_HOST` | Private, loopback, link-local, documentation, or other special-use IP | MEDIUM | 15 | Uses the local address table; does not check reachability |
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
-| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn` are skipped |
+| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup |
 | `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM | 20 | One-character typo, hyphen collapse, ASCII lookalike spelling, or Unicode confusable |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
@@ -362,6 +362,11 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
 | `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name) but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
+| `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com` | LOW | 5 | Alone it stays in the LOW band |
+| `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com` or `telegra.ph` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
+| `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
+| `SUSPICIOUS_REDIRECT_TARGET` | A query parameter holds an address that matches a host rule the link itself does not, or hides its host behind `@` | MEDIUM, or HIGH when that address imitates a brand or government name | 20, or 45 | Read as text, never opened, and never repeated in the finding |
+| `IMPERSONATION_WITH_LURE` | An imitated brand or government name together with a sign-in, verification, payment, or prize word | MEDIUM, or HIGH on an often-abused TLD, free host, or random-looking domain | 20, or 45 | Words are read in the host and path only once an impersonation rule matches |
 
 The rule list and configuration are assembled in `common.config.AnalysisConfig`. Current thresholds and lists can be changed through `backend/src/main/resources/application.yml` instead of being hidden inside domain-class `if` statements.
 
@@ -372,14 +377,14 @@ The current registry is manually curated local data containing:
 | Brand | Official domain |
 | --- | --- |
 | Vietcombank | `vietcombank.com.vn` |
-| Techcombank | `techcombank.com.vn` |
+| Techcombank | `techcombank.com.vn`, `techcombank.com` |
 | BIDV | `bidv.com.vn` |
 | VietinBank | `vietinbank.vn` |
 | Agribank | `agribank.com.vn` |
 | ACB | `acb.com.vn` |
-| Sacombank | `sacombank.com.vn` |
+| Sacombank | `sacombank.com.vn`, `isacombank.com.vn` |
 | MoMo | `momo.vn` |
-| Shopee | `shopee.vn` |
+| Shopee | `shopee.vn`, `shopee.com`, `shope.ee`, `shopee.sg`, `shopee.com.my`, `shopee.co.th`, `shopee.ph`, `shopee.co.id`, `shopee.tw`, `shopee.com.br` |
 | Tiki | `tiki.vn` |
 | MB Bank | `mbbank.com.vn` |
 | VPBank | `vpbank.com.vn` |
@@ -388,9 +393,9 @@ The current registry is manually curated local data containing:
 | Cục Cảnh sát giao thông | `csgt.vn`, `gov.vn` |
 | Bảo hiểm xã hội Việt Nam | `gov.vn` |
 | EVN | `evn.com.vn` |
-| Zalo | `zalo.me`, `zalo.vn` |
+| Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
 | Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
-| Garena | `garena.vn`, `garena.com`, `napthe.vn` |
+| Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn` |
 | Lazada | `lazada.vn`, `lazada.com`, `lazada.sg`, `lazada.co.th`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.id` |
 | Giao Hàng Tiết Kiệm | `ghtk.vn`, `giaohangtietkiem.vn` |
 
@@ -575,7 +580,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.2.0"
+    "engineVersion": "0.3.0"
   }
 }
 ```

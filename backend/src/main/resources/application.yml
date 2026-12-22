@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.2.0}
+    version: ${ENGINE_VERSION:0.3.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -199,7 +199,8 @@ linksentry:
       # anywhere in the hostname.
       phrases: xac-minh,nap-the,trung-thuong,hoan-tien,phat-nguoi,nhan-qua,khoa-tai-khoan
       # Domains where a sign-in subdomain is ordinary. gov.vn and edu.vn are reserved
-      # suffixes that only eligible organisations can register under.
+      # suffixes that only eligible organisations can register under. Official brand
+      # domains from the registry below are added to this list.
       trusted-domains: gov.vn,edu.vn,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
     known-url-shorteners:
       domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy
@@ -207,6 +208,13 @@ linksentry:
       agency-tokens: dichvucong,vneid,bocongan,congan,csgt,bhxh,baohiemxahoi,chinhphu,gdt,thuedientu
     often-abused-tld:
       tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz
+    free-hosting:
+      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co
+      path-hosts: sites.google.com,telegra.ph
+    impersonation-lures:
+      # Read in the hostname and path, but only for a link that already imitates a
+      # brand or government body.
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -247,7 +255,8 @@ linksentry:
       - id: sacombank
         display-name: Sacombank
         tokens: sacombank
-        official-domains: sacombank.com.vn
+        # isacombank.com.vn is the internet banking address the bank tells customers to type.
+        official-domains: sacombank.com.vn,isacombank.com.vn
       - id: momo
         display-name: MoMo
         tokens: momo
@@ -255,7 +264,9 @@ linksentry:
       - id: shopee
         display-name: Shopee
         tokens: shopee
-        official-domains: shopee.vn
+        # shope.ee is the short link Shopee's help centre documents; shopee.com is its global
+        # site and the country domains host its own help pages.
+        official-domains: shopee.vn,shopee.com,shope.ee,shopee.sg,shopee.com.my,shopee.co.th,shopee.ph,shopee.co.id,shopee.tw,shopee.com.br
       - id: tiki
         display-name: Tiki
         tokens: tiki
@@ -297,7 +308,7 @@ linksentry:
       - id: zalo
         display-name: Zalo
         tokens: zalo
-        official-domains: zalo.me,zalo.vn
+        official-domains: zalo.me,zalo.vn,zalo.ai
       - id: facebook
         display-name: Facebook
         tokens: facebook
@@ -305,7 +316,7 @@ linksentry:
       - id: garena
         display-name: Garena
         tokens: garena
-        official-domains: garena.vn,garena.com,napthe.vn
+        official-domains: garena.vn,garena.com,garena.sg,garena.co.id,garena.ph,garena.tw,napthe.vn
         typo-matching: false
       - id: lazada
         display-name: Lazada

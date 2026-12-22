@@ -52,6 +52,11 @@ export const historyRuleIds = [
   'OFTEN_ABUSED_TLD',
   'PUNYCODE_HOST',
   'SPECIAL_USE_OR_PRIVATE_HOST',
+  'FREE_HOSTING_PAGE',
+  'BRAND_ON_FREE_HOSTING',
+  'RANDOM_LOOKING_DOMAIN',
+  'SUSPICIOUS_REDIRECT_TARGET',
+  'IMPERSONATION_WITH_LURE',
   'SUSPICIOUS_KEYWORDS',
 ] as const;
 
@@ -73,6 +78,11 @@ export const historyRuleLabelKeys = {
   PUNYCODE_HOST: 'history.rule.punycodeHost',
   SPECIAL_USE_OR_PRIVATE_HOST: 'history.rule.specialUseOrPrivateHost',
   SUSPICIOUS_KEYWORDS: 'history.rule.suspiciousKeywords',
+  FREE_HOSTING_PAGE: 'history.rule.freeHostingPage',
+  BRAND_ON_FREE_HOSTING: 'history.rule.brandOnFreeHosting',
+  RANDOM_LOOKING_DOMAIN: 'history.rule.randomLookingDomain',
+  SUSPICIOUS_REDIRECT_TARGET: 'history.rule.suspiciousRedirectTarget',
+  IMPERSONATION_WITH_LURE: 'history.rule.impersonationWithLure',
 } as const satisfies Record<(typeof historyRuleIds)[number], TranslationKey>;
 
 export const scanHistoryFiltersSchema = z

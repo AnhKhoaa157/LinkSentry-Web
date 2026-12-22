@@ -30,6 +30,11 @@ public final class FindingCopyLocalizer {
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "Address uses a private or special-use IP range"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "Address imitates a Vietnamese government domain"),
             Map.entry("OFTEN_ABUSED_TLD", "Domain ending is often abused"),
+            Map.entry("FREE_HOSTING_PAGE", "Page on a free website host"),
+            Map.entry("BRAND_ON_FREE_HOSTING", "Free website page names a known brand"),
+            Map.entry("RANDOM_LOOKING_DOMAIN", "Domain name looks randomly generated"),
+            Map.entry("SUSPICIOUS_REDIRECT_TARGET", "Link carries another address with warning signs"),
+            Map.entry("IMPERSONATION_WITH_LURE", "Imitated name combined with a sensitive request"),
             Map.entry("SUSPICIOUS_KEYWORDS", "Address uses a sensitive-sounding word"));
 
     private static final Map<String, FindingCopy> VIETNAMESE_COPY = Map.ofEntries(
@@ -98,6 +103,31 @@ public final class FindingCopyLocalizer {
                     new FindingCopy(
                             "Đuôi tên miền hay bị lạm dụng",
                             "Địa chỉ này dùng một đuôi tên miền có giá đăng ký rẻ và hay gặp trong các liên kết lừa đảo. Nhiều trang bình thường cũng dùng đuôi này, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+            Map.entry(
+                    "FREE_HOSTING_PAGE",
+                    new FindingCopy(
+                            "Trang nằm trên dịch vụ tạo web miễn phí",
+                            "Trang này nằm trên một dịch vụ mà ai cũng có thể tạo web miễn phí, nên cái tên quen thuộc trong địa chỉ là của dịch vụ, không phải của người viết trang. Nhiều trang bình thường cũng dùng dịch vụ này, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+            Map.entry(
+                    "BRAND_ON_FREE_HOSTING",
+                    new FindingCopy(
+                            "Trang web miễn phí mang tên một thương hiệu",
+                            "Trang này nằm trên dịch vụ tạo web miễn phí, nơi ai cũng có thể tự đặt tên trang, và tên trang có chứa một thương hiệu đã biết. Các tổ chức thường dùng tên miền riêng của mình. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua tên miền chính thức của thương hiệu trước.")),
+            Map.entry(
+                    "RANDOM_LOOKING_DOMAIN",
+                    new FindingCopy(
+                            "Tên miền trông như được tạo ngẫu nhiên",
+                            "Tên miền đã đăng ký trộn chữ và số theo cách ít người tự đặt. Những tên như vậy hay được tạo hàng loạt cho các trang tồn tại ngắn ngày, dù một số dịch vụ bình thường cũng dùng.")),
+            Map.entry(
+                    "SUSPICIOUS_REDIRECT_TARGET",
+                    new FindingCopy(
+                            "Liên kết mang theo một địa chỉ khác có dấu hiệu đáng ngờ",
+                            "Liên kết này chứa một địa chỉ web thứ hai mà nó có thể chuyển bạn tới, và địa chỉ đó có dấu hiệu đáng ngờ. Tên miền đầu tiên quen thuộc không cho biết liên kết sẽ dẫn đến đâu. Hãy quét riêng địa chỉ thứ hai để xem cụ thể.")),
+            Map.entry(
+                    "IMPERSONATION_WITH_LURE",
+                    new FindingCopy(
+                            "Mạo danh kèm yêu cầu nhạy cảm",
+                            "Địa chỉ này bắt chước một thương hiệu hoặc cơ quan nhà nước, đồng thời nhắc đến những việc mà trang lừa đảo hay yêu cầu, như đăng nhập, xác minh, thanh toán hoặc nhận thưởng. Hai dấu hiệu đi cùng nhau đáng lưu ý hơn từng dấu hiệu riêng lẻ, và càng đáng lưu ý khi địa chỉ thuộc loại rẻ, miễn phí hoặc trông ngẫu nhiên. Điều này không chứng minh liên kết độc hại, nhưng bạn đừng nhập thông tin ở đó.")),
             Map.entry(
                     "SUSPICIOUS_KEYWORDS",
                     new FindingCopy(

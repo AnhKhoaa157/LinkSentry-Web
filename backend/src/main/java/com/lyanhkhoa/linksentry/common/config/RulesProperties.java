@@ -29,7 +29,9 @@ public record RulesProperties(
         @NotNull @Valid SuspiciousKeywords suspiciousKeywords,
         @NotNull @Valid KnownUrlShorteners knownUrlShorteners,
         @NotNull @Valid FakeGovernmentDomain fakeGovernmentDomain,
-        @NotNull @Valid OftenAbusedTld oftenAbusedTld) {
+        @NotNull @Valid OftenAbusedTld oftenAbusedTld,
+        @NotNull @Valid FreeHosting freeHosting,
+        @NotNull @Valid ImpersonationLures impersonationLures) {
 
     /** @param maxLength longest submitted URL tolerated without a finding, in characters */
     public record ExcessiveUrlLength(@Min(1) int maxLength) {}
@@ -55,4 +57,14 @@ public record RulesProperties(
 
     /** @param tlds lowercase top-level domains, without the dot, that are often abused */
     public record OftenAbusedTld(@NotEmpty List<@NotEmpty String> tlds) {}
+
+    /**
+     * @param domains   free hosts that give each site its own subdomain
+     * @param pathHosts free hosts that publish every site under one hostname
+     */
+    public record FreeHosting(
+            @NotEmpty List<@NotEmpty String> domains, @NotEmpty List<@NotEmpty String> pathHosts) {}
+
+    /** @param words words or hyphenated phrases that ask for something sensitive */
+    public record ImpersonationLures(@NotEmpty List<@NotEmpty String> words) {}
 }

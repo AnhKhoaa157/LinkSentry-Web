@@ -8,18 +8,23 @@ import com.lyanhkhoa.linksentry.analysis.rules.Brand;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandDomainMismatchRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandImpersonationApkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandLookalikeRule;
+import com.lyanhkhoa.linksentry.analysis.rules.BrandOnFreeHostingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FreeHostingPageRule;
+import com.lyanhkhoa.linksentry.analysis.rules.ImpersonationWithLureRule;
 import com.lyanhkhoa.linksentry.analysis.rules.IpLiteralHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.KnownUrlShortenerRule;
 import com.lyanhkhoa.linksentry.analysis.rules.MissingHttpsRule;
-import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
 import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
+import com.lyanhkhoa.linksentry.analysis.rules.RandomLookingDomainRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
+import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousRedirectTargetRule;
 import com.lyanhkhoa.linksentry.analysis.scoring.DefaultRiskScorer;
 import java.util.List;
 import java.util.stream.Stream;
@@ -54,6 +59,15 @@ final class AnalyzerFixture {
     private static final List<String> AGENCY_TOKENS =
             List.of("dichvucong", "vneid", "bocongan", "congan", "csgt", "bhxh", "baohiemxahoi", "chinhphu", "gdt",
                     "thuedientu");
+    private static final List<String> FREE_HOSTS = List.of(
+            ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
+                            + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co")
+                    .split(","));
+    private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph");
+    private static final List<String> LURES = List.of(
+            ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
+                    + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon")
+                    .split(","));
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
 
@@ -75,9 +89,13 @@ final class AnalyzerFixture {
             new Brand("agribank", "Agribank", List.of("agribank"), List.of("agribank.com.vn"));
     private static final Brand ACB = new Brand("acb", "ACB", List.of("acb"), List.of("acb.com.vn"));
     private static final Brand SACOMBANK =
-            new Brand("sacombank", "Sacombank", List.of("sacombank"), List.of("sacombank.com.vn"));
+            new Brand("sacombank", "Sacombank", List.of("sacombank"), List.of("sacombank.com.vn", "isacombank.com.vn"));
     private static final Brand MOMO = new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn"));
-    private static final Brand SHOPEE = new Brand("shopee", "Shopee", List.of("shopee"), List.of("shopee.vn"));
+    private static final Brand SHOPEE = new Brand(
+            "shopee",
+            "Shopee",
+            List.of("shopee"),
+            List.of("shopee.vn", "shopee.com", "shope.ee", "shopee.sg", "shopee.com.my", "shopee.co.th", "shopee.ph", "shopee.co.id", "shopee.tw", "shopee.com.br"));
     private static final Brand TIKI = new Brand("tiki", "Tiki", List.of("tiki"), List.of("tiki.vn"));
 
     private static final List<Brand> ADDED_BRANDS = List.of(
@@ -88,9 +106,9 @@ final class AnalyzerFixture {
             new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn"), true),
             new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid"), List.of("gov.vn"), true),
             new Brand("evn", "EVN", List.of("evn"), List.of("evn.com.vn"), true),
-            new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn"), true),
+            new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai"), true),
             new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net"), true),
-            new Brand("garena", "Garena", List.of("garena"), List.of("garena.vn", "garena.com", "napthe.vn"), false),
+            new Brand("garena", "Garena", List.of("garena"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
             new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id"), true),
             new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of("ghtk.vn", "giaohangtietkiem.vn"), true));
 
@@ -104,21 +122,51 @@ final class AnalyzerFixture {
     /** The ordered rule list exactly as {@code AnalysisConfig.analysisRules} wires it. */
     static List<AnalysisRule> productionRules() {
         BrandRegistry brandRegistry = productionBrandRegistry();
+        AnalysisRule ipLiteral = new IpLiteralHostRule();
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry);
+        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
+        AnalysisRule punycode = new PunycodeHostRule();
+        AnalysisRule shortener = new KnownUrlShortenerRule(KNOWN_SHORTENERS);
+        AnalysisRule fakeGovernment = new FakeGovernmentDomainRule(AGENCY_TOKENS);
+        AnalysisRule abusedTld = new OftenAbusedTldRule(ABUSED_TLDS);
+        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
+        AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
+        AnalysisRule randomDomain = new RandomLookingDomainRule();
+        List<AnalysisRule> impersonation =
+                List.of(brandMismatch, brandLookalike, fakeGovernment, brandOnFreeHosting);
         return List.of(
                 new MissingHttpsRule(),
-                new IpLiteralHostRule(),
+                ipLiteral,
                 new SpecialUseOrPrivateHostRule(),
                 new ExcessiveUrlLengthRule(100),
                 new ExcessiveSubdomainsRule(3),
-                new SuspiciousKeywordsRule(SUSPICIOUS_KEYWORDS, SCAM_PHRASES, TRUSTED_DOMAINS),
-                new BrandDomainMismatchRule(brandRegistry),
-                new BrandLookalikeRule(brandRegistry),
+                new SuspiciousKeywordsRule(
+                        SUSPICIOUS_KEYWORDS,
+                        SCAM_PHRASES,
+                        Stream.concat(
+                                        TRUSTED_DOMAINS.stream(),
+                                        brandRegistry.brands().stream()
+                                                .flatMap(brand -> brand.officialDomains().stream()))
+                                .toList()),
+                brandMismatch,
+                brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry),
-                new PunycodeHostRule(),
+                punycode,
                 new EncodedCharactersRule(),
-                new KnownUrlShortenerRule(KNOWN_SHORTENERS),
-                new FakeGovernmentDomainRule(AGENCY_TOKENS),
-                new OftenAbusedTldRule(ABUSED_TLDS));
+                shortener,
+                fakeGovernment,
+                abusedTld,
+                freeHostingPage,
+                brandOnFreeHosting,
+                randomDomain,
+                new SuspiciousRedirectTargetRule(
+                        new DefaultUrlNormalizer(),
+                        impersonation,
+                        List.of(ipLiteral, punycode, shortener, abusedTld, randomDomain)),
+                new ImpersonationWithLureRule(
+                        impersonation,
+                        List.of(abusedTld, freeHostingPage, randomDomain),
+                        LURES));
     }
 
     /** All curated brands, in {@code application.yml}'s configured order. */

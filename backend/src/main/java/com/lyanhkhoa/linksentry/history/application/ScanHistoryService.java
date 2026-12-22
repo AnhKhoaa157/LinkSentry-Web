@@ -48,7 +48,12 @@ public class ScanHistoryService {
             "OFTEN_ABUSED_TLD",
             "PUNYCODE_HOST",
             "SPECIAL_USE_OR_PRIVATE_HOST",
-            "SUSPICIOUS_KEYWORDS");
+            "SUSPICIOUS_KEYWORDS",
+            "FREE_HOSTING_PAGE",
+            "BRAND_ON_FREE_HOSTING",
+            "RANDOM_LOOKING_DOMAIN",
+            "SUSPICIOUS_REDIRECT_TARGET",
+            "IMPERSONATION_WITH_LURE");
 
     private final ScanHistoryRepository repository;
     private final LicenseRepository licenseRepository;
