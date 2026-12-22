@@ -14,7 +14,7 @@ import java.util.Set;
  * under a government domain (e.g. {@code dichvucong-gov.vn.com}).
  *
  * <p>{@code gov.vn} is reserved for state bodies, so an address imitating it has to
- * put {@code gov} somewhere else. The Vietnamese marker — {@code vn} or a configured
+ * put {@code gov} somewhere else, also inside a name: {@code xgovvn.net}. The Vietnamese marker — {@code vn} or a configured
  * agency name — keeps other countries' real sites, such as {@code gov.bc.ca}, out.
  */
 public final class FakeGovernmentDomainRule implements AnalysisRule {
@@ -54,9 +54,10 @@ public final class FakeGovernmentDomainRule implements AnalysisRule {
         }
 
         Set<String> tokens = url.domainFeatures().hostTokens();
-        boolean fused = tokens.contains("govvn")
+        boolean fused = tokens.contains("govn")
+                || tokens.stream().anyMatch(token -> token.contains("govvn"))
                 || agencyTokens.stream().anyMatch(agency ->
-                        tokens.contains(agency + "gov") || tokens.contains(agency + "govvn"));
+                        tokens.contains(agency + "gov") || tokens.contains(agency + "govn"));
         boolean separate = tokens.contains("gov")
                 && (tokens.contains("vn") || agencyTokens.stream().anyMatch(tokens::contains));
         if (!fused && !separate) {

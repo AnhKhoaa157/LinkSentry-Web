@@ -68,7 +68,7 @@ final class AnalyzerFixture {
     private static final List<String> FREE_HOSTS = List.of(
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,"
-                            + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space")
+                            + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space")
                     .split(","));
     private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph", "storage.googleapis.com", "s3.amazonaws.com", "ipfs.io");
     private static final List<String> CHAT_OR_FORM = List.of(
@@ -82,10 +82,10 @@ final class AnalyzerFixture {
                     + "activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam")
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
-            "quoc-gia", "ngan-hang", "dich-vu", "cong-an", "dien-luc", "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
+            "quoc-gia", "ngan-hang", "dich-vu", "cong-an", "dien-luc", "dau-tu", "tang-truong", "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
             "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet");
     private static final List<String> ABUSED_TLDS =
-            List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
+            List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz", "lat", "bond", "xin", "win", "bid", "loan");
 
     // Mirrors application.yml's linksentry.brands.entries defaults, in configured
     // order — order is significant for the multi-brand tie-break both brand rules
@@ -135,8 +135,8 @@ final class AnalyzerFixture {
             new Brand("mbbank", "MB Bank", List.of("mbbank"), List.of("mbb"), List.of("mbbank.com.vn"), 0),
             new Brand("vpbank", "VPBank", List.of("vpbank"), List.of("vpb"), List.of("vpbank.com.vn"), 0),
             new Brand("vneid", "VNeID", List.of("vneid"), List.of(), List.of("gov.vn"), 1, true),
-            new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong"), List.of("gov.vn")),
-            new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn")),
+            new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong", "dvcqg"), List.of("gov.vn")),
+            new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt", "canhsatgiaothong"), List.of("csgt.vn", "gov.vn")),
             new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid", "baohiemxahoi"), List.of("gov.vn")),
             new Brand("evn", "EVN", List.of("evn", "evnspc"), List.of("evn.com.vn", "evnspc.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
@@ -185,7 +185,7 @@ final class AnalyzerFixture {
             new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), 0),
             new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), 0),
             new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), 0),
-            new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), 1),
+            new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "etaxmobile", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), 1),
             new Brand("bocongan", "Bộ Công an", List.of("bocongan"), List.of("congan"), List.of("gov.vn"), 1),
             new Brand("nganhangnhanuoc", "Ngân hàng Nhà nước Việt Nam", List.of("nganhangnhanuoc"), List.of("sbv"), List.of("gov.vn"), 1),
             new Brand("toaan", "Tòa án nhân dân", List.of("toaannhandan"), List.of("toaan"), List.of("gov.vn"), 1),
@@ -223,6 +223,7 @@ final class AnalyzerFixture {
             new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1),
             new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0),
             new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0),
+            new Brand("vcbf", "VCBF", List.of("vcbf"), List.of(), List.of("vcbf.com"), 0),
             new Brand("google", "Google", List.of("google", "googlevn"), List.of("gmail", "youtube"), List.of("google.com", "google.*", "*.google", "youtube.com", "youtube.*", "gmail.com", "google.org", "google.net", "google.dev", "google-analytics.com", "google.github.io"), 0),
             new Brand("microsoft", "Microsoft", List.of("microsoft", "microsoftonline", "office365"), List.of("outlook", "hotmail"), List.of("microsoft.com", "microsoft.*", "*.microsoft", "microsoft.net", "microsoftonline.com", "microsoftonline.*", "office.com", "office365.com", "office365.us", "office365.*", "live.com", "outlook.com", "outlook.*", "office.net", "hotmail.com", "microsoft365.com", "microsoft.github.io"), 1),
             new Brand("amazon", "Amazon", List.of("amazonvn", "amazonvietnam"), List.of("amazon"), List.of("amazon.com", "amazon.*", "*.amazon", "amazon.jobs", "amazon.dev", "amazon.work", "aboutamazon.com", "amazon-corp.com"), 0),
