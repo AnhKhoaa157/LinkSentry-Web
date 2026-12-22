@@ -124,7 +124,8 @@ describe('Scanner', () => {
 
     expect(screen.getByText('It asks for an OTP, a password or a card number.')).toBeVisible();
     expect(screen.getByText(/genuine messages do some of these things too/i)).toBeVisible();
-    expect(screen.getByRole('alert')).toHaveTextContent(NO_LINK_TEXT);
+    expect(screen.getByText(/no link to score, but some things in it need a closer look/i)).toBeVisible();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(postSpy).not.toHaveBeenCalled();
 
     await user.type(urlInput(), '!');
@@ -722,7 +723,7 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
-  it('brings the result, but not an error, into view', async () => {
+  it('brings an error, then the result, into view', async () => {
     vi.spyOn(apiClient, 'post')
       .mockRejectedValueOnce(new AxiosError('Network Error', AxiosError.ERR_NETWORK))
       .mockResolvedValueOnce({ data: validScanResponse });
@@ -731,12 +732,15 @@ describe('Scanner', () => {
     renderWithProviders(<Scanner />);
     await user.type(urlInput(), 'https://example.com');
     await user.click(analyzeButton());
-    await screen.findByRole('alert');
-    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    const alert = await screen.findByRole('alert');
+    const scrollIntoView = vi.mocked(Element.prototype.scrollIntoView);
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    expect(scrollIntoView.mock.contexts).toEqual([alert]);
 
     await user.click(analyzeButton());
-    await screen.findByText('25');
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+    const score = await screen.findByText('25');
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(scrollIntoView.mock.contexts[1]).toContainElement(score);
   });
 
   describe('while the server is asleep', () => {

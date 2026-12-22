@@ -26,6 +26,7 @@ const NOTICE_KEYS = {
   missing: 'scanner.shared.missing',
   unwrapped: 'scanner.unwrapped',
   extracted: 'scanner.message.oneLink',
+  signsOnly: 'scanner.message.noLink',
   qrLink: 'scanner.qr.link',
   qrTransfer: 'scanner.qr.transfer',
   qrOther: 'scanner.qr.other',
@@ -65,6 +66,8 @@ export function Scanner() {
   );
   const urlInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
+  const signsRef = useRef<HTMLDivElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
   const activeScanRef = useRef<AbortController | null>(null);
 
@@ -75,6 +78,20 @@ export function Scanner() {
       urlInputRef.current?.focus();
     }
   }, [serverFieldError]);
+
+  // Without a link to score, the signs are the answer, and on a phone they start below the fold.
+  useEffect(() => {
+    if (notice === 'signsOnly') {
+      signsRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [notice, signs]);
+
+  // On a phone the message starts at the bottom edge. A problem with the link itself goes to its field.
+  useEffect(() => {
+    if (apiError !== null && serverFieldError === null) {
+      alertRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [apiError, serverFieldError]);
 
   // On most screens the score starts below the fold.
   useEffect(() => {
@@ -95,11 +112,17 @@ export function Scanner() {
   const submitText = useCallback(
     (text: string) => {
       const links = findLinks(text);
-      setSigns(messageSigns(text));
+      const foundSigns = messageSigns(text);
+      setSigns(foundSigns);
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         setMessageLinks(links);
         setScannerMode('batch');
+        return;
+      }
+
+      if (links.length === 0 && foundSigns.length > 0) {
+        setNotice('signsOnly');
         return;
       }
 
@@ -328,11 +351,13 @@ export function Scanner() {
           </form>
 
           {scannerMode === 'single' && !scanResponse ? (
-            <MessageSigns signs={signs} helpLink={helpLink} />
+            <div ref={signsRef}>
+              <MessageSigns signs={signs} helpLink={helpLink} />
+            </div>
           ) : null}
 
           {apiError ? (
-            <div role="alert" className="ui-alert mt-5 p-4">
+            <div ref={alertRef} role="alert" className="ui-alert mt-5 scroll-mb-24 p-4">
               <p className="text-sm font-bold">{displayMessage(t, apiError)}</p>
               {serverFieldError ? (
                 <p id={SERVER_FIELD_ERROR_ID} className="mt-1 text-sm opacity-90">

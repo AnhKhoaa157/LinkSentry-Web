@@ -82,8 +82,11 @@ export function LicenseProvider({ children, clientLabel }: LicenseProviderProps)
   }, [ensureReady]);
 
   const refresh = useCallback(async () => {
-    await checkStatus();
-  }, [checkStatus]);
+    // Never next to a running setup: two of them could create two installations.
+    await setup.current?.catch(() => undefined);
+    setup.current = null;
+    await ensureReady().catch(() => undefined);
+  }, [ensureReady]);
 
   const value = useMemo<LicenseContextValue>(
     () => ({

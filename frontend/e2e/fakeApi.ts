@@ -70,6 +70,8 @@ export class FakeApi {
   /** Bodies of the POST requests, by path below `/api/v1`. */
   readonly posts: { path: string; body: unknown }[] = [];
   readonly strangers: string[] = [];
+  /** While true, the device has no free scans left. */
+  isOutOfScans = false;
   /** While true, the host answers for a server that is still starting. */
   isAsleep = false;
   /** While true, this installation has a licence, which opens the history. */
@@ -106,6 +108,10 @@ export class FakeApi {
     const body: unknown = request.method() === 'POST' ? request.postDataJSON() : null;
     if (request.method() === 'POST') {
       this.posts.push({ path, body });
+    }
+    if (this.isOutOfScans && path === '/scans') {
+      const json = { code: 'ANONYMOUS_TRIAL_EXHAUSTED', message: 'No free scans left' };
+      return route.fulfill({ status: 429, headers: CORS, json });
     }
     const json = request.method() === 'GET' ? this.replyToGet(path, url) : this.replyToPost(path, body);
     return json === null

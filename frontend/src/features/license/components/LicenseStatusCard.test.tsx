@@ -57,6 +57,21 @@ describe('LicenseStatusCard', () => {
     expect(screen.queryByRole('button', { name: /copy activation code/i })).not.toBeInTheDocument();
   });
 
+  it('says so when the server fails, and checks again on demand', async () => {
+    await deviceCredentialStorage.set('existing-credential');
+    vi.mocked(getDeviceStatus)
+      .mockRejectedValueOnce(new Error('Internal Server Error'))
+      .mockResolvedValue({ state: 'LICENSED', activationCode: 'K7H9-QX3P', licenseExpiresAt: null });
+    const user = userEvent.setup();
+    renderWithProviders(<LicenseStatusCard />);
+
+    expect(await screen.findByText(/could not be checked/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /check status again/i }));
+
+    expect(await screen.findByText('Licensed')).toBeInTheDocument();
+    await expect(deviceCredentialStorage.get()).resolves.toBe('existing-credential');
+  });
+
   it('supports the compact extension presentation without removing license controls', async () => {
     await deviceCredentialStorage.set('existing-credential');
     vi.mocked(getDeviceStatus).mockResolvedValue({

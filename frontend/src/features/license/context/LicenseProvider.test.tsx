@@ -174,6 +174,25 @@ describe('LicenseProvider', () => {
     expect(bootstrapDevice).toHaveBeenCalledTimes(2);
   });
 
+  it('creates the installation on refresh when the first attempt failed', async () => {
+    vi.mocked(bootstrapDevice)
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockResolvedValue({ deviceId: 'device-5', activationCode: 'AAAA-BBBB', credential: 'credential-5' });
+    const user = userEvent.setup();
+
+    render(
+      <LicenseProvider clientLabel="web">
+        <Consumer />
+      </LicenseProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('unknown'));
+
+    await user.dblClick(screen.getByRole('button', { name: 'refresh' }));
+
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('PENDING'));
+    expect(bootstrapDevice).toHaveBeenCalledTimes(2);
+  });
+
   it('sends the provided client label on bootstrap', async () => {
     vi.mocked(bootstrapDevice).mockResolvedValue({
       deviceId: 'device-3',

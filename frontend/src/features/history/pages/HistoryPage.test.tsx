@@ -141,9 +141,11 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    expect(await screen.findByRole('heading', { name: /checking history access/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /history access could not be checked/i }),
+    ).toBeInTheDocument();
     await waitFor(() => expect(getDeviceStatus).toHaveBeenCalled());
-    expect(screen.getByRole('status')).toHaveTextContent('Checking this installation');
+    expect(screen.getByRole('status')).toHaveTextContent('could not be checked');
     expect(getSpy).not.toHaveBeenCalled();
   });
 

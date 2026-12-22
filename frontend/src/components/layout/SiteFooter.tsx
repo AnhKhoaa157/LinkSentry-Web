@@ -18,7 +18,8 @@ export function SiteFooter() {
       <div className="page-container grid gap-5 py-7 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-7">
         <Brand />
         <p className="body-muted max-w-2xl leading-6">{t('footer.description')}</p>
-        <nav aria-label={t('nav.more')}>
+        {/* On a page too short to scroll, the chat button would stand on the last link. */}
+        <nav aria-label={t('nav.more')} className="mr-10 sm:mr-8">
           <ul className="flex flex-wrap gap-x-5">
             {pages.map(([to, label]) => (
               <li key={to}>

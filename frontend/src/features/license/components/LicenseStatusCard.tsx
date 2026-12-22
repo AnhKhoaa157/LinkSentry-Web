@@ -66,17 +66,43 @@ export function LicenseStatusCard({ variant = 'default' }: LicenseStatusCardProp
     }
   }
 
-  if (isLoading || state === null) {
+  const refreshButton = (
+    <BusyButton
+      onClick={() => void handleRefresh()}
+      isBusy={isRefreshing}
+      className="license-status-card__refresh ui-button ui-button-quiet px-0 underline underline-offset-4 aria-disabled:opacity-50"
+    >
+      {isRefreshing ? t('license.checkingAgain') : t('license.checkAgain')}
+    </BusyButton>
+  );
+
+  if (isLoading) {
     return (
       <p
         role="status"
         className={cn(
           'license-status-card license-status-card--loading surface-inset text-content-secondary text-sm',
-          variant === 'compact' && 'license-status-card--compact',
+          variant === 'default' ? 'p-5' : 'license-status-card--compact',
         )}
       >
         {t('license.checking')}
       </p>
+    );
+  }
+
+  if (state === null) {
+    return (
+      <div
+        className={cn(
+          'license-status-card surface-inset',
+          variant === 'default' ? 'space-y-3 p-5' : 'license-status-card--compact',
+        )}
+      >
+        <p role="status" className="license-status-card__summary text-content-secondary text-sm">
+          {t('license.unknown')}
+        </p>
+        {refreshButton}
+      </div>
     );
   }
 
@@ -135,13 +161,7 @@ export function LicenseStatusCard({ variant = 'default' }: LicenseStatusCardProp
         </div>
       ) : null}
 
-      <BusyButton
-        onClick={() => void handleRefresh()}
-        isBusy={isRefreshing}
-        className="license-status-card__refresh ui-button ui-button-quiet px-0 underline underline-offset-4 aria-disabled:opacity-50"
-      >
-        {isRefreshing ? t('license.checkingAgain') : t('license.checkAgain')}
-      </BusyButton>
+      {refreshButton}
     </div>
   );
 }

@@ -26,6 +26,8 @@ interface Entry extends ChatTurn {
   readonly id: number;
   /** Shown to the visitor but never sent, such as an error or a message with a link. */
   readonly isLocalOnly?: boolean;
+  /** The assistant could not answer, so the common questions stay on offer below this. */
+  readonly offersFaq?: boolean;
 }
 
 interface Props {
@@ -115,7 +117,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
       .catch((error: unknown) =>
         setEntries((current) => [
           ...current,
-          entry('ASSISTANT', localizeApiError(t, normalizeApiError(error)), true),
+          { ...entry('ASSISTANT', localizeApiError(t, normalizeApiError(error)), true), offersFaq: true },
         ]),
       )
       .finally(() => setIsPending(false));
@@ -125,6 +127,8 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
     event.preventDefault();
     send(draft);
   }
+
+  const isFaqOffered = entries.length === 0 ? result === null : entries.at(-1)?.offersFaq === true;
 
   return (
     <div className="chat-widget">
@@ -178,7 +182,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
               </p>
             ) : null}
 
-            {entries.length === 0 && result === null ? (
+            {isFaqOffered ? (
               <ul className="flex flex-col items-start gap-2" aria-label={t('chat.faqLabel')}>
                 {FAQ.map(([questionKey, answerKey]) => (
                   <li key={questionKey}>
@@ -186,7 +190,11 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
                       type="button"
                       className="chat-chip"
                       onClick={() => {
-                        setEntries([entry('USER', t(questionKey)), entry('ASSISTANT', t(answerKey))]);
+                        setEntries([
+                          ...entries,
+                          entry('USER', t(questionKey)),
+                          { ...entry('ASSISTANT', t(answerKey)), offersFaq: entries.length > 0 },
+                        ]);
                         inputRef.current?.focus();
                       }}
                     >

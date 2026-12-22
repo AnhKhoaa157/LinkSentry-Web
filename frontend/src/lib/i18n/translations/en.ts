@@ -206,6 +206,8 @@ export const en = {
   'scanner.cancel': 'Cancel',
   'scanner.noLink':
     'No link found. Paste a link such as https://example.com, or a whole message that contains one.',
+  'scanner.message.noLink':
+    'This message has no link to score, but some things in it need a closer look below.',
   'scanner.message.oneLink':
     'This link comes from your message. Only the link is sent; the rest never leaves your device. If the message has another link, paste that one separately.',
   'scanner.message.manyLinks':
@@ -462,6 +464,8 @@ export const en = {
   'history.licenseCheckingTitle': 'Checking history access',
   'history.licenseCheckingBody':
     'LinkSentry is checking this installation before requesting any private history.',
+  'history.licenseUnknownTitle': 'History access could not be checked',
+  'history.licenseUnknownBody': 'The server did not answer. Try again in a few minutes.',
   'history.licenseRequiredTitle': 'A license is required to view history',
   'history.licenseRequiredBody':
     'Private scan history is available only while this installation has an active license.',
@@ -655,6 +659,7 @@ export const en = {
   'license.tiers.none': 'None',
   'license.tiers.days': '{days} days',
   'license.back': 'Back to scanner',
+  'license.unknown': 'The license of this installation could not be checked.',
   'license.checking': 'Checking this installation…',
   'license.state.pending': 'Trial',
   'license.state.licensed': 'Licensed',

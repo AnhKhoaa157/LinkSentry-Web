@@ -202,6 +202,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.cancel': 'Hủy',
   'scanner.noLink':
     'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, hoặc cả tin nhắn có chứa link.',
+  'scanner.message.noLink': 'Tin này không có link để chấm điểm, nhưng có vài điểm cần xem kỹ ở bên dưới.',
   'scanner.message.oneLink':
     'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',
   'scanner.message.manyLinks':
@@ -452,6 +453,8 @@ export const vi: Record<TranslationKey, string> = {
     'Các lần kiểm tra đã lưu của mọi thiết bị dùng chung giấy phép này. Link chỉ hiện dưới dạng chữ, không bấm được.',
   'history.licenseCheckingTitle': 'Đang kiểm tra quyền xem lịch sử',
   'history.licenseCheckingBody': 'LinkSentry đang kiểm tra giấy phép của thiết bị này.',
+  'history.licenseUnknownTitle': 'Chưa kiểm tra được quyền xem lịch sử',
+  'history.licenseUnknownBody': 'Máy chủ chưa trả lời. Hãy thử lại sau ít phút.',
   'history.licenseRequiredTitle': 'Cần giấy phép để xem lịch sử',
   'history.licenseRequiredBody': 'Lịch sử chỉ được lưu khi thiết bị này có giấy phép còn hạn.',
   'history.loading': 'Đang tải lịch sử kiểm tra…',
@@ -642,6 +645,7 @@ export const vi: Record<TranslationKey, string> = {
   'license.tiers.none': 'Không',
   'license.tiers.days': '{days} ngày',
   'license.back': 'Quay lại kiểm tra link',
+  'license.unknown': 'Chưa kiểm tra được giấy phép của thiết bị này.',
   'license.checking': 'Đang kiểm tra thiết bị này…',
   'license.state.pending': 'Dùng thử',
   'license.state.licensed': 'Đã cấp phép',
