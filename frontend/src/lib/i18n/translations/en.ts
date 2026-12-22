@@ -298,6 +298,8 @@ export const en = {
   'scanner.batch.row': 'Line {number}',
   'scanner.batch.progress': 'Processed {completed} of {total} valid links.',
   'scanner.batch.resultsSummary': 'Completed {completed} of {total} valid links.',
+  'scanner.batch.reasons': 'See the signs ({count})',
+  'scanner.batch.notSaved': 'These results are not saved.',
   'scanner.batch.stopped':
     'Batch processing stopped at a service limit or error. Completed results are still available.',
   'scanner.batch.status.invalid': 'Invalid',

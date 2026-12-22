@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 
+import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
 import {
   drawResultImage,
   mainReasons,
@@ -11,20 +12,6 @@ import type { Finding, RiskLevel } from '@/features/scanner/schemas/scanResponse
 import type { Translate } from '@/lib/i18n/LocaleContext';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
-
-/**
- * What a non-expert should actually do, chosen only by the server's risk level.
- *
- * The frontend never re-derives risk (docs/ARCHITECTURE.md §1), so this is a
- * lookup and nothing more: no score thresholds, no finding inspection, no
- * second opinion about the link.
- */
-const RECOMMENDED_ACTION_KEY: Record<RiskLevel, TranslationKey> = {
-  LOW: 'nextSteps.action.low',
-  MODERATE: 'nextSteps.action.moderate',
-  HIGH: 'nextSteps.action.high',
-  CRITICAL: 'nextSteps.action.critical',
-};
 
 const RISK_LEVEL_WORD_KEY: Record<RiskLevel, TranslationKey> = {
   LOW: 'nextSteps.summary.riskLevelWord.low',

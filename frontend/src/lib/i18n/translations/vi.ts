@@ -293,6 +293,8 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.batch.row': 'Dòng {number}',
   'scanner.batch.progress': 'Đã xử lý {completed}/{total} link hợp lệ.',
   'scanner.batch.resultsSummary': 'Đã hoàn tất {completed}/{total} link hợp lệ.',
+  'scanner.batch.reasons': 'Xem {count} dấu hiệu',
+  'scanner.batch.notSaved': 'Các kết quả này không được lưu.',
   'scanner.batch.stopped': 'Đã dừng vì hết lượt hoặc máy chủ báo lỗi. Các kết quả đã có vẫn được giữ lại.',
   'scanner.batch.status.invalid': 'Không hợp lệ',
   'scanner.batch.status.queued': 'Đang chờ',
