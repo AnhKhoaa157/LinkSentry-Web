@@ -2,6 +2,7 @@ package com.lyanhkhoa.linksentry.common.ratelimit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -103,7 +104,18 @@ class RouteClassifierTest {
     }
 
     @Test
-    @DisplayName("admin console session and logout routes are not rate limited")
+    @DisplayName("whatever else queries the database shares one bucket: its health check, and any credential")
+    void otherDatabaseUseSharesOneBucket() {
+        assertThat(classifier.classify(request("GET", "/api/v1/health/database"))).contains(RateLimitedRoute.OTHER);
+        for (String path : List.of("/api/v1/admin-auth/session", "/api/v1/health", "/api/v1/unknown")) {
+            MockHttpServletRequest withCredential = request("GET", path);
+            withCredential.addHeader("Authorization", "Device made-up");
+            assertThat(classifier.classify(withCredential)).contains(RateLimitedRoute.OTHER);
+        }
+    }
+
+    @Test
+    @DisplayName("admin console session and logout routes without a credential are not rate limited")
     void adminAuthSessionAndLogoutAreNotClassified() {
         assertThat(classifier.classify(request("GET", "/api/v1/admin-auth/session"))).isEmpty();
         assertThat(classifier.classify(request("POST", "/api/v1/admin-auth/logout"))).isEmpty();

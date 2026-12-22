@@ -25,6 +25,8 @@ import org.springframework.validation.annotation.Validated;
  * @param adminAuthLogin stricter bucket applied only to {@code POST /api/v1/admin-auth/login},
  *                       independent of {@code admin} — a wholly separate route family and identity
  *                       (a human administrator's own bearer session, never {@code ADMIN_API_KEY})
+ * @param other       bucket applied to every remaining request that makes the server query the
+ *                    database: the database health check, and any request that brings a credential
  * @param store       bounds on the in-memory identity store backing all buckets
  */
 @Validated
@@ -38,6 +40,7 @@ public record RateLimitProperties(
         @NotNull @Valid Bucket chat,
         @NotNull @Valid Bucket admin,
         @NotNull @Valid Bucket adminAuthLogin,
+        @NotNull @Valid Bucket other,
         @NotNull @Valid Store store) {
 
     /**
