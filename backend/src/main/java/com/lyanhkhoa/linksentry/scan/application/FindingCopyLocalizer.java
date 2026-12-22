@@ -48,7 +48,7 @@ public final class FindingCopyLocalizer {
                     "BRAND_LOOKALIKE_HOSTNAME",
                     new FindingCopy(
                             "Tên máy chủ gần giống một thương hiệu đã biết",
-                            "Một phần địa chỉ này gần giống tên của một thương hiệu đã biết — chẳng hạn như bị đổi một ký tự hoặc dùng ký tự giống nhau từ bảng chữ cái khác — nhưng tên miền thực sự đăng ký cho liên kết không thuộc thương hiệu đó. Đây là kỹ thuật thường được dùng để giả mạo trang đăng nhập hoặc tài khoản của tổ chức đáng tin cậy. Điều này không chứng minh liên kết độc hại, nhưng bạn nên xác minh trước khi nhập thông tin đăng nhập.")),
+                            "Một phần địa chỉ này gần giống tên của một thương hiệu đã biết — chẳng hạn như bị đổi một ký tự, thêm dấu, hoặc dùng ký tự trông giống từ bảng chữ cái khác — nhưng tên miền thực sự đăng ký cho liên kết không thuộc thương hiệu đó. Đây là kỹ thuật thường được dùng để giả mạo trang đăng nhập hoặc tài khoản của tổ chức đáng tin cậy. Điều này không chứng minh liên kết độc hại, nhưng bạn nên xác minh trước khi nhập thông tin đăng nhập.")),
             Map.entry(
                     "BRAND_IMPERSONATION_APK",
                     new FindingCopy(

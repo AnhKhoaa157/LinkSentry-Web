@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.5.0}
+    version: ${ENGINE_VERSION:0.6.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.

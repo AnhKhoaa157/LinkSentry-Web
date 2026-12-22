@@ -1,12 +1,14 @@
 package com.lyanhkhoa.linksentry.analysis.domain;
 
 import com.lyanhkhoa.linksentry.analysis.normalization.IdnaProcessor;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Precomputed, host-only lexical features of a {@link NormalizedUrl#asciiHost()}.
@@ -55,6 +57,8 @@ public record DomainFeatures(List<Label> labels, Set<String> hostTokens) {
      */
     public record Label(String value, String hyphenCollapsed, String punycodeDecoded) {
 
+        private static final Pattern ACCENTS = Pattern.compile("\\p{M}+");
+
         public Label {
             Objects.requireNonNull(value, "value");
             Objects.requireNonNull(hyphenCollapsed, "hyphenCollapsed");
@@ -63,6 +67,21 @@ public record DomainFeatures(List<Label> labels, Set<String> hostTokens) {
         /** Whether this label carries Punycode metadata. */
         public boolean isPunycode() {
             return punycodeDecoded != null;
+        }
+
+        /**
+         * This label with its accents left out: {@code dangnhap} for "đăngnhập". Letters of
+         * another alphabet stay as they are, and so does a label that is not Punycode.
+         */
+        public String withoutAccents() {
+            return isPunycode() ? withoutAccents(punycodeDecoded) : value;
+        }
+
+        /** Lowercase text without its accents; the bar of {@code đ} is not an accent to Unicode. */
+        public static String withoutAccents(String text) {
+            return ACCENTS.matcher(Normalizer.normalize(text, Normalizer.Form.NFKD))
+                    .replaceAll("")
+                    .replace('đ', 'd');
         }
     }
 

@@ -138,3 +138,12 @@ indonesian-home-credit|https://www.homecredit.co.id/|
 icloud-lookalike-camera-host|https://eu.hicloudcam.com/|
 applied-is-not-appleid|https://www.applied.com/|
 fitshop-is-not-fptshop|https://www.fitshop.com/|
+accented-bank|https://vietcömbank.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+accented-shop-fused|https://shopéevn.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+accented-lure|https://shopée-đăng-nhập.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST;IMPERSONATION_WITH_LURE
+accented-short-name|https://accounts-bínance.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+cyrillic-binance|https://binаnce.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+cyrillic-apple|https://аррӏе.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+accented-full-name|https://giaohàngnhanh.com/|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST
+accented-unrelated|https://hìnhnền.com/|PUNYCODE_HOST
+short-name-beside-accents|https://telegram-việtnam.com/|PUNYCODE_HOST

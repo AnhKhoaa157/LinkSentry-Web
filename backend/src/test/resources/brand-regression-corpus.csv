@@ -59,8 +59,8 @@ vietcombank-hyphen-positive|hyphen-positive|https://viet-com-bank.lookalike-chec
 techcombank-hyphen-positive|hyphen-positive|https://tech-com-bank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Techcombank;hyphen-separated obfuscation
 vietcombank-hyphen-nearmiss|hyphen-negative|https://viet-combankz.lookalike-check.net/|false||0|LOW||
 sacombank-hyphen-nearmiss|hyphen-negative|https://sacom-bank-x.lookalike-check.net/|false||0|LOW||
-vietcombank-confusable-cyrillic|confusable-positive|https://vietcоmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|35|MODERATE||Vietcombank;lookalike character
-techcombank-confusable-greek|confusable-positive|https://techcοmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|35|MODERATE||Techcombank;lookalike character
+vietcombank-confusable-cyrillic|confusable-positive|https://vietcоmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|45|HIGH||Vietcombank;accented or foreign letter
+techcombank-confusable-greek|confusable-positive|https://techcοmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|45|HIGH||Techcombank;accented or foreign letter
 munich-idn-negative|confusable-negative|https://münchen.lookalike-check.info/|false|PUNYCODE_HOST|15|MODERATE||
 cafe-idn-negative|confusable-negative|https://café.lookalike-check.info/|false|PUNYCODE_HOST|15|MODERATE||
 multibrand-exact-plus-lookalike|multi-brand|https://vietcombank.techcomban.some-evil-multi.net/|false|BRAND_DOMAIN_MISMATCH;BRAND_LOOKALIKE_HOSTNAME|50|HIGH||Vietcombank;Techcombank
