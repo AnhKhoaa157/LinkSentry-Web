@@ -59,8 +59,9 @@ final class AnalyzerFixture {
                     "apple.com", "icloud.com", "amazon.com", "yahoo.com", "facebook.com", "github.com",
                     "vietnamairlines.com");
     private static final List<String> AGENCY_TOKENS =
-            List.of("dichvucong", "vneid", "bocongan", "congan", "csgt", "bhxh", "baohiemxahoi", "chinhphu", "gdt",
-                    "thuedientu");
+            List.of("dichvucong", "vneid", "bocongan", "congan", "csgt", "bhxh", "baohiemxahoi", "vssid", "chinhphu",
+                    "gdt", "thuedientu", "tongcucthue", "cucthue", "sbv", "nganhangnhanuoc", "toaan", "vienkiemsat",
+                    "vksnd");
     private static final List<String> FREE_HOSTS = List.of(
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co")
@@ -73,7 +74,7 @@ final class AnalyzerFixture {
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
-            "vay-tien", "tin-dung");
+            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong");
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
 
@@ -116,7 +117,9 @@ final class AnalyzerFixture {
             "shopee",
             "Shopee",
             List.of("shopee"),
-            List.of("shopee.vn", "shopee.com", "shope.ee", "shopee.sg", "shopee.com.my", "shopee.co.th", "shopee.ph", "shopee.co.id", "shopee.tw", "shopee.com.br"));
+            List.of("spx"),
+            List.of("shopee.vn", "shopee.com", "shope.ee", "shopee.sg", "shopee.com.my", "shopee.co.th", "shopee.ph", "shopee.co.id", "shopee.tw", "shopee.com.br", "spx.vn"),
+            true);
     private static final Brand TIKI = new Brand("tiki", "Tiki", List.of("tiki"), List.of("tiki.vn"));
 
     private static final List<Brand> ADDED_BRANDS = List.of(
@@ -125,11 +128,11 @@ final class AnalyzerFixture {
             new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn")),
             new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong"), List.of("gov.vn")),
             new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt"), List.of("csgt.vn", "gov.vn")),
-            new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid"), List.of("gov.vn")),
+            new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid", "baohiemxahoi"), List.of("gov.vn")),
             new Brand("evn", "EVN", List.of("evn"), List.of("evn.com.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
             new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
-            new Brand("garena", "Garena", List.of("garena"), List.of(), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
+            new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), false),
             new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id")),
             new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of("ghtk.vn", "giaohangtietkiem.vn")),
             new Brand("hdbank", "HDBank", List.of("hdbank"), List.of("hdb"), List.of("hdbank.com.vn", "hdbank.vn"), false),
@@ -172,7 +175,20 @@ final class AnalyzerFixture {
             new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com"), false),
             new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), false),
             new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), false),
-            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), false));
+            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), false),
+            new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), true),
+            new Brand("bocongan", "Bộ Công an", List.of("bocongan"), List.of("congan"), List.of("gov.vn"), true),
+            new Brand("nganhangnhanuoc", "Ngân hàng Nhà nước Việt Nam", List.of("nganhangnhanuoc"), List.of("sbv"), List.of("gov.vn"), true),
+            new Brand("toaan", "Tòa án nhân dân", List.of("toaannhandan"), List.of("toaan"), List.of("gov.vn"), true),
+            new Brand("vienkiemsat", "Viện kiểm sát nhân dân", List.of("vienkiemsat"), List.of("vksnd"), List.of("gov.vn"), true),
+            new Brand("bambooairways", "Bamboo Airways", List.of("bambooairways"), List.of(), List.of("bambooairways.com"), true),
+            new Brand("roblox", "Roblox", List.of("robloxvn"), List.of("roblox", "robux"), List.of("roblox.com"), false),
+            new Brand("metamask", "MetaMask", List.of("metamask"), List.of(), List.of("metamask.io", "metamask.com", "metamask.github.io"), true),
+            new Brand("trustwallet", "Trust Wallet", List.of("trustwallet"), List.of(), List.of("trustwallet.com"), true),
+            new Brand("myetherwallet", "MyEtherWallet", List.of("myetherwallet"), List.of(), List.of("myetherwallet.com"), true),
+            new Brand("coinbase", "Coinbase", List.of("coinbase"), List.of(), List.of("coinbase.com", "coinbase-corp.com"), true),
+            new Brand("okx", "OKX", List.of("okxvn"), List.of("okx"), List.of("okx.com"), false),
+            new Brand("bybit", "Bybit", List.of("bybitvn"), List.of("bybit"), List.of("bybit.com"), false));
 
     private AnalyzerFixture() {
     }

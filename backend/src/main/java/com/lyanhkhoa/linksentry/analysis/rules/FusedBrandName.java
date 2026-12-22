@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiPredicate;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
@@ -16,11 +17,13 @@ import java.util.stream.Stream;
  * unrelated words. The rest of the name therefore has to be one of these:
  *
  * <ul>
- *   <li>only digits;
+ *   <li>only digits, or the country, as in {@code shopeevn.com};
  *   <li>a bait word, such as {@code login} or {@code lucky}; or
  *   <li>anything, when the domain ending is an often-abused one and the brand name is long
  *       enough not to be part of an ordinary word.
  * </ul>
+ *
+ * <p>The country may also stand on the far side of another word: {@code kekhaithuedientuvn.com}.
  *
  * <p>The brand must start or end the name: {@code myvietcombankreviews.net} never matches.
  * Subdomains are not read, because hosting companies generate names such as {@code acb8} there.
@@ -29,6 +32,11 @@ public final class FusedBrandName {
 
     /** Shorter names, such as "vib" in "vibe", occur inside too many ordinary words. */
     private static final int MIN_LENGTH_BESIDE_OTHER_TEXT = 5;
+
+    /** "vn" or "vietnam" before or after a name, with the digits that often follow it. */
+    private static final Pattern COUNTRY_FIRST = Pattern.compile("^(?:vietnam|vn)");
+
+    private static final Pattern COUNTRY_LAST = Pattern.compile("(?:vietnam|vn)[0-9]*$");
 
     private final AnalysisRule abusedTld;
     private final List<String> baitWords;
@@ -42,7 +50,7 @@ public final class FusedBrandName {
         this.baitWords = baitWords.stream().map(word -> word.replace("-", "")).distinct().toList();
     }
 
-    /** Whether the registered name joins this brand's name to digits, bait, or a cheap ending. */
+    /** Whether the registered name joins this brand's name to digits, the country, bait, or a cheap ending. */
     boolean isIn(NormalizedUrl url, Brand brand) {
         return anyRest(url, brand, (token, rest) -> withoutDigits(rest).isEmpty()
                 || isBait(token, rest)
@@ -70,11 +78,21 @@ public final class FusedBrandName {
         }
         String name = domain.substring(0, domain.indexOf('.'));
         return Arrays.stream(name.split("-")).anyMatch(part -> brand.tokens().stream()
-                .filter(token -> part.length() > token.length())
+                .filter(token -> part.length() > token.length() && part.contains(token))
                 .anyMatch(token -> Stream.of(
-                                part.startsWith(token) ? part.substring(token.length()) : "",
-                                part.endsWith(token) ? part.substring(0, part.length() - token.length()) : "")
-                        .anyMatch(rest -> !rest.isEmpty() && test.test(token, rest))));
+                                part,
+                                COUNTRY_FIRST.matcher(part).replaceFirst(""),
+                                COUNTRY_LAST.matcher(part).replaceFirst(""))
+                        .flatMap(text -> rests(text, token))
+                        .anyMatch(rest -> test.test(token, rest))));
+    }
+
+    /** What stands after the brand name, and what stands before it. */
+    private static Stream<String> rests(String text, String token) {
+        Stream<String> after = text.startsWith(token) ? Stream.of(text.substring(token.length())) : Stream.empty();
+        Stream<String> before =
+                text.endsWith(token) ? Stream.of(text.substring(0, text.length() - token.length())) : Stream.empty();
+        return Stream.concat(after, before);
     }
 
     private static String withoutDigits(String text) {
