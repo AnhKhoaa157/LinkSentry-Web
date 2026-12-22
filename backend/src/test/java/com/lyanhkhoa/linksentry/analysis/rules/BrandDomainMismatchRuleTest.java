@@ -131,6 +131,21 @@ class BrandDomainMismatchRuleTest {
         assertThat(rule.analyze(urlFor(host, host, List.of(), "/login"))).isEmpty();
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"vietcombankvn.com", "vnvietcombank.com", "vietcombankvietnam.net", "vietcombankvn24.com",
+            "khachsanvietcombankvn.com"})
+    @DisplayName("a brand name joined to the country, with or without another known word, produces a finding")
+    void brandNameJoinedToCountryProducesFinding(String host) {
+        assertThat(rule.analyze(urlFor(host, host, List.of(), "/"))).isPresent();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"vietcombankvna.com", "myvietcombankvn.com", "vietcombankclub.com", "vietnam.com", "vn.com"})
+    @DisplayName("a brand name joined to an unknown word, or the country alone, produces no finding")
+    void brandNameJoinedToUnknownWordProducesNoFinding(String host) {
+        assertThat(rule.analyze(urlFor(host, host, List.of(), "/"))).isEmpty();
+    }
+
     private static NormalizedUrl urlFor(
             String asciiHost, String registrableDomain, List<String> subdomains, String path) {
         String raw = "https://" + asciiHost + path;

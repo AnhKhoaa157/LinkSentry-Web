@@ -287,3 +287,55 @@ instagram-apex|official-apex|https://instagram.com/|false||0|LOW||
 instagram-subdomain|official-subdomain|https://www.instagram.com/|false||0|LOW||
 instagram-exact-mismatch|exact-mismatch|https://instagramvn.evil-instagramvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Instagram;instagram.com
 instagram-path-query-fragment|path-query-fragment-noop|https://example.com/instagramvn-info?ref=instagramvn#instagramvnsection|false||0|LOW||
+thue-apex|official-apex|https://gov.vn/|false||0|LOW||
+thue-subdomain|official-subdomain|https://www.gov.vn/|false||0|LOW||
+thue-exact-mismatch|exact-mismatch|https://thuedientu.evil-thuedientu.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Cơ quan Thuế;gov.vn
+thue-path-query-fragment|path-query-fragment-noop|https://example.com/thuedientu-info?ref=thuedientu#thuedientusection|false||0|LOW||
+bocongan-apex|official-apex|https://gov.vn/|false||0|LOW||
+bocongan-subdomain|official-subdomain|https://www.gov.vn/|false||0|LOW||
+bocongan-exact-mismatch|exact-mismatch|https://bocongan.evil-bocongan.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Bộ Công an;gov.vn
+bocongan-path-query-fragment|path-query-fragment-noop|https://example.com/bocongan-info?ref=bocongan#bocongansection|false||0|LOW||
+nganhangnhanuoc-apex|official-apex|https://gov.vn/|false||0|LOW||
+nganhangnhanuoc-subdomain|official-subdomain|https://www.gov.vn/|false||0|LOW||
+nganhangnhanuoc-exact-mismatch|exact-mismatch|https://nganhangnhanuoc.evil-nganhangnhanuoc.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Ngân hàng Nhà nước Việt Nam;gov.vn
+nganhangnhanuoc-path-query-fragment|path-query-fragment-noop|https://example.com/nganhangnhanuoc-info?ref=nganhangnhanuoc#nganhangnhanuocsection|false||0|LOW||
+toaan-apex|official-apex|https://gov.vn/|false||0|LOW||
+toaan-subdomain|official-subdomain|https://www.gov.vn/|false||0|LOW||
+toaan-exact-mismatch|exact-mismatch|https://toaannhandan.evil-toaannhandan.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Tòa án nhân dân;gov.vn
+toaan-path-query-fragment|path-query-fragment-noop|https://example.com/toaannhandan-info?ref=toaannhandan#toaannhandansection|false||0|LOW||
+vienkiemsat-apex|official-apex|https://gov.vn/|false||0|LOW||
+vienkiemsat-subdomain|official-subdomain|https://www.gov.vn/|false||0|LOW||
+vienkiemsat-exact-mismatch|exact-mismatch|https://vienkiemsat.evil-vienkiemsat.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Viện kiểm sát nhân dân;gov.vn
+vienkiemsat-path-query-fragment|path-query-fragment-noop|https://example.com/vienkiemsat-info?ref=vienkiemsat#vienkiemsatsection|false||0|LOW||
+bambooairways-apex|official-apex|https://bambooairways.com/|false||0|LOW||
+bambooairways-subdomain|official-subdomain|https://www.bambooairways.com/|false||0|LOW||
+bambooairways-exact-mismatch|exact-mismatch|https://bambooairways.evil-bambooairways.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Bamboo Airways;bambooairways.com
+bambooairways-path-query-fragment|path-query-fragment-noop|https://example.com/bambooairways-info?ref=bambooairways#bambooairwayssection|false||0|LOW||
+roblox-apex|official-apex|https://roblox.com/|false||0|LOW||
+roblox-subdomain|official-subdomain|https://www.roblox.com/|false||0|LOW||
+roblox-exact-mismatch|exact-mismatch|https://robloxvn.evil-robloxvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Roblox;roblox.com
+roblox-path-query-fragment|path-query-fragment-noop|https://example.com/robloxvn-info?ref=robloxvn#robloxvnsection|false||0|LOW||
+metamask-apex|official-apex|https://metamask.io/|false||0|LOW||
+metamask-subdomain|official-subdomain|https://www.metamask.io/|false||0|LOW||
+metamask-exact-mismatch|exact-mismatch|https://metamask.evil-metamask.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||MetaMask;metamask.io
+metamask-path-query-fragment|path-query-fragment-noop|https://example.com/metamask-info?ref=metamask#metamasksection|false||0|LOW||
+trustwallet-apex|official-apex|https://trustwallet.com/|false||0|LOW||
+trustwallet-subdomain|official-subdomain|https://www.trustwallet.com/|false||0|LOW||
+trustwallet-exact-mismatch|exact-mismatch|https://trustwallet.evil-trustwallet.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Trust Wallet;trustwallet.com
+trustwallet-path-query-fragment|path-query-fragment-noop|https://example.com/trustwallet-info?ref=trustwallet#trustwalletsection|false||0|LOW||
+myetherwallet-apex|official-apex|https://myetherwallet.com/|false||0|LOW||
+myetherwallet-subdomain|official-subdomain|https://www.myetherwallet.com/|false||0|LOW||
+myetherwallet-exact-mismatch|exact-mismatch|https://myetherwallet.evil-myetherwallet.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||MyEtherWallet;myetherwallet.com
+myetherwallet-path-query-fragment|path-query-fragment-noop|https://example.com/myetherwallet-info?ref=myetherwallet#myetherwalletsection|false||0|LOW||
+coinbase-apex|official-apex|https://coinbase.com/|false||0|LOW||
+coinbase-subdomain|official-subdomain|https://www.coinbase.com/|false||0|LOW||
+coinbase-exact-mismatch|exact-mismatch|https://coinbase.evil-coinbase.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Coinbase;coinbase.com
+coinbase-path-query-fragment|path-query-fragment-noop|https://example.com/coinbase-info?ref=coinbase#coinbasesection|false||0|LOW||
+okx-apex|official-apex|https://okx.com/|false||0|LOW||
+okx-subdomain|official-subdomain|https://www.okx.com/|false||0|LOW||
+okx-exact-mismatch|exact-mismatch|https://okxvn.evil-okxvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||OKX;okx.com
+okx-path-query-fragment|path-query-fragment-noop|https://example.com/okxvn-info?ref=okxvn#okxvnsection|false||0|LOW||
+bybit-apex|official-apex|https://bybit.com/|false||0|LOW||
+bybit-subdomain|official-subdomain|https://www.bybit.com/|false||0|LOW||
+bybit-exact-mismatch|exact-mismatch|https://bybitvn.evil-bybitvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Bybit;bybit.com
+bybit-path-query-fragment|path-query-fragment-noop|https://example.com/bybitvn-info?ref=bybitvn#bybitvnsection|false||0|LOW||
