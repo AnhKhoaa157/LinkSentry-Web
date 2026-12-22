@@ -193,8 +193,12 @@ export const vi: Record<TranslationKey, string> = {
   'nextSteps.copySuccess': 'Đã sao chép tóm tắt.',
   'nextSteps.copyFailure':
     'Không thể sao chép tóm tắt. Trình duyệt của bạn đã chặn quyền truy cập bộ nhớ tạm.',
+  'nextSteps.shareImage': 'Gửi dạng ảnh',
+  'nextSteps.saveImage': 'Lưu thành ảnh',
+  'nextSteps.imageSaved': 'Đã lưu ảnh vào mục tải về.',
+  'nextSteps.imageFailure': 'Không tạo được ảnh. Hãy sao chép tóm tắt.',
   'nextSteps.disclaimer':
-    'Bản tóm tắt chứa mức độ rủi ro, điểm số, tên miền đã đăng ký và tiêu đề các phát hiện. Không bao giờ bao gồm liên kết đã gửi.',
+    'Bản tóm tắt và ảnh chứa mức độ rủi ro, điểm số, tên miền đã đăng ký và tiêu đề các phát hiện. Không bao giờ bao gồm liên kết đã gửi.',
   'nextSteps.summary.title': 'Phân tích liên kết LinkSentry',
   'nextSteps.summary.riskLevelWord.low': 'Thấp',
   'nextSteps.summary.riskLevelWord.moderate': 'Trung bình',
@@ -208,6 +212,12 @@ export const vi: Record<TranslationKey, string> = {
   'nextSteps.summary.recommendedAction': 'Hành động đề xuất: {action}',
   'nextSteps.summary.safetyNote':
     'Lưu ý: Phân tích từ vựng chỉ kiểm tra văn bản của liên kết. Nó không thể chứng minh rằng đích đến là an toàn.',
+
+  'resultImage.domain': 'Tên miền đã đăng ký của link này',
+  'resultImage.reasons': 'Lý do chính',
+  'resultImage.moreReasons': 'và {count} dấu hiệu khác',
+  'resultImage.note': 'Điểm này chỉ dựa vào phần chữ của link, không kết luận link an toàn hay lừa đảo.',
+  'resultImage.site': 'Tự kiểm tra link tại: {site}',
 
   'explain.button.idle': 'Giải thích kết quả này',
   'explain.button.loading': 'Đang tạo giải thích…',

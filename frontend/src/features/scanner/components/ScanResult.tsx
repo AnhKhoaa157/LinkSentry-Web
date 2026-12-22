@@ -70,6 +70,7 @@ export function ScanResult({ data }: Props) {
         score={data.score}
         registrableDomain={data.normalized.registrableDomain}
         findings={data.findings}
+        analyzedAt={data.analyzedAt}
       />
 
       <div className="surface-inset p-4 sm:p-5">

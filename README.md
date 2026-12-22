@@ -29,6 +29,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
+| Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -681,6 +682,14 @@ Below the link field, **Use the camera** and **Choose an image** read a QR code.
 - A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
 - The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript because the CSP blocks WebAssembly. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
 - The camera turns off as soon as a code is read, on request, and when the page is hidden or left. `Permissions-Policy` allows the camera only for the site itself (`camera=(self)`).
+
+#### Sending a result as an image
+
+A moderate, high or critical result can be sent as a picture, for example to family in Zalo. `src/features/scanner/resultImage.ts` draws it in the browser: phones open the share sheet, computers save a PNG file.
+
+- It holds what the copied summary holds: registered domain, score, level, the three findings that weigh most, the advice and a note that this is no verdict. The link itself is never in it.
+- The domain is written as `vcb-rewards[.]com`, and a long one wraps instead of being shortened.
+- A low result offers no picture, because "low risk" would travel as proof that a link is safe.
 
 #### When the server is asleep
 
