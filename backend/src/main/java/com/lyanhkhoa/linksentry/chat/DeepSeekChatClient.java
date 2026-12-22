@@ -14,6 +14,7 @@ import java.net.http.HttpResponse.BodyHandlers;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import org.slf4j.Logger;
@@ -48,7 +49,9 @@ public class DeepSeekChatClient {
             Map.entry("MISSING_HTTPS", "the link uses http, not https"),
             Map.entry("PUNYCODE_HOST", "the hostname uses Punycode, which can display lookalike letters"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "the host is a private or special-use address"),
-            Map.entry("SUSPICIOUS_KEYWORDS", "a subdomain uses a sensitive word such as login or verify")));
+            Map.entry("SUSPICIOUS_KEYWORDS", "the hostname uses a sensitive word such as login or verify, or a Vietnamese scam phrase such as xac-minh or trung-thuong"),
+            Map.entry("FAKE_GOVERNMENT_DOMAIN", "the hostname imitates a Vietnamese government address but is not under .gov.vn"),
+            Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone")));
 
     static final String SYSTEM_PROMPT =
             """
@@ -60,7 +63,8 @@ public class DeepSeekChatClient {
             - A visitor pastes a link into the Scanner on the home page. LinkSentry reads it
               as text only. It never opens the link, resolves DNS, or follows redirects.
             - Named rules each add fixed points to a score from 0 to 100, which gives a risk
-              level of LOW, MODERATE, HIGH or CRITICAL. AI never sets the score.
+              level of low, moderate, high or critical. In Vietnamese call these "thấp",
+              "trung bình", "cao" and "nghiêm trọng". AI never sets the score.
             - The registered domain is the part that is actually owned. Anything to its left
               is a subdomain that the owner can name freely. In Vietnamese always call them
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
@@ -174,17 +178,32 @@ public class DeepSeekChatClient {
                             + "It is already scanned: never suggest scanning or pasting it again. "
                             + "Explain each rule below, then say what to do next.\n")
                     .append("score: ").append(result.score()).append("/100\n")
-                    .append("riskLevel: ").append(result.riskLevel()).append('\n')
+                    .append("risk level: ").append(riskLevel(result, locale)).append('\n')
                     .append("rules that fired:\n");
             List<String> known = result.ruleIds().stream().filter(RULES::containsKey).distinct().toList();
             if (known.isEmpty()) {
                 prompt.append("- none\n");
             }
-            known.forEach(id -> prompt.append("- ").append(id).append(": ").append(RULES.get(id)).append('\n'));
+            known.forEach(id -> prompt.append("- ").append(RULES.get(id)).append('\n'));
         }
         return prompt.append("\nReply in ")
                 .append(locale == ResponseLocale.VIETNAMESE ? "Vietnamese (Tiếng Việt)." : "English.")
                 .toString();
+    }
+
+    /** The label the visitor sees on the result, so the reply never shows the internal constant. */
+    private static String riskLevel(ChatRequest.Result result, ResponseLocale locale) {
+        String level = String.valueOf(result.riskLevel());
+        if (locale != ResponseLocale.VIETNAMESE) {
+            return level.toLowerCase(Locale.ROOT);
+        }
+        return switch (level) {
+            case "LOW" -> "thấp";
+            case "MODERATE" -> "trung bình";
+            case "HIGH" -> "cao";
+            case "CRITICAL" -> "nghiêm trọng";
+            default -> level;
+        };
     }
 
     private static String describeRules() {

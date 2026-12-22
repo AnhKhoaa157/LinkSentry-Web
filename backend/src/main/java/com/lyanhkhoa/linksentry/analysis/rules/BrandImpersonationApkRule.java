@@ -85,7 +85,7 @@ public final class BrandImpersonationApkRule implements AnalysisRule {
 
             // Match selection follows the ordered existing brand rules: the first
             // matching brand owns the decision, including the official-domain guard.
-            if (brand.officialDomains().contains(url.registrableDomain())) {
+            if (brandMatchers.stream().anyMatch(other -> other.brand().owns(url.registrableDomain()))) {
                 return Optional.empty();
             }
             return Optional.of(brand);

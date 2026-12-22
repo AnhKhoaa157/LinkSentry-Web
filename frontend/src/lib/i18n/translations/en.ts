@@ -295,12 +295,14 @@ export const en = {
   'history.rule.encodedCharacters': 'Encoded characters in the path',
   'history.rule.excessiveSubdomains': 'Unusually deep subdomain structure',
   'history.rule.excessiveUrlLength': 'Unusually long URL',
+  'history.rule.fakeGovernmentDomain': 'Imitates a government domain',
   'history.rule.ipLiteralHost': 'IP address used instead of a domain',
   'history.rule.knownUrlShortener': 'Known URL shortener',
   'history.rule.missingHttps': 'Missing HTTPS',
+  'history.rule.oftenAbusedTld': 'Often-abused domain ending',
   'history.rule.punycodeHost': 'Punycode domain name',
   'history.rule.specialUseOrPrivateHost': 'Private or special-use address',
-  'history.rule.suspiciousKeywords': 'Sensitive-looking subdomain words',
+  'history.rule.suspiciousKeywords': 'Sensitive-looking hostname words',
   'history.insights.eyebrow': 'Private personal insights',
   'history.insights.title': 'Your scan insights',
   'history.insights.description':
@@ -384,7 +386,7 @@ export const en = {
     'Separates the domain that can be registered from subdomains that anyone controlling it can create.',
   'methodology.signal.brand.title': 'Brand impersonation',
   'methodology.signal.brand.body':
-    'Checks whether the hostname names or closely imitates a known brand on a domain that brand does not own, including when such a link ends in .apk.',
+    'Checks whether the hostname names or closely imitates a known brand or Vietnamese government body on a domain it does not own, including when such a link ends in .apk.',
   'methodology.signal.subdomain.title': 'Subdomain depth',
   'methodology.signal.subdomain.body':
     'Counts labels to the left of the registered domain. Deep nesting can make a familiar name look more authoritative.',
@@ -394,7 +396,7 @@ export const en = {
   'methodology.signal.host.body': 'Checks for IP literals, private or special-use addresses, and Punycode.',
   'methodology.signal.lexical.title': 'Lexical patterns',
   'methodology.signal.lexical.body':
-    'Checks authentication-related words, obfuscation, unusual length, and known shortener patterns.',
+    'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, obfuscation, unusual length, and known shorteners.',
   'methodology.limitTitle': 'What this cannot tell you',
   'methodology.limit.1': 'A low score is not evidence that a link is safe.',
   'methodology.limit.2': 'A high score is not proof of malice.',

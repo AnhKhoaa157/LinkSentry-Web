@@ -17,6 +17,8 @@
  *   <li>{@code PUNYCODE_HOST}
  *   <li>{@code ENCODED_CHARACTERS}
  *   <li>{@code KNOWN_URL_SHORTENER}
+ *   <li>{@code FAKE_GOVERNMENT_DOMAIN}
+ *   <li>{@code OFTEN_ABUSED_TLD}
  * </ol>
  *
  * <p>Conventions for this package:

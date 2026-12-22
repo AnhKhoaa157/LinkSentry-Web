@@ -68,10 +68,11 @@ class M4StaticHardeningCorpusTest {
     void decisionArtifactPinsCandidateDecisions() {
         Map<String, String> expected = new LinkedHashMap<>();
         expected.put("parser-differential", "IMPLEMENT");
-        expected.put("digit-substitution-long-brand", "DEFER");
+        expected.put("digit-substitution-long-brand", "IMPLEMENT");
         expected.put("uts39-full-skeleton", "DEFER");
         expected.put("android-package-secondary-suffixes", "DEFER");
         expected.put("forbidden-static-expansions", "REJECT");
+        expected.put("often-abused-tld", "IMPLEMENT");
 
         List<String[]> rows = readRows(DECISION_RESOURCE, 8);
         assertThat(rows).hasSize(expected.size());

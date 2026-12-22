@@ -138,9 +138,9 @@ class RegressionCorpusTest {
     @DisplayName("a deceptive subdomain chain fires BRAND_DOMAIN_MISMATCH, EXCESSIVE_SUBDOMAINS, "
             + "SUSPICIOUS_KEYWORDS, then MISSING_HTTPS")
     void deceptiveSubdomains() {
-        AnalysisResult result = analyzer.analyze("http://login.vietcombank.com.vn.evil-domain.xyz/account");
+        AnalysisResult result = analyzer.analyze("http://login.vietcombank.com.vn.evil-domain.net/account");
 
-        assertThat(result.normalizedUrl().registrableDomain()).isEqualTo("evil-domain.xyz");
+        assertThat(result.normalizedUrl().registrableDomain()).isEqualTo("evil-domain.net");
         assertRuleIds(
                 result, "BRAND_DOMAIN_MISMATCH", "EXCESSIVE_SUBDOMAINS", "SUSPICIOUS_KEYWORDS", "MISSING_HTTPS");
         assertThat(result.score()).isEqualTo(75);
@@ -171,7 +171,7 @@ class RegressionCorpusTest {
     @Test
     @DisplayName("a brand token on an unrelated domain fires only BRAND_DOMAIN_MISMATCH and scores MODERATE")
     void brandTokenOnUnrelatedDomain() {
-        AnalysisResult result = analyzer.analyze("https://vietcombank.evil-domain.xyz/");
+        AnalysisResult result = analyzer.analyze("https://vietcombank.evil-domain.net/");
 
         assertRuleIds(result, "BRAND_DOMAIN_MISMATCH");
         assertThat(result.score()).isEqualTo(30);
@@ -183,7 +183,7 @@ class RegressionCorpusTest {
     @DisplayName("multiple configured brand tokens in one hostname deterministically pick the first configured "
             + "brand and fire exactly one finding")
     void multipleConfiguredBrandTokens() {
-        AnalysisResult result = analyzer.analyze("https://vietcombank-techcombank.evil-domain.xyz/");
+        AnalysisResult result = analyzer.analyze("https://vietcombank-techcombank.evil-domain.net/");
 
         assertRuleIds(result, "BRAND_DOMAIN_MISMATCH");
         assertThat(result.score()).isEqualTo(30);
@@ -193,7 +193,7 @@ class RegressionCorpusTest {
     @Test
     @DisplayName("a one-character typo of a brand token fires only BRAND_LOOKALIKE_HOSTNAME and scores MODERATE")
     void oneCharacterBrandTypo() {
-        AnalysisResult result = analyzer.analyze("https://v1etcombank.evil-domain.xyz/");
+        AnalysisResult result = analyzer.analyze("https://v1etcombank.evil-domain.net/");
 
         assertRuleIds(result, "BRAND_LOOKALIKE_HOSTNAME");
         assertThat(result.score()).isEqualTo(20);
@@ -208,7 +208,7 @@ class RegressionCorpusTest {
     @DisplayName("an exact brand token on an unrelated domain fires only the exact mismatch rule, never the "
             + "lookalike rule too")
     void exactBrandTokenNeverAlsoFiresLookalike() {
-        AnalysisResult result = analyzer.analyze("https://vietcombank.evil-domain.xyz/");
+        AnalysisResult result = analyzer.analyze("https://vietcombank.evil-domain.net/");
 
         assertRuleIds(result, "BRAND_DOMAIN_MISMATCH");
     }
@@ -219,7 +219,7 @@ class RegressionCorpusTest {
     void confusableCharacterBrandLookalike() {
         String confusableLabel = "vietc" + 'о' + "mbank"; // Cyrillic о in place of 'o'
         AnalysisResult result = analyzer.analyze(
-                "https://" + IDNA_PROCESSOR.toAscii(confusableLabel) + ".xyz/");
+                "https://" + IDNA_PROCESSOR.toAscii(confusableLabel) + ".net/");
 
         assertRuleIds(result, "BRAND_LOOKALIKE_HOSTNAME", "PUNYCODE_HOST");
         assertThat(result.findings().get(0).evidence()).contains("Vietcombank").contains("lookalike character");
@@ -238,7 +238,7 @@ class RegressionCorpusTest {
     @Test
     @DisplayName("a distant spelling, generic word, and unrelated host never fire a brand rule")
     void distantSpellingAndUnrelatedHostFireNoBrandRule() {
-        assertThat(analyzer.analyze("https://vcombk.xyz/").findings())
+        assertThat(analyzer.analyze("https://vcombk.net/").findings())
                 .extracting(RuleFinding::ruleId)
                 .doesNotContain("BRAND_DOMAIN_MISMATCH", "BRAND_LOOKALIKE_HOSTNAME");
         assertThat(analyzer.analyze("https://example.com/").findings())
@@ -258,7 +258,7 @@ class RegressionCorpusTest {
     @Test
     @DisplayName("a brand lookalike finding never leaks a query secret carried by the same URL")
     void brandLookalikeDoesNotLeakQuerySecret() {
-        AnalysisResult result = analyzer.analyze("https://v1etcombank.evil-domain.xyz/account?token=SECRET123");
+        AnalysisResult result = analyzer.analyze("https://v1etcombank.evil-domain.net/account?token=SECRET123");
 
         assertThat(result.findings()).extracting(RuleFinding::ruleId).contains("BRAND_LOOKALIKE_HOSTNAME");
         assertNoFindingLeaksSecret(result, "SECRET123");
@@ -314,7 +314,7 @@ class RegressionCorpusTest {
     @DisplayName("a brand mismatch finding never leaks a query secret carried by the same URL")
     void brandMismatchDoesNotLeakQuerySecret() {
         AnalysisResult result =
-                analyzer.analyze("http://login.vietcombank.com.vn.evil-domain.xyz/account?token=SECRET123");
+                analyzer.analyze("http://login.vietcombank.com.vn.evil-domain.net/account?token=SECRET123");
 
         assertThat(result.findings()).extracting(RuleFinding::ruleId).contains("BRAND_DOMAIN_MISMATCH");
         assertNoFindingLeaksSecret(result, "SECRET123");

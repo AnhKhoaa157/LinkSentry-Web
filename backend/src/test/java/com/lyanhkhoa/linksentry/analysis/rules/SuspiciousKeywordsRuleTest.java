@@ -11,7 +11,8 @@ import org.junit.jupiter.api.Test;
 
 class SuspiciousKeywordsRuleTest {
 
-    private final SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(List.of("login", "verify"));
+    private final SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
+            List.of("login", "verify"), List.of("nap-the"), List.of("trusted.vn"));
 
     @Test
     @DisplayName("a suspicious word in a subdomain label produces a finding")
@@ -49,7 +50,7 @@ class SuspiciousKeywordsRuleTest {
     @Test
     @DisplayName("rejects an empty keyword list")
     void rejectsEmptyKeywordList() {
-        assertThatIllegalArgumentException().isThrownBy(() -> new SuspiciousKeywordsRule(List.of()));
+        assertThatIllegalArgumentException().isThrownBy(() -> new SuspiciousKeywordsRule(List.of(), List.of(), List.of()));
     }
 
     private static NormalizedUrl urlWithSubdomainsAndPath(List<String> subdomains, String path) {

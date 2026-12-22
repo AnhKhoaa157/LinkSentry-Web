@@ -28,7 +28,9 @@ public final class FindingCopyLocalizer {
             Map.entry("MISSING_HTTPS", "Connection is not encrypted"),
             Map.entry("PUNYCODE_HOST", "Domain name uses internationalised (Punycode) encoding"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "Address uses a private or special-use IP range"),
-            Map.entry("SUSPICIOUS_KEYWORDS", "Subdomain uses a sensitive-sounding word"));
+            Map.entry("FAKE_GOVERNMENT_DOMAIN", "Address imitates a Vietnamese government domain"),
+            Map.entry("OFTEN_ABUSED_TLD", "Domain ending is often abused"),
+            Map.entry("SUSPICIOUS_KEYWORDS", "Address uses a sensitive-sounding word"));
 
     private static final Map<String, FindingCopy> VIETNAMESE_COPY = Map.ofEntries(
             Map.entry(
@@ -87,10 +89,20 @@ public final class FindingCopyLocalizer {
                             "Địa chỉ dùng dải IP riêng hoặc dành cho mục đích đặc biệt",
                             "Liên kết này trỏ trực tiếp đến một địa chỉ dành cho mạng riêng, máy cục bộ, tài liệu hoặc mục đích đặc biệt khác. Đây không phải địa chỉ website công cộng thông thường và cần được xác minh thêm.")),
             Map.entry(
+                    "FAKE_GOVERNMENT_DOMAIN",
+                    new FindingCopy(
+                            "Địa chỉ bắt chước tên miền cơ quan nhà nước",
+                            "Địa chỉ này có chữ \"gov\" và dấu hiệu của cơ quan nhà nước Việt Nam, nhưng không được đăng ký dưới đuôi .gov.vn, là đuôi chỉ dành cho cơ quan nhà nước Việt Nam. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua trang .gov.vn của cơ quan đó trước.")),
+            Map.entry(
+                    "OFTEN_ABUSED_TLD",
+                    new FindingCopy(
+                            "Đuôi tên miền hay bị lạm dụng",
+                            "Địa chỉ này dùng một đuôi tên miền có giá đăng ký rẻ và hay gặp trong các liên kết lừa đảo. Nhiều trang bình thường cũng dùng đuôi này, nên nếu đứng một mình thì đây chỉ là tín hiệu yếu.")),
+            Map.entry(
                     "SUSPICIOUS_KEYWORDS",
                     new FindingCopy(
-                            "Tên miền con chứa từ ngữ có vẻ nhạy cảm",
-                            "Tên miền con của địa chỉ này chứa một từ thường được dùng để giả mạo trang đăng nhập hoặc xác minh tài khoản. Dịch vụ hợp pháp hiếm khi cần những từ như vậy bên ngoài tên miền đã đăng ký của mình.")));
+                            "Địa chỉ chứa từ ngữ nhạy cảm",
+                            "Tên máy chủ chứa một từ hoặc cụm từ thường được dùng để giả mạo trang đăng nhập, xác minh tài khoản, trúng thưởng hoặc hoàn tiền. Những từ này cũng có thể xuất hiện ở trang hợp pháp, nên bạn hãy kiểm tra tên miền đã đăng ký thuộc về ai.")));
 
     private FindingCopyLocalizer() {}
 

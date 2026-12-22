@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.1.0}
+    version: ${ENGINE_VERSION:0.2.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -195,8 +195,18 @@ linksentry:
       max-depth: 3
     suspicious-keywords:
       keywords: login,verify,secure,account,update,confirm,signin,banking,password,billing
+      # Vietnamese scam phrases without diacritics, matched with or without hyphens
+      # anywhere in the hostname.
+      phrases: xac-minh,nap-the,trung-thuong,hoan-tien,phat-nguoi,nhan-qua,khoa-tai-khoan
+      # Domains where a sign-in subdomain is ordinary. gov.vn and edu.vn are reserved
+      # suffixes that only eligible organisations can register under.
+      trusted-domains: gov.vn,edu.vn,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
     known-url-shorteners:
       domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy
+    fake-government-domain:
+      agency-tokens: dichvucong,vneid,bocongan,congan,csgt,bhxh,baohiemxahoi,chinhphu,gdt,thuedientu
+    often-abused-tld:
+      tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -212,7 +222,7 @@ linksentry:
     entries:
       - id: vietcombank
         display-name: Vietcombank
-        tokens: vietcombank
+        tokens: vietcombank,vcbdigibank
         official-domains: vietcombank.com.vn
       - id: techcombank
         display-name: Techcombank
@@ -250,6 +260,61 @@ linksentry:
         display-name: Tiki
         tokens: tiki
         official-domains: tiki.vn
+      # Added 2026-12-22 from the organisations' own pages and Vietnamese press or
+      # police warnings that name the official address. gov.vn is reserved for state
+      # bodies, so it covers every agency portal. typo-matching is off where one edit
+      # gives another real name: ABBANK, TPBank, arena.
+      - id: mbbank
+        display-name: MB Bank
+        tokens: mbbank
+        official-domains: mbbank.com.vn
+        typo-matching: false
+      - id: vpbank
+        display-name: VPBank
+        tokens: vpbank
+        official-domains: vpbank.com.vn
+        typo-matching: false
+      - id: vneid
+        display-name: VNeID
+        tokens: vneid
+        official-domains: gov.vn
+      - id: dichvucong
+        display-name: Cổng Dịch vụ công
+        tokens: dichvucong
+        official-domains: gov.vn
+      - id: csgt
+        display-name: Cục Cảnh sát giao thông
+        tokens: csgt
+        official-domains: csgt.vn,gov.vn
+      - id: bhxh
+        display-name: Bảo hiểm xã hội Việt Nam
+        tokens: bhxh,vssid
+        official-domains: gov.vn
+      - id: evn
+        display-name: EVN
+        tokens: evn
+        official-domains: evn.com.vn
+      - id: zalo
+        display-name: Zalo
+        tokens: zalo
+        official-domains: zalo.me,zalo.vn
+      - id: facebook
+        display-name: Facebook
+        tokens: facebook
+        official-domains: facebook.com,fb.com,facebook.net,fbcdn.net
+      - id: garena
+        display-name: Garena
+        tokens: garena
+        official-domains: garena.vn,garena.com,napthe.vn
+        typo-matching: false
+      - id: lazada
+        display-name: Lazada
+        tokens: lazada
+        official-domains: lazada.vn,lazada.com,lazada.sg,lazada.co.th,lazada.com.my,lazada.com.ph,lazada.co.id
+      - id: ghtk
+        display-name: Giao Hàng Tiết Kiệm
+        tokens: ghtk,giaohangtietkiem
+        official-domains: ghtk.vn,giaohangtietkiem.vn
 
 logging:
   level:

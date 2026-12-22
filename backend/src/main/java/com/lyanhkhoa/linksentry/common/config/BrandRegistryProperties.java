@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
 /**
@@ -37,5 +38,6 @@ public record BrandRegistryProperties(@NotEmpty List<@Valid Entry> entries) {
             @NotBlank String id,
             @NotBlank String displayName,
             @NotEmpty List<@NotBlank String> tokens,
-            @NotEmpty List<@NotBlank String> officialDomains) {}
+            @NotEmpty List<@NotBlank String> officialDomains,
+            @DefaultValue("true") boolean typoMatching) {}
 }

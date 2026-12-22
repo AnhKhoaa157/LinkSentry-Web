@@ -11,12 +11,15 @@ import org.junit.jupiter.api.Test;
 class AnalysisConfigRuleSetTest {
 
     @Test
-    void productionWiringContainsTheDocumentedTwelveRulesInStableOrder() {
+    void productionWiringContainsTheDocumentedRulesInStableOrder() {
         RulesProperties properties = new RulesProperties(
                 new RulesProperties.ExcessiveUrlLength(100),
                 new RulesProperties.ExcessiveSubdomains(3),
-                new RulesProperties.SuspiciousKeywords(List.of("login")),
-                new RulesProperties.KnownUrlShorteners(List.of("bit.ly")));
+                new RulesProperties.SuspiciousKeywords(
+                        List.of("login"), List.of("nap-the"), List.of("gov.vn")),
+                new RulesProperties.KnownUrlShorteners(List.of("bit.ly")),
+                new RulesProperties.FakeGovernmentDomain(List.of("vneid")),
+                new RulesProperties.OftenAbusedTld(List.of("top")));
         BrandRegistry brandRegistry = new BrandRegistry(List.of(
                 new Brand("example", "Example", List.of("example"), List.of("example.com"))));
 
@@ -36,6 +39,8 @@ class AnalysisConfigRuleSetTest {
                         "BRAND_IMPERSONATION_APK",
                         "PUNYCODE_HOST",
                         "ENCODED_CHARACTERS",
-                        "KNOWN_URL_SHORTENER");
+                        "KNOWN_URL_SHORTENER",
+                        "FAKE_GOVERNMENT_DOMAIN",
+                        "OFTEN_ABUSED_TLD");
     }
 }

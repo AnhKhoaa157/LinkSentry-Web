@@ -27,7 +27,9 @@ public record RulesProperties(
         @NotNull @Valid ExcessiveUrlLength excessiveUrlLength,
         @NotNull @Valid ExcessiveSubdomains excessiveSubdomains,
         @NotNull @Valid SuspiciousKeywords suspiciousKeywords,
-        @NotNull @Valid KnownUrlShorteners knownUrlShorteners) {
+        @NotNull @Valid KnownUrlShorteners knownUrlShorteners,
+        @NotNull @Valid FakeGovernmentDomain fakeGovernmentDomain,
+        @NotNull @Valid OftenAbusedTld oftenAbusedTld) {
 
     /** @param maxLength longest submitted URL tolerated without a finding, in characters */
     public record ExcessiveUrlLength(@Min(1) int maxLength) {}
@@ -35,9 +37,22 @@ public record RulesProperties(
     /** @param maxDepth deepest subdomain chain tolerated without a finding */
     public record ExcessiveSubdomains(@Min(0) int maxDepth) {}
 
-    /** @param keywords lowercase words that are suspicious when they appear as a hostname label */
-    public record SuspiciousKeywords(@NotEmpty List<@NotEmpty String> keywords) {}
+    /**
+     * @param keywords       lowercase words that are suspicious when they appear in a subdomain label
+     * @param phrases        hyphenated phrases that are suspicious anywhere in the hostname
+     * @param trustedDomains registrable domains or reserved suffixes the keyword rule never reports
+     */
+    public record SuspiciousKeywords(
+            @NotEmpty List<@NotEmpty String> keywords,
+            @NotEmpty List<@NotEmpty String> phrases,
+            @NotEmpty List<@NotEmpty String> trustedDomains) {}
 
     /** @param domains lowercase registrable domains of known URL-shortening services */
     public record KnownUrlShorteners(@NotEmpty List<@NotEmpty String> domains) {}
+
+    /** @param agencyTokens lowercase hostname tokens naming Vietnamese state bodies or services */
+    public record FakeGovernmentDomain(@NotEmpty List<@NotEmpty String> agencyTokens) {}
+
+    /** @param tlds lowercase top-level domains, without the dot, that are often abused */
+    public record OftenAbusedTld(@NotEmpty List<@NotEmpty String> tlds) {}
 }

@@ -5,12 +5,14 @@ import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * Flags a hostname label that is a conservative, deterministic lookalike of a
@@ -18,7 +20,7 @@ import java.util.Set;
  *
  * <p>This rule is deliberately narrower and weaker-signalled than
  * {@link BrandDomainMismatchRule}: it never runs for a brand that rule already
- * identified via an exact token match, and it only fires on three bounded,
+ * identified via an exact token match, and it only fires on four bounded,
  * explainable obfuscation techniques — never a broad fuzzy-match or a stripped
  * "non-ASCII" heuristic:
  *
@@ -46,6 +48,10 @@ import java.util.Set;
  *       and the substituted string exactly equals a configured token, and at least
  *       one character actually needed substitution, this fires. A label containing
  *       any character outside that small map is left alone rather than guessed at.
+ *   <li><strong>ASCII lookalike spelling.</strong> A label, or one of its
+ *       hyphen-separated parts, equals a token of length 4 or more once {@code rn}
+ *       is read as {@code m}, {@code vv} as {@code w}, and {@code 0 1 3 4 5} as
+ *       {@code o l/i e a s} (e.g. {@code faceb00k-support}).
  * </ol>
  *
  * <p>Only {@link NormalizedUrl#asciiHost()} is inspected. The path, query,
@@ -75,6 +81,9 @@ public final class BrandLookalikeRule implements AnalysisRule {
      * an exact match after substitution, not an edit-distance heuristic.
      */
     private static final int MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS = 5;
+
+    /** Lower floor than the typo signal: the folded spelling must equal the token exactly. */
+    private static final int MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING = 4;
 
     private static final String TITLE = "Hostname closely resembles a known brand";
 
@@ -119,7 +128,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
             return Optional.empty();
         }
         String registrableDomain = url.registrableDomain();
-        if (registrableDomain == null) {
+        if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)) {
             return Optional.empty();
         }
 
@@ -127,9 +136,6 @@ public final class BrandLookalikeRule implements AnalysisRule {
         List<DomainFeatures.Label> labels = url.domainFeatures().labels();
 
         for (Brand brand : registry.brands()) {
-            if (brand.officialDomains().contains(registrableDomain)) {
-                continue;
-            }
             boolean alreadyExactlyIdentified = brand.tokens().stream().anyMatch(exactHostTokens::contains);
             if (alreadyExactlyIdentified) {
                 continue;
@@ -153,7 +159,8 @@ public final class BrandLookalikeRule implements AnalysisRule {
             }
 
             for (String token : brand.tokens()) {
-                if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
+                if (brand.typoMatching()
+                        && token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
                         && isSingleEditAway(label.value(), token)) {
                     return Optional.of(SIGNAL_ONE_CHARACTER_TYPO);
                 }
@@ -168,6 +175,10 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 }
             }
 
+            if (hasLookalikeSpelling(label, brand)) {
+                return Optional.of(SIGNAL_LOOKALIKE_CHARACTER);
+            }
+
             if (label.isPunycode()) {
                 Optional<String> normalized = confusableNormalize(label.punycodeDecoded());
                 if (normalized.isPresent()) {
@@ -180,6 +191,31 @@ public final class BrandLookalikeRule implements AnalysisRule {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * True when the label, or one of its hyphen-separated parts, spells a token
+     * exactly once ASCII lookalikes are read as the letters they imitate
+     * ({@code faceb00k}, {@code techcornbank}). An unmodified token never matches.
+     */
+    private static boolean hasLookalikeSpelling(DomainFeatures.Label label, Brand brand) {
+        return Stream.concat(Stream.of(label.hyphenCollapsed()), Arrays.stream(label.value().split("-")))
+                .filter(part -> !brand.tokens().contains(part))
+                .map(BrandLookalikeRule::foldAsciiLookalikes)
+                .anyMatch(folded -> brand.tokens().stream()
+                        .filter(token -> token.length() >= MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING)
+                        .anyMatch(token -> folded.equals(token) || folded.replace('1', 'l').equals(token)
+                                || folded.replace('1', 'i').equals(token)));
+    }
+
+    /** {@code 1} is left alone because it imitates both {@code l} and {@code i}. */
+    private static String foldAsciiLookalikes(String part) {
+        return part.replace("rn", "m")
+                .replace("vv", "w")
+                .replace('0', 'o')
+                .replace('3', 'e')
+                .replace('4', 'a')
+                .replace('5', 's');
     }
 
     /**
