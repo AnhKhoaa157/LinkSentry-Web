@@ -85,7 +85,7 @@ jobs:
         run: npm ci
 
       - name: Install Chromium
-        run: npx playwright install --with-deps --only-shell chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Test main flows on a phone and a desktop
         run: npm run test:e2e

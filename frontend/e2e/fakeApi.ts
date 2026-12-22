@@ -44,6 +44,24 @@ function scanData(url: string) {
   };
 }
 
+const HISTORY = [
+  {
+    host: 'vietcombank.com.vn.xac-minh-tai-khoan.top',
+    domain: 'xac-minh-tai-khoan.top',
+    score: 70,
+    riskLevel: 'HIGH',
+  },
+  { host: 'vietcombank.com.vn', domain: 'vietcombank.com.vn', score: 0, riskLevel: 'LOW' },
+].map(({ host, domain, score, riskLevel }, index) => ({
+  scanId: `00000000-0000-4000-8000-00000000000${index + 1}`,
+  displayValue: `https://${host}/`,
+  registrableDomain: domain,
+  score,
+  riskLevel,
+  findingCount: score > 0 ? 1 : 0,
+  analyzedAt: '2026-12-22T08:00:00Z',
+}));
+
 /**
  * Answers every call to the API and blocks every other host. Nothing in these tests reaches the
  * network, and `strangers` shows whether the page ever tried to open a link it was given.
@@ -54,17 +72,20 @@ export class FakeApi {
   readonly strangers: string[] = [];
   /** While true, the host answers for a server that is still starting. */
   isAsleep = false;
+  /** While true, this installation has a licence, which opens the history. */
+  isLicensed = false;
+  private licenses: { licenseId: string; devices: object[] }[] = [];
 
   async attach(context: BrowserContext): Promise<void> {
     await context.route(
-      (url) => url.hostname !== 'localhost',
+      (url) => url.protocol.startsWith('http') && url.hostname !== 'localhost',
       (route) => {
         const url = new URL(route.request().url());
         if (url.origin !== API_ORIGIN) {
           this.strangers.push(url.href);
           return route.abort();
         }
-        return this.answer(route, url.pathname.replace('/api/v1', ''));
+        return this.answer(route, url);
       },
     );
   }
@@ -73,8 +94,9 @@ export class FakeApi {
     return this.posts.filter((post) => post.path === path).map((post) => post.body);
   }
 
-  private answer(route: Route, path: string): Promise<void> {
+  private answer(route: Route, url: URL): Promise<void> {
     const request = route.request();
+    const path = url.pathname.replace('/api/v1', '');
     if (request.method() === 'OPTIONS') {
       return route.fulfill({ status: 204, headers: CORS });
     }
@@ -85,26 +107,58 @@ export class FakeApi {
     if (request.method() === 'POST') {
       this.posts.push({ path, body });
     }
-    const json = this.reply(path, body);
+    const json = request.method() === 'GET' ? this.replyToGet(path, url) : this.replyToPost(path, body);
     return json === null
       ? route.fulfill({ status: 404, headers: CORS, json: {} })
       : route.fulfill({ status: 200, headers: CORS, json });
   }
 
-  private reply(path: string, body: unknown): object | null {
-    const meta = { engineVersion: '0.5.0' };
+  private replyToGet(path: string, { searchParams }: URL): object | null {
+    const meta = { retentionDays: 30 };
     switch (path) {
       case '/health':
         return { status: 'UP', service: 'linksentry-api' };
-      case '/devices':
       case '/devices/me':
+        return this.device();
+      case '/scans': {
+        const risk = searchParams.get('riskLevel');
+        const items = HISTORY.filter((item) => risk === null || item.riskLevel === risk);
+        // Two pages, so that "load more" has something to load.
+        return searchParams.has('cursor')
+          ? { data: { items: items.slice(1), nextCursor: null }, meta }
+          : { data: { items: items.slice(0, 1), nextCursor: items.length > 1 ? 'page-2' : null }, meta };
+      }
+      case '/scans/insights':
         return {
-          deviceId: '00000000-0000-4000-8000-000000000000',
-          activationCode: 'TEST-CODE',
-          credential: 'test-credential',
-          state: 'PENDING',
-          licenseExpiresAt: null,
+          data: {
+            windowDays: Number(searchParams.get('windowDays') ?? 30),
+            totalScans: 2,
+            scansLast7Days: 2,
+            previous7Days: 0,
+            riskDistribution: { LOW: 1, MODERATE: 0, HIGH: 1, CRITICAL: 0 },
+            topFindings: [{ ruleId: 'BRAND_DOMAIN_MISMATCH', title: 'Mạo danh thương hiệu', count: 1 }],
+          },
+          meta,
         };
+      case '/admin-auth/session':
+        return { expiresAt: '2027-01-01T00:00:00Z', admin: { username: 'admin' } };
+      case '/admin/licenses':
+        return this.licenses.map(({ devices, ...license }) => ({
+          ...license,
+          activeDeviceCount: devices.length,
+        }));
+      case '/admin/licenses/license-1':
+        return this.licenses[0] ?? null;
+      default:
+        return null;
+    }
+  }
+
+  private replyToPost(path: string, body: unknown): object | null {
+    const meta = { engineVersion: '0.5.0' };
+    switch (path) {
+      case '/devices':
+        return this.device();
       case '/scans':
         return { data: scanData((body as { url: string }).url), meta };
       case '/scans/batch':
@@ -120,8 +174,41 @@ export class FakeApi {
         };
       case '/chat':
         return { data: { reply: 'Điểm càng cao thì link càng có nhiều dấu hiệu đáng ngờ.' } };
+      case '/admin-auth/login':
+        return {
+          accessToken: 'test-admin-token',
+          tokenType: 'Bearer',
+          expiresAt: '2027-01-01T00:00:00Z',
+          admin: { username: (body as { username: string }).username },
+        };
+      case '/admin/licenses': {
+        const { label, tier } = body as { label: string; tier: string };
+        const license = {
+          licenseId: 'license-1',
+          label,
+          tier,
+          expiresAt: null,
+          maxDevices: 3,
+          revoked: false,
+          createdAt: '2026-12-22T08:00:00Z',
+          devices: [],
+        };
+        this.licenses = [license];
+        return license;
+      }
       default:
         return null;
     }
+  }
+
+  private device(): object {
+    return {
+      deviceId: '00000000-0000-4000-8000-000000000000',
+      activationCode: 'TEST-CODE',
+      credential: 'test-credential',
+      state: this.isLicensed ? 'LICENSED' : 'PENDING',
+      licenseExpiresAt: null,
+      tier: this.isLicensed ? 'PLUS' : null,
+    };
   }
 }

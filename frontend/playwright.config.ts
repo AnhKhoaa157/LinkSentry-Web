@@ -21,7 +21,11 @@ export default defineConfig({
     launchOptions: executablePath === undefined ? {} : { executablePath },
   },
   projects: [
-    { name: 'phone', use: { ...devices['Pixel 7'], colorScheme: 'light' } },
+    {
+      name: 'phone',
+      testIgnore: '**/extension.spec.ts',
+      use: { ...devices['Pixel 7'], colorScheme: 'light' },
+    },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
   ],
   webServer: {

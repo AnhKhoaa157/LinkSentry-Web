@@ -19,10 +19,12 @@ const SEVERITY_KEY: Record<Severity, TranslationKey> = {
 
 interface Props {
   readonly findings: readonly Finding[];
+  /** One level below the heading above the list, so that a screen reader's outline skips none. */
+  readonly titleAs?: 'h3' | 'h4';
 }
 
 /** Renders server-owned findings in stable order as inert, readable evidence. */
-export function FindingsList({ findings }: Props) {
+export function FindingsList({ findings, titleAs: Title = 'h4' }: Props) {
   const { t } = useLocale();
 
   if (findings.length === 0) {
@@ -34,7 +36,9 @@ export function FindingsList({ findings }: Props) {
       {findings.map((finding) => (
         <li key={finding.ruleId} className="surface-inset p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h4 className="text-content-primary max-w-xl text-sm leading-5 font-bold">{finding.title}</h4>
+            <Title className="text-content-primary max-w-xl text-sm leading-5 font-bold">
+              {finding.title}
+            </Title>
             <div className="flex shrink-0 items-center gap-2">
               <Badge tone={SEVERITY_TONE[finding.severity]}>{t(SEVERITY_KEY[finding.severity])}</Badge>
               <span className="body-muted font-mono text-xs">
