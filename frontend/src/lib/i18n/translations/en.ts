@@ -67,6 +67,54 @@ export const en = {
   'home.quizTitle': 'Real link or fake link?',
   'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
   'home.quizLink': 'Play the quiz',
+  'help.eyebrow': 'After the click',
+  'help.title': 'I clicked. What now?',
+  'help.intro':
+    'Anyone can be fooled, and every minute counts. Find what happened to you and work down the list. If money or a bank account is involved, call your bank first and read on afterwards.',
+  'help.choose': 'What happened?',
+  'help.opened.title': 'I opened the link but typed nothing',
+  'help.opened.1':
+    'Close the page. Do not press “Allow” or “Install”, and do not call a phone number shown on it.',
+  'help.opened.2': 'If a file downloaded by itself, do not open it. Delete it.',
+  'help.opened.3':
+    'Update your phone and browser. For the next few days, be more careful with unknown calls and messages: the sender may now know that your number is in use.',
+  'help.typed.title': 'I typed a password, an OTP or a card number',
+  'help.typed.1':
+    'Call your bank now and ask it to lock your card and online banking. Use the number on the back of the card or in the official app.',
+  'help.typed.2':
+    'Open the official app or website yourself and change the password. Change it everywhere else you used the same one.',
+  'help.typed.3': 'Sign out of other devices if the app offers that, and turn on two-factor authentication.',
+  'help.typed.4':
+    'Go through your recent transactions. If one is not yours, tell the bank, then follow “I sent money”.',
+  'help.paid.title': 'I sent money',
+  'help.paid.1': 'Stop. Send nothing more, even if they say a fee is needed to get the money back.',
+  'help.paid.2':
+    'Call your bank now, say that you were scammed, and ask it to contact the receiving bank to hold the money. The sooner you call, the better the chance, though nothing is certain.',
+  'help.paid.3':
+    'Keep the evidence: receipts, the receiving account, phone numbers, messages, screenshots. Delete nothing yet.',
+  'help.paid.4': 'Report it at the nearest police station.',
+  'help.paid.5':
+    'Be careful with anyone who promises to recover your money and asks for a fee first. It is a common trick on people who have just lost money.',
+  'help.installed.title': 'I installed an app or gave remote access',
+  'help.installed.1':
+    'Turn on airplane mode and turn off Wi-Fi now, so that nobody can control the phone from afar.',
+  'help.installed.2': 'Use another phone to call your bank and ask it to lock your online banking and cards.',
+  'help.installed.3': 'Change your email, bank and social media passwords on another device.',
+  'help.installed.4': 'Do not open your banking app on that phone until this is sorted out.',
+  'help.installed.5':
+    'If you lost money, ask the police before you remove the app or reset the phone, because it may still hold traces. If you lost nothing, remove the app. If it cannot be removed, reset the phone to factory settings.',
+  'help.contactTitle': 'Whom to call',
+  'help.contact.bank':
+    'Your bank: the number on the back of your card, in its app or on its official website. Never one from the message, and be careful with numbers found through a search.',
+  'help.contact.police': 'The police: the nearest station, or 113 in an emergency in Vietnam.',
+  'help.contact.156': '156 (Vietnam): to report a scam call or message.',
+  'help.note':
+    'This is general advice. If your bank or the police tell you something else, follow them. LinkSentry only reads links: it cannot see your accounts or your phone, and it cannot get money back.',
+  'help.link': 'Already clicked or typed something? See what to do now',
+  'home.helpTitle': 'Already clicked?',
+  'home.helpDescription':
+    'What to do at once after opening a link, typing a password, sending money or installing an unknown app.',
+  'home.helpLink': 'See what to do',
   'quiz.eyebrow': 'Quiz',
   'quiz.title': 'Real link or fake link?',
   'quiz.intro':

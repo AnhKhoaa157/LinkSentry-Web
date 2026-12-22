@@ -106,10 +106,11 @@ describe('ScanResult', () => {
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('script')).toBeNull();
     expect(container.querySelector('iframe')).toBeNull();
-    expect(container.querySelector('a')).toBeNull();
+    // The only link of a result leads to this site's own help page, never to the target.
+    const links = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+    expect(links).toEqual(['/help']);
 
-    // The next-steps card adds the only interactive control in the result, and
-    // it must stay a button — never an anchor that could carry the target.
+    // The next-steps card must keep using buttons — never an anchor that could carry the target.
     const copyButton = screen.getByRole('button', { name: 'Copy safe summary' });
     expect(copyButton.tagName).toBe('BUTTON');
     expect(copyButton).not.toHaveAttribute('href');

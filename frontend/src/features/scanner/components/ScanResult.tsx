@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { useChat } from '@/features/chat/ChatContext';
 import { DomainBreakdown } from '@/features/scanner/components/DomainBreakdown';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
@@ -72,6 +74,15 @@ export function ScanResult({ data }: Props) {
         findings={data.findings}
         analyzedAt={data.analyzedAt}
       />
+
+      {data.riskLevel === 'LOW' ? null : (
+        <Link
+          to="/help"
+          className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4"
+        >
+          {t('help.link')}
+        </Link>
+      )}
 
       <div className="surface-inset p-4 sm:p-5">
         <p className="eyebrow">{t('scanner.analyzedLink')}</p>

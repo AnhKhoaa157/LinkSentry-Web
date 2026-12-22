@@ -677,6 +677,7 @@ Main routes:
 
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
+- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
 - `/quiz` - ten links to tell apart. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.

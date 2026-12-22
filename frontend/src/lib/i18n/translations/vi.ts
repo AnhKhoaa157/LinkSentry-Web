@@ -63,6 +63,53 @@ export const vi: Record<TranslationKey, string> = {
   'home.quizTitle': 'Link thật hay giả?',
   'home.quizDescription': 'Mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
   'home.quizLink': 'Chơi thử',
+  'help.eyebrow': 'Sau khi bấm',
+  'help.title': 'Lỡ bấm rồi thì làm gì?',
+  'help.intro':
+    'Ai cũng có thể bị lừa, và mỗi phút đều đáng giá. Hãy tìm phần đúng với bạn rồi làm từ trên xuống. Nếu dính tới tiền hoặc ngân hàng, hãy gọi ngân hàng trước, đọc tiếp sau.',
+  'help.choose': 'Chuyện gì đã xảy ra?',
+  'help.opened.title': 'Mới mở link, chưa nhập gì',
+  'help.opened.1':
+    'Đóng trang đó. Đừng bấm “Cho phép” hay “Cài đặt”, và đừng gọi số điện thoại hiện trên trang.',
+  'help.opened.2': 'Nếu có tệp vừa tự tải về, đừng mở mà hãy xóa nó.',
+  'help.opened.3':
+    'Cập nhật điện thoại và trình duyệt. Vài ngày tới, hãy cảnh giác hơn với cuộc gọi và tin nhắn lạ, vì người gửi có thể đã biết số của bạn còn dùng.',
+  'help.typed.title': 'Đã nhập mật khẩu, mã OTP hoặc số thẻ',
+  'help.typed.1':
+    'Gọi ngay cho ngân hàng, nhờ khóa thẻ và ngân hàng điện tử. Dùng số in sau thẻ hoặc số trong ứng dụng chính thức.',
+  'help.typed.2':
+    'Tự mở ứng dụng hoặc trang chính thức để đổi mật khẩu. Nơi nào dùng chung mật khẩu đó cũng phải đổi.',
+  'help.typed.3': 'Đăng xuất khỏi các thiết bị khác nếu ứng dụng có mục này, và bật xác thực hai lớp.',
+  'help.typed.4':
+    'Xem lại lịch sử giao dịch. Nếu có khoản lạ, báo ngân hàng rồi làm tiếp phần “Đã chuyển tiền”.',
+  'help.paid.title': 'Đã chuyển tiền',
+  'help.paid.1': 'Dừng lại, đừng chuyển thêm, kể cả khi họ nói phải đóng phí mới lấy lại được tiền.',
+  'help.paid.2':
+    'Gọi ngay cho ngân hàng của bạn, báo bị lừa và nhờ liên hệ ngân hàng bên nhận để giữ khoản tiền. Gọi càng sớm càng còn cơ hội, dù không chắc lấy lại được.',
+  'help.paid.3':
+    'Giữ lại bằng chứng: biên lai, số tài khoản nhận, số điện thoại, tin nhắn, ảnh chụp màn hình. Chưa xóa gì cả.',
+  'help.paid.4': 'Đến công an phường, xã hoặc cơ quan công an gần nhất để trình báo.',
+  'help.paid.5':
+    'Cẩn thận với người hứa “lấy lại tiền bị lừa” rồi đòi phí trước. Đây là chiêu hay nhắm vào người vừa mất tiền.',
+  'help.installed.title': 'Đã cài ứng dụng lạ, bị điều khiển máy',
+  'help.installed.1': 'Bật chế độ máy bay và tắt Wi-Fi ngay, để người khác không điều khiển được máy từ xa.',
+  'help.installed.2': 'Dùng điện thoại khác gọi ngân hàng, nhờ khóa ngân hàng điện tử và thẻ.',
+  'help.installed.3': 'Đổi mật khẩu email, ngân hàng và mạng xã hội trên một thiết bị khác.',
+  'help.installed.4': 'Đừng mở ứng dụng ngân hàng trên chiếc điện thoại đó cho tới khi xử lý xong.',
+  'help.installed.5':
+    'Nếu đã mất tiền, hãy hỏi công an trước khi xóa ứng dụng hay khôi phục cài đặt gốc, vì máy có thể còn dấu vết. Nếu chưa mất gì, hãy gỡ ứng dụng đó. Không gỡ được thì khôi phục cài đặt gốc.',
+  'help.contactTitle': 'Gọi cho ai?',
+  'help.contact.bank':
+    'Ngân hàng: số in sau thẻ, trong ứng dụng hoặc trên trang chính thức. Đừng gọi số trong tin nhắn, và cẩn thận với số tìm được trên mạng.',
+  'help.contact.police': 'Công an: cơ quan công an gần nhất. Việc khẩn cấp thì gọi 113.',
+  'help.contact.156': '156: phản ánh cuộc gọi hoặc tin nhắn lừa đảo.',
+  'help.note':
+    'Đây là lời khuyên chung. Nếu ngân hàng hoặc công an hướng dẫn khác, hãy làm theo họ. LinkSentry chỉ đọc link: không xem được tài khoản hay điện thoại của bạn, và không lấy lại tiền được.',
+  'help.link': 'Đã lỡ bấm hoặc nhập thông tin? Xem việc cần làm ngay',
+  'home.helpTitle': 'Lỡ bấm rồi?',
+  'home.helpDescription':
+    'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
+  'home.helpLink': 'Xem cách xử lý',
   'quiz.eyebrow': 'Trò chơi',
   'quiz.title': 'Link thật hay giả?',
   'quiz.intro':
