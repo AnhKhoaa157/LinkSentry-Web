@@ -48,6 +48,43 @@ describe('messageSigns', () => {
       'Ban duoc duyet vay 50 trieu, khong can the chap, chi can dong 500k phi ho so vao so tai khoan nay',
       ['pay', 'easyMoney'],
     ],
+    [
+      'Toi da quay lai cuoc goi video cua anh. Khong chuyen 15 trieu thi toi gui cho vo anh',
+      ['blackmail', 'pay'],
+    ],
+    [
+      'I have recorded a private video of you. Send 500 USD in bitcoin or I will share it',
+      ['blackmail', 'pay'],
+    ],
+    [
+      'Em gửi nhầm số tài khoản nên chị đã thành hội viên giao hàng, mỗi tháng trừ 3.500.000đ. Bấm link này để huỷ nha',
+      ['login', 'pay'],
+    ],
+    ['Em là shipper, đơn của chị em gửi bảo vệ rồi, chị ck giúp em 185k nhé', ['pay']],
+    [
+      'Cháu Minh lớp 6A bị ngã cầu thang đang cấp cứu, gia đình chuyển viện phí 15 triệu vào số này',
+      ['pay', 'relative'],
+    ],
+    [
+      'Con trai anh vừa gây tai nạn, cần nộp tiền bảo lãnh ngay, đừng nói cho vợ anh biết',
+      ['pay', 'hide', 'relative'],
+    ],
+    ['Hệ thống treo, chị chụp mã OTP gửi em để em xử lý cho nhanh', ['secret']],
+    ['Quý khách được nâng hạn mức thẻ, vui lòng cung cấp ảnh 2 mặt thẻ để xử lý', ['secret']],
+    [
+      'Thầy Tuấn đọc lệnh chứng khoán, cam kết lãi 30% mỗi tháng, tham gia nhóm Telegram',
+      ['easyMoney', 'moveChat'],
+    ],
+    ['Mỗi ngày xem video 30 phút nhận 300-800k, nạp 100k nhận lại 130k ngay', ['pay', 'easyMoney']],
+    ['Điện lực: quý khách được hoàn lại 500.000đ, bấm evn-hoantien.vip nhận ngay', ['prize']],
+    [
+      'Thẻ phát sinh phí 3.990.000đ, nếu không phải quý khách vui lòng huỷ giao dịch tại vpb-huythe.xyz',
+      ['login'],
+    ],
+    [
+      'Hi mum, I dropped my phone, this is my temporary number. Can you pay a bill for me?',
+      ['pay', 'relative'],
+    ],
   ])('names what stands out in %j', (message, signs) => {
     expect(messageSigns(message)).toEqual(signs);
   });
@@ -72,6 +109,21 @@ describe('messageSigns', () => {
     'Ngân hàng không bao giờ yêu cầu khách hàng cung cấp mật khẩu, mã OTP qua điện thoại hay tin nhắn.',
     'Em gửi anh báo cáo tháng 12, anh xem giúp em trước 5h chiều nay nhé.',
     'Anh ơi 9h mai họp nhé, link đây: https://meet.google.com/abc-defg-hij',
+    // Without accents these read like the words of a scam.
+    'Còn lại 3 ngày nữa là đến Tết rồi, cả nhà chuẩn bị đồ đạc nhé',
+    'Tối nay mẹ nấu canh nóng với thịt kho, về sớm ăn cơm nha con',
+    'Mua giúp em cốc 500ml với 2 cốc trà đào nha',
+    'Ủy ban nhân dân phường cập nhật lịch tiêm chủng tháng 12 cho trẻ dưới 5 tuổi',
+    'Anh đang gửi video cho vợ xem, tí gọi lại nhé',
+    // News in a family, without a request for money.
+    'Bà nội nhập viện hôm qua, mổ xong ổn rồi, cuối tuần anh em mình vào thăm nhé',
+    'Bé nhà em bị ngã xe, xin cô cho cháu nghỉ học hôm nay ạ',
+    'Đừng nói với bố nhé, tối mai mình tổ chức sinh nhật bất ngờ',
+    'Em quên mật khẩu wifi rồi, chị nhắn lại cho em với',
+    'Em cài app Zoom chưa, tối nay học online nhé',
+    'Chị gửi em số tài khoản, em chuyển tiền cơm trưa cho nha',
+    'Nhóm VIP của câu lạc bộ mình họp tối thứ bảy nhé mọi người',
+    'Chị bấm vào link này để vào phòng họp nhé https://zoom.us/j/123456789',
     'OTP is wrong, see you at the usual place after work tomorrow',
   ])('stays silent for %j', (message) => {
     expect(messageSigns(message)).toEqual([]);
@@ -102,6 +154,8 @@ describe('messageSigns', () => {
     messageSigns('cung cap a b c d e '.repeat(20_000));
     messageSigns('khong '.repeat(50_000));
     messageSigns('vui long hay yeu cau '.repeat(20_000));
+    messageSigns('cai app video quay lai nap 5k '.repeat(20_000));
+    messageSigns('ma otp tung clip '.repeat(20_000));
     expect(performance.now() - start).toBeLessThan(2_000);
   });
 });

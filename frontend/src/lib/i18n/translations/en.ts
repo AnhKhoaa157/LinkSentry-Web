@@ -228,7 +228,10 @@ export const en = {
     'Genuine messages do some of these things too, and a scam may do none of them. LinkSentry looks for them on your device and sends the message nowhere.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
-  'scanner.signs.login.what': 'It tells you to sign in, verify or update something through a link.',
+  'scanner.signs.blackmail.what': 'It threatens to share private photos or videos.',
+  'scanner.signs.blackmail.advice':
+    'Do not pay, because they will ask again. Keep the messages and tell the police.',
+  'scanner.signs.login.what': 'It tells you to sign in, verify, update or cancel something through a link.',
   'scanner.signs.login.advice': 'Open the official app yourself instead of using the link.',
   'scanner.signs.app.what': 'It tells you to install an app or open a file.',
   'scanner.signs.app.advice': 'Install apps only from the App Store or Google Play.',
