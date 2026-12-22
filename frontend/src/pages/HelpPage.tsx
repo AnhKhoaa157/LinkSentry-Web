@@ -1,0 +1,85 @@
+import { Link } from 'react-router';
+
+import { Card } from '@/components/ui/Card';
+import type { TranslationKey } from '@/lib/i18n/translations';
+import { useLocale } from '@/lib/i18n/useLocale';
+
+/** What happened, in the order it gets worse, and what to do about it, most urgent first. */
+const SITUATIONS = [
+  { id: 'opened', steps: ['help.opened.1', 'help.opened.2', 'help.opened.3'] },
+  { id: 'typed', steps: ['help.typed.1', 'help.typed.2', 'help.typed.3', 'help.typed.4'] },
+  { id: 'paid', steps: ['help.paid.1', 'help.paid.2', 'help.paid.3', 'help.paid.4', 'help.paid.5'] },
+  {
+    id: 'installed',
+    steps: [
+      'help.installed.1',
+      'help.installed.2',
+      'help.installed.3',
+      'help.installed.4',
+      'help.installed.5',
+    ],
+  },
+] as const satisfies ReadonlyArray<{ id: string; steps: readonly TranslationKey[] }>;
+
+const CONTACTS = ['help.contact.bank', 'help.contact.police', 'help.contact.156'] as const;
+
+/**
+ * What to do after the click: general advice that banks, the press and local authorities agree on.
+ * It names no bank's number, because one that goes out of date would send people to a stranger.
+ */
+export function HelpPage() {
+  const { t } = useLocale();
+
+  return (
+    <div className="mx-auto w-full max-w-4xl space-y-10">
+      <header className="page-intro space-y-4">
+        <p className="eyebrow">{t('help.eyebrow')}</p>
+        <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('help.title')}</h1>
+        <p className="body-secondary text-base leading-7">{t('help.intro')}</p>
+      </header>
+
+      <nav aria-label={t('help.choose')}>
+        <ul className="flex flex-wrap gap-2">
+          {SITUATIONS.map(({ id }) => (
+            <li key={id}>
+              <a href={`#${id}`} className="ui-button ui-button-secondary">
+                {t(`help.${id}.title`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {SITUATIONS.map(({ id, steps }) => (
+        <section
+          key={id}
+          id={id}
+          aria-labelledby={`${id}-heading`}
+          className="surface-panel scroll-mt-36 p-5 sm:p-6"
+        >
+          <h2 id={`${id}-heading`} className="section-title text-content-primary">
+            {t(`help.${id}.title`)}
+          </h2>
+          <ol className="body-secondary mt-4 list-decimal space-y-3 pl-5 text-base leading-7">
+            {steps.map((step) => (
+              <li key={step}>{t(step)}</li>
+            ))}
+          </ol>
+        </section>
+      ))}
+
+      <Card title={t('help.contactTitle')}>
+        <ul className="body-secondary list-disc space-y-3 pl-5 text-base leading-7">
+          {CONTACTS.map((key) => (
+            <li key={key}>{t(key)}</li>
+          ))}
+        </ul>
+        <p className="body-muted mt-5 text-sm leading-6">{t('help.note')}</p>
+      </Card>
+
+      <Link to="/" className="ui-button ui-button-secondary">
+        {t('common.backToScanner')}
+      </Link>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -64,6 +64,18 @@ describe('application shell', () => {
 
     expect(screen.getByRole('heading', { name: /page not found/i, level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute('href', '/');
+  });
+
+  it('says what to do after a click, one list for each situation', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AppRoutes />, { route: '/' });
+
+    await user.click(screen.getByRole('link', { name: 'See what to do' }));
+
+    expect(screen.getByRole('heading', { name: 'I clicked. What now?', level: 1 })).toBeInTheDocument();
+    const paid = screen.getByRole('region', { name: 'I sent money' });
+    expect(within(paid).getAllByRole('listitem')[1]).toHaveTextContent(/call your bank now/i);
+    expect(screen.getByRole('link', { name: 'I sent money' })).toHaveAttribute('href', '#paid');
   });
 
   it('opens the quiz from the home page, at the top', async () => {

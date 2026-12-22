@@ -60,6 +60,12 @@ export function HomePage() {
         </Link>
       </section>
 
+      <Card title={t('home.helpTitle')} description={t('home.helpDescription')}>
+        <Link to="/help" className="ui-button ui-button-secondary">
+          {t('home.helpLink')}
+        </Link>
+      </Card>
+
       <Card title={t('home.quizTitle')} description={t('home.quizDescription')}>
         <Link to="/quiz" className="ui-button ui-button-secondary">
           {t('home.quizLink')}

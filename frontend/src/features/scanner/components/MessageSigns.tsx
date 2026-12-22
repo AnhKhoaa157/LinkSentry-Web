@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import type { MessageSign } from '@/features/scanner/messageSigns';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -21,6 +23,12 @@ export function MessageSigns({ signs }: { readonly signs: readonly MessageSign[]
               </li>
             ))}
           </ul>
+          <Link
+            to="/help"
+            className="text-accent-strong mt-3 inline-flex text-sm font-bold underline underline-offset-4"
+          >
+            {t('help.link')}
+          </Link>
           <p className="body-muted mt-3 text-xs leading-5">{t('scanner.signs.note')}</p>
         </div>
       ) : null}

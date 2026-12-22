@@ -134,6 +134,18 @@ test('scans a link shared from another app without putting it in the address', a
   expect(page.url()).not.toContain('xac-minh');
 });
 
+test('leads from a risky result to what to do after a click', async ({ page }) => {
+  await page.goto('/');
+  await submit(page, SUSPICIOUS);
+
+  await page.getByRole('link', { name: 'Đã lỡ bấm hoặc nhập thông tin?' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Lỡ bấm rồi thì làm gì?' })).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole('link', { name: 'Đã chuyển tiền' }).click();
+  await expect(page.getByRole('heading', { name: 'Đã chuyển tiền' })).toBeInViewport();
+});
+
 test('explains the answers of the quiz', async ({ page, api }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Chơi thử' }).click();
