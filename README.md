@@ -371,8 +371,8 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name) but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
 | `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip` | HIGH | 30 | The front part only looks like a `.vn` address. Not found among a million popular hosts |
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
-| `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com` | LOW | 5 | Alone it stays in the LOW band |
-| `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com` or `telegra.ph` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
+| `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or through a free tunnel such as `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
+| `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
 | `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
 | `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
 | `SUSPICIOUS_REDIRECT_TARGET` | A query parameter holds an address that matches a host rule the link itself does not, or hides its host behind `@` | MEDIUM, or HIGH when that address imitates a brand or government name | 20, or 45 | Read as text, never opened, and never repeated in the finding |
@@ -488,7 +488,7 @@ The current registry is manually curated local data containing:
 | Trezor | `trezor.io` |
 | Kraken | `kraken.com` |
 | Google | `google.com`, `google.*`, `*.google`, `youtube.com`, `youtube.*`, `gmail.com`, `google.org`, `google.net`, `google.dev`, `google-analytics.com`, `google.github.io` |
-| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io` |
+| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io` |
 | Amazon | `amazon.com`, `amazon.*`, `*.amazon`, `amazon.jobs`, `amazon.dev`, `amazon.work`, `aboutamazon.com`, `amazon-corp.com` |
 | WalletConnect | `walletconnect.com`, `walletconnect.network`, `walletconnect.org` |
 | KuCoin | `kucoin.com` |
@@ -686,7 +686,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.11.0"
+    "engineVersion": "0.12.0"
   }
 }
 ```
@@ -757,7 +757,7 @@ The frontend uses React, TypeScript, and Vite. It has a shared Axios client, Tan
 
 The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`.
 
-Facebook, Google and other sites replace the links on their pages with one of their own, such as `l.facebook.com/l.php?u=…`. `unwrapLink.ts` reads the real address inside it, and only that address is checked and sent. The extension does the same.
+Facebook, Google and other sites replace the links on their pages with one of their own, such as `l.facebook.com/l.php?u=…`. `unwrapLink.ts` reads the real address inside it, and only that address is checked and sent. Google's fast copies (`google.com/amp/s/…`) and translated pages (`….translate.goog`) are read the same way. The extension does the same.
 
 - A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, that host is the one checked.
@@ -988,7 +988,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.11.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.12.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
