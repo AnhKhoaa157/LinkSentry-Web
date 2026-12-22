@@ -38,7 +38,7 @@ export function MethodologyPage() {
           <p className="border-border-default bg-surface-inset rounded-lg border px-4 py-4 font-mono text-sm break-words">
             login.vietcombank.com.vn.
             <wbr />
-            <span className="whitespace-nowrap">evil-domain.xyz</span>
+            <strong className="text-content-primary whitespace-nowrap">evil-domain.xyz</strong>
           </p>
           <p className="body-secondary mt-4 text-sm leading-6">{t('methodology.exampleBody')}</p>
           <p className="body-secondary mt-3 text-sm leading-6">{t('methodology.exampleSuffix')}</p>
@@ -66,7 +66,7 @@ export function MethodologyPage() {
       </section>
 
       <Card title={t('methodology.limitTitle')}>
-        <ul className="body-secondary list-inside list-disc space-y-3 text-sm leading-6">
+        <ul className="body-secondary list-disc space-y-3 pl-5 text-sm leading-6">
           {limits.map((key) => (
             <li key={key}>{t(key)}</li>
           ))}

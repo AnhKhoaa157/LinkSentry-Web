@@ -349,17 +349,7 @@ export function Scanner() {
           ) : null}
 
           {scanResponse ? (
-            <div ref={resultRef} className="border-border-default mt-8 border-t pt-7">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="eyebrow">{t('scanner.resultHeading')}</p>
-                  <p className="body-secondary mt-1 text-sm">{t('scanner.resultDescription')}</p>
-                </div>
-                <p className="body-muted font-mono text-xs">
-                  {t('scanner.engineVersion', { version: scanResponse.meta.engineVersion })}
-                </p>
-              </div>
-
+            <div ref={resultRef} className="border-border-default mt-8 border-t">
               <ScanResult data={scanResponse.data} />
 
               <div className="border-border-default mt-6 border-t pt-4">
@@ -384,6 +374,9 @@ export function Scanner() {
                     </Link>
                   </>
                 )}
+                <p className="body-muted mt-3 text-xs">
+                  {t('scanner.engineVersion', { version: scanResponse.meta.engineVersion })}
+                </p>
               </div>
             </div>
           ) : null}

@@ -78,7 +78,7 @@ describe('extension service worker', () => {
     expect(chromeStub.contextMenus.removeAll).toHaveBeenCalledOnce();
     expect(chromeStub.contextMenus.create).toHaveBeenCalledWith({
       id: MENU_ID,
-      title: 'Kiểm tra liên kết này bằng LinkSentry',
+      title: 'Kiểm tra link này bằng LinkSentry',
       contexts: ['link'],
       targetUrlPatterns: ['http://*/*', 'https://*/*'],
     });

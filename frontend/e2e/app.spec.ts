@@ -14,11 +14,25 @@ test('scans one link, and never opens it', async ({ page, api }) => {
 
   await submit(page, SUSPICIOUS);
 
-  await expect(page.getByText('Kết quả phân tích').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible();
   await expect(page.getByText('Tên thương hiệu nằm ngoài tên miền chính thức')).toBeVisible();
   await expect(page.locator(`a[href*="xac-minh-tai-khoan"]`)).toHaveCount(0);
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
   await expectAccessible(page);
+});
+
+test('fits the smallest phones, with the score clear of the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await submit(page, SUSPICIOUS);
+
+  const score = page.getByRole('heading', { name: /^70/ });
+  const top = async () =>
+    (await score.boundingBox())!.y - (await page.getByRole('banner').boundingBox())!.height;
+  await expect.poll(top).toBeGreaterThan(0);
+  await expect.poll(top).toBeLessThan(200);
+  expect((await page.getByRole('banner').boundingBox())!.height).toBeLessThan(120);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
 test('finds the links in a whole message and sends only them', async ({ page, api }) => {
@@ -115,12 +129,12 @@ test('waits for a sleeping server, then scans by itself', async ({ page, api }) 
   await page.goto('/');
 
   await submit(page, SUSPICIOUS);
-  await expect(page.getByText('Link sẽ được quét ngay khi máy chủ sẵn sàng.')).toBeVisible();
+  await expect(page.getByText('Link sẽ được kiểm tra ngay khi máy chủ sẵn sàng.')).toBeVisible();
   await expectAccessible(page);
   expect(api.posts).toEqual([]);
 
   api.isAsleep = false;
-  await expect(page.getByText('Kết quả phân tích').first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible({ timeout: 15_000 });
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
@@ -161,7 +175,7 @@ test('scans a link shared from another app without putting it in the address', a
     form.submit();
   }, `Xem nè ${SUSPICIOUS}`);
 
-  await expect(page.getByText('Kết quả phân tích').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible();
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
   expect(page.url()).not.toContain('xac-minh');
 });

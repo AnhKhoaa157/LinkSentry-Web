@@ -175,10 +175,7 @@ describe('BatchScanner', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('Skipped')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /get a license to save future scans/i })).toHaveAttribute(
-      'href',
-      '/license',
-    );
+    expect(screen.getByRole('link', { name: /see the license types/i })).toHaveAttribute('href', '/license');
     expect(postSpy).toHaveBeenCalledOnce();
   });
 

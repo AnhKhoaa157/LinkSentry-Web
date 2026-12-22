@@ -209,11 +209,9 @@ describe('Popup', () => {
 
     await user.click(screen.getByRole('button', { name: 'VI' }));
 
-    expect(screen.getByRole('button', { name: 'Xem lịch sử quét' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Xem lịch sử kiểm tra' })).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'Web và extension phải dùng các thiết bị được gán cùng giấy phép để chia sẻ lịch sử quét.',
-      ),
+      screen.getByText('Trang web và tiện ích phải dùng cùng một giấy phép thì mới thấy chung lịch sử.'),
     ).toBeInTheDocument();
   });
 
@@ -792,15 +790,15 @@ describe('Popup', () => {
 
     await user.click(screen.getByRole('button', { name: 'VI' }));
 
-    expect(screen.getByText('Sẵn sàng phân tích tab hiện tại.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Phân tích tab này' })).toBeInTheDocument();
+    expect(screen.getByText('Sẵn sàng kiểm tra tab này.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kiểm tra tab này' })).toBeInTheDocument();
     expect(localStorage.getItem('linksentry.locale')).toBe('vi');
 
     unmount();
     stubActiveTab(SCAN_URL);
     renderWithProviders(<Popup />);
 
-    expect(await screen.findByText('Sẵn sàng phân tích tab hiện tại.')).toBeInTheDocument();
+    expect(await screen.findByText('Sẵn sàng kiểm tra tab này.')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'EN' }));
     expect(screen.getByText('Ready to scan the current tab.')).toBeInTheDocument();

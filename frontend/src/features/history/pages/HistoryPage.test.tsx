@@ -399,7 +399,7 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    const ruleSelect = await screen.findByRole('button', { name: /^Quy tắc đã phát hiện/ });
+    const ruleSelect = await screen.findByRole('button', { name: /^Dấu hiệu/ });
     await user.click(ruleSelect);
     expect(screen.getByRole('option', { name: 'Thiếu HTTPS' })).toBeInTheDocument();
     expect(screen.queryByText('MISSING_HTTPS')).not.toBeInTheDocument();
@@ -411,8 +411,8 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    expect(await screen.findByRole('heading', { name: 'Lịch sử quét', level: 1 })).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: 'Chưa có bản quét được lưu' })).toBeInTheDocument();
-    expect(screen.getByText(/lần quét dùng thử không bao giờ được lưu/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Lịch sử kiểm tra', level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Chưa có gì được lưu' })).toBeInTheDocument();
+    expect(screen.getByText(/lần dùng thử không được lưu/i)).toBeInTheDocument();
   });
 });

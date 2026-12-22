@@ -52,7 +52,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="site-header__controls">
-          <LicenseBadge />
+          <span className="site-header__license">
+            <LicenseBadge />
+          </span>
           <ThemeSwitcher />
           <LanguageSwitcher />
         </div>

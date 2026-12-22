@@ -378,7 +378,7 @@ describe('Scanner', () => {
     expect(screen.getByText('Connection is not encrypted')).toBeInTheDocument();
     expect(screen.getAllByText('security-check.invalid')).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /open your private result/i })).not.toBeInTheDocument();
-    const licenseLink = screen.getByRole('link', { name: /get a license to save future scans/i });
+    const licenseLink = screen.getByRole('link', { name: /see the license types/i });
     expect(licenseLink).toHaveAttribute('href', '/license');
     // A trial scan exposes only the license route, never a URL-derived target.
     expect(licenseLink.getAttribute('href')).not.toMatch(/login|example|security-check|http/i);
@@ -569,7 +569,7 @@ describe('Scanner', () => {
     expect(alert).not.toHaveTextContent(/\d+\s*(second|minute|hour|s\b)/i);
     expect(alert).not.toHaveTextContent(/remaining|reset|quota|address|ip\b/i);
 
-    const licenseLink = screen.getByRole('link', { name: /get a license to save future scans/i });
+    const licenseLink = screen.getByRole('link', { name: /see the license types/i });
     expect(licenseLink).toHaveAttribute('href', '/license');
     // The link must never carry the submitted URL or any address.
     expect(licenseLink.getAttribute('href')).not.toMatch(/login|example|security-check|http/i);
