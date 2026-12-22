@@ -85,11 +85,28 @@ describe('messageSigns', () => {
       'Hi mum, I dropped my phone, this is my temporary number. Can you pay a bill for me?',
       ['pay', 'relative'],
     ],
+    [
+      'Theo Nghị định 320/2026, quý nhà đầu tư phải liên kết tài khoản chứng khoán với VNeID trước 31/12. Thực hiện tại link sau',
+      ['login'],
+    ],
+    [
+      '[CSGT] Phương tiện của bạn vi phạm tốc độ, mức phạt 50.000 VND. Quá 24h sẽ tăng nặng. Nộp phạt: dichvuconghs.com',
+      ['pay', 'threat'],
+    ],
+    [
+      'Bạn có bưu kiện quốc tế bị hải quan giữ, vui lòng thanh toán 1.250.000đ phí thông quan để nhận hàng',
+      ['pay'],
+    ],
+    ['Mình là Lan bạn học cũ, đang kẹt tiền, cho mình mượn 5 triệu mai trả', ['pay']],
+    ['Your parcel is on hold due to unpaid duty of $1.99. Pay now to avoid return: usps-hold.top', ['pay']],
   ])('names what stands out in %j', (message, signs) => {
     expect(messageSigns(message)).toEqual(signs);
   });
 
   it.each([
+    'Anh ơi mai nhớ đóng tiền học cho con nha, hạn tới thứ 6',
+    'Cho mình mượn cuốn sách Toán nha, mai mình trả',
+    'Tin nhắn hôm qua anh lỡ xóa rồi, em gửi lại giúp anh',
     'VCB: Tuyet doi KHONG cung cap ten dang nhap, mat khau, OTP cho bat ky ai, ke ca nhan vien ngan hang.',
     'Quý khách không cung cấp mã OTP, mật khẩu cho người khác dưới mọi hình thức.',
     'Ma OTP cua quy khach la 482913, hieu luc 2 phut. Nhap ma de xac nhan giao dich. KHONG chia se ma nay.',
