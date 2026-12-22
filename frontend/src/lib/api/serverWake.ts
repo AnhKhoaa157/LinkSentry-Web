@@ -6,8 +6,8 @@ import { env } from '@/lib/config/env';
 /**
  * Waits for a sleeping API server before anything is sent to it.
  *
- * The free hosting plan stops the server after 15 idle minutes, and starting it again takes a
- * few minutes. A scan sent meanwhile would time out in the browser, yet the server could still
+ * The free hosting plan stops the server after 15 idle minutes, and starting it again takes about a
+ * minute. A scan sent meanwhile would time out in the browser, yet the server could still
  * handle it once it is up, which would use up a trial scan nobody sees. So a request that finds
  * no recent sign of life first waits here for the health endpoint, which has no side effects.
  */

@@ -85,7 +85,7 @@ public class DeepSeekChatClient {
               domain as a level or depth. "Hostname" means the whole name, not only a
               subdomain: call it "tên máy chủ".
             - Batch scan takes one link per line and can export CSV.
-            - After a quiet spell the server needs about 3 minutes to start. The page waits
+            - After a quiet spell the server needs about a minute to start. The page waits
               and then continues by itself.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
               per batch, no saved history, 5 chatbot questions a day. Plus: 100 scans, 10 links,
