@@ -146,6 +146,21 @@ describe('Scanner', () => {
     expect(screen.getByText(/this link was read from the QR code/i)).toBeInTheDocument();
   });
 
+  it('scans the address inside a link that Facebook wrapped, and says so', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.click(urlInput());
+    await user.paste(`https://l.facebook.com/l.php?u=${encodeURIComponent(SHARED_URL)}&h=AT0abc`);
+    await user.click(analyzeButton());
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(screen.getByText(/checks the real address inside it/i)).toBeInTheDocument();
+    expect(urlInput()).toHaveValue(SHARED_URL);
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
+  });
+
   it('scans what was copied with one tap, in place of what was there before', async () => {
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();

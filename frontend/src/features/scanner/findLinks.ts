@@ -10,6 +10,8 @@
  * A link's host is never cut short, because the result must not look better than the link does.
  */
 
+import { unwrapLink } from '@/features/scanner/unwrapLink';
+
 /** Endings that hardly ever begin a sentence. */
 const PLAIN_ENDINGS = new Set('com net org vn info biz edu gov xyz icu cyou sbs cfd cc'.split(' '));
 
@@ -76,11 +78,14 @@ interface FoundLink {
   isSiteName: boolean;
 }
 
-/** Each distinct link in {@link text}, in order. Text that is one full link is returned as it is. */
+/**
+ * Each distinct link in {@link text}, in order. Text that is one full link is returned as it is. A
+ * link wrapped by a site such as Facebook gives the address inside it, see `unwrapLink.ts`.
+ */
 export function findLinks(text: string): string[] {
   const trimmed = text.trim().replace(DISABLED_SCHEME, 'http$1$2://').replace(DISABLED_FULL_STOP, '.');
   if (/^https?:\/\/\S+$/i.test(trimmed)) {
-    return [trimmed];
+    return [unwrapLink(trimmed)];
   }
 
   const isMessage = /\s/.test(trimmed);
@@ -95,7 +100,7 @@ export function findLinks(text: string): string[] {
   // "vnexpress.net: ... https://vnexpress.net/a" holds one link and the name of its site.
   const linkedHosts = new Set(found.filter((item) => !item.isSiteName).map((item) => hostOf(item.link)));
   const links = found.filter((item) => !item.isSiteName || !linkedHosts.has(hostOf(item.link)));
-  return [...new Set(links.map((item) => item.link))];
+  return [...new Set(links.map((item) => unwrapLink(item.link)))];
 }
 
 /** The links in {@link run}, a piece of text without spaces. */

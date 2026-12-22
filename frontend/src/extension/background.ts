@@ -4,7 +4,8 @@
  * Right-clicking an http(s) link offers "Check this link"; right-clicking a
  * selected text offers to check it. Choosing one parks the links, and the scam
  * signs found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
- * popup, which scans the links.
+ * popup, which scans the links. A link that a site such as Facebook wrapped is
+ * parked as the address inside it (see `unwrapLink.ts`).
  * When the browser will not open the popup programmatically, a badge on the
  * toolbar icon asks the user to click it instead.
  *
@@ -16,6 +17,7 @@
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
 import { findLinks } from '@/features/scanner/findLinks';
 import { messageSigns } from '@/features/scanner/messageSigns';
+import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
 import { dictionaries, type TranslationKey } from '@/lib/i18n/translations';
@@ -84,7 +86,7 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
     return { urls: findLinks(text), signs: messageSigns(text) };
   }
   return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl)
-    ? { urls: [info.linkUrl], signs: [] }
+    ? { urls: [unwrapLink(info.linkUrl)], signs: [] }
     : null;
 }
 

@@ -61,6 +61,13 @@ describe('findLinks', () => {
     expect(findLinks(text)).toEqual(expected);
   });
 
+  it('gives the address inside a link that Facebook wrapped', () => {
+    const wrapped = 'https://l.facebook.com/l.php?u=https%3A%2F%2Fvcb-xacthuc.top%2Fa&h=AT0abc';
+
+    expect(findLinks(wrapped)).toEqual(['https://vcb-xacthuc.top/a']);
+    expect(findLinks(`Xem ${wrapped} hoặc vcb-xacthuc.top/a nhé`)).toEqual(['https://vcb-xacthuc.top/a']);
+  });
+
   it('reads accents typed as separate characters', () => {
     expect(findLinks('Truy cập vcb-xacthuc.com.Nếu không sẽ bị khóa'.normalize('NFD'))).toEqual([
       'https://vcb-xacthuc.com',
@@ -143,8 +150,8 @@ describe('findLinks', () => {
   });
 
   it('keeps an address carried in the query with the link around it', () => {
-    expect(findLinks('mo google.com/url?q=https://evil.top/login nhe')).toEqual([
-      'https://google.com/url?q=https://evil.top/login',
+    expect(findLinks('mo example.com/go?q=https://evil.top/login nhe')).toEqual([
+      'https://example.com/go?q=https://evil.top/login',
     ]);
     expect(findLinks('gui a@b.unknown?u=https://evil.top/login nhe')).toContain(
       'https://a@b.unknown?u=https://evil.top/login',

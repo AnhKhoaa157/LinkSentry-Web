@@ -1,0 +1,54 @@
+/**
+ * Facebook, Google and other sites replace the links on their pages with one of their own that
+ * leads on to the real address, such as `l.facebook.com/l.php?u=https%3A%2F%2Fvcb-xacthuc.top`.
+ * A result for that link would only describe Facebook. The real address is written inside it, so
+ * it is read from the text here; nothing is opened.
+ */
+
+/** Host and path of each such link, without "www.", and the parameters that may hold the address. */
+const WRAPPERS: readonly [address: RegExp, ...parameters: string[]][] = [
+  [/^(?:lm?\.|m\.)?(?:facebook|messenger)\.com\/(?:l\.php|flx\/warn\/)$/, 'u'],
+  [/^l\.(?:instagram\.com|threads\.(?:net|com))\/$/, 'u'],
+  [/^l\.wl\.co\/l$/, 'u'],
+  [/^google\.(?:com?\.)?[a-z]{2,3}\/url$/, 'q', 'url'],
+  [/^youtube\.com\/redirect$/, 'q'],
+  [/^tiktok\.com\/link\/v2$/, 'target'],
+  [/^linkedin\.com\/(?:safety\/go|redir\/redirect)\/?$/, 'url'],
+  [/^out\.reddit\.com\//, 'url'],
+  [/^vk\.com\/away\.php$/, 'to'],
+  [/^steamcommunity\.com\/linkfilter\/$/, 'u', 'url'],
+  [/^t\.umblr\.com\/redirect$/, 'z'],
+  [/^slack-redir\.net\/link$/, 'url'],
+  [/^duckduckgo\.com\/l\/$/, 'uddg'],
+  [/^[a-z\d]+\.safelinks\.protection\.outlook\.com\/$/, 'url'],
+];
+
+/** One wrapped link may hold another; a longer chain is not worth following. */
+const MAX_LAYERS = 5;
+
+/** The address a wrapped link leads to, or the link as it is. */
+export function unwrapLink(link: string): string {
+  let current = link;
+  for (let layer = 0; layer < MAX_LAYERS; layer++) {
+    const inner = innerLink(current);
+    if (inner === null) {
+      break;
+    }
+    current = inner;
+  }
+  return current;
+}
+
+function innerLink(link: string): string | null {
+  if (!/^https?:\/\//i.test(link) || !URL.canParse(link)) {
+    return null;
+  }
+  const { hostname, pathname, searchParams } = new URL(link);
+  const address = hostname.replace(/^www\./, '') + pathname;
+  const parameters = WRAPPERS.find(([wrapper]) => wrapper.test(address))?.slice(1) as string[] | undefined;
+  return (
+    parameters
+      ?.map((parameter) => searchParams.get(parameter)?.trim() ?? '')
+      .find((value) => /^https?:\/\/[^\s/]/i.test(value)) ?? null
+  );
+}
