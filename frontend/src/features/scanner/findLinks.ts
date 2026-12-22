@@ -42,6 +42,14 @@ const TRAILING_PUNCTUATION = /(?<![.,;:!?)\]}…])[.,;:!?)\]}…]+$/;
 /** Browsers read these as full stops inside a host. */
 const OTHER_FULL_STOPS = /[。．｡․]/g;
 
+/**
+ * How people write a link in a warning so that no app opens it: "hxxps://vcb-xacthuc[.]top". The
+ * picture of a result here writes domains that way too.
+ */
+const DISABLED_SCHEME = /\bh(?:xxp(s?)(?:\[:\]|:)|ttp(s?)\[:\])\/\//gi;
+const DISABLED_FULL_STOP =
+  /(?<=[\p{L}\p{N}])(?:\[(?:\.|dot)\]|\((?:\.|dot)\)|\{(?:\.|dot)\})(?=[\p{L}\p{N}])/giu;
+
 /** Characters with no width. Browsers skip them, so they must not split a host here either. */
 const INVISIBLE = /\p{Default_Ignorable_Code_Point}/gu;
 
@@ -70,7 +78,7 @@ interface FoundLink {
 
 /** Each distinct link in {@link text}, in order. Text that is one full link is returned as it is. */
 export function findLinks(text: string): string[] {
-  const trimmed = text.trim();
+  const trimmed = text.trim().replace(DISABLED_SCHEME, 'http$1$2://').replace(DISABLED_FULL_STOP, '.');
   if (/^https?:\/\/\S+$/i.test(trimmed)) {
     return [trimmed];
   }
