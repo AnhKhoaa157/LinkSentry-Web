@@ -3,11 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { findLinks } from '@/features/scanner/findLinks';
 
 describe('findLinks', () => {
-  it('returns a text that is one full link exactly as it was pasted', () => {
-    const link = 'https://user:pw@login.example.com.evil.invalid/a,b).?next=https://other.invalid/';
+  it('returns a text that is one full link exactly as it was pasted, but for a name before its host', () => {
+    const link = 'https://login.example.com.evil.invalid/a,b).?next=https://other.invalid/';
 
     expect(findLinks(link)).toEqual([link]);
     expect(findLinks(`  ${link}\n`)).toEqual([link]);
+    expect(findLinks(link.replace('//', '//user:pw@'))).toEqual([link]);
   });
 
   it.each([
@@ -87,10 +88,10 @@ describe('findLinks', () => {
 
   it.each([
     ['vietcombank.com.vn.evil.top', ['https://vietcombank.com.vn.evil.top']],
-    ['vietcombank.com.vn@evil.top/login', ['https://vietcombank.com.vn@evil.top/login']],
-    ["https://vietcombank.com.vn'@evil.top/x", ["https://vietcombank.com.vn'@evil.top/x"]],
-    ['https://vietcombank.com.quy:x@evil.top', ['https://vietcombank.com.quy:x@evil.top']],
-    ["vietcombank.com.vn'@x@evil.top", ["https://vietcombank.com.vn'@x@evil.top"]],
+    ['vietcombank.com.vn@evil.top/login', ['https://evil.top/login']],
+    ["https://vietcombank.com.vn'@evil.top/x", ['https://evil.top/x']],
+    ['https://vietcombank.com.quy:x@evil.top', ['https://evil.top']],
+    ["vietcombank.com.vn'@x@evil.top", ['https://evil.top']],
     ['vietcombank.com.vn,evil.top/x', ['https://vietcombank.com.vn', 'https://evil.top/x']],
     ['https://vietcombank.com.vn,evil.top/x', ['https://vietcombank.com.vn', 'https://evil.top/x']],
     ['vietcombank.com.vn!%2eevil.top', ['https://vietcombank.com.vn!%2eevil.top']],
@@ -154,7 +155,7 @@ describe('findLinks', () => {
       'https://example.com/go?q=https://evil.top/login',
     ]);
     expect(findLinks('gui a@b.unknown?u=https://evil.top/login nhe')).toContain(
-      'https://a@b.unknown?u=https://evil.top/login',
+      'https://b.unknown?u=https://evil.top/login',
     );
     expect(findLinks('TP.HCM/x?u=https://evil.top/login nhe')).toEqual(['https://evil.top/login']);
   });

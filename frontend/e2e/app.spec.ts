@@ -21,6 +21,19 @@ test('scans one link, and never opens it', async ({ page, api }) => {
   await expectAccessible(page);
 });
 
+test('checks the real address after a name that hides it, and warns about the name', async ({
+  page,
+  api,
+}) => {
+  await page.goto('/');
+  await submit(page, SUSPICIOUS.replace('//', '//vietcombank.com.vn@'));
+
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible();
+  await expect(page.getByText('Link có tên đứng trước dấu @ để trông giống trang khác.')).toBeInViewport();
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+  await expectAccessible(page);
+});
+
 test('fits the smallest phones, with the score clear of the menu', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');

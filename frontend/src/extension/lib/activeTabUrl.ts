@@ -1,3 +1,5 @@
+import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
+
 export type UnsupportedReason = 'no-tab' | 'no-url' | 'unsupported-scheme' | 'malformed';
 
 export type ActiveTabLookup =
@@ -46,5 +48,5 @@ export async function getActiveTabUrl(): Promise<ActiveTabLookup> {
     return { scannable: false, reason: 'unsupported-scheme' };
   }
 
-  return { scannable: true, url: rawUrl };
+  return { scannable: true, url: withoutNameBeforeHost(rawUrl) };
 }

@@ -158,6 +158,15 @@ describe('messageSigns', () => {
     },
   );
 
+  it.each([
+    'https://vietcombank.com.vn@vcb-xacthuc.top/login',
+    'vietcombank.com.vn@vcb-xacthuc.top/login',
+    'https://l.facebook.com/l.php?u=https%3A%2F%2Fvietcombank.com.vn%40vcb-xacthuc.top',
+  ])('points out the name before the host of %s, also without a message', (link) => {
+    expect(messageSigns(link)).toEqual(['nameBeforeHost']);
+    expect(messageSigns(`Cung cap ma OTP ngay tai ${link} de mo khoa tai khoan`)[0]).toBe('nameBeforeHost');
+  });
+
   it('does not slow down on long text', () => {
     const start = performance.now();
     messageSigns('cung cap a b c d e '.repeat(20_000));

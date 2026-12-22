@@ -421,7 +421,7 @@ describe('Popup', () => {
     // Scanning the tab puts the message away.
     await user.click(scanButton());
     expect(await screen.findByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
-    expect(screen.queryByText('Read this message again')).not.toBeInTheDocument();
+    expect(screen.queryByText('Look closely at this')).not.toBeInTheDocument();
   });
 
   it('shows the signs of a selected text beside the result of its only link', async () => {
@@ -435,7 +435,7 @@ describe('Popup', () => {
     renderWithProviders(<Popup />);
 
     expect(await screen.findByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
-    expect(screen.getByText('Read this message again')).toBeInTheDocument();
+    expect(screen.getByText('Look closely at this')).toBeInTheDocument();
   });
 
   it('sets the installation up before it scans a link handed over by the context menu', async () => {
@@ -487,7 +487,7 @@ describe('Popup', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
-  it('submits exactly the active-tab URL as the request body and renders the result', async () => {
+  it('submits the active-tab URL without its credentials and renders the result', async () => {
     const query = stubActiveTab(SCAN_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();
@@ -500,7 +500,7 @@ describe('Popup', () => {
     expect(postSpy).toHaveBeenCalledTimes(1);
     expect(postSpy).toHaveBeenCalledWith(
       '/api/v1/scans',
-      { url: SCAN_URL },
+      { url: SCAN_URL.replace('scan-user:scan-password@', '') },
       {
         headers: { 'Accept-Language': 'en' },
       },

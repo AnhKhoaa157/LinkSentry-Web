@@ -13,7 +13,9 @@ export const scanRequestSchema = z.object({
     .min(1, 'validation.url.required')
     .max(2048, 'validation.url.maxLength')
     .refine((value) => value === value.trim(), 'validation.url.trim')
-    .refine((value) => /^https?:\/\//i.test(value), 'validation.url.scheme'),
+    .refine((value) => /^https?:\/\//i.test(value), 'validation.url.scheme')
+    // No browser opens it, so it must not cost one of the free scans.
+    .refine((value) => URL.canParse(value), 'validation.url.server'),
 });
 
 export type ScanRequest = z.infer<typeof scanRequestSchema>;

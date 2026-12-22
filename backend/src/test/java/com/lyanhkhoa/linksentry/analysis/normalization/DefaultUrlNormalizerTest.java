@@ -8,6 +8,7 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class DefaultUrlNormalizerTest {
 
@@ -75,6 +76,40 @@ class DefaultUrlNormalizerTest {
     @Test
     void rejectsMalformedInput() {
         assertInvalidUrl("not a url");
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = ' ', value = {
+        "https://evil.top/a|b /a|b",
+        "https://evil.top/{name}/a[1].html /{name}/a[1].html",
+        "https://evil.top/50% /50%",
+        "https://evil.top?q={a}|b^c[]&d=%zz ''",
+        "https://evil.top/#a#b /",
+        "https://evil.top\\\\@vietcombank.com.vn/login //@vietcombank.com.vn/login",
+    })
+    void readsTheHostAndPathOfALinkThatBrowsersOpen(String link, String path) {
+        NormalizedUrl result = normalizer.normalize(link);
+
+        assertThat(result.registrableDomain()).isEqualTo("evil.top");
+        assertThat(result.path()).isEqualTo(path);
+    }
+
+    @Test
+    void takesSpacesInAPathOrQueryButNotInAHost() {
+        assertThat(normalizer.normalize("https://evil.top/a b?c=d e").path()).isEqualTo("/a b");
+        assertInvalidUrl("https://evil .top/");
+        assertInvalidUrl("https://evil.top/a\nb");
+        assertInvalidUrl("https://evil.top/a\0b");
+    }
+
+    @Test
+    void readsAnUnderscoreInFrontOfTheDomainAsAHyphen() {
+        NormalizedUrl result = normalizer.normalize("https://vietcombank_login.evil.top/");
+
+        assertThat(result.asciiHost()).isEqualTo("vietcombank_login.evil.top");
+        assertThat(result.registrableDomain()).isEqualTo("evil.top");
+        assertThat(result.domainFeatures().hostTokens()).contains("vietcombank", "login");
+        assertInvalidUrl("https://_.evil.top/");
     }
 
     @Test

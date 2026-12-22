@@ -3,13 +3,24 @@ package com.lyanhkhoa.linksentry.analysis.normalization;
 import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.InvalidUrlException;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
-import java.net.URI;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+/**
+ * Splits a link where a browser does. Browsers open paths and queries that {@code java.net.URI}
+ * refuses, such as {@code /a|b}, {@code ?q={name}} or {@code /50%}, so those are taken as they are.
+ * In front of the query a browser reads {@code \} as {@code /}, which decides where the host ends.
+ */
 public final class DefaultUrlNormalizer implements UrlNormalizer {
 
     private static final int MAX_HOST_LENGTH = 253;
     private static final int MAX_PORT = 65_535;
+
+    private static final Pattern PARTS = Pattern.compile(
+            "(?<scheme>[a-z][a-z0-9+.-]*):(?://(?<authority>[^/\\\\?#]*))?"
+                    + "(?<path>[^?#]*)(?<query>\\?[^#]*)?(?<fragment>#.*)?",
+            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
 
     private final PublicSuffixDomainResolver domainResolver =
             new PublicSuffixDomainResolver();
@@ -18,10 +29,11 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
     @Override
     public NormalizedUrl normalize(String rawInput) {
         validateRawInput(rawInput);
-        URI uri = parseUri(rawInput);
-        ParsedAuthority authority = validateUri(uri);
-
-        return toNormalizedUrl(uri, rawInput, authority);
+        Matcher parts = PARTS.matcher(rawInput);
+        if (!parts.matches()) {
+            throw new InvalidUrlException("Malformed URL input");
+        }
+        return toNormalizedUrl(parts, rawInput, validateParts(parts));
     }
 
     private void validateRawInput(String rawInput) {
@@ -32,30 +44,26 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
         if (rawInput.length() > MAX_URL_LENGTH) {
             throw new InvalidUrlException("URL input exceeds maximum length");
         }
-    }
 
-    private URI parseUri(String rawInput) {
-        try {
-            return URI.create(rawInput);
-        } catch (IllegalArgumentException e) {
-            throw new InvalidUrlException("Malformed URL input", e);
+        if (!rawInput.equals(rawInput.strip()) || rawInput.chars().anyMatch(Character::isISOControl)) {
+            throw new InvalidUrlException("Malformed URL input");
         }
     }
 
-    private ParsedAuthority validateUri(URI uri) {
-        String scheme = uri.getScheme();
+    private ParsedAuthority validateParts(Matcher parts) {
+        String scheme = parts.group("scheme");
         if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
             throw new InvalidUrlException("Only http and https are supported");
         }
 
-        ParsedAuthority authority = parseAuthority(uri);
+        ParsedAuthority authority = parseAuthority(parts.group("authority"));
         String host = normalizeHost(authority.host());
         if (isIpLiteral(host)) {
             return new ParsedAuthority(host, authority.port(), host);
         }
 
         try {
-            String asciiHost = idnaProcessor.toAscii(host);
+            String asciiHost = toAscii(host);
             validateAsciiHost(asciiHost);
             return new ParsedAuthority(host, authority.port(), asciiHost);
         } catch (InvalidUrlException exception) {
@@ -65,8 +73,16 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
         }
     }
 
-    private ParsedAuthority parseAuthority(URI uri) {
-        String authority = uri.getRawAuthority();
+    /** Browsers open names with an underscore, which some hosts allow in front of their domain. */
+    private String toAscii(String host) {
+        if (host.indexOf('_') >= 0 && host.chars().allMatch(character -> character < 128)) {
+            idnaProcessor.toAscii(host.replace('_', 'x'));
+            return host;
+        }
+        return idnaProcessor.toAscii(host);
+    }
+
+    private ParsedAuthority parseAuthority(String authority) {
         if (authority == null || authority.isBlank() || authority.indexOf('@') >= 0) {
             throw new InvalidUrlException("URL must have a valid host");
         }
@@ -118,8 +134,8 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
         }
     }
 
-    private NormalizedUrl toNormalizedUrl(URI uri, String rawInput, ParsedAuthority authority) {
-        String scheme = uri.getScheme().toLowerCase(Locale.ROOT);
+    private NormalizedUrl toNormalizedUrl(Matcher parts, String rawInput, ParsedAuthority authority) {
+        String scheme = parts.group("scheme").toLowerCase(Locale.ROOT);
         String host = authority.host();
         boolean ipLiteral = isIpLiteral(host);
         String asciiHost = authority.asciiHost();
@@ -127,10 +143,10 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
             ? DomainParts.withoutRegistrableDomain()
             : resolveDomain(asciiHost);
         Integer port = authority.port();
-        String path = (uri.getRawPath() == null ? "" : uri.getRawPath());
+        String path = parts.group("path").replace('\\', '/');
 
         String redactedDisplayValue = scheme + "://" + host + (port == null ? "" : ":" + port) + path;
-        DomainFeatures domainFeatures = DomainFeatures.fromAsciiHost(asciiHost);
+        DomainFeatures domainFeatures = DomainFeatures.fromAsciiHost(asciiHost.replace('_', '-'));
 
         return new NormalizedUrl(
                 rawInput,
@@ -143,8 +159,8 @@ public final class DefaultUrlNormalizer implements UrlNormalizer {
                 domainParts.subdomains(),
                 port,
                 path,
-                uri.getRawQuery() != null,
-                uri.getRawFragment() != null,
+                parts.group("query") != null,
+                parts.group("fragment") != null,
                 ipLiteral
             );
     }
