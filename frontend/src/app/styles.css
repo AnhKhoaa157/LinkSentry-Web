@@ -154,7 +154,7 @@ html.dark {
     scroll-padding-top: 4.75rem;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 67.5em) {
     html {
       scroll-padding-top: 7.75rem;
     }
@@ -1141,7 +1141,8 @@ html.dark {
   }
 }
 
-@media (max-width: 680px) {
+/* Widths count in letters, so a phone set to large text gets the small layout it needs. */
+@media (max-width: 42.5em) {
   .display-title {
     font-size: clamp(2.15rem, 13vw, 3.5rem);
   }
@@ -1270,7 +1271,7 @@ html.dark {
   }
 }
 
-@media (min-width: 681px) and (max-width: 1080px) {
+@media (min-width: 42.51em) and (max-width: 67.5em) {
   .site-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.6rem 1rem;
@@ -1291,13 +1292,34 @@ html.dark {
   }
 }
 
-@media (min-width: 681px) and (max-width: 900px) {
+@media (min-width: 42.51em) and (max-width: 56.25em) {
   .admin-management-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 375px) {
+/* A line for the name and one for the buttons. So tall a header must not stay on screen. */
+@media (max-width: 19em) {
+  .site-header {
+    position: static;
+  }
+
+  .site-header__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-header__controls,
+  .site-header__navigation {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .site-header__controls {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 23.4375em) {
   /* The footer and the scanner still lead to the license page. */
   .site-header__license {
     display: none;
