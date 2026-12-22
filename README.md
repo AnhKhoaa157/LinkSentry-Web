@@ -368,9 +368,9 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `PUNYCODE_HOST` | A hostname label starts with `xn--` | MEDIUM | 15 | Punycode can be legitimate; this is only a review signal |
 | `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
-| `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name) but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
-| `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip` | HIGH | 30 | The front part only looks like a `.vn` address. Not found among a million popular hosts |
-| `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`; alone it stays in the LOW band |
+| `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name), or `govvn` inside a name, but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
+| `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip`, or the path starts with a `.vn` ending, such as `techcombank.cfd/com.vn` | HIGH | 30 | It only looks like a `.vn` address. The first shape was not found among a million popular hosts |
+| `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`, `lat`, `bond`, `xin`, `win`, `bid`, `loan`; alone it stays in the LOW band |
 | `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or through a free tunnel such as `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
 | `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
@@ -487,6 +487,7 @@ The current registry is manually curated local data containing:
 | Ledger | `ledger.com`, `ledgerwallet.com`, `ledger.fr` |
 | Trezor | `trezor.io` |
 | Kraken | `kraken.com` |
+| VCBF | `vcbf.com` |
 | Google | `google.com`, `google.*`, `*.google`, `youtube.com`, `youtube.*`, `gmail.com`, `google.org`, `google.net`, `google.dev`, `google-analytics.com`, `google.github.io` |
 | Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io` |
 | Amazon | `amazon.com`, `amazon.*`, `*.amazon`, `amazon.jobs`, `amazon.dev`, `amazon.work`, `aboutamazon.com`, `amazon-corp.com` |
@@ -504,6 +505,7 @@ A brand name joined to other characters counts only when it starts or ends a par
 - digits, or the country (`vn`, `vietnam`): `vnpay01.com`, `shopeevn.com`
 - a bait word, from `impersonation-lures.words` or `fused-words`: `zalopaylucky.com`. The country may follow it: `kekhaithuedientuvn.com`
 - anything, if the brand name has at least five letters and the TLD is often abused: `techcombankabc.top`
+- two more letters after a brand name of at least ten, unless its mistyped names are switched off below: `dichvuconghs.com`
 - three or more letters that end in a garbled "bank": `vcbdlgrcbonk.com`
 
 The names of brands with `read-inside-names` (VNeID, Giao Hàng Tiết Kiệm, MetaMask, Trust Wallet, MyEtherWallet, Coinbase, Uniswap, PancakeSwap, WalletConnect and KuCoin) count anywhere in the registered name when they have at least five letters: `helpmetamaskteam.com`, `bcavneid.com`. No other name among a million popular hosts contains one.
@@ -689,7 +691,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.13.0"
+    "engineVersion": "0.14.0"
   }
 }
 ```
@@ -991,7 +993,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.13.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.14.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

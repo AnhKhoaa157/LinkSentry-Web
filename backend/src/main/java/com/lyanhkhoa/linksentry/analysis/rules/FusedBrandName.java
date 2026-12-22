@@ -5,6 +5,7 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -20,7 +21,9 @@ import java.util.stream.Stream;
  *   <li>only digits, or the country, as in {@code shopeevn.com};
  *   <li>a bait word, such as {@code login} or {@code lucky}; or
  *   <li>anything, when the domain ending is an often-abused one and the brand name is long
- *       enough not to be part of an ordinary word; or
+ *       enough not to be part of an ordinary word;
+ *   <li>two more letters after a long name: {@code dichvuconghs.com}. {@link BrandLookalikeRule}
+ *       reads one more letter as a typing mistake; or
  *   <li>more letters that end in a garbled "bank", as in {@code vcbntlbink.com}.
  * </ul>
  *
@@ -34,6 +37,15 @@ public final class FusedBrandName {
 
     /** Shorter names, such as "vib" in "vibe", occur inside too many ordinary words. */
     private static final int MIN_LENGTH_BESIDE_OTHER_TEXT = 5;
+
+    /** Beside bait a name may be shorter, as in "quymotangtruongvcbf.com". */
+    private static final int MIN_LENGTH_BESIDE_LONGER_BAIT = 4;
+
+    /** With two more letters, a long name is still that name: "dichvuconghs.com". */
+    private static final int MIN_LENGTH_BESIDE_TWO_LETTERS = 10;
+
+    /** Ordinary words that are a name and two letters: "dịch vụ công ty" is a service for companies. */
+    private static final Set<String> ORDINARY_NAMES = Set.of("dichvucongty");
 
     /** "vn" or "vietnam" before or after a name, with the digits that often follow it. */
     private static final Pattern COUNTRY_FIRST = Pattern.compile("^(?:vietnam|vn)");
@@ -57,10 +69,24 @@ public final class FusedBrandName {
 
     /** Whether the registered name joins this brand's name to digits, the country, bait, or a cheap ending. */
     boolean isIn(NormalizedUrl url, Brand brand) {
-        return isInside(url, brand) || anyRest(url, brand, (token, rest) -> withoutDigits(rest).isEmpty()
+        return isInside(url, brand) || hasTwoMoreLetters(url, brand) || anyRest(url, brand, (token, rest) -> withoutDigits(rest).isEmpty()
                 || isBait(token, rest)
                 || GARBLED_BANK.matcher(rest).matches()
                 || (token.length() >= MIN_LENGTH_BESIDE_OTHER_TEXT && abusedTld.analyze(url).isPresent()));
+    }
+
+    /** Off for a brand whose name must not be read loosely, see {@link Brand#typoEdits()}. */
+    private static boolean hasTwoMoreLetters(NormalizedUrl url, Brand brand) {
+        String domain = url.registrableDomain();
+        if (brand.typoEdits() == 0 || domain == null) {
+            return false;
+        }
+        String name = domain.substring(0, domain.indexOf('.'));
+        return !ORDINARY_NAMES.contains(name)
+                && brand.tokens().stream()
+                        .anyMatch(token -> token.length() >= MIN_LENGTH_BESIDE_TWO_LETTERS
+                                && name.length() == token.length() + 2
+                                && name.startsWith(token));
     }
 
     private static boolean isInside(NormalizedUrl url, Brand brand) {
@@ -81,7 +107,7 @@ public final class FusedBrandName {
     private boolean isBait(String token, String rest) {
         String word = withoutDigits(rest);
         return baitWords.stream().anyMatch(bait -> word.equals(bait)
-                || (token.length() >= MIN_LENGTH_BESIDE_OTHER_TEXT
+                || (token.length() >= MIN_LENGTH_BESIDE_LONGER_BAIT
                         && bait.length() >= MIN_LENGTH_BESIDE_OTHER_TEXT
                         && (word.startsWith(bait) || word.endsWith(bait))));
     }

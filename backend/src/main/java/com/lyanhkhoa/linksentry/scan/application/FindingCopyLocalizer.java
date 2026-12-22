@@ -106,7 +106,7 @@ public final class FindingCopyLocalizer {
                     "FAKE_VN_DOMAIN_ENDING",
                     new FindingCopy(
                             "Chỉ trông như có đuôi .vn",
-                            "Tên miền thật sự được đăng ký bắt đầu bằng \"vn-\", nên phần đứng trước trông giống một địa chỉ .vn nhưng không phải. Link lừa đảo hay dùng cách viết này. Điều này chưa chứng minh link có ý xấu, nhưng bạn nên tự gõ địa chỉ chính thức của nơi đó.")),
+                            "Một phần của link được viết giống đuôi .vn, như \"vn-\" ở đầu tên miền hoặc \"/com.vn\" ngay sau tên miền, nhưng tên miền thật sự được đăng ký không có đuôi .vn. Link lừa đảo hay dùng cách viết này. Điều này chưa chứng minh link có ý xấu, nhưng bạn nên tự gõ địa chỉ chính thức của nơi đó.")),
             Map.entry(
                     "OFTEN_ABUSED_TLD",
                     new FindingCopy(

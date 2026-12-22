@@ -459,3 +459,7 @@ kucoin-apex|official-apex|https://kucoin.com/|false||0|LOW||
 kucoin-subdomain|official-subdomain|https://www.kucoin.com/|false||0|LOW||
 kucoin-exact-mismatch|exact-mismatch|https://kucoin.evil-kucoin.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||KuCoin;kucoin.com
 kucoin-path-query-fragment|path-query-fragment-noop|https://example.com/kucoin-info?ref=kucoin#kucoinsection|false||0|LOW||
+vcbf-apex|official-apex|https://vcbf.com/|false||0|LOW||
+vcbf-subdomain|official-subdomain|https://www.vcbf.com/|false||0|LOW||
+vcbf-exact-mismatch|exact-mismatch|https://vcbf.evil-vcbf.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VCBF;vcbf.com
+vcbf-path-query-fragment|path-query-fragment-noop|https://example.com/vcbf-info?ref=vcbf#vcbfsection|false||0|LOW||

@@ -7,14 +7,20 @@ import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
- * Flags a registered name that starts with {@code vn-}, so that the name in front of it
- * seems to end in {@code .vn} (e.g. {@code techcombank.vn-ctt.vip}, registered as
- * {@code vn-ctt.vip}).
+ * Flags an address written so that it seems to end in {@code .vn}, in one of two ways:
  *
- * <p>Vietnamese banks and the press report this shape often, and none of a million popular
- * hosts has it. It needs a name in front to work, so {@code www.vn-example.com} is left alone.
+ * <ul>
+ *   <li>the registered name starts with {@code vn-}, so {@code techcombank.vn-ctt.vip} reads as
+ *       {@code techcombank.vn}. It needs a name in front to work, so {@code www.vn-example.com} is
+ *       left alone;
+ *   <li>the path starts with the ending, as in {@code techcombank.cfd/com.vn}.
+ * </ul>
+ *
+ * <p>Vietnamese banks and the press report both shapes, and none of a million popular hosts has
+ * the first.
  */
 public final class FakeVnDomainEndingRule implements AnalysisRule {
 
@@ -28,9 +34,13 @@ public final class FakeVnDomainEndingRule implements AnalysisRule {
     private static final String TITLE = "Address only appears to end in .vn";
 
     private static final String EXPLANATION =
-            "The registered name behind this address starts with \"vn-\", so the part in front looks like a "
-                    + "Vietnamese .vn address when it is not one. Scam links often use this shape. This does not prove "
+            "Part of this address is written like a Vietnamese .vn ending, such as \"vn-\" before the registered "
+                    + "name or \"/com.vn\" right after it, but the registered name does not end in .vn. Scam links "
+                    + "often use this shape. This does not prove "
                     + "the link is malicious, but type the organisation's own address instead.";
+
+    private static final Pattern PATH_LIKE_AN_ENDING =
+            Pattern.compile("^/(?:com|gov|net|org|edu)\\.vn(?:/.*)?$", Pattern.CASE_INSENSITIVE);
 
     @Override
     public String id() {
@@ -41,12 +51,14 @@ public final class FakeVnDomainEndingRule implements AnalysisRule {
     public Optional<RuleFinding> analyze(NormalizedUrl url) {
         Objects.requireNonNull(url, "url");
         String domain = url.registrableDomain();
-        if (domain == null
-                || !domain.startsWith("vn-")
-                || url.subdomains().isEmpty()
-                || url.subdomains().equals(List.of("www"))) {
+        if (domain == null || domain.endsWith(".vn")) {
             return Optional.empty();
         }
-        return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION));
+        boolean nameInFront = !url.subdomains().isEmpty() && !url.subdomains().equals(List.of("www"));
+        boolean imitates = (domain.startsWith("vn-") && nameInFront)
+                || (url.path() != null && PATH_LIKE_AN_ENDING.matcher(url.path()).matches());
+        return imitates
+                ? Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION))
+                : Optional.empty();
     }
 }
