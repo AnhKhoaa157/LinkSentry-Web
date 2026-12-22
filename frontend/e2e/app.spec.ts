@@ -205,6 +205,23 @@ test('gives chat apps a title and a picture for each page people share', async (
   }
 });
 
+test('tells search engines which pages to list', async ({ page, request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Disallow: /admin');
+  expect(robots).toContain('Sitemap: https://link-sentry-web.vercel.app/sitemap.xml');
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
+    ([, path]) => path ?? '',
+  );
+  expect(paths).toHaveLength(4);
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText('Không tìm thấy trang')).toHaveCount(0);
+  }
+});
+
 test('explains the answers of the quiz', async ({ page, api }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Chơi thử' }).click();

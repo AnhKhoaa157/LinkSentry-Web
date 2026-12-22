@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /history
+Disallow: /license
+Disallow: /scans/
+
+Sitemap: https://link-sentry-web.vercel.app/sitemap.xml
