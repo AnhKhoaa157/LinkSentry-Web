@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ChatProvider } from '@/features/chat/ChatProvider';
 import { LicenseProvider } from '@/features/license/context/LicenseProvider';
+import { useLocale } from '@/lib/i18n/useLocale';
 
 /**
  * Shared shell: skip link, header, routed content, footer.
@@ -13,6 +14,7 @@ import { LicenseProvider } from '@/features/license/context/LicenseProvider';
  * renders (including the header's status badge), without reaching `/admin`'s separate console.
  */
 export function AppLayout() {
+  const { t } = useLocale();
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
 
@@ -32,7 +34,7 @@ export function AppLayout() {
             href="#main-content"
             className="sr-only-focusable bg-accent text-surface-panel absolute top-4 left-4 z-20 rounded-md px-4 py-2 text-sm font-bold shadow-lg"
           >
-            Skip to main content
+            {t('app.skipToContent')}
           </a>
 
           <SiteHeader />

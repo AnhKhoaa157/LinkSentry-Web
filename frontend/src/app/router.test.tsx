@@ -88,4 +88,14 @@ describe('application shell', () => {
     expect(screen.getByRole('heading', { name: 'Real link or fake link?', level: 1 })).toBeInTheDocument();
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
+
+  it('names the browser tab after the page', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AppRoutes />, { route: '/' });
+    expect(document.title).toBe('LinkSentry: what looks wrong with this link?');
+
+    await user.click(screen.getByRole('link', { name: 'Play the quiz' }));
+
+    expect(document.title).toBe('Real link or fake link? · LinkSentry');
+  });
 });

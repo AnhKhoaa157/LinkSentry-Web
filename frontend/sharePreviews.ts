@@ -1,0 +1,53 @@
+import type { Plugin } from 'vite';
+
+const HOME = {
+  title: 'LinkSentry: link này có gì đáng ngờ?',
+  description:
+    'Dán link hoặc cả tin nhắn để xem có gì đáng ngờ và vì sao. LinkSentry chỉ đọc chữ, không mở link.',
+};
+
+/** Pages people share on their own, with what a chat app should show for them. */
+const PAGES = {
+  help: {
+    title: 'Lỡ bấm rồi thì làm gì?',
+    description: 'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
+  },
+  quiz: {
+    title: 'Link thật hay giả?',
+    description: 'Mười link, hai phút. Bạn phân biệt được bao nhiêu?',
+  },
+};
+
+function replaceAll(html: string, from: string, to: string): string {
+  if (!html.includes(from)) {
+    throw new Error(`index.html no longer contains "${from}"`);
+  }
+  return html.replaceAll(from, to);
+}
+
+/**
+ * Chat apps read a page's `og:` tags without running its script, so a single `index.html` would
+ * make every shared link look the same. This writes a copy for each page in `PAGES`, which
+ * `vercel.json` serves at that address.
+ */
+export function sharePreviews(): Plugin {
+  return {
+    name: 'share-previews',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const index = bundle['index.html'];
+      if (index?.type !== 'asset') {
+        throw new Error('index.html is missing from the build');
+      }
+      for (const [page, { title, description }] of Object.entries(PAGES)) {
+        let html = String(index.source);
+        html = replaceAll(html, HOME.title, title);
+        html = replaceAll(html, HOME.description, description);
+        html = replaceAll(html, 'vercel.app/"', `vercel.app/${page}"`);
+        html = replaceAll(html, 'share-home.jpg', `share-${page}.jpg`);
+        this.emitFile({ type: 'asset', fileName: `${page}.html`, source: html });
+      }
+    },
+  };
+}

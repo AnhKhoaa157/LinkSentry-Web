@@ -48,6 +48,9 @@ export const en = {
   'footer.staticOnly': 'Static analysis only — no submitted URL is ever visited.',
 
   'home.eyebrow': 'Explainable link analysis',
+  'app.title': 'LinkSentry: what looks wrong with this link?',
+  'app.skipToContent': 'Skip to main content',
+
   'home.title': 'Pause before the click.',
   'home.description':
     'Paste a suspicious URL and see the registered domain, risk signals, and practical next steps — without opening the destination.',

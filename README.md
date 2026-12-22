@@ -696,6 +696,7 @@ Main routes:
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
 - `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
+- `/help` and `/quiz` have their own title and picture when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 30. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
@@ -1034,20 +1035,20 @@ The backend is organized package-by-feature (section 3.1) and the frontend featu
 | Component | Version |
 | --- | ---: |
 | Java toolchain | 25 (LTS) |
-| Gradle wrapper | 9.4.0 |
-| Spring Boot | 4.1.0 |
-| springdoc-openapi | 3.1.0 |
+| Gradle wrapper | 9.9.4 |
+| Spring Boot | 4.2.1 |
+| springdoc-openapi | 3.3.0 |
 | PostgreSQL image | 17-alpine |
-| Testcontainers | 1.21.3 |
-| React / React DOM | 19.2.8 |
+| Testcontainers | 1.21.4 |
+| React / React DOM | 19.3.1 |
 | TypeScript | 6.0.3 |
-| Vite | 8.2.1 |
-| TanStack Query | 5.101.4 |
-| Zod | 4.4.3 |
-| Vitest | 4.1.10 |
-| ICU4J | 78.3 |
-| Guava | 33.4.8-jre |
-| Bucket4j | 8.19.0 |
+| Vite | 8.4.4 |
+| TanStack Query | 5.108.9 |
+| Zod | 4.6.7 |
+| Vitest | 5.1.2 |
+| ICU4J | 79.1 |
+| Guava | 33.8.0-jre |
+| Bucket4j | 8.23.0 |
 
 The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrades require reading migration notes and running all relevant gates first.
 

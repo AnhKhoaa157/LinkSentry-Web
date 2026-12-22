@@ -6,8 +6,10 @@ import react from '@vitejs/plugin-react';
 // accept the `test` block.
 import { defineConfig } from 'vitest/config';
 
+import { sharePreviews } from './sharePreviews.ts';
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), sharePreviews()],
   resolve: {
     alias: {
       // Absolute imports (`@/features/health/...`) so a moved file does not
