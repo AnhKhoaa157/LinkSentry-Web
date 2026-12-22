@@ -9,21 +9,27 @@ import com.lyanhkhoa.linksentry.analysis.rules.Brand;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandDomainMismatchRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandImpersonationApkRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandLookalikeRule;
+import com.lyanhkhoa.linksentry.analysis.rules.BrandOnFreeHostingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
 import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FreeHostingPageRule;
+import com.lyanhkhoa.linksentry.analysis.rules.ImpersonationWithLureRule;
 import com.lyanhkhoa.linksentry.analysis.rules.IpLiteralHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.KnownUrlShortenerRule;
 import com.lyanhkhoa.linksentry.analysis.rules.MissingHttpsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
+import com.lyanhkhoa.linksentry.analysis.rules.RandomLookingDomainRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
+import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousRedirectTargetRule;
 import com.lyanhkhoa.linksentry.analysis.scoring.DefaultRiskScorer;
 import com.lyanhkhoa.linksentry.analysis.scoring.RiskScorer;
 import java.util.List;
+import java.util.stream.Stream;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -71,25 +77,60 @@ class AnalysisConfig {
      * keeps this list easy to diff as rules are added.
      */
     @Bean
-    List<AnalysisRule> analysisRules(RulesProperties rulesProperties, BrandRegistry brandRegistry) {
+    List<AnalysisRule> analysisRules(
+            RulesProperties rulesProperties, BrandRegistry brandRegistry, UrlNormalizer urlNormalizer) {
+        RulesProperties.FreeHosting freeHosting = rulesProperties.freeHosting();
+        AnalysisRule ipLiteral = new IpLiteralHostRule();
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry);
+        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
+        AnalysisRule punycode = new PunycodeHostRule();
+        AnalysisRule shortener = new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains());
+        AnalysisRule fakeGovernment =
+                new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens());
+        AnalysisRule abusedTld = new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds());
+        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
+        AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
+        AnalysisRule randomDomain = new RandomLookingDomainRule();
+        List<AnalysisRule> impersonation =
+                List.of(brandMismatch, brandLookalike, fakeGovernment, brandOnFreeHosting);
+
         return List.of(
                 new MissingHttpsRule(),
-                new IpLiteralHostRule(),
+                ipLiteral,
                 new SpecialUseOrPrivateHostRule(),
                 new ExcessiveUrlLengthRule(rulesProperties.excessiveUrlLength().maxLength()),
                 new ExcessiveSubdomainsRule(rulesProperties.excessiveSubdomains().maxDepth()),
                 new SuspiciousKeywordsRule(
                         rulesProperties.suspiciousKeywords().keywords(),
                         rulesProperties.suspiciousKeywords().phrases(),
-                        rulesProperties.suspiciousKeywords().trustedDomains()),
-                new BrandDomainMismatchRule(brandRegistry),
-                new BrandLookalikeRule(brandRegistry),
+                        trustedSignInDomains(rulesProperties, brandRegistry)),
+                brandMismatch,
+                brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry),
-                new PunycodeHostRule(),
+                punycode,
                 new EncodedCharactersRule(),
-                new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains()),
-                new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens()),
-                new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds()));
+                shortener,
+                fakeGovernment,
+                abusedTld,
+                freeHostingPage,
+                brandOnFreeHosting,
+                randomDomain,
+                new SuspiciousRedirectTargetRule(
+                        urlNormalizer,
+                        impersonation,
+                        List.of(ipLiteral, punycode, shortener, abusedTld, randomDomain)),
+                new ImpersonationWithLureRule(
+                        impersonation,
+                        List.of(abusedTld, freeHostingPage, randomDomain),
+                        rulesProperties.impersonationLures().words()));
+    }
+
+    /** A sign-in subdomain is ordinary on a brand's own domain too, e.g. {@code smartbanking.bidv.com.vn}. */
+    private static List<String> trustedSignInDomains(RulesProperties rulesProperties, BrandRegistry brandRegistry) {
+        return Stream.concat(
+                        rulesProperties.suspiciousKeywords().trustedDomains().stream(),
+                        brandRegistry.brands().stream().flatMap(brand -> brand.officialDomains().stream()))
+                .toList();
     }
 
     @Bean

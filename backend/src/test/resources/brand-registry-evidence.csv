@@ -5,9 +5,9 @@ bidv|BIDV|bidv.com.vn|https://www.bidv.com.vn/|2026-08-23|UIAKHOA|official-apex;
 vietinbank|VietinBank|vietinbank.vn|https://www.vietinbank.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 agribank|Agribank|agribank.com.vn|https://www.agribank.com.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 acb|ACB|acb.com.vn|https://www.acb.com.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
-sacombank|Sacombank|sacombank.com.vn|https://www.sacombank.com.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
+sacombank|Sacombank|sacombank.com.vn,isacombank.com.vn|https://www.sacombank.com.vn/canhan/Documents/IB2013/bao-mat-truc-tuyen.pdf|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 momo|MoMo|momo.vn|https://momo.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
-shopee|Shopee|shopee.vn|https://shopee.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
+shopee|Shopee|shopee.vn,shopee.com,shope.ee,shopee.sg,shopee.com.my,shopee.co.th,shopee.ph,shopee.co.id,shopee.tw,shopee.com.br|https://help.shopee.sg/portal/10/article/126383-Shopee-Affiliate-Program-FAQ|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 tiki|Tiki|tiki.vn|https://tiki.vn/|2026-08-23|UIAKHOA|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 mbbank|MB Bank|mbbank.com.vn|https://www.mbbank.com.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 vpbank|VPBank|vpbank.com.vn|https://www.vpbank.com.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
@@ -16,8 +16,8 @@ dichvucong|Cổng Dịch vụ công|gov.vn|https://dichvucong.gov.vn/|2026-12-22
 csgt|Cục Cảnh sát giao thông|csgt.vn,gov.vn|https://csgt.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 bhxh|Bảo hiểm xã hội Việt Nam|gov.vn|https://baohiemxahoi.gov.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 evn|EVN|evn.com.vn|https://www.evn.com.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
-zalo|Zalo|zalo.me,zalo.vn|https://zalo.me/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
+zalo|Zalo|zalo.me,zalo.vn,zalo.ai|https://zalo.me/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 facebook|Facebook|facebook.com,fb.com,facebook.net,fbcdn.net|https://www.facebook.com/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
-garena|Garena|garena.vn,garena.com,napthe.vn|https://hotro.garena.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
+garena|Garena|garena.vn,garena.com,garena.sg,garena.co.id,garena.ph,garena.tw,napthe.vn|https://hotro.garena.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 lazada|Lazada|lazada.vn,lazada.com,lazada.sg,lazada.co.th,lazada.com.my,lazada.com.ph,lazada.co.id|https://www.lazada.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example
 ghtk|Giao Hàng Tiết Kiệm|ghtk.vn,giaohangtietkiem.vn|https://ghtk.vn/|2026-12-22|claude-code-web-search|official-apex;official-subdomain;path-only;unrelated-host|neutral-registry.example

@@ -25,10 +25,10 @@ class RuleEngineEvaluationTest {
     @DisplayName("the engine is built from application.yml with every production rule, in configured order")
     void buildsTheProductionRuleSet() {
         assertThat(engine.ruleIds())
-                .hasSize(14)
+                .hasSize(19)
                 .startsWith("MISSING_HTTPS")
                 .contains("BRAND_DOMAIN_MISMATCH", "BRAND_IMPERSONATION_APK")
-                .endsWith("OFTEN_ABUSED_TLD");
+                .endsWith("IMPERSONATION_WITH_LURE");
         assertThat(engine.analyzer().analyze(CAUGHT).riskLevel()).isGreaterThanOrEqualTo(RiskLevel.HIGH);
     }
 

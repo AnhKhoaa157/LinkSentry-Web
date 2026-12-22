@@ -3,6 +3,7 @@ package com.lyanhkhoa.linksentry.common.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.lyanhkhoa.linksentry.analysis.domain.AnalysisRule;
+import com.lyanhkhoa.linksentry.analysis.normalization.DefaultUrlNormalizer;
 import com.lyanhkhoa.linksentry.analysis.rules.Brand;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
 import java.util.List;
@@ -19,11 +20,13 @@ class AnalysisConfigRuleSetTest {
                         List.of("login"), List.of("nap-the"), List.of("gov.vn")),
                 new RulesProperties.KnownUrlShorteners(List.of("bit.ly")),
                 new RulesProperties.FakeGovernmentDomain(List.of("vneid")),
-                new RulesProperties.OftenAbusedTld(List.of("top")));
+                new RulesProperties.OftenAbusedTld(List.of("top")),
+                new RulesProperties.FreeHosting(List.of("pages.dev"), List.of("sites.google.com")),
+                new RulesProperties.ImpersonationLures(List.of("login")));
         BrandRegistry brandRegistry = new BrandRegistry(List.of(
                 new Brand("example", "Example", List.of("example"), List.of("example.com"))));
 
-        List<AnalysisRule> rules = new AnalysisConfig().analysisRules(properties, brandRegistry);
+        List<AnalysisRule> rules = new AnalysisConfig().analysisRules(properties, brandRegistry, new DefaultUrlNormalizer());
 
         assertThat(rules)
                 .extracting(AnalysisRule::id)
@@ -41,6 +44,11 @@ class AnalysisConfigRuleSetTest {
                         "ENCODED_CHARACTERS",
                         "KNOWN_URL_SHORTENER",
                         "FAKE_GOVERNMENT_DOMAIN",
-                        "OFTEN_ABUSED_TLD");
+                        "OFTEN_ABUSED_TLD",
+                        "FREE_HOSTING_PAGE",
+                        "BRAND_ON_FREE_HOSTING",
+                        "RANDOM_LOOKING_DOMAIN",
+                        "SUSPICIOUS_REDIRECT_TARGET",
+                        "IMPERSONATION_WITH_LURE");
     }
 }

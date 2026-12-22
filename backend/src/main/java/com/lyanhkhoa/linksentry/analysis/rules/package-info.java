@@ -19,6 +19,11 @@
  *   <li>{@code KNOWN_URL_SHORTENER}
  *   <li>{@code FAKE_GOVERNMENT_DOMAIN}
  *   <li>{@code OFTEN_ABUSED_TLD}
+ *   <li>{@code FREE_HOSTING_PAGE}
+ *   <li>{@code BRAND_ON_FREE_HOSTING}
+ *   <li>{@code RANDOM_LOOKING_DOMAIN}
+ *   <li>{@code SUSPICIOUS_REDIRECT_TARGET}
+ *   <li>{@code IMPERSONATION_WITH_LURE}
  * </ol>
  *
  * <p>Conventions for this package:

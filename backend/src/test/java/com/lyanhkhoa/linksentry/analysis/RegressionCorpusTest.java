@@ -130,20 +130,21 @@ class RegressionCorpusTest {
 
         assertThat(result.normalizedUrl().registrableDomain()).isEqualTo("example.github.io");
         assertThat(result.normalizedUrl().subdomains()).isEmpty();
-        assertRuleIds(result);
+        assertRuleIds(result, "FREE_HOSTING_PAGE");
         assertThat(result.riskLevel()).isEqualTo(RiskLevel.LOW);
     }
 
     @Test
     @DisplayName("a deceptive subdomain chain fires BRAND_DOMAIN_MISMATCH, EXCESSIVE_SUBDOMAINS, "
-            + "SUSPICIOUS_KEYWORDS, then MISSING_HTTPS")
+            + "IMPERSONATION_WITH_LURE, SUSPICIOUS_KEYWORDS, then MISSING_HTTPS")
     void deceptiveSubdomains() {
         AnalysisResult result = analyzer.analyze("http://login.vietcombank.com.vn.evil-domain.net/account");
 
         assertThat(result.normalizedUrl().registrableDomain()).isEqualTo("evil-domain.net");
         assertRuleIds(
-                result, "BRAND_DOMAIN_MISMATCH", "EXCESSIVE_SUBDOMAINS", "SUSPICIOUS_KEYWORDS", "MISSING_HTTPS");
-        assertThat(result.score()).isEqualTo(75);
+                result, "BRAND_DOMAIN_MISMATCH", "EXCESSIVE_SUBDOMAINS", "IMPERSONATION_WITH_LURE",
+                "SUSPICIOUS_KEYWORDS", "MISSING_HTTPS");
+        assertThat(result.score()).isEqualTo(95);
         assertThat(result.riskLevel()).isEqualTo(RiskLevel.CRITICAL);
         assertThat(result.findings().get(0).evidence()).contains("Vietcombank").contains("vietcombank.com.vn");
     }

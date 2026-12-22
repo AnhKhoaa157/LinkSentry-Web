@@ -302,6 +302,11 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.punycodeHost': 'Tên miền dùng mã hóa Punycode',
   'history.rule.specialUseOrPrivateHost': 'Địa chỉ IP riêng hoặc dành cho mục đích đặc biệt',
   'history.rule.suspiciousKeywords': 'Từ ngữ nhạy cảm trong tên máy chủ',
+  'history.rule.freeHostingPage': 'Trang nằm trên dịch vụ tạo web miễn phí',
+  'history.rule.brandOnFreeHosting': 'Trang web miễn phí mang tên một thương hiệu',
+  'history.rule.randomLookingDomain': 'Tên miền trông như được tạo ngẫu nhiên',
+  'history.rule.suspiciousRedirectTarget': 'Liên kết mang theo một địa chỉ khác có dấu hiệu đáng ngờ',
+  'history.rule.impersonationWithLure': 'Mạo danh kèm yêu cầu nhạy cảm',
   'history.insights.eyebrow': 'Thông tin riêng tư cá nhân',
   'history.insights.title': 'Thông tin quét của bạn',
   'history.insights.description':
@@ -354,7 +359,7 @@ export const vi: Record<TranslationKey, string> = {
   'chat.faqLabel': 'Câu hỏi thường gặp',
   'chat.faq.score.q': 'Điểm số có nghĩa là gì?',
   'chat.faq.score.a':
-    'Mỗi quy tắc khớp sẽ cộng một số điểm cố định, tối đa 100. Điểm càng cao thì liên kết càng có nhiều dấu hiệu rủi ro. Điểm thấp chỉ có nghĩa là chưa thấy dấu hiệu mạnh, không có nghĩa là liên kết an toàn.',
+    'Mỗi quy tắc khớp sẽ cộng thêm điểm, tối đa 100. Điểm càng cao thì liên kết càng có nhiều dấu hiệu rủi ro. Điểm thấp chỉ có nghĩa là chưa thấy dấu hiệu mạnh, không có nghĩa là liên kết an toàn.',
   'chat.faq.visit.q': 'LinkSentry có mở liên kết của tôi không?',
   'chat.faq.visit.a':
     'Không. LinkSentry chỉ đọc liên kết dưới dạng văn bản, không mở trang, không tra DNS và không đi theo chuyển hướng.',
@@ -396,7 +401,7 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.signal.host.body': 'Kiểm tra địa chỉ IP, địa chỉ nội bộ hoặc dành riêng, và Punycode.',
   'methodology.signal.lexical.title': 'Mẫu từ vựng',
   'methodology.signal.lexical.body':
-    'Kiểm tra từ ngữ về đăng nhập, xác minh, trúng thưởng hoặc hoàn tiền trong tên máy chủ, đuôi tên miền hay bị lạm dụng, cách che giấu, độ dài bất thường và dịch vụ rút gọn URL.',
+    'Kiểm tra từ ngữ về đăng nhập, xác minh, trúng thưởng hoặc hoàn tiền trong tên máy chủ, đuôi tên miền hay bị lạm dụng, tên miền trông như ngẫu nhiên, trang web miễn phí, địa chỉ đáng ngờ gắn trong liên kết, cách che giấu, độ dài bất thường và dịch vụ rút gọn URL.',
   'methodology.limitTitle': 'Những điều công cụ không thể biết',
   'methodology.limit.1': 'Điểm thấp không phải bằng chứng liên kết an toàn.',
   'methodology.limit.2': 'Điểm cao không phải bằng chứng chắc chắn về mục đích xấu.',

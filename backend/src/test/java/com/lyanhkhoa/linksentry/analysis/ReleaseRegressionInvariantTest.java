@@ -34,6 +34,11 @@ class ReleaseRegressionInvariantTest {
             Map.entry("PUNYCODE_HOST", "https://xn--mnchen-3ya.example/"),
             Map.entry("ENCODED_CHARACTERS", "https://example.com/reset%20password"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "https://dichvucong-gov.example.com/"),
+            Map.entry("FREE_HOSTING_PAGE", "https://example.pages.dev/"),
+            Map.entry("BRAND_ON_FREE_HOSTING", "https://sites.google.com/view/vietcombank"),
+            Map.entry("RANDOM_LOOKING_DOMAIN", "https://a8f3k2j9x7q1.com/"),
+            Map.entry("SUSPICIOUS_REDIRECT_TARGET", "https://example.com/?url=https://example.top/"),
+            Map.entry("IMPERSONATION_WITH_LURE", "https://vietcombank.evil-domain.net/login"),
             Map.entry("OFTEN_ABUSED_TLD", "https://example.top/"),
             Map.entry("KNOWN_URL_SHORTENER", "https://bit.ly/release"));
 

@@ -51,7 +51,12 @@ public class DeepSeekChatClient {
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "the host is a private or special-use address"),
             Map.entry("SUSPICIOUS_KEYWORDS", "the hostname uses a sensitive word such as login or verify, or a Vietnamese scam phrase such as xac-minh or trung-thuong"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "the hostname imitates a Vietnamese government address but is not under .gov.vn"),
-            Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone")));
+            Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone"),
+            Map.entry("FREE_HOSTING_PAGE", "the page is on a free website host where anyone can publish; a weak signal alone"),
+            Map.entry("BRAND_ON_FREE_HOSTING", "a page on a free website host has a known brand in its page name"),
+            Map.entry("RANDOM_LOOKING_DOMAIN", "the registered domain mixes letters and digits as if randomly generated"),
+            Map.entry("SUSPICIOUS_REDIRECT_TARGET", "the link carries a second address, which it may forward to, that has warning signs; it adds more points when that address imitates a brand"),
+            Map.entry("IMPERSONATION_WITH_LURE", "an imitated brand or government name is combined with a sign-in, verification, payment or prize word; it adds more points on a cheap, free or random-looking address")));
 
     static final String SYSTEM_PROMPT =
             """
@@ -62,13 +67,14 @@ public class DeepSeekChatClient {
             Facts about LinkSentry:
             - A visitor pastes a link into the Scanner on the home page. LinkSentry reads it
               as text only. It never opens the link, resolves DNS, or follows redirects.
-            - Named rules each add fixed points to a score from 0 to 100, which gives a risk
+            - Named rules each add points to a score from 0 to 100, which gives a risk
               level of low, moderate, high or critical. In Vietnamese call these "thấp",
               "trung bình", "cao" and "nghiêm trọng". AI never sets the score.
             - The registered domain is the part that is actually owned. Anything to its left
               is a subdomain that the owner can name freely. In Vietnamese always call them
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
-              domain as a level or depth.
+              domain as a level or depth. "Hostname" means the whole name, not only a
+              subdomain: call it "tên máy chủ".
             - Batch scan takes one link per line and can export CSV.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
               per batch, no saved history, 5 chatbot questions a day. Plus: 100 scans, 10 links,

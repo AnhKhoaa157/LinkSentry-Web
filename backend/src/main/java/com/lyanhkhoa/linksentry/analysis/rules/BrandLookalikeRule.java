@@ -85,6 +85,9 @@ public final class BrandLookalikeRule implements AnalysisRule {
     /** Lower floor than the typo signal: the folded spelling must equal the token exactly. */
     private static final int MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING = 4;
 
+    /** Ordinary names one edit from a token: "OneID" names many sign-on pages, "SSID" a Wi-Fi network. */
+    private static final Set<String> ORDINARY_NAMES = Set.of("oneid", "ssid");
+
     private static final String TITLE = "Hostname closely resembles a known brand";
 
     private static final String EXPLANATION =
@@ -161,6 +164,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
             for (String token : brand.tokens()) {
                 if (brand.typoMatching()
                         && token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
+                        && !ORDINARY_NAMES.contains(label.value())
                         && isSingleEditAway(label.value(), token)) {
                     return Optional.of(SIGNAL_ONE_CHARACTER_TYPO);
                 }
