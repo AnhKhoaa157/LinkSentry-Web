@@ -2,10 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   isScannableLink,
-  parkPendingLink,
+  parkPendingLinks,
   PENDING_LINK_KEY,
   PENDING_LINK_TTL_MS,
-  takePendingLink,
+  takePendingLinks,
 } from '@/extension/lib/pendingLinkScan';
 
 function stubChrome(initial: Record<string, unknown> = {}) {
@@ -57,40 +57,50 @@ describe('pending link hand-off', () => {
   it('parks a link with an expiry and hands it over exactly once', async () => {
     const { store, action } = stubChrome();
 
-    expect(await parkPendingLink('https://example.com/a', 1_000)).toBe(true);
+    await parkPendingLinks(['https://example.com/a', 'https://example.com/b'], 1_000);
     expect(store.get(PENDING_LINK_KEY)).toEqual({
-      url: 'https://example.com/a',
+      urls: ['https://example.com/a', 'https://example.com/b'],
       expiresAt: 1_000 + PENDING_LINK_TTL_MS,
     });
 
-    expect(await takePendingLink(2_000)).toBe('https://example.com/a');
+    expect(await takePendingLinks(2_000)).toEqual(['https://example.com/a', 'https://example.com/b']);
     expect(store.has(PENDING_LINK_KEY)).toBe(false);
     expect(action.setBadgeText).toHaveBeenCalledWith({ text: '' });
-    expect(await takePendingLink(2_000)).toBeNull();
+    expect(await takePendingLinks(2_000)).toBeNull();
   });
 
-  it('refuses to park anything but an http(s) link', async () => {
+  it('parks only http(s) links, and never more than the largest batch', async () => {
     const { store } = stubChrome();
 
-    expect(await parkPendingLink('javascript:alert(1)')).toBe(false);
-    expect(await parkPendingLink(undefined)).toBe(false);
-    expect(store.size).toBe(0);
+    await parkPendingLinks(['javascript:alert(1)', 'https://example.com/a'], 0);
+    expect(store.get(PENDING_LINK_KEY)).toMatchObject({ urls: ['https://example.com/a'] });
+
+    await parkPendingLinks(Array.from({ length: 80 }, (_, index) => `https://example.com/${index}`));
+    expect(await takePendingLinks()).toHaveLength(50);
+  });
+
+  it('hands over an empty list, so that the popup can say that the text held no link', async () => {
+    stubChrome();
+
+    await parkPendingLinks([]);
+
+    expect(await takePendingLinks()).toEqual([]);
   });
 
   it('discards an expired or malformed hand-off instead of scanning it', async () => {
-    const expired = stubChrome({ [PENDING_LINK_KEY]: { url: 'https://example.com/a', expiresAt: 999 } });
-    expect(await takePendingLink(1_000)).toBeNull();
+    const expired = stubChrome({ [PENDING_LINK_KEY]: { urls: ['https://example.com/a'], expiresAt: 999 } });
+    expect(await takePendingLinks(1_000)).toBeNull();
     expect(expired.store.has(PENDING_LINK_KEY)).toBe(false);
 
-    stubChrome({ [PENDING_LINK_KEY]: { url: 'javascript:alert(1)', expiresAt: 5_000 } });
-    expect(await takePendingLink(1_000)).toBeNull();
+    stubChrome({ [PENDING_LINK_KEY]: { urls: ['javascript:alert(1)'], expiresAt: 5_000 } });
+    expect(await takePendingLinks(1_000)).toBeNull();
 
     stubChrome({ [PENDING_LINK_KEY]: 'https://example.com/a' });
-    expect(await takePendingLink(1_000)).toBeNull();
+    expect(await takePendingLinks(1_000)).toBeNull();
   });
 
   it('returns null when session storage is unavailable', async () => {
     vi.stubGlobal('chrome', { tabs: {} });
-    expect(await takePendingLink()).toBeNull();
+    expect(await takePendingLinks()).toBeNull();
   });
 });

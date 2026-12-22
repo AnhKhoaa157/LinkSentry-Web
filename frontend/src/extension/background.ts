@@ -1,25 +1,29 @@
 /**
- * Service worker for the "Check this link" context-menu item.
+ * Service worker for the context-menu items.
  *
- * Right-clicking an http(s) link offers the item; choosing it parks the link
- * for the popup (see `pendingLinkScan.ts`) and opens the popup, which scans it.
+ * Right-clicking an http(s) link offers "Check this link"; right-clicking a
+ * selected text offers to check the links in it. Choosing one parks the links
+ * for the popup (see `pendingLinkScan.ts`) and opens the popup, which scans them.
  * When the browser will not open the popup programmatically, a badge on the
  * toolbar icon asks the user to click it instead.
  *
- * The worker never calls the API, never logs, and never keeps the link beyond
- * the session-storage hand-off. Listeners are registered synchronously at the
+ * The worker never calls the API, never logs, and never keeps a link beyond
+ * the session-storage hand-off. The selected text itself goes nowhere. Listeners are registered synchronously at the
  * top level, as Manifest V3 requires for events to wake the worker.
  */
-import { isScannableLink, parkPendingLink, showPendingBadge } from '@/extension/lib/pendingLinkScan';
+import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
+import { findLinks } from '@/features/scanner/findLinks';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
-import { dictionaries } from '@/lib/i18n/translations';
+import { dictionaries, type TranslationKey } from '@/lib/i18n/translations';
 
 export const CHECK_LINK_MENU_ID = 'linksentry-check-link';
+export const CHECK_SELECTION_MENU_ID = 'linksentry-check-selection';
 
-function menuTitle(locale: Locale): string {
-  return dictionaries[locale]['contextMenu.checkLink'];
-}
+const MENU_TITLES: Record<string, TranslationKey> = {
+  [CHECK_LINK_MENU_ID]: 'contextMenu.checkLink',
+  [CHECK_SELECTION_MENU_ID]: 'contextMenu.checkSelection',
+};
 
 async function preferredLocale(): Promise<Locale> {
   try {
@@ -34,13 +38,18 @@ async function preferredLocale(): Promise<Locale> {
 }
 
 async function createMenu(): Promise<void> {
-  const locale = await preferredLocale();
+  const dictionary = dictionaries[await preferredLocale()];
   await chrome.contextMenus.removeAll();
   chrome.contextMenus.create({
     id: CHECK_LINK_MENU_ID,
-    title: menuTitle(locale),
+    title: dictionary['contextMenu.checkLink'],
     contexts: ['link'],
     targetUrlPatterns: ['http://*/*', 'https://*/*'],
+  });
+  chrome.contextMenus.create({
+    id: CHECK_SELECTION_MENU_ID,
+    title: dictionary['contextMenu.checkSelection'],
+    contexts: ['selection'],
   });
 }
 
@@ -59,21 +68,32 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.storage.onChanged.addListener((changes, areaName) => {
   const next: unknown = changes[LOCALE_STORAGE_KEY]?.newValue;
   if (areaName === 'local' && typeof next === 'string' && isLocale(next)) {
-    void chrome.contextMenus.update(CHECK_LINK_MENU_ID, { title: menuTitle(next) }).catch(() => undefined);
+    for (const [id, key] of Object.entries(MENU_TITLES)) {
+      void chrome.contextMenus.update(id, { title: dictionaries[next][key] }).catch(() => undefined);
+    }
   }
 });
 
+/** The links a click asks to check, or null when it is not one of ours. */
+function chosenLinks(info: chrome.contextMenus.OnClickData): string[] | null {
+  if (info.menuItemId === CHECK_SELECTION_MENU_ID) {
+    return findLinks(info.selectionText ?? '');
+  }
+  return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl) ? [info.linkUrl] : null;
+}
+
 chrome.contextMenus.onClicked.addListener((info) => {
-  if (info.menuItemId !== CHECK_LINK_MENU_ID || !isScannableLink(info.linkUrl)) {
+  const links = chosenLinks(info);
+  if (links === null) {
     return;
   }
   // Start the hand-off first, then open the popup while still inside the click's
   // user gesture. The storage write is sent first, so it lands before the popup
   // has even loaded.
-  const parked = parkPendingLink(info.linkUrl);
+  const parked = parkPendingLinks(links);
   const opened = openPopup();
   void Promise.allSettled([parked, opened]).then(([parkResult, openResult]) => {
-    if (parkResult.status === 'fulfilled' && parkResult.value && openResult.status === 'rejected') {
+    if (parkResult.status === 'fulfilled' && openResult.status === 'rejected') {
       void showPendingBadge();
     }
   });

@@ -600,6 +600,15 @@ export const vi: Record<TranslationKey, string> = {
   'admin.confirm.revokeDevice': 'Thu hồi gán quyền của thiết bị này?',
 
   'contextMenu.checkLink': 'Kiểm tra liên kết này bằng LinkSentry',
+  'contextMenu.checkSelection': 'Kiểm tra link trong đoạn đã chọn bằng LinkSentry',
+  'popup.eyebrow.selection': 'Đoạn chữ đã chọn',
+  'popup.status.selectionScanning': 'Đang kiểm tra các link trong đoạn bạn đã chọn…',
+  'popup.status.selectionResult': 'Đang hiển thị các link trong đoạn bạn đã chọn.',
+  'popup.status.selectionEmpty':
+    'Không thấy link nào trong đoạn bạn đã chọn. Chữ có thể ẩn link bên dưới: hãy nhấp chuột phải vào chữ đó rồi chọn “Kiểm tra liên kết này”.',
+  'popup.selection.listLabel': 'Các link trong đoạn đã chọn',
+  'popup.selection.skipped':
+    'Chỉ {limit} link đầu được quét, còn {count} link chưa quét. Hãy chọn đoạn ngắn hơn để quét chúng.',
 
   'popup.eyebrow': 'Tab hiện tại',
   'popup.eyebrow.link': 'Liên kết đã chọn',

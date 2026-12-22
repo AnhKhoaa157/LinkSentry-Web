@@ -35,7 +35,7 @@ function stubActiveTab(url: string | undefined) {
 }
 
 /** Like stubActiveTab, plus a link parked by the "Check this link" context-menu item. */
-function stubActiveTabWithPendingLink(url: string, pending: { url: string; expiresAt: number }) {
+function stubActiveTabWithPendingLink(url: string, pending: { urls: string[]; expiresAt: number }) {
   const query = vi.fn().mockResolvedValue([{ url }]);
   const create = vi.fn().mockResolvedValue({});
   const session = {
@@ -271,7 +271,7 @@ describe('Popup', () => {
 
   it('scans a link handed over by the context menu as soon as it opens, without rendering it', async () => {
     const { session, action } = stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
-      url: SCAN_URL,
+      urls: [SCAN_URL],
       expiresAt: Date.now() + 30_000,
     });
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
@@ -297,6 +297,106 @@ describe('Popup', () => {
     postSpy.mockReset();
   });
 
+  it('scans several links of a selected text together and opens the riskiest one', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: ['https://vietcombank.com.vn/ho-tro', SCAN_URL, 'https://a.example/1', 'https://b.example/2'],
+      expiresAt: Date.now() + 30_000,
+    });
+    const { data } = validTrialScanResponse;
+    const genuine = {
+      ...data,
+      score: 0,
+      riskLevel: 'LOW',
+      findings: [],
+      normalized: { ...data.normalized, registrableDomain: 'vietcombank.com.vn' },
+    };
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({
+      data: {
+        data: {
+          results: [
+            { index: 0, status: 'COMPLETE', result: genuine },
+            { index: 1, status: 'COMPLETE', result: data },
+            {
+              index: 2,
+              status: 'FAILED',
+              error: {
+                code: 'ANONYMOUS_TRIAL_EXHAUSTED',
+                message: 'No trial scans left today.',
+                traceId: 'trace-1',
+                timestamp: '2026-08-18T00:00:00Z',
+              },
+            },
+          ],
+        },
+        meta: { engineVersion: '0.5.0' },
+      },
+    });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Popup />);
+
+    const risky = await screen.findByRole('button', { name: /security-check\.invalid/ });
+    const safeLooking = screen.getByRole('button', { name: /vietcombank\.com\.vn/ });
+    // A trial installation may scan three links at once.
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith(
+      '/api/v1/scans/batch',
+      { urls: ['https://vietcombank.com.vn/ho-tro', SCAN_URL, 'https://a.example/1'] },
+      expect.objectContaining({ headers: { 'Accept-Language': 'en' } }),
+    );
+    expect(screen.getByText('Showing the links in the text you selected.')).toBeInTheDocument();
+    expect(screen.getByText(/only the first 3 links were scanned; 1 more/i)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('No trial scans left today.');
+    expect(risky).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
+    for (const sentinel of [...RAW_URL_SENTINELS, '/ho-tro', 'a.example', 'b.example']) {
+      expect(document.body.innerHTML).not.toContain(sentinel);
+    }
+
+    await user.click(safeLooking);
+    expect(safeLooking).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByText('Subdomain uses a sensitive-sounding word')).not.toBeInTheDocument();
+
+    // Scanning the tab puts the selection away.
+    postSpy.mockResolvedValue({ data: validTrialScanResponse });
+    await user.click(scanButton());
+    expect(await screen.findByText('Current tab')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /vietcombank\.com\.vn/ })).not.toBeInTheDocument();
+  });
+
+  it('says why nothing could be scanned in a selected text', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: ['https://a.example/1', 'https://b.example/2'],
+      expiresAt: Date.now() + 30_000,
+    });
+    vi.spyOn(apiClient, 'post').mockRejectedValue(
+      axiosErrorWithResponse(429, {
+        code: 'RATE_LIMITED',
+        message: 'Too many requests.',
+        traceId: 'trace-1',
+        timestamp: '2026-08-18T00:00:00Z',
+      }),
+    );
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/too many/i);
+    await waitFor(() => expect(scanButton()).toBeEnabled());
+  });
+
+  it('says when the selected text holds no link', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post');
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText(/no link found in the text you selected/i)).toBeInTheDocument();
+    await waitFor(() => expect(scanButton()).toBeEnabled());
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
   it('sets the installation up before it scans a link handed over by the context menu', async () => {
     let finishSetup: ((response: DeviceBootstrapResponse) => void) | undefined;
     vi.mocked(bootstrapDevice).mockReturnValueOnce(
@@ -305,7 +405,7 @@ describe('Popup', () => {
       }),
     );
     const { session } = stubActiveTabWithPendingLink(SCAN_URL, {
-      url: SCAN_URL,
+      urls: [SCAN_URL],
       expiresAt: Date.now() + 30_000,
     });
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
@@ -322,7 +422,10 @@ describe('Popup', () => {
   });
 
   it('ignores an expired context-menu hand-off and waits for an explicit click', async () => {
-    const { session } = stubActiveTabWithPendingLink(SCAN_URL, { url: SCAN_URL, expiresAt: Date.now() - 1 });
+    const { session } = stubActiveTabWithPendingLink(SCAN_URL, {
+      urls: [SCAN_URL],
+      expiresAt: Date.now() - 1,
+    });
     const postSpy = vi.spyOn(apiClient, 'post');
 
     renderWithProviders(<Popup />);
