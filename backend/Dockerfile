@@ -1,6 +1,6 @@
 # LinkSentry API — container image.
 #
-# Two stages so the runtime image carries no build tooling and no source.
+# The final image carries no build tooling, no source, and no database.
 
 # ---------- Build ----------
 FROM eclipse-temurin:25-jdk-alpine AS build
@@ -14,9 +14,11 @@ RUN chmod +x gradlew && ./gradlew --no-daemon dependencies --quiet || true
 
 COPY src ./src
 RUN ./gradlew --no-daemon clean bootJar -x test
+# The AOT cache below needs plain jars on disk, not jars nested inside one jar.
+RUN cp build/libs/*.jar app.jar && java -Djarmode=tools -jar app.jar extract --destination app
 
-# ---------- Runtime ----------
-FROM eclipse-temurin:25-jre-alpine AS runtime
+# ---------- Application ----------
+FROM eclipse-temurin:25-jre-alpine AS application
 
 # wget is used by the compose healthcheck.
 RUN apk add --no-cache wget \
@@ -24,17 +26,35 @@ RUN apk add --no-cache wget \
     && adduser -S -G linksentry linksentry
 
 WORKDIR /app
-COPY --from=build /workspace/build/libs/*.jar app.jar
-RUN chown -R linksentry:linksentry /app
+COPY --from=build --chown=linksentry:linksentry /workspace/app/ ./
+
+# Render's free instance has a small share of one CPU, so start-up work decides how
+# long a sleeping server takes to wake. TieredStopAtLevel=1 skips the expensive
+# optimising compiler. The garbage collector is fixed because the AOT cache must be
+# used with the settings it was made with. Xms gives that cache room to load: with the
+# default first heap size on a 512 MB instance, Java stops with an error instead.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xms64m"
+# The image is what Render deploys, so it defaults to the production profile.
+# Docker Compose overrides this with `local` for development.
+ENV SPRING_PROFILES_ACTIVE=prod
+
+# ---------- Start-up training ----------
+# Starts the real application once against a throwaway database and records which
+# classes it loads (JEP 483/514). Nothing from this stage is kept except the cache.
+# It must use the same Java, jars, paths, and options as the final image.
+FROM application AS training
+RUN apk add --no-cache postgresql17
+COPY docker/train-aot-cache.sh /usr/local/bin/
+RUN sh /usr/local/bin/train-aot-cache.sh /app/app.aot
+
+# ---------- Runtime ----------
+FROM application AS runtime
+COPY --from=training --chown=linksentry:linksentry /app/app.aot ./
 
 # Never run the API as root.
 USER linksentry
 
 EXPOSE 8080
 
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
-# The image is what Render deploys, so it defaults to the production profile.
-# Docker Compose overrides this with `local` for development.
-ENV SPRING_PROFILES_ACTIVE=prod
-
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+# If the cache does not match this Java or these jars, Java starts without it, only slower.
+ENTRYPOINT ["java", "-XX:AOTCache=/app/app.aot", "-jar", "/app/app.jar"]
