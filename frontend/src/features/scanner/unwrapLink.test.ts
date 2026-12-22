@@ -18,6 +18,12 @@ describe('unwrapLink', () => {
     `https://www.google.com/url?q=${encoded}&url=${encoded}`,
     `https://www.youtube.com/redirect?event=video_description&q=${encoded}`,
     `https://www.tiktok.com/link/v2?aid=1988&lang=vi&scene=bio_url&target=${encoded}`,
+    `https://www.googleadservices.com/pagead/aclk?sa=L&adurl=${encoded}`,
+    `https://translate.google.com/translate?sl=en&tl=vi&u=${encoded}`,
+    'https://www.google.com/amp/s/vcb-xacthuc.top/a?id=1&x=2',
+    'https://www.google.com.vn/amp/s/vcb-xacthuc.top/a?id=1&x=2',
+    'https://vcb--xacthuc-top.cdn.ampproject.org/c/s/vcb-xacthuc.top/a?id=1&x=2',
+    `https://statics.teams.cdn.office.net/evergreen-assets/safelinks/1/atp-safelinks.html?url=${encoded}`,
     `https://eur01.safelinks.protection.outlook.com/?url=${encoded}&data=05`,
     // One wrapped in another.
     `https://l.facebook.com/l.php?u=${encodeURIComponent(`https://www.google.com/url?q=${encoded}`)}`,
@@ -25,7 +31,17 @@ describe('unwrapLink', () => {
     expect(unwrapLink(link)).toBe(TARGET);
   });
 
+  it('reads the address of a page that Google translated', () => {
+    expect(unwrapLink('https://vcb--xacthuc-com-vn.translate.goog/a/b?_x_tr_sl=en&_x_tr_tl=vi')).toBe(
+      'https://vcb-xacthuc.com.vn/a/b',
+    );
+    expect(unwrapLink('https://evil-top.translate.goog/?_x_tr_sch=http')).toBe('http://evil.top/');
+  });
+
   it.each([
+    'https://www.google.com/amp/',
+    'https://www.google.com/amp/s/',
+    'https://xn--vitcombank-x7a-com.translate.goog/',
     'https://www.facebook.com/groups/123',
     'https://l.facebook.com/l.php?h=AT0abc',
     'https://www.google.com/search?q=https://vcb-xacthuc.top',

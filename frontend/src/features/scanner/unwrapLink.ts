@@ -11,6 +11,8 @@ const WRAPPERS: readonly [page: RegExp, ...parameters: string[]][] = [
   [/^l\.(?:instagram\.com|threads\.(?:net|com))\/$/, 'u'],
   [/^l\.wl\.co\/l$/, 'u'],
   [/^google\.(?:com?\.)?[a-z]{2,3}\/url$/, 'q', 'url'],
+  [/^(?:google\.(?:com?\.)?[a-z]{2,3}|googleadservices\.com\/pagead)\/aclk$/, 'adurl'],
+  [/^translate\.google\.(?:com?\.)?[a-z]{2,3}\/translate$/, 'u'],
   [/^youtube\.com\/redirect$/, 'q'],
   [/^tiktok\.com\/link\/v2$/, 'target'],
   [/^linkedin\.com\/(?:safety\/go|redir\/redirect)\/?$/, 'url'],
@@ -21,7 +23,15 @@ const WRAPPERS: readonly [page: RegExp, ...parameters: string[]][] = [
   [/^slack-redir\.net\/link$/, 'url'],
   [/^duckduckgo\.com\/l\/$/, 'uddg'],
   [/^[a-z\d]+\.safelinks\.protection\.outlook\.com\/$/, 'url'],
+  [/^statics\.teams\.cdn\.office\.net\/evergreen-assets\/safelinks\/\d+\/atp-safelinks\.html$/, 'url'],
 ];
+
+/** Google's fast copy of a page has the address in its path; "s/" stands for https. */
+const FAST_COPY =
+  /^(?:google\.(?:com?\.)?[a-z]{2,3}\/amp|[^/]+\.cdn\.ampproject\.org\/[a-z]{1,2})\/(s\/)?([^/]+\.[^/]+.*)$/;
+
+/** A page translated by Google: "a.b-c.vn" is written as "a-b--c-vn" in front of this. */
+const TRANSLATED_HOST = /^([a-z\d-]+)\.translate\.goog$/;
 
 /** One wrapped link may hold another; a longer chain is not worth following. */
 const MAX_LAYERS = 5;
@@ -43,8 +53,18 @@ function innerLink(link: string): string | null {
   if (!/^https?:\/\//i.test(link) || !URL.canParse(link)) {
     return null;
   }
-  const { hostname, pathname, searchParams } = new URL(link);
+  const { hostname, pathname, search, searchParams } = new URL(link);
   const page = hostname.replace(/^www\./, '') + pathname;
+  const [, isHttps, copied] = FAST_COPY.exec(page) ?? [];
+  if (copied !== undefined) {
+    return (isHttps ? 'https://' : 'http://') + copied + search;
+  }
+  const translated = TRANSLATED_HOST.exec(hostname)?.[1];
+  // A name with accents is written in a way that cannot be read back.
+  if (translated !== undefined && !translated.includes('xn--')) {
+    const host = translated.replace(/--|-/g, (dashes) => (dashes === '--' ? '-' : '.'));
+    return (searchParams.get('_x_tr_sch') === 'http' ? 'http://' : 'https://') + host + pathname;
+  }
   const parameters = WRAPPERS.find(([wrapper]) => wrapper.test(page))?.slice(1) as string[] | undefined;
   const addresses = new Set(
     parameters

@@ -67,9 +67,10 @@ final class AnalyzerFixture {
                     "vksnd");
     private static final List<String> FREE_HOSTS = List.of(
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
-                            + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co")
+                            + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,"
+                            + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space")
                     .split(","));
-    private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph");
+    private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph", "storage.googleapis.com", "s3.amazonaws.com", "ipfs.io");
     private static final List<String> CHAT_OR_FORM = List.of(
             ("t.me,.t.me,telegram.me,zalo.me,m.me,wa.me,chat.whatsapp.com,discord.gg,discord.com/invite,signal.me,"
                     + "signal.group,docs.google.com/forms,forms.gle,forms.office.com,forms.cloud.microsoft,form.jotform.com,.typeform.com,tally.so/r")
@@ -223,7 +224,7 @@ final class AnalyzerFixture {
             new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0),
             new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0),
             new Brand("google", "Google", List.of("google", "googlevn"), List.of("gmail", "youtube"), List.of("google.com", "google.*", "*.google", "youtube.com", "youtube.*", "gmail.com", "google.org", "google.net", "google.dev", "google-analytics.com", "google.github.io"), 0),
-            new Brand("microsoft", "Microsoft", List.of("microsoft", "microsoftonline", "office365"), List.of("outlook", "hotmail"), List.of("microsoft.com", "microsoft.*", "*.microsoft", "microsoft.net", "microsoftonline.com", "microsoftonline.*", "office.com", "office365.com", "office365.us", "office365.*", "live.com", "outlook.com", "outlook.*", "hotmail.com", "microsoft365.com", "microsoft.github.io"), 1),
+            new Brand("microsoft", "Microsoft", List.of("microsoft", "microsoftonline", "office365"), List.of("outlook", "hotmail"), List.of("microsoft.com", "microsoft.*", "*.microsoft", "microsoft.net", "microsoftonline.com", "microsoftonline.*", "office.com", "office365.com", "office365.us", "office365.*", "live.com", "outlook.com", "outlook.*", "office.net", "hotmail.com", "microsoft365.com", "microsoft.github.io"), 1),
             new Brand("amazon", "Amazon", List.of("amazonvn", "amazonvietnam"), List.of("amazon"), List.of("amazon.com", "amazon.*", "*.amazon", "amazon.jobs", "amazon.dev", "amazon.work", "aboutamazon.com", "amazon-corp.com"), 0),
             new Brand("walletconnect", "WalletConnect", List.of("walletconnect"), List.of(), List.of("walletconnect.com", "walletconnect.network", "walletconnect.org"), 1),
             new Brand("kucoin", "KuCoin", List.of("kucoin"), List.of(), List.of("kucoin.com"), 0));

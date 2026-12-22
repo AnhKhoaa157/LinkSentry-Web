@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.11.0}
+    version: ${ENGINE_VERSION:0.12.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -214,8 +214,8 @@ linksentry:
     often-abused-tld:
       tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz
     free-hosting:
-      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co
-      path-hosts: sites.google.com,telegra.ph
+      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space
+      path-hosts: sites.google.com,telegra.ph,storage.googleapis.com,s3.amazonaws.com,ipfs.io
     chat-or-form:
       # A hostname, a hostname with the start of a path, or a dot and a domain that gives
       # each user a subdomain.
@@ -789,7 +789,7 @@ linksentry:
         display-name: Microsoft
         tokens: microsoft,microsoftonline,office365
         short-names: outlook,hotmail
-        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,hotmail.com,microsoft365.com,microsoft.github.io
+        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,office.net,hotmail.com,microsoft365.com,microsoft.github.io
       - id: amazon
         display-name: Amazon
         tokens: amazonvn,amazonvietnam
