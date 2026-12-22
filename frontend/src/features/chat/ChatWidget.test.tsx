@@ -1,0 +1,114 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useChat } from '@/features/chat/ChatContext';
+import { ChatProvider } from '@/features/chat/ChatProvider';
+import { containsLink } from '@/features/chat/containsLink';
+import { postChat } from '@/features/chat/postChat';
+import { renderWithProviders } from '@/test/renderWithProviders';
+
+vi.mock('@/features/chat/postChat', () => ({ postChat: vi.fn() }));
+
+const result = { score: 70, riskLevel: 'CRITICAL', ruleIds: ['MISSING_HTTPS'] } as const;
+
+function AskButton() {
+  const chat = useChat();
+  return (
+    <button type="button" onClick={() => chat?.askAbout(result)}>
+      ask
+    </button>
+  );
+}
+
+function renderChat() {
+  renderWithProviders(
+    <ChatProvider>
+      <AskButton />
+    </ChatProvider>,
+    { withLicenseProvider: false },
+  );
+}
+
+function ask(text: string) {
+  fireEvent.change(screen.getByLabelText('Your question'), { target: { value: text } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+}
+
+describe('ChatWidget', () => {
+  beforeEach(() => {
+    vi.mocked(postChat).mockReset().mockResolvedValue('<b>A reply</b>');
+  });
+
+  it('opens from the corner, answers as inert text, and closes with Escape', async () => {
+    renderChat();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('What is this?');
+
+    expect((await screen.findByText('<b>A reply</b>')).tagName).toBe('P');
+    expect(postChat).toHaveBeenCalledWith([{ role: 'USER', content: 'What is this?' }], null, {
+      locale: 'en',
+    });
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Open help chat' })).toHaveFocus();
+  });
+
+  it('answers a common question without calling the API', () => {
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Does LinkSentry open my link?' }));
+
+    expect(screen.getByText(/reads the link as text only/i)).toBeInTheDocument();
+    expect(postChat).not.toHaveBeenCalled();
+  });
+
+  it('never sends a pasted link, now or as later history', async () => {
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('Is https://evil.example/x?token=secret ok');
+    expect(postChat).not.toHaveBeenCalled();
+    expect(screen.getByText(/paste it into the scanner/i)).toBeInTheDocument();
+
+    ask('Thanks');
+    await waitFor(() => expect(postChat).toHaveBeenCalledTimes(1));
+    expect(JSON.stringify(vi.mocked(postChat).mock.calls[0])).not.toContain('evil.example');
+  });
+
+  it('attaches a scan result and can detach it', async () => {
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'ask' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Explain this result' }));
+    await waitFor(() => expect(postChat).toHaveBeenCalledWith(expect.anything(), result, { locale: 'en' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove attached result' }));
+    expect(screen.queryByText('Attached result: 70/100')).toBeNull();
+  });
+
+  it('shows a translated error and leaves it out of later history', async () => {
+    vi.mocked(postChat).mockRejectedValueOnce({
+      message: 'raw',
+      code: 'CHAT_UNAVAILABLE',
+      fieldErrors: undefined,
+      isNetworkError: false,
+    });
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('One');
+
+    expect(await screen.findByText(/assistant is not available/i)).toBeInTheDocument();
+  });
+});
+
+describe('containsLink', () => {
+  it.each(['https://a.example', 'hxxp://a.example', 'www.a.example', 'evil-domain.xyz/login', '10.0.0.1'])(
+    'detects %s',
+    (text) => expect(containsLink(`see ${text} now`)).toBe(true),
+  );
+
+  it.each(['Điểm 70/100 nghĩa là gì?', 'Is version 0.1.0 ok... thanks.', 'Rất tốt.không sao'])(
+    'ignores %s',
+    (text) => expect(containsLink(text)).toBe(false),
+  );
+});

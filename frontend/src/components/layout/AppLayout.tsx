@@ -2,6 +2,7 @@ import { Outlet } from 'react-router';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { ChatProvider } from '@/features/chat/ChatProvider';
 import { LicenseProvider } from '@/features/license/context/LicenseProvider';
 
 /**
@@ -13,23 +14,25 @@ import { LicenseProvider } from '@/features/license/context/LicenseProvider';
 export function AppLayout() {
   return (
     <LicenseProvider clientLabel="web">
-      <div className="flex min-h-dvh flex-col">
-        {/* First tab stop, so keyboard users can bypass the navigation. */}
-        <a
-          href="#main-content"
-          className="sr-only-focusable bg-accent text-surface-panel absolute top-4 left-4 z-20 rounded-md px-4 py-2 text-sm font-bold shadow-lg"
-        >
-          Skip to main content
-        </a>
+      <ChatProvider>
+        <div className="flex min-h-dvh flex-col">
+          {/* First tab stop, so keyboard users can bypass the navigation. */}
+          <a
+            href="#main-content"
+            className="sr-only-focusable bg-accent text-surface-panel absolute top-4 left-4 z-20 rounded-md px-4 py-2 text-sm font-bold shadow-lg"
+          >
+            Skip to main content
+          </a>
 
-        <SiteHeader />
+          <SiteHeader />
 
-        <main id="main-content" className="page-main flex-1">
-          <Outlet />
-        </main>
+          <main id="main-content" className="page-main flex-1">
+            <Outlet />
+          </main>
 
-        <SiteFooter />
-      </div>
+          <SiteFooter />
+        </div>
+      </ChatProvider>
     </LicenseProvider>
   );
 }

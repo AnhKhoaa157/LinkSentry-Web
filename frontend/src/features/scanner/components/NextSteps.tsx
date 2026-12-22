@@ -87,7 +87,7 @@ interface Props {
 }
 
 /**
- * Guidance card shown after the findings.
+ * Guidance card shown right after the score.
  *
  * Props are deliberately narrow rather than the whole `ScanData`: this component
  * is the one that writes text to the clipboard, so the values it must never
@@ -125,8 +125,7 @@ export function NextSteps({ riskLevel, score, registrableDomain, findings }: Pro
 
   return (
     <section aria-labelledby={HEADING_ID} className="surface-panel p-5">
-      <p className="eyebrow">{t('scanner.limitTitle')}</p>
-      <h3 id={HEADING_ID} className="text-content-primary mt-1 text-lg font-bold">
+      <h3 id={HEADING_ID} className="text-content-primary text-lg font-bold">
         {t('nextSteps.heading')}
       </h3>
       <p className="body-secondary mt-2 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[riskLevel])}</p>

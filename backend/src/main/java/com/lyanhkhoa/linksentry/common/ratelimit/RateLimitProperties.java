@@ -20,6 +20,7 @@ import org.springframework.validation.annotation.Validated;
  * @param device      stricter bucket applied to device bootstrap/status routes
  * @param explanation strictest bucket, applied to
  *                    {@code POST /api/v1/scans/{scanId}/explanation}
+ * @param chat        strict bucket applied to {@code POST /api/v1/chat}
  * @param admin       bucket applied to {@code /api/v1/admin/**}
  * @param adminAuthLogin stricter bucket applied only to {@code POST /api/v1/admin-auth/login},
  *                       independent of {@code admin} — a wholly separate route family and identity
@@ -34,6 +35,7 @@ public record RateLimitProperties(
         @NotNull @Valid Bucket scanLookup,
         @NotNull @Valid Bucket device,
         @NotNull @Valid Bucket explanation,
+        @NotNull @Valid Bucket chat,
         @NotNull @Valid Bucket admin,
         @NotNull @Valid Bucket adminAuthLogin,
         @NotNull @Valid Store store) {

@@ -29,7 +29,7 @@ export function DomainBreakdown({ normalized }: Props) {
         {t('domain.host')}
       </h3>
 
-      <p className="border-border-default bg-surface-inset mt-4 overflow-x-auto rounded-lg border px-3 py-3 font-mono text-sm whitespace-nowrap">
+      <p className="border-border-default bg-surface-inset mt-4 rounded-lg border px-3 py-3 font-mono text-sm break-all">
         {registrable ? (
           <>
             {prefix ? <span className="text-content-muted">{prefix}.</span> : null}

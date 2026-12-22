@@ -46,6 +46,10 @@ public class RouteClassifier {
     private final RequestMatcher explanation =
             PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/v1/scans/*/explanation");
 
+    // Also pays for an outbound DeepSeek call, and is open to every visitor.
+    private final RequestMatcher chat =
+            PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/v1/chat");
+
     // Any method: admin routes include the browser dashboard and operator automation,
     // so there is no preflight OPTIONS to exclude the way there is for the browser-facing
     // matchers above.
@@ -70,6 +74,9 @@ public class RouteClassifier {
         }
         if (explanation.matches(request)) {
             return Optional.of(RateLimitedRoute.EXPLANATION);
+        }
+        if (chat.matches(request)) {
+            return Optional.of(RateLimitedRoute.CHAT);
         }
         if (deviceBootstrap.matches(request) || deviceStatus.matches(request)) {
             return Optional.of(RateLimitedRoute.DEVICE);

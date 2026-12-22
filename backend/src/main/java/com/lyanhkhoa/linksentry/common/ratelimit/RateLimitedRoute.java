@@ -6,6 +6,7 @@ enum RateLimitedRoute {
     SCAN_LOOKUP,
     DEVICE,
     EXPLANATION,
+    CHAT,
     ADMIN,
     ADMIN_AUTH_LOGIN
 }

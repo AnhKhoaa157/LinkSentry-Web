@@ -289,29 +289,6 @@ html.dark {
     max-width: 46rem;
   }
 
-  .home-hero__note {
-    isolation: isolate;
-    transform: perspective(1100px) rotateY(-2deg) rotateX(1deg);
-    box-shadow:
-      0 4px 0 color-mix(in srgb, var(--accent) 8%, var(--border-default)),
-      0 18px 34px color-mix(in srgb, var(--ink-100) 9%, transparent);
-    transition:
-      transform var(--motion-standard) ease,
-      box-shadow var(--motion-standard) ease;
-    border-color: color-mix(in srgb, var(--accent) 18%, var(--border-default));
-    background: linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--accent-soft) 64%, var(--surface-panel)),
-      var(--surface-panel)
-    );
-  }
-
-  .home-hero__note:hover,
-  .home-hero__note:focus-within {
-    transform: perspective(1100px) rotateY(0) rotateX(0) translateY(-3px);
-    box-shadow: var(--shadow-panel-hover);
-  }
-
   .home-page {
     display: grid;
     gap: clamp(2.25rem, 4.5vw, 3.75rem);
@@ -354,6 +331,145 @@ html.dark {
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, #ffffff 75%, transparent),
       0 12px 28px color-mix(in srgb, var(--ink-100) 8%, transparent);
+  }
+
+  /* The score card takes the tone of the server's risk level. */
+  .scan-result__score[data-risk] {
+    border-color: color-mix(in srgb, var(--risk-tone) 45%, var(--border-default));
+    background: linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--risk-tone) 14%, var(--surface-panel)),
+      var(--surface-panel)
+    );
+  }
+
+  .scan-result__score[data-risk='LOW'] {
+    --risk-tone: var(--accent);
+  }
+
+  .scan-result__score[data-risk='MODERATE'],
+  .scan-result__score[data-risk='HIGH'] {
+    --risk-tone: var(--warning);
+  }
+
+  .scan-result__score[data-risk='CRITICAL'] {
+    --risk-tone: var(--danger);
+  }
+
+  .chat-widget {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    /* Only the panel and the button take clicks, not the gap around them. */
+    pointer-events: none;
+  }
+
+  .chat-widget > * {
+    pointer-events: auto;
+  }
+
+  .chat-launcher {
+    display: inline-flex;
+    width: 3.5rem;
+    height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: #ffffff;
+    background: var(--accent);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+
+  .chat-launcher:hover {
+    background: var(--accent-strong);
+  }
+
+  html.dark .chat-launcher {
+    color: #03131a;
+  }
+
+  .chat-launcher svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 40rem) {
+    .chat-launcher {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  .chat-panel {
+    display: flex;
+    width: min(24rem, calc(100vw - 2rem));
+    height: min(36rem, calc(100dvh - 6.5rem));
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Fully opaque: .surface-panel lets a little of the page show through. */
+  .chat-panel.surface-panel {
+    background: var(--surface-panel);
+  }
+
+  .chat-log {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+
+  .chat-bubble {
+    max-width: 88%;
+    align-self: flex-start;
+    border-radius: 0.9rem;
+    padding: 0.6rem 0.8rem;
+    color: var(--content-primary);
+    background: var(--surface-inset);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .chat-bubble[data-role='USER'] {
+    align-self: flex-end;
+    background: var(--accent-soft);
+  }
+
+  .chat-chip {
+    min-height: 2.25rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 1.2rem;
+    padding: 0.4rem 0.85rem;
+    color: var(--accent-strong);
+    background: var(--surface-panel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .chat-chip:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .chat-chip:disabled {
+    opacity: 0.52;
   }
 
   .scanner-panel__mode {
@@ -1075,10 +1191,6 @@ html.dark {
     height: 2.2rem;
   }
 
-  .home-hero__note {
-    transform: none;
-  }
-
   .scanner-panel__mode {
     max-width: 100%;
   }
@@ -1175,9 +1287,6 @@ html.dark {
     transition-duration: 0.01ms !important;
   }
 
-  .home-hero__note,
-  .home-hero__note:hover,
-  .home-hero__note:focus-within,
   .home-boundary-grid > li > .surface-panel:hover,
   .license-steps__card:hover,
   .ui-button:hover:not(:disabled) {

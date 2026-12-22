@@ -115,14 +115,14 @@ describe('ScanResult', () => {
     expect(copyButton).not.toHaveAttribute('href');
   });
 
-  it('places the recommended next steps after the findings', () => {
+  it('places the recommended next steps before the findings', () => {
     renderWithProviders(<ScanResult data={baseData} />);
 
     const headings = screen.getAllByRole('heading').map((heading) => heading.textContent);
 
     expect(headings).toContain('Findings');
     expect(headings).toContain('Recommended next steps');
-    expect(headings.indexOf('Recommended next steps')).toBeGreaterThan(headings.indexOf('Findings'));
+    expect(headings.indexOf('Recommended next steps')).toBeLessThan(headings.indexOf('Findings'));
   });
 
   it('copies a summary that omits the submitted link, its path, and the scan ID', async () => {

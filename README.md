@@ -10,7 +10,7 @@ https://login.vietcombank.com.vn.evil-domain.xyz/account
 
 The registrable domain in this example is `evil-domain.xyz`. The string `vietcombank.com.vn` is only part of the subdomain, which the owner of `evil-domain.xyz` can choose freely. This is one of LinkSentry's main insights: show the user the domain that is actually registered instead of relying on a brand name at the beginning of a hostname.
 
-> **AI currently used:** DeepSeek, only for explaining an existing result. DeepSeek does not calculate the score, choose the risk level, or receive the raw URL. Production scoring remains a deterministic Java rule engine. The `ml/` directory contains a separate local machine-learning pipeline for research; it is not connected to production scoring.
+> **AI currently used:** DeepSeek, only for explaining an existing result and for the optional help chatbot. DeepSeek does not calculate the score, choose the risk level, or receive the raw URL. Production scoring remains a deterministic Java rule engine. The `ml/` directory contains a separate local machine-learning pipeline for research; it is not connected to production scoring.
 
 ## Current status
 
@@ -24,6 +24,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Private scan history | Implemented | Devices under the same license share retained history; default retention is 30 days |
 | Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus a right-click "Check this link" menu item |
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
+| Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
