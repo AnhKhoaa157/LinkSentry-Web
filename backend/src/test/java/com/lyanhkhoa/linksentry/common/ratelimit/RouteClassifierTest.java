@@ -53,6 +53,12 @@ class RouteClassifierTest {
     }
 
     @Test
+    @DisplayName("POST /api/v1/chat classifies as CHAT, its own strict bucket")
+    void classifiesChat() {
+        assertThat(classifier.classify(request("POST", "/api/v1/chat"))).contains(RateLimitedRoute.CHAT);
+    }
+
+    @Test
     @DisplayName("GET on the explanation path is not classified as EXPLANATION")
     void explanationRouteRequiresPost() {
         assertThat(classifier.classify(

@@ -1,5 +1,6 @@
 package com.lyanhkhoa.linksentry.common.exception;
 
+import com.lyanhkhoa.linksentry.chat.ChatUnavailableException;
 import com.lyanhkhoa.linksentry.admin.application.InvalidAdminCredentialsException;
 import com.lyanhkhoa.linksentry.analysis.domain.InvalidUrlException;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
@@ -216,6 +217,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .body(ErrorResponse.of(
                         "AI_EXPLANATION_UNAVAILABLE", "AI explanation is not available right now.", traceId));
+    }
+
+    /** Chatbot switched off, over its daily limit, or failed at the provider. */
+    @ExceptionHandler(ChatUnavailableException.class)
+    public ResponseEntity<ErrorResponse> handleChatUnavailable(ChatUnavailableException exception) {
+        String traceId = newTraceId();
+        log.info("Chatbot unavailable [traceId={}]", traceId);
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(ErrorResponse.of("CHAT_UNAVAILABLE", "The chatbot is not available right now.", traceId));
     }
 
     /** Unparseable or absent request body. */

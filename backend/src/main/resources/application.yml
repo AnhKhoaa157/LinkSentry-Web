@@ -134,6 +134,10 @@ linksentry:
       # Deliberately the strictest bucket.
       capacity: ${RATE_LIMIT_EXPLANATION_CAPACITY:5}
       refill-per-minute: ${RATE_LIMIT_EXPLANATION_REFILL_PER_MINUTE:2}
+    chat:
+      # Open to every visitor, and each request pays for a DeepSeek call.
+      capacity: ${RATE_LIMIT_CHAT_CAPACITY:6}
+      refill-per-minute: ${RATE_LIMIT_CHAT_REFILL_PER_MINUTE:3}
     admin:
       # /api/v1/admin/** is an admin surface for browser sessions and operators,
       # but still rate limited so a leaked or brute-forced ADMIN_API_KEY attempt
@@ -161,6 +165,11 @@ linksentry:
     enabled: ${ANONYMOUS_TRIAL_ENABLED:true}
     max-scans: ${ANONYMOUS_TRIAL_MAX_SCANS:3}
     window: ${ANONYMOUS_TRIAL_WINDOW:24h}
+  chat:
+    # Optional help chatbot (POST /api/v1/chat), off by default. Uses the DeepSeek
+    # key and model below. daily-limit caps paid calls per UTC day, all visitors.
+    enabled: ${CHAT_ENABLED:false}
+    daily-limit: ${CHAT_DAILY_LIMIT:200}
   ai-explanation:
     # Optional, disabled-by-default AI explanation for a licensed device's own
     # retained scan (POST /api/v1/scans/{scanId}/explanation). AI is advisory
