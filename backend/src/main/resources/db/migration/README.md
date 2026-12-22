@@ -8,6 +8,7 @@
 | V5 | Administrator login and sessions |
 | V6 | Device-scoped trial scan events (M6) |
 | V7 | Drops the retired V2/V3 account tables and `scan_history.owner_user_id` |
+| V8 | Adds the license type (`license.tier`) |
 
 V2 and V3 still run on a new database, because migrations are append-only, and
 V7 then removes what they created.

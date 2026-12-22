@@ -250,7 +250,7 @@ M6 separates two concepts:
 3. `DeviceAuthenticationFilter` reads `Authorization: Device ...` and checks the current assignment.
 4. If the device is licensed, the request bypasses the trial quota and continues.
 5. If the device is not licensed, `AnonymousTrialFilter` requires a credential that resolves to a **known device installation**. `PENDING`, `EXPIRED`, and `REVOKED` devices can still use trial; only licensed entitlement bypasses the quota.
-6. `DeviceTrialQuotaService` locks the device row inside a PostgreSQL transaction, deletes events **strictly older** than `now - 24h`, counts the remaining events, and inserts a new event if fewer than 3 exist.
+6. `DeviceTrialQuotaService` locks the device row inside a PostgreSQL transaction, deletes events **strictly older** than `now - 24h`, counts the remaining events, and inserts a new event if fewer than 5 exist.
 7. After the transaction commits successfully, the request enters the controller and analysis begins.
 
 M6 outcomes:
@@ -301,7 +301,7 @@ DefaultUrlNormalizer
    ├─ build DomainFeatures from asciiHost
    └─ create redacted NormalizedUrl
    v
-12 AnalysisRule
+19 AnalysisRule
    │
    ├─ each rule returns 0 or 1 RuleFinding
    ├─ no I/O, DNS, or fetching
@@ -860,7 +860,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.1.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.4.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
@@ -994,7 +994,7 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 | Document | Contents |
 | --- | --- |
 | [backend/DEPLOYMENT.md](backend/DEPLOYMENT.md) | Administrator/license deployment and environment variables |
-| [backend/src/main/resources/db/migration/README.md](backend/src/main/resources/db/migration/README.md) | Migration history (V1–V7) and conventions |
+| [backend/src/main/resources/db/migration/README.md](backend/src/main/resources/db/migration/README.md) | Migration history (V1–V8) and conventions |
 | [ml/README.md](ml/README.md) | Offline ML toolkit and limitations |
 
 The design notes (security boundary, architecture, API contract, implementation guide, and ADRs 0001–0010) are kept in a local `docs/` folder that is not published with this repository.

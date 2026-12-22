@@ -35,8 +35,10 @@ export function MethodologyPage() {
         </div>
 
         <div className="surface-panel min-w-0 p-5 sm:p-6">
-          <p className="border-border-default bg-surface-inset overflow-x-auto rounded-lg border px-4 py-4 font-mono text-sm whitespace-nowrap">
-            login.vietcombank.com.vn.evil-domain.xyz
+          <p className="border-border-default bg-surface-inset rounded-lg border px-4 py-4 font-mono text-sm break-words">
+            login.vietcombank.com.vn.
+            <wbr />
+            <span className="whitespace-nowrap">evil-domain.xyz</span>
           </p>
           <p className="body-secondary mt-4 text-sm leading-6">{t('methodology.exampleBody')}</p>
           <p className="body-secondary mt-3 text-sm leading-6">{t('methodology.exampleSuffix')}</p>
