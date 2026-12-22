@@ -36,6 +36,9 @@ import java.util.stream.Collectors;
  *                         tokens by: normally one; none for a token that is one edit away
  *                         from another real name; two for a long, invented name, but not for
  *                         one made of ordinary words, such as {@code dienmayxanh}
+ * @param readInsideNames whether a token of five letters or more also counts in the middle of a
+ *                         registered name, as in {@code helpmetamaskteam.com}. Only for invented
+ *                         names that no ordinary word or genuine address contains
  */
 public record Brand(
         String id,
@@ -43,7 +46,8 @@ public record Brand(
         List<String> tokens,
         List<String> shortNames,
         List<String> officialDomains,
-        int typoEdits) {
+        int typoEdits,
+        boolean readInsideNames) {
 
     private static final int MAX_DOMAINS_SHOWN = 3;
 
@@ -65,7 +69,18 @@ public record Brand(
 
     /** A brand without short names whose tokens may be matched by a one-character typo. */
     public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
-        this(id, displayName, tokens, List.of(), officialDomains, 1);
+        this(id, displayName, tokens, List.of(), officialDomains, 1, false);
+    }
+
+    /** A brand whose name counts only at the start or end of a registered name. */
+    public Brand(
+            String id,
+            String displayName,
+            List<String> tokens,
+            List<String> shortNames,
+            List<String> officialDomains,
+            int typoEdits) {
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, false);
     }
 
     public Brand {

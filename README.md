@@ -402,7 +402,7 @@ The current registry is manually curated local data containing:
 | Cổng Dịch vụ công | `gov.vn` |
 | Cục Cảnh sát giao thông | `csgt.vn`, `gov.vn` |
 | Bảo hiểm xã hội Việt Nam | `gov.vn` |
-| EVN | `evn.com.vn` |
+| EVN | `evn.com.vn`, `evnspc.vn` |
 | Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
 | Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
 | Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn` |
@@ -504,6 +504,9 @@ A brand name joined to other characters counts only when it starts or ends a par
 - digits, or the country (`vn`, `vietnam`): `vnpay01.com`, `shopeevn.com`
 - a bait word, from `impersonation-lures.words` or `fused-words`: `zalopaylucky.com`. The country may follow it: `kekhaithuedientuvn.com`
 - anything, if the brand name has at least five letters and the TLD is often abused: `techcombankabc.top`
+- three or more letters that end in a garbled "bank": `vcbdlgrcbonk.com`
+
+The names of brands with `read-inside-names` (VNeID, Giao Hàng Tiết Kiệm, MetaMask, Trust Wallet, MyEtherWallet, Coinbase, Uniswap, PancakeSwap, WalletConnect and KuCoin) count anywhere in the registered name when they have at least five letters: `helpmetamaskteam.com`, `bcavneid.com`. No other name among a million popular hosts contains one.
 
 Other joined names are left alone, because most belong to the brand itself or to unrelated words: `tiktokcdn-us.com`, `vibe.com`.
 
@@ -686,7 +689,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.12.0"
+    "engineVersion": "0.13.0"
   }
 }
 ```
@@ -988,7 +991,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.12.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.13.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
