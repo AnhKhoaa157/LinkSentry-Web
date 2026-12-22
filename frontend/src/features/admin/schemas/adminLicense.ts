@@ -7,7 +7,11 @@ const instantSchema = z.string().min(1);
 export const createLicenseRequestSchema = z.object({
   label: z.string().trim().min(1, 'validation.license.label').max(200),
   expiresAt: instantSchema.nullable(),
-  maxDevices: z.number().int().min(1).optional(),
+  maxDevices: z
+    .number('validation.license.maxDevices')
+    .int('validation.license.maxDevices')
+    .min(1, 'validation.license.maxDevices')
+    .optional(),
   tier: licenseTierSchema,
 });
 

@@ -185,6 +185,11 @@ export function AdminLicenseManagement() {
     if (!selectedLicenseId) {
       return;
     }
+    // No date would otherwise reach the server as "never expires".
+    if (!extendNoExpiry && extendExpiryDate === '') {
+      setExtendFormError(t('validation.expiry.required'));
+      return;
+    }
     const parsed = extendLicenseRequestSchema.safeParse({
       expiresAt: extendNoExpiry ? null : dateToInstant(extendExpiryDate),
     });
@@ -245,7 +250,7 @@ export function AdminLicenseManagement() {
       ) : null}
 
       <Card
-        className="admin-management-card admin-management-card--licenses"
+        className="admin-management-card"
         title={t('admin.management.title')}
         description={t('admin.management.description')}
       >
@@ -358,95 +363,101 @@ export function AdminLicenseManagement() {
         </div>
       </Card>
 
-      <Card
-        className="admin-management-card admin-management-card--details"
-        title={t('admin.management.detailsTitle')}
-        description={t('admin.management.detailsDescription')}
-      >
-        {selectedLicenseId === null ? (
-          <p className="body-secondary text-sm">{t('admin.management.selectPrompt')}</p>
-        ) : null}
-        {selectedLicenseQuery.isPending ? (
-          <p className="body-secondary text-sm">{t('admin.management.loadingDetails')}</p>
-        ) : null}
-        {selectedLicenseQuery.isError ? (
-          <p role="alert" className="ui-alert p-3 text-sm">
-            {safeErrorMessage(selectedLicenseQuery.error, t)}
-          </p>
-        ) : null}
-        {selectedLicenseQuery.data ? (
-          <LicenseDetail
-            license={selectedLicenseQuery.data}
-            grantCode={grantCode}
-            setGrantCode={setGrantCode}
-            grantFormError={grantFormError}
-            extendExpiryDate={extendExpiryDate}
-            setExtendExpiryDate={setExtendExpiryDate}
-            extendNoExpiry={extendNoExpiry}
-            setExtendNoExpiry={setExtendNoExpiry}
-            extendFormError={extendFormError}
-            onGrant={handleGrant}
-            onExtend={handleExtend}
-            onChangeTier={(tier) => {
-              setFeedback(null);
-              tierMutation.mutate({ licenseId: selectedLicenseQuery.data.licenseId, tier });
-            }}
-            isTierPending={tierMutation.isPending}
-            onRevoke={() => confirmLicenseRevoke(selectedLicenseQuery.data)}
-            isGrantPending={grantMutation.isPending}
-            isExtendPending={extendMutation.isPending}
-            isRevokePending={revokeLicenseMutation.isPending}
-          />
-        ) : null}
-      </Card>
-
-      <Card
-        className="admin-management-card admin-management-card--activations"
-        title={t('admin.management.activationsTitle')}
-        description={t('admin.management.activationsDescription')}
-      >
-        <form
-          onSubmit={handleDeviceLookup}
-          noValidate
-          className="flex flex-col gap-3 sm:flex-row sm:items-end"
+      <div className="admin-management-side">
+        <Card
+          className="admin-management-card"
+          title={t('admin.management.detailsTitle')}
+          description={t('admin.management.detailsDescription')}
         >
-          <label className="ui-label flex-1" htmlFor="device-activation-code">
-            {t('admin.management.activationCode')}
-            <input
-              id="device-activation-code"
-              value={deviceCodeInput}
-              onChange={(event) => setDeviceCodeInput(event.target.value)}
-              maxLength={32}
-              required
-              className="ui-input mt-2 px-3 py-2.5 font-mono font-normal"
-              placeholder={t('admin.management.activationPlaceholder')}
+          {selectedLicenseId === null ? (
+            <p className="body-secondary text-sm">{t('admin.management.selectPrompt')}</p>
+          ) : null}
+          {selectedLicenseQuery.isLoading ? (
+            <p className="body-secondary text-sm">{t('admin.management.loadingDetails')}</p>
+          ) : null}
+          {selectedLicenseQuery.isError ? (
+            <p role="alert" className="ui-alert p-3 text-sm">
+              {safeErrorMessage(selectedLicenseQuery.error, t)}
+            </p>
+          ) : null}
+          {selectedLicenseQuery.data ? (
+            <LicenseDetail
+              license={selectedLicenseQuery.data}
+              grantCode={grantCode}
+              setGrantCode={setGrantCode}
+              grantFormError={grantFormError}
+              extendExpiryDate={extendExpiryDate}
+              setExtendExpiryDate={setExtendExpiryDate}
+              extendNoExpiry={extendNoExpiry}
+              setExtendNoExpiry={setExtendNoExpiry}
+              extendFormError={extendFormError}
+              onGrant={handleGrant}
+              onExtend={handleExtend}
+              onChangeTier={(tier) => {
+                setFeedback(null);
+                tierMutation.mutate({ licenseId: selectedLicenseQuery.data.licenseId, tier });
+              }}
+              isTierPending={tierMutation.isPending}
+              onRevoke={() => confirmLicenseRevoke(selectedLicenseQuery.data)}
+              isGrantPending={grantMutation.isPending}
+              isExtendPending={extendMutation.isPending}
+              isRevokePending={revokeLicenseMutation.isPending}
             />
-          </label>
-          <BusyButton type="submit" isBusy={deviceQuery.isFetching} className="ui-button ui-button-secondary">
-            {t('admin.management.inspectDevice')}
-          </BusyButton>
-        </form>
-        {lookupFormError ? (
-          <p role="alert" className="text-danger mt-3 text-sm">
-            {lookupFormError}
-          </p>
-        ) : null}
-        {deviceLookupCode !== null && deviceQuery.isPending ? (
-          <p className="body-secondary mt-4 text-sm">{t('admin.management.loadingDevice')}</p>
-        ) : null}
-        {deviceQuery.isError ? (
-          <p role="alert" className="ui-alert mt-4 p-3 text-sm">
-            {safeErrorMessage(deviceQuery.error, t)}
-          </p>
-        ) : null}
-        {deviceQuery.data ? (
-          <DeviceDetail
-            device={deviceQuery.data}
-            onRevoke={() => confirmDeviceRevoke(deviceQuery.data.deviceId)}
-            isRevoking={revokeDeviceMutation.isPending}
-          />
-        ) : null}
-      </Card>
+          ) : null}
+        </Card>
+
+        <Card
+          className="admin-management-card"
+          title={t('admin.management.activationsTitle')}
+          description={t('admin.management.activationsDescription')}
+        >
+          <form
+            onSubmit={handleDeviceLookup}
+            noValidate
+            className="flex flex-col gap-3 sm:flex-row sm:items-end"
+          >
+            <label className="ui-label flex-1" htmlFor="device-activation-code">
+              {t('admin.management.activationCode')}
+              <input
+                id="device-activation-code"
+                value={deviceCodeInput}
+                onChange={(event) => setDeviceCodeInput(event.target.value)}
+                maxLength={32}
+                required
+                className="ui-input mt-2 px-3 py-2.5 font-mono font-normal"
+                placeholder={t('admin.management.activationPlaceholder')}
+              />
+            </label>
+            <BusyButton
+              type="submit"
+              isBusy={deviceQuery.isFetching}
+              className="ui-button ui-button-secondary"
+            >
+              {t('admin.management.inspectDevice')}
+            </BusyButton>
+          </form>
+          {lookupFormError ? (
+            <p role="alert" className="text-danger mt-3 text-sm">
+              {lookupFormError}
+            </p>
+          ) : null}
+          {deviceLookupCode !== null && deviceQuery.isPending ? (
+            <p className="body-secondary mt-4 text-sm">{t('admin.management.loadingDevice')}</p>
+          ) : null}
+          {deviceQuery.isError ? (
+            <p role="alert" className="ui-alert mt-4 p-3 text-sm">
+              {safeErrorMessage(deviceQuery.error, t)}
+            </p>
+          ) : null}
+          {deviceQuery.data ? (
+            <DeviceDetail
+              device={deviceQuery.data}
+              onRevoke={() => confirmDeviceRevoke(deviceQuery.data.deviceId)}
+              isRevoking={revokeDeviceMutation.isPending}
+            />
+          ) : null}
+        </Card>
+      </div>
     </div>
   );
 }
@@ -720,8 +731,10 @@ function DeviceDetail({
   );
 }
 
+/** The end of the chosen day where the administrator is, so the date shown is the date chosen. */
 function dateToInstant(value: string): string | null {
-  return value === '' ? null : value + 'T23:59:59Z';
+  const end = new Date(value + 'T23:59:59');
+  return Number.isNaN(end.getTime()) ? null : end.toISOString();
 }
 
 function toDateInputValue(value: string | null): string {
@@ -729,7 +742,11 @@ function toDateInputValue(value: string | null): string {
     return '';
   }
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  const pad = (part: number, length: number) => String(part).padStart(length, '0');
+  return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1, 2)}-${pad(date.getDate(), 2)}`;
 }
 
 function formatExpiry(value: string | null, locale: 'en' | 'vi', t: Translate): string {

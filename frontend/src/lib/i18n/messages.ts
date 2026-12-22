@@ -46,6 +46,7 @@ const VALIDATION_MESSAGE_KEYS: Record<string, TranslationKey> = {
   'validation.username.required': 'validation.username.required',
   'validation.password.required': 'validation.password.required',
   'validation.license.label': 'validation.license.label',
+  'validation.license.maxDevices': 'validation.license.maxDevices',
   'validation.activationCode.required': 'validation.activationCode.required',
   'validation.expiry.required': 'validation.expiry.required',
   'Enter a URL to analyze.': 'validation.url.required',
