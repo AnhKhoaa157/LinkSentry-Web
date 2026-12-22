@@ -6,6 +6,7 @@ import { HealthStatus } from '@/features/health/components/HealthStatus';
 import { Scanner } from '@/features/scanner/components/Scanner';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { InstallCard } from '@/pwa/InstallCard';
 
 const boundaryKeys = [
   ['home.boundary.1.title', 'home.boundary.1.body'],
@@ -46,6 +47,7 @@ export function HomePage() {
             {t('home.quizLink')}
           </Link>
         </Card>
+        <InstallCard />
       </div>
 
       <section aria-labelledby="boundary-heading" className="home-boundary-section space-y-5">
