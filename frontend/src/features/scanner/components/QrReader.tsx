@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from 'react';
 
 import {
   hasCamera,
@@ -18,11 +18,12 @@ const FAILURE_KEYS = {
   noCode: 'scanner.qr.error.noCode',
 } as const satisfies Record<QrFailure, string>;
 
-/** Reads a QR code with the camera or from a chosen image, and hands over the text inside it. */
+/** Reads a QR code with the camera or from a chosen or pasted image, and hands over the text inside it. */
 export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (text: string) => void }) {
   const { t } = useLocale();
   const [source, setSource] = useState<'camera' | 'image' | null>(null);
   const [failure, setFailure] = useState<QrFailure | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const readRef = useRef<AbortController | null>(null);
@@ -89,8 +90,27 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
     }
   }
 
+  const handlePaste = useEffectEvent((event: ClipboardEvent) => {
+    const data = event.clipboardData;
+    const image = [...(data?.files ?? [])].find((file) => file.type.startsWith('image/'));
+    // Text copied from a document can bring a picture of itself along; the text is what was meant.
+    const hasText = (data?.getData('text/plain') ?? '') !== '';
+    if (image === undefined || hasText || rootRef.current?.closest('[hidden]') !== null) {
+      return;
+    }
+    event.preventDefault();
+    read('image', () => readQrFromImage(image));
+  });
+
+  // A screenshot can be pasted anywhere on the page.
+  useEffect(() => {
+    const listener = (event: ClipboardEvent) => handlePaste(event);
+    document.addEventListener('paste', listener);
+    return () => document.removeEventListener('paste', listener);
+  }, []);
+
   return (
-    <div className="mt-4">
+    <div ref={rootRef} className="mt-4">
       <div role="group" aria-label={t('scanner.qr.label')} className="flex flex-wrap items-center gap-2">
         <p className="text-content-primary mr-1 text-sm font-bold">{t('scanner.qr.label')}</p>
         {hasCamera() ? (
@@ -113,6 +133,8 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
           onChange={handleFile}
           hidden
         />
+        {/* Phones have no key for it, and their image button opens the screenshots anyway. */}
+        <span className="body-muted hidden text-sm pointer-fine:inline">{t('scanner.qr.paste')}</span>
       </div>
 
       <div hidden={source !== 'camera'} className="mt-3">

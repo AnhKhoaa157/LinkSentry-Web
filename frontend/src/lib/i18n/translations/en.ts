@@ -248,6 +248,7 @@ export const en = {
   'scanner.qr.camera': 'Use the camera',
   'scanner.qr.stopCamera': 'Turn off the camera',
   'scanner.qr.image': 'Choose an image',
+  'scanner.qr.paste': 'or paste a screenshot (Ctrl+V)',
   'scanner.qr.videoLabel': 'Camera view',
   'scanner.qr.aim': 'Point the camera at the QR code. The picture is read on your device and never sent.',
   'scanner.qr.reading': 'Reading the QR code…',
@@ -264,7 +265,7 @@ export const en = {
     'The camera could not be used. Another app may be using it. Try again, or choose an image of the code.',
   'scanner.qr.error.badImage': 'This image could not be opened. Try another one, such as a screenshot.',
   'scanner.qr.error.noCode':
-    'No QR code was found in this image. Choose one where the whole code is visible and sharp.',
+    'No QR code was found in this image. Choose one where the whole code is visible and sharp. LinkSentry cannot read text in images: if it shows a link, type that link into the box.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
   'scanner.resultHeading': 'Analysis result',

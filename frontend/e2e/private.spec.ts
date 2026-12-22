@@ -44,6 +44,7 @@ test('lets an administrator sign in and create a licence', async ({ page, api })
   await page.getByRole('button', { name: 'Tạo giấy phép', exact: true }).click();
 
   await expect(page.getByText('Đã tạo giấy phép.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Tạo giấy phép', exact: true })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Gia đình' }).first()).toBeVisible();
   expect(api.postsTo('/admin/licenses')).toEqual([expect.objectContaining({ label: 'Gia đình' })]);
   await expectAccessible(page);

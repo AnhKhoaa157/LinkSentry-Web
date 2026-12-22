@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 
 import { Badge } from '@/components/ui/Badge';
+import { BusyButton } from '@/components/ui/BusyButton';
 import { Card } from '@/components/ui/Card';
 import {
   changeAdminLicenseTier,
@@ -302,9 +303,9 @@ export function AdminLicenseManagement() {
               {createFormError}
             </p>
           ) : null}
-          <button type="submit" disabled={createMutation.isPending} className="ui-button ui-button-primary">
+          <BusyButton type="submit" isBusy={createMutation.isPending} className="ui-button ui-button-primary">
             {createMutation.isPending ? t('admin.management.creating') : t('admin.management.create')}
-          </button>
+          </BusyButton>
         </form>
 
         <div className="mt-7">
@@ -421,9 +422,9 @@ export function AdminLicenseManagement() {
               placeholder={t('admin.management.activationPlaceholder')}
             />
           </label>
-          <button type="submit" disabled={deviceQuery.isFetching} className="ui-button ui-button-secondary">
+          <BusyButton type="submit" isBusy={deviceQuery.isFetching} className="ui-button ui-button-secondary">
             {t('admin.management.inspectDevice')}
-          </button>
+          </BusyButton>
         </form>
         {lookupFormError ? (
           <p role="alert" className="text-danger mt-3 text-sm">
@@ -598,13 +599,14 @@ function LicenseDetail({
             {grantFormError}
           </p>
         ) : null}
-        <button
+        <BusyButton
           type="submit"
-          disabled={isGrantPending || license.revoked}
+          isBusy={isGrantPending}
+          disabled={license.revoked}
           className="ui-button ui-button-primary"
         >
           {isGrantPending ? t('admin.management.granting') : t('admin.management.grant')}
-        </button>
+        </BusyButton>
       </form>
 
       <form onSubmit={onExtend} noValidate className="surface-inset space-y-3 p-4">
@@ -633,15 +635,16 @@ function LicenseDetail({
             {extendFormError}
           </p>
         ) : null}
-        <button type="submit" disabled={isExtendPending} className="ui-button ui-button-secondary">
+        <BusyButton type="submit" isBusy={isExtendPending} className="ui-button ui-button-secondary">
           {isExtendPending ? t('admin.management.saving') : t('admin.management.saveExpiry')}
-        </button>
+        </BusyButton>
       </form>
 
-      <button
+      <BusyButton
         type="button"
         onClick={onRevoke}
-        disabled={isRevokePending || license.revoked}
+        isBusy={isRevokePending}
+        disabled={license.revoked}
         className="ui-button border-rose-700/60 bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
       >
         {isRevokePending
@@ -649,7 +652,7 @@ function LicenseDetail({
           : license.revoked
             ? t('admin.management.licenseRevoked')
             : t('admin.management.revokeLicense')}
-      </button>
+      </BusyButton>
     </div>
   );
 }
@@ -700,10 +703,11 @@ function DeviceDetail({
           </dd>
         </div>
       </dl>
-      <button
+      <BusyButton
         type="button"
         onClick={onRevoke}
-        disabled={isRevoking || device.licenseId === null}
+        isBusy={isRevoking}
+        disabled={device.licenseId === null}
         className="ui-button mt-4 border-rose-700/60 bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
       >
         {isRevoking
@@ -711,7 +715,7 @@ function DeviceDetail({
           : device.licenseId === null
             ? t('admin.management.noAssignment')
             : t('admin.management.revokeDevice')}
-      </button>
+      </BusyButton>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import encodeQR from 'qr';
 
 import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
 
@@ -44,6 +45,21 @@ test('points out the signs of a message without a link, and sends nothing', asyn
   await expect(page.getByText('Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.')).toBeVisible();
   await expectAccessible(page);
   expect(api.postsTo('/scans')).toEqual([]);
+});
+
+test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
+  await page.goto('/');
+  await page.evaluate(
+    (bytes) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.items.add(new File([new Uint8Array(bytes)], 'screenshot.gif', { type: 'image/gif' }));
+      document.body.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
+    },
+    [...encodeQR(SUSPICIOUS, 'gif', { scale: 6 })],
+  );
+
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
 test('waits for a sleeping server, then scans by itself', async ({ page, api }) => {
