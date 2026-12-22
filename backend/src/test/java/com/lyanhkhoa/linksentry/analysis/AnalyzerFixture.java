@@ -69,7 +69,7 @@ final class AnalyzerFixture {
     private static final List<String> LURES = List.of(
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
-                    + "doi-diem,diem-thuong,reward,rewards,priority")
+                    + "doi-diem,diem-thuong,reward,rewards,priority,find-my")
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
@@ -154,7 +154,25 @@ final class AnalyzerFixture {
             new Brand("namabank", "Nam A Bank", List.of("namabank"), List.of(), List.of("namabank.com.vn"), true),
             new Brand("abbank", "ABBANK", List.of("abbank"), List.of(), List.of("abbank.vn"), false),
             new Brand("pvcombank", "PVcomBank", List.of("pvcombank"), List.of(), List.of("pvcombank.com.vn"), true),
-            new Brand("ghn", "Giao Hàng Nhanh", List.of("giaohangnhanh"), List.of("ghn"), List.of("ghn.vn"), true));
+            new Brand("ghn", "Giao Hàng Nhanh", List.of("giaohangnhanh"), List.of("ghn"), List.of("ghn.vn"), true),
+            new Brand("kienlongbank", "KienlongBank", List.of("kienlongbank"), List.of(), List.of("kienlongbank.com"), true),
+            new Brand("ncb", "NCB", List.of("ncbbank"), List.of("ncb"), List.of("ncb-bank.vn"), false),
+            new Brand("vietbank", "Vietbank", List.of("vietbank"), List.of(), List.of("vietbank.com.vn"), false),
+            new Brand("vietabank", "VietABank", List.of("vietabank"), List.of(), List.of("vietabank.com.vn"), false),
+            new Brand("baovietbank", "BAOVIET Bank", List.of("baovietbank"), List.of(), List.of("baovietbank.vn"), true),
+            new Brand("fecredit", "FE CREDIT", List.of("fecredit"), List.of(), List.of("fecredit.com.vn"), true),
+            new Brand("homecredit", "Home Credit", List.of("homecredit"), List.of(), List.of("homecredit.vn", "homepaylater.vn", "homecredit.net", "homecredit.co.id", "homecredit.ph", "homecredit.co.in", "homecredit.cz", "homecredit.cn"), true),
+            new Brand("vietnamairlines", "Vietnam Airlines", List.of("vietnamairlines"), List.of(), List.of("vietnamairlines.com"), true),
+            new Brand("vietjet", "Vietjet", List.of("vietjetair", "vietjet"), List.of(), List.of("vietjetair.com"), false),
+            new Brand("thegioididong", "Thế Giới Di Động", List.of("thegioididong"), List.of(), List.of("thegioididong.com"), true),
+            new Brand("dienmayxanh", "Điện Máy Xanh", List.of("dienmayxanh"), List.of(), List.of("dienmayxanh.com"), true),
+            new Brand("fptshop", "FPT Shop", List.of("fptshop"), List.of(), List.of("fptshop.com.vn"), false),
+            new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), true),
+            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com"), false),
+            new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com"), false),
+            new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), false),
+            new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), false),
+            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), false));
 
     private AnalyzerFixture() {
     }

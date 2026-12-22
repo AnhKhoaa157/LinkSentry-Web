@@ -219,7 +219,7 @@ linksentry:
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.
-      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
       fused-words: lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung
@@ -466,6 +466,102 @@ linksentry:
         tokens: giaohangnhanh
         short-names: ghn
         official-domains: ghn.vn
+      # Domains named on the organisation's own pages, found by web search on 2026-12-22
+      # without opening the sites; the airline's comes from its warning in the press.
+      # homecredit.cz, homecredit.cn and appleid.com were not found on such a page: they
+      # are popular hosts and listed so that a real page is not flagged. The names of the
+      # international services are short-names because news sites, fan pages and their own
+      # many domains carry them too. typo-matching is off for names one edit from another
+      # real one: Vietbank and VietABank, Vietjet (Vietnet), FPT Shop (fitshop.com) and
+      # Apple's appleid (applied.com).
+      - id: kienlongbank
+        display-name: KienlongBank
+        tokens: kienlongbank
+        official-domains: kienlongbank.com
+      - id: ncb
+        display-name: NCB
+        tokens: ncbbank
+        short-names: ncb
+        official-domains: ncb-bank.vn
+        typo-matching: false
+      - id: vietbank
+        display-name: Vietbank
+        tokens: vietbank
+        official-domains: vietbank.com.vn
+        typo-matching: false
+      - id: vietabank
+        display-name: VietABank
+        tokens: vietabank
+        official-domains: vietabank.com.vn
+        typo-matching: false
+      - id: baovietbank
+        display-name: BAOVIET Bank
+        tokens: baovietbank
+        official-domains: baovietbank.vn
+      - id: fecredit
+        display-name: FE CREDIT
+        tokens: fecredit
+        official-domains: fecredit.com.vn
+      - id: homecredit
+        display-name: Home Credit
+        tokens: homecredit
+        official-domains: homecredit.vn,homepaylater.vn,homecredit.net,homecredit.co.id,homecredit.ph,homecredit.co.in,homecredit.cz,homecredit.cn
+      - id: vietnamairlines
+        display-name: Vietnam Airlines
+        tokens: vietnamairlines
+        official-domains: vietnamairlines.com
+      - id: vietjet
+        display-name: Vietjet
+        tokens: vietjetair,vietjet
+        official-domains: vietjetair.com
+        typo-matching: false
+      - id: thegioididong
+        display-name: Thế Giới Di Động
+        tokens: thegioididong
+        official-domains: thegioididong.com
+      - id: dienmayxanh
+        display-name: Điện Máy Xanh
+        tokens: dienmayxanh
+        official-domains: dienmayxanh.com
+      - id: fptshop
+        display-name: FPT Shop
+        tokens: fptshop
+        official-domains: fptshop.com.vn
+        typo-matching: false
+      - id: steam
+        display-name: Steam
+        tokens: steamcommunity,steampowered
+        official-domains: steamcommunity.com,steampowered.com
+      - id: apple
+        display-name: Apple
+        tokens: appleid
+        short-names: icloud
+        official-domains: apple.com,icloud.com,appleid.com,icloud-content.com,cdn-apple.com
+        typo-matching: false
+      - id: paypal
+        display-name: PayPal
+        tokens: paypalvn
+        short-names: paypal
+        official-domains: paypal.com,paypal-corp.com
+        typo-matching: false
+      - id: binance
+        display-name: Binance
+        tokens: binancevn
+        short-names: binance
+        official-domains: binance.com
+        typo-matching: false
+      - id: telegram
+        display-name: Telegram
+        tokens: telegramvn
+        short-names: telegram
+        official-domains: telegram.org,t.me
+        typo-matching: false
+      - id: instagram
+        display-name: Instagram
+        tokens: instagramvn
+        short-names: instagram
+        official-domains: instagram.com
+        typo-matching: false
 
 logging:
   level:
