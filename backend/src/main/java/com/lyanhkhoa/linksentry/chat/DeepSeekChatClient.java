@@ -38,7 +38,7 @@ public class DeepSeekChatClient {
 
     /** What each rule means, in server-owned words. Also the allow-list for attached rule ids. */
     static final Map<String, String> RULES = new TreeMap<>(Map.ofEntries(
-            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, but the registered domain (tên miền đã đăng ký) does not belong to that brand"),
+            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, or an abbreviation such as VCB (one that other organisations share, such as TCB, needs a second sign), but the registered domain (tên miền đã đăng ký) does not belong to that brand"),
             Map.entry("BRAND_LOOKALIKE_HOSTNAME", "the hostname closely imitates a known brand's name"),
             Map.entry("BRAND_IMPERSONATION_APK", "a brand name is combined with an Android .apk download"),
             Map.entry("ENCODED_CHARACTERS", "the link uses encoded characters that can hide its real content"),
@@ -56,7 +56,7 @@ public class DeepSeekChatClient {
             Map.entry("BRAND_ON_FREE_HOSTING", "a page on a free website host has a known brand in its page name"),
             Map.entry("RANDOM_LOOKING_DOMAIN", "the registered domain mixes letters and digits as if randomly generated"),
             Map.entry("SUSPICIOUS_REDIRECT_TARGET", "the link carries a second address, which it may forward to, that has warning signs; it adds more points when that address imitates a brand"),
-            Map.entry("IMPERSONATION_WITH_LURE", "an imitated brand or government name is combined with a sign-in, verification, payment or prize word; it adds more points on a cheap, free or random-looking address")));
+            Map.entry("IMPERSONATION_WITH_LURE", "an imitated brand or government name is combined with a sign-in, verification, payment or prize word anywhere in the hostname or path; it adds more points on a cheap, free or random-looking address")));
 
     static final String SYSTEM_PROMPT =
             """

@@ -65,7 +65,13 @@ class AnalysisConfig {
     @Bean
     BrandRegistry brandRegistry(BrandRegistryProperties brandRegistryProperties) {
         List<Brand> brands = brandRegistryProperties.entries().stream()
-                .map(entry -> new Brand(entry.id(), entry.displayName(), entry.tokens(), entry.officialDomains(), entry.typoMatching()))
+                .map(entry -> new Brand(
+                        entry.id(),
+                        entry.displayName(),
+                        entry.tokens(),
+                        entry.shortNames(),
+                        entry.officialDomains(),
+                        entry.typoMatching()))
                 .toList();
         return new BrandRegistry(brands);
     }
@@ -80,14 +86,15 @@ class AnalysisConfig {
     List<AnalysisRule> analysisRules(
             RulesProperties rulesProperties, BrandRegistry brandRegistry, UrlNormalizer urlNormalizer) {
         RulesProperties.FreeHosting freeHosting = rulesProperties.freeHosting();
+        List<String> lures = rulesProperties.impersonationLures().words();
         AnalysisRule ipLiteral = new IpLiteralHostRule();
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry);
+        AnalysisRule abusedTld = new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds());
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, lures);
         AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains());
         AnalysisRule fakeGovernment =
                 new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens());
-        AnalysisRule abusedTld = new OftenAbusedTldRule(rulesProperties.oftenAbusedTld().tlds());
         AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
         AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
         AnalysisRule randomDomain = new RandomLookingDomainRule();
@@ -122,7 +129,7 @@ class AnalysisConfig {
                 new ImpersonationWithLureRule(
                         impersonation,
                         List.of(abusedTld, freeHostingPage, randomDomain),
-                        rulesProperties.impersonationLures().words()));
+                        lures));
     }
 
     /** A sign-in subdomain is ordinary on a brand's own domain too, e.g. {@code smartbanking.bidv.com.vn}. */

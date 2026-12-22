@@ -45,6 +45,7 @@ class VietnamScamLinksCorpusTest {
     @ValueSource(strings = {
         "https://vietcombank-xacthuc.top/",
         "https://vcb-digibank.vip/login",
+        "https://tpb-login.xyz/",
         "https://csgt-phatnguoi.top/",
         "https://sites.google.com/view/vietcombank-login",
         "https://vietcombank.pages.dev/login",
@@ -59,6 +60,7 @@ class VietnamScamLinksCorpusTest {
     @ValueSource(strings = {
         "https://evn-tiendien.shop/thanh-toan",
         "https://techcornbank.com/login",
+        "https://vcb-rewards.com/",
         "https://www.google.com/url?q=https%3A%2F%2Fvietcombank-xacthuc.top%2Fdang-nhap"
     })
     @DisplayName("the same combination elsewhere, or inside a familiar link, is HIGH")

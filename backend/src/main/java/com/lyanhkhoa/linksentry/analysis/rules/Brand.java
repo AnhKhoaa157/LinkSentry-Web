@@ -21,6 +21,9 @@ import java.util.regex.Pattern;
  * @param tokens          lowercase ASCII, alphanumeric hostname-label tokens that
  *                         identify this brand; must be non-empty and unique within
  *                         this brand
+ * @param shortNames      abbreviations, in the same format as {@code tokens}, that other
+ *                         organisations use too. {@link BrandDomainMismatchRule} counts
+ *                         one only next to another warning sign; may be empty
  * @param officialDomains lowercase ASCII registrable domains this brand actually
  *                         controls; must be non-empty and unique within this brand. A
  *                         reserved suffix such as {@code gov.vn} covers every domain
@@ -30,7 +33,12 @@ import java.util.regex.Pattern;
  *                         edit away from another real name
  */
 public record Brand(
-        String id, String displayName, List<String> tokens, List<String> officialDomains, boolean typoMatching) {
+        String id,
+        String displayName,
+        List<String> tokens,
+        List<String> shortNames,
+        List<String> officialDomains,
+        boolean typoMatching) {
 
     private static final Pattern TOKEN_PATTERN = Pattern.compile("^[a-z0-9]+$");
     private static final Pattern DOMAIN_PATTERN = Pattern.compile("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$");
@@ -45,15 +53,16 @@ public record Brand(
             "bank", "secure", "login", "pay", "account", "verify", "update", "confirm", "signin", "password",
             "billing", "www", "mail", "app", "online", "web");
 
-    /** A brand whose tokens may be matched by one-character typo. */
+    /** A brand without short names whose tokens may be matched by one-character typo. */
     public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
-        this(id, displayName, tokens, officialDomains, true);
+        this(id, displayName, tokens, List.of(), officialDomains, true);
     }
 
     public Brand {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(displayName, "displayName");
         Objects.requireNonNull(tokens, "tokens");
+        Objects.requireNonNull(shortNames, "shortNames");
         Objects.requireNonNull(officialDomains, "officialDomains");
 
         if (id.isBlank()) {
@@ -70,6 +79,7 @@ public record Brand(
         }
 
         tokens = List.copyOf(dedupOrThrow(id, "token", tokens, TOKEN_PATTERN));
+        shortNames = List.copyOf(dedupOrThrow(id, "short name", shortNames, TOKEN_PATTERN));
         officialDomains = List.copyOf(dedupOrThrow(id, "official domain", officialDomains, DOMAIN_PATTERN));
 
         for (String token : tokens) {

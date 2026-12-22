@@ -32,12 +32,15 @@ public record BrandRegistryProperties(@NotEmpty List<@Valid Entry> entries) {
      * @param id              stable identifier for this brand entry
      * @param displayName     human-readable name, safe to render in a finding
      * @param tokens          lowercase ASCII hostname-label tokens that identify this brand
+     * @param shortNames      abbreviations other organisations use too, counted only next
+     *                        to another warning sign
      * @param officialDomains lowercase ASCII registrable domains this brand controls
      */
     public record Entry(
             @NotBlank String id,
             @NotBlank String displayName,
             @NotEmpty List<@NotBlank String> tokens,
+            @DefaultValue List<@NotBlank String> shortNames,
             @NotEmpty List<@NotBlank String> officialDomains,
             @DefaultValue("true") boolean typoMatching) {}
 }

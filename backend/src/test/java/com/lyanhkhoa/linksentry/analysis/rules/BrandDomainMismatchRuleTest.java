@@ -7,6 +7,8 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class BrandDomainMismatchRuleTest {
 
@@ -17,10 +19,15 @@ class BrandDomainMismatchRuleTest {
                     "techcombank",
                     "Techcombank",
                     List.of("techcombank"),
-                    List.of("techcombank.com.vn", "techcombank.com"));
+                    List.of("tcb"),
+                    List.of("techcombank.com.vn", "techcombank.com"),
+                    true);
 
     private final BrandDomainMismatchRule rule =
-            new BrandDomainMismatchRule(new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK)));
+            new BrandDomainMismatchRule(
+                    new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK)),
+                    new OftenAbusedTldRule(List.of("top")),
+                    List.of("login", "xac-thuc"));
 
     @Test
     @DisplayName("the official domain itself produces no finding")
@@ -104,6 +111,23 @@ class BrandDomainMismatchRuleTest {
 
         assertThat(finding).isPresent();
         assertThat(finding.get().evidence()).contains("Vietcombank").doesNotContain("Techcombank");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"tcb-login.com", "vn-tcb-xacthuc.com", "tcb-xac-thuc.example.com", "tcb.top", "tcb-online.top"})
+    @DisplayName("a short name counts beside a bait word in its own label or on an often-abused ending")
+    void shortNameWithAnotherSignProducesFinding(String host) {
+        var finding = rule.analyze(urlFor(host, host, List.of(), "/"));
+
+        assertThat(finding).isPresent();
+        assertThat(finding.get().evidence()).contains("Techcombank");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"tcb.com", "www.tcb-bank.com.tw", "login.tcb.com", "tcbs-login.com"})
+    @DisplayName("a short name on its own, or away from the bait word, produces no finding")
+    void shortNameAloneProducesNoFinding(String host) {
+        assertThat(rule.analyze(urlFor(host, host, List.of(), "/login"))).isEmpty();
     }
 
     private static NormalizedUrl urlFor(

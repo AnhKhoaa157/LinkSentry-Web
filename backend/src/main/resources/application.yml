@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.3.0}
+    version: ${ENGINE_VERSION:0.4.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -213,8 +213,8 @@ linksentry:
       path-hosts: sites.google.com,telegra.ph
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
-      # brand or government body.
-      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon
+      # brand or government body. Also the second sign for a brand's short-names below.
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -227,14 +227,20 @@ linksentry:
     # brand's distinctive name only; no generic word (bank, secure, login,
     # pay) is ever added as a token. Adding, removing, or re-verifying an
     # entry is a manual pull request, not a config toggle.
+    # short-names are abbreviations that other organisations use too: TCB is also a
+    # bank in Taiwan, TPB a torrent site, Vietcom an IT company. One counts only on an
+    # often-abused TLD or beside a bait word, as in tcb-otp.com. "vcb" is a full token
+    # because none of a million popular hosts uses it.
     entries:
       - id: vietcombank
         display-name: Vietcombank
-        tokens: vietcombank,vcbdigibank
+        tokens: vietcombank,vcbdigibank,vcb
+        short-names: vietcom
         official-domains: vietcombank.com.vn
       - id: techcombank
         display-name: Techcombank
         tokens: techcombank
+        short-names: techcom,tcb
         official-domains: techcombank.com.vn,techcombank.com
       - id: bidv
         display-name: BIDV
@@ -243,6 +249,7 @@ linksentry:
       - id: vietinbank
         display-name: VietinBank
         tokens: vietinbank
+        short-names: vietin,vtb
         official-domains: vietinbank.vn
       - id: agribank
         display-name: Agribank
@@ -255,6 +262,7 @@ linksentry:
       - id: sacombank
         display-name: Sacombank
         tokens: sacombank
+        short-names: stb
         # isacombank.com.vn is the internet banking address the bank tells customers to type.
         official-domains: sacombank.com.vn,isacombank.com.vn
       - id: momo
@@ -278,11 +286,13 @@ linksentry:
       - id: mbbank
         display-name: MB Bank
         tokens: mbbank
+        short-names: mbb
         official-domains: mbbank.com.vn
         typo-matching: false
       - id: vpbank
         display-name: VPBank
         tokens: vpbank
+        short-names: vpb
         official-domains: vpbank.com.vn
         typo-matching: false
       - id: vneid
@@ -326,6 +336,72 @@ linksentry:
         display-name: Giao Hàng Tiết Kiệm
         tokens: ghtk,giaohangtietkiem
         official-domains: ghtk.vn,giaohangtietkiem.vn
+      # Same date and kind of source, except vnpt-technology.vn, which comes from a
+      # company directory. typo-matching is off for names one edit from TD Bank,
+      # OTP Bank, InPost, Tapas, IT Express, OnPay, Viettex, and TikTak.
+      - id: hdbank
+        display-name: HDBank
+        tokens: hdbank
+        short-names: hdb
+        official-domains: hdbank.com.vn,hdbank.vn
+        typo-matching: false
+      - id: tpbank
+        display-name: TPBank
+        tokens: tpbank
+        short-names: tpb
+        official-domains: tpb.vn,tpb.com.vn
+        typo-matching: false
+      - id: vib
+        display-name: VIB
+        tokens: vib,vibbank
+        official-domains: vib.com.vn
+      - id: napas
+        display-name: NAPAS
+        tokens: napas
+        official-domains: napas.com.vn
+        typo-matching: false
+      - id: vnpay
+        display-name: VNPAY
+        tokens: vnpay
+        official-domains: vnpay.vn
+        typo-matching: false
+      - id: zalopay
+        display-name: Zalopay
+        tokens: zalopay
+        official-domains: zalopay.vn,zalopay.com.vn
+      - id: viettel
+        display-name: Viettel
+        tokens: viettel,viettelpay,viettelmoney,viettelpost,viettelstore,vietteltelecom
+        official-domains: viettel.vn,viettel.com.vn,vietteltelecom.vn,viettelmoney.vn,viettelpay.vn,viettelpost.vn,viettelpost.com.vn,viettelstore.vn,viettel-ca.vn
+        typo-matching: false
+      - id: mobifone
+        display-name: MobiFone
+        tokens: mobifone
+        official-domains: mobifone.vn,mobifone.com.vn
+      - id: vnpt
+        display-name: VNPT
+        tokens: vnpt,vinaphone
+        official-domains: vnpt.vn,vnpt.com.vn,vinaphone.com.vn,vnpt-ca.vn,vnpt-invoice.com.vn,vnpt-technology.vn
+      - id: vnpost
+        display-name: Bưu điện Việt Nam
+        tokens: vnpost,vietnampost
+        official-domains: vnpost.vn,vietnampost.vn
+        typo-matching: false
+      - id: jtexpress
+        display-name: J&T Express
+        tokens: jtexpress
+        official-domains: jtexpress.vn,jtexpress.com,jtexpress.sg,jtexpress.my,jtexpress.ph,jtexpress.co.th,jtexpress.com.br,jtexpress.com.cn
+        typo-matching: false
+      - id: tiktok
+        display-name: TikTok
+        tokens: tiktok,tiktokshop
+        # Shared videos open on tiktokv.com; carrier names appear in tiktokcdn.com hosts.
+        official-domains: tiktok.com,tiktokshop.com,tiktokv.com,tiktokcdn.com
+        typo-matching: false
+      - id: netflix
+        display-name: Netflix
+        tokens: netflix
+        official-domains: netflix.com,netflix.net,netflix.shop
 
 logging:
   level:
