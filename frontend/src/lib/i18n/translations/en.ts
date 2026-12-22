@@ -84,6 +84,27 @@ export const en = {
     'This link comes from your message. Only the link is sent; the rest never leaves your device. If the message has another link, paste that one separately.',
   'scanner.message.manyLinks':
     'Your message has {count} links. A scam message can put a genuine link next to a fake one, so scan them all. Only these links are sent; the rest never leaves your device.',
+  'scanner.qr.label': 'Have a QR code?',
+  'scanner.qr.camera': 'Use the camera',
+  'scanner.qr.stopCamera': 'Turn off the camera',
+  'scanner.qr.image': 'Choose an image',
+  'scanner.qr.videoLabel': 'Camera view',
+  'scanner.qr.aim': 'Point the camera at the QR code. The picture is read on your device and never sent.',
+  'scanner.qr.reading': 'Reading the QR code…',
+  'scanner.qr.link':
+    'This link was read from the QR code. Only the link is sent; the picture never leaves your device.',
+  'scanner.qr.transfer':
+    'This is a bank transfer or payment code (such as VietQR), not a link, so LinkSentry does not scan it. Before you pay, check the recipient name in your banking app.',
+  'scanner.qr.other': 'This QR code holds no web link, so there is nothing to scan.',
+  'scanner.qr.error.load': 'The QR reader could not be loaded. Check your connection and try again.',
+  'scanner.qr.error.denied':
+    'The browser was not allowed to use the camera. Allow it in the browser settings, or choose an image of the code.',
+  'scanner.qr.error.noCamera': 'No camera was found on this device. Choose an image of the code instead.',
+  'scanner.qr.error.camera':
+    'The camera could not be used. Another app may be using it. Try again, or choose an image of the code.',
+  'scanner.qr.error.badImage': 'This image could not be opened. Try another one, such as a screenshot.',
+  'scanner.qr.error.noCode':
+    'No QR code was found in this image. Choose one where the whole code is visible and sharp.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
   'scanner.resultHeading': 'Analysis result',

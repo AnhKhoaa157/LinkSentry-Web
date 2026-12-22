@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Scanner } from '@/features/scanner/components/Scanner';
 import { bootstrapDevice, getDeviceStatus } from '@/features/license/api/device';
+import { hasCamera, QrError, readQrFromCamera, readQrFromImage } from '@/features/scanner/qr/readQr';
 import type { DeviceBootstrapResponse } from '@/features/license/schemas/deviceResponse';
 import { apiClient } from '@/lib/api/client';
 import { markServerAnswered, useServerWakingSince } from '@/lib/api/serverWake';
@@ -23,6 +24,14 @@ vi.mock('@/pwa/sharedLaunch', () => ({
 vi.mock('@/lib/api/serverWake', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/api/serverWake')>()),
   useServerWakingSince: vi.fn(),
+}));
+
+// jsdom has neither a camera nor a canvas; reading itself is covered in readQr.test.ts.
+vi.mock('@/features/scanner/qr/readQr', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/scanner/qr/readQr')>()),
+  hasCamera: vi.fn(),
+  readQrFromCamera: vi.fn(),
+  readQrFromImage: vi.fn(),
 }));
 
 const SHARED_URL = 'http://login.example.com.security-check.invalid/account';
@@ -44,6 +53,8 @@ const NO_LINK_TEXT =
   'No link found. Paste a link such as https://example.com, or a whole message that contains one.';
 
 const urlInput = () => screen.getByLabelText(/suspicious url/i);
+const qrImageInput = () => screen.getByLabelText('Choose an image', { selector: 'input' });
+const qrImage = () => new File(['pixels'], 'qr.png', { type: 'image/png' });
 const analyzeButton = () => screen.getByRole('button', { name: /analyze/i });
 
 /**
@@ -101,6 +112,116 @@ describe('Scanner', () => {
     vi.mocked(startSharedLaunch).mockReturnValue(null);
     vi.mocked(claimSharedLaunch).mockReturnValue(true);
     vi.mocked(useServerWakingSince).mockReturnValue(null);
+    vi.mocked(hasCamera).mockReturnValue(true);
+  });
+
+  it('scans the link in a QR image and sends nothing but the link', async () => {
+    vi.mocked(readQrFromImage).mockResolvedValue(SHARED_URL);
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.upload(qrImageInput(), qrImage());
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
+    expect(urlInput()).toHaveValue(SHARED_URL);
+    expect(screen.getByText(/this link was read from the QR code/i)).toBeInTheDocument();
+  });
+
+  it('explains a transfer code instead of scanning it, and clears the earlier result', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), SHARED_URL);
+    await user.click(analyzeButton());
+    await screen.findByText('25');
+    postSpy.mockClear();
+    vi.mocked(readQrFromImage).mockResolvedValue('00020101021138540010A000000727');
+
+    await user.upload(qrImageInput(), qrImage());
+
+    expect(await screen.findByText(/bank transfer or payment code/i)).toBeInTheDocument();
+    expect(screen.queryByText('25')).not.toBeInTheDocument();
+    expect(urlInput()).toHaveValue('');
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('says when a QR code holds no link', async () => {
+    vi.mocked(readQrFromImage).mockResolvedValue('WIFI:S:quancafe.vn;T:WPA;P:12345678;;');
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.upload(qrImageInput(), qrImage());
+
+    expect(await screen.findByText(/holds no web link/i)).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('says why an image could not be read, until the next try', async () => {
+    vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.upload(qrImageInput(), qrImage());
+    expect(await screen.findByRole('alert')).toHaveTextContent(/no QR code was found/i);
+
+    vi.mocked(readQrFromImage).mockResolvedValue('Ban so 12');
+    await user.upload(qrImageInput(), qrImage());
+    expect(await screen.findByText(/holds no web link/i)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('turns the camera off once a code is read', async () => {
+    let signal: AbortSignal | undefined;
+    vi.mocked(readQrFromCamera).mockImplementation((_video, given) => {
+      signal = given;
+      return Promise.resolve(SHARED_URL);
+    });
+    vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.click(screen.getByRole('button', { name: 'Use the camera' }));
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(signal?.aborted).toBe(true);
+    expect(screen.getByRole('button', { name: 'Use the camera' })).toBeInTheDocument();
+  });
+
+  it('turns the camera off on request, when the page is hidden and when it is left', async () => {
+    const signals: AbortSignal[] = [];
+    vi.mocked(readQrFromCamera).mockImplementation((_video, signal) => {
+      signals.push(signal);
+      return new Promise(() => undefined);
+    });
+    const user = userEvent.setup();
+    const { unmount } = renderWithProviders(<Scanner />);
+
+    await user.click(screen.getByRole('button', { name: 'Use the camera' }));
+    expect(screen.getByText(/point the camera at the QR code/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Turn off the camera' }));
+    expect(signals[0]?.aborted).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: 'Use the camera' }));
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    expect(signals[1]?.aborted).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: 'Use the camera' }));
+    expect(signals[2]?.aborted).toBe(false);
+    unmount();
+    expect(signals[2]?.aborted).toBe(true);
+  });
+
+  it('offers only images where the browser has no camera access', () => {
+    vi.mocked(hasCamera).mockReturnValue(false);
+
+    renderWithProviders(<Scanner />);
+
+    expect(screen.queryByRole('button', { name: 'Use the camera' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Choose an image' })).toBeInTheDocument();
   });
 
   it('fills in and scans a link shared from the share sheet', async () => {

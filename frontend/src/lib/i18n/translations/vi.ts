@@ -80,6 +80,26 @@ export const vi: Record<TranslationKey, string> = {
     'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',
   'scanner.message.manyLinks':
     'Tin nhắn có {count} link. Tin lừa đảo có thể để link thật cạnh link giả, nên hãy quét tất cả. Chỉ các link này được gửi đi, phần còn lại không rời thiết bị của bạn.',
+  'scanner.qr.label': 'Có mã QR?',
+  'scanner.qr.camera': 'Dùng camera',
+  'scanner.qr.stopCamera': 'Tắt camera',
+  'scanner.qr.image': 'Chọn ảnh',
+  'scanner.qr.videoLabel': 'Hình từ camera',
+  'scanner.qr.aim': 'Đưa camera vào mã QR. Hình được đọc ngay trên thiết bị của bạn, không gửi đi đâu.',
+  'scanner.qr.reading': 'Đang đọc mã QR…',
+  'scanner.qr.link':
+    'Đây là link đọc được từ mã QR. Chỉ link được gửi đi, còn hình không rời thiết bị của bạn.',
+  'scanner.qr.transfer':
+    'Đây là mã chuyển khoản hoặc thanh toán (như VietQR), không phải link, nên LinkSentry không quét. Trước khi chuyển tiền, hãy kiểm tra tên người nhận trong ứng dụng ngân hàng.',
+  'scanner.qr.other': 'Mã QR này không chứa link web nên không có gì để quét.',
+  'scanner.qr.error.load': 'Không tải được phần đọc mã QR. Hãy kiểm tra mạng rồi thử lại.',
+  'scanner.qr.error.denied':
+    'Trình duyệt chưa được phép dùng camera. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn ảnh có mã.',
+  'scanner.qr.error.noCamera': 'Không tìm thấy camera trên thiết bị này. Hãy chọn ảnh có mã.',
+  'scanner.qr.error.camera':
+    'Không dùng được camera. Có thể ứng dụng khác đang dùng nó. Hãy thử lại, hoặc chọn ảnh có mã.',
+  'scanner.qr.error.badImage': 'Không mở được ảnh này. Hãy thử ảnh khác, ví dụ ảnh chụp màn hình.',
+  'scanner.qr.error.noCode': 'Không tìm thấy mã QR trong ảnh. Hãy chọn ảnh thấy rõ toàn bộ mã.',
   'scanner.shared.receiving': 'Đang nhận liên kết bạn đã chia sẻ…',
   'scanner.shared.missing':
     'Không nhận được liên kết web từ nội dung bạn chia sẻ. Hãy dán liên kết vào ô bên dưới.',
