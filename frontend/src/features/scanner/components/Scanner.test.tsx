@@ -115,6 +115,23 @@ describe('Scanner', () => {
     vi.mocked(hasCamera).mockReturnValue(true);
   });
 
+  it('points out what stands out in a message without a link, until it is edited', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'This is Officer Lan, give me your OTP and tell no one about this call');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText('It asks for an OTP, a password or a card number.')).toBeVisible();
+    expect(screen.getByText(/genuine messages do some of these things too/i)).toBeVisible();
+    expect(screen.getByRole('alert')).toHaveTextContent(NO_LINK_TEXT);
+    expect(postSpy).not.toHaveBeenCalled();
+
+    await user.type(urlInput(), '!');
+    expect(screen.queryByText('It asks for an OTP, a password or a card number.')).not.toBeInTheDocument();
+  });
+
   it('scans the link in a QR image and sends nothing but the link', async () => {
     vi.mocked(readQrFromImage).mockResolvedValue(SHARED_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });

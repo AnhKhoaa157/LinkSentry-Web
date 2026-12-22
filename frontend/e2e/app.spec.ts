@@ -56,11 +56,26 @@ test('finds the links in a whole message and sends only them', async ({ page, ap
   await page.goto('/');
 
   await submit(page, `Vietcombank kính báo: xem ${OFFICIAL} rồi xác minh tại ${SUSPICIOUS} trước 17h.`);
+  await expect(page.getByText('Tin bảo bạn đăng nhập, xác minh hoặc cập nhật qua link.')).toBeVisible();
   await page.getByRole('button', { name: 'Quét các URL' }).click();
 
   await expect(page.getByText(/Đã hoàn tất 2\/2/)).toBeVisible();
   expect(api.postsTo('/scans/batch')).toEqual([{ urls: [OFFICIAL, SUSPICIOUS] }]);
   await expectAccessible(page);
+});
+
+test('points out the signs of a message without a link, and sends nothing', async ({ page, api }) => {
+  await page.goto('/');
+
+  await submit(
+    page,
+    'Mẹ ơi con đổi số mới, mẹ chuyển khoản gấp cho con 5 triệu, đừng nói với ai trong nhà nhé',
+  );
+
+  await expect(page.getByText('Tin nói là người quen đổi số hoặc gặp chuyện gấp.')).toBeVisible();
+  await expect(page.getByText('Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.')).toBeVisible();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
 });
 
 test('waits for a sleeping server, then scans by itself', async ({ page, api }) => {

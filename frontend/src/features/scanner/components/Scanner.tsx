@@ -4,9 +4,11 @@ import { Link } from 'react-router';
 import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
+import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { QrReader } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { findLinks } from '@/features/scanner/findLinks';
+import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
@@ -49,6 +51,7 @@ export function Scanner() {
   const [isBatchPending, setIsBatchPending] = useState(false);
   const [scannerMode, setScannerMode] = useState<'single' | 'batch'>('single');
   const [messageLinks, setMessageLinks] = useState<readonly string[]>([]);
+  const [signs, setSigns] = useState<readonly MessageSign[]>([]);
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
   const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
@@ -86,6 +89,7 @@ export function Scanner() {
   const submitText = useCallback(
     (text: string) => {
       const links = findLinks(text);
+      setSigns(messageSigns(text));
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         setMessageLinks(links);
@@ -165,6 +169,7 @@ export function Scanner() {
   function handleChange(value: string) {
     cancelScan();
     setUrl(value);
+    setSigns([]);
     setClientError(null);
     setScanResponse(null);
     setApiError(null);
@@ -312,6 +317,8 @@ export function Scanner() {
             ) : null}
           </form>
 
+          {scannerMode === 'single' ? <MessageSigns signs={signs} /> : null}
+
           {apiError ? (
             <div role="alert" className="ui-alert mt-5 p-4">
               <p className="text-sm font-bold">{displayMessage(t, apiError)}</p>
@@ -382,6 +389,7 @@ export function Scanner() {
               {t('scanner.message.manyLinks', { count: messageLinks.length })}
             </p>
           ) : null}
+          {scannerMode === 'batch' ? <MessageSigns signs={signs} /> : null}
           <BatchScanner
             key={messageLinks.join('\n')}
             initialInput={messageLinks.join('\n')}
