@@ -136,6 +136,21 @@ above. It never receives or sends `ADMIN_API_KEY`, device credentials, or
 other operator secrets. The existing curl flow remains available for
 automation.
 
+## Start-up time and the AOT cache
+
+Render's free instance has only a share of one CPU, so the CPU work at start-up
+decides how long a sleeping server takes to wake. The image cuts that work with:
+
+- **An AOT cache.** `docker/train-aot-cache.sh` starts the application once while
+  the image is built, against a throwaway PostgreSQL, and Java saves the classes
+  it loaded to `/app/app.aot`. The database exists only in that build stage.
+- **`-XX:TieredStopAtLevel=1`.** Java skips its slower optimising compiler.
+
+The cache works only with the exact Java, jars, and paths it was made with, which
+is why the training and final stages share one base stage. Keep `-Xms64m`: at
+512 MB, Java's default first heap is too small for the cache and Java exits.
+Backend CI builds the image, checks that the cache loads at 512 MB, and starts it.
+
 ## Render settings
 
 The Docker image runs the `prod` profile unless `SPRING_PROFILES_ACTIVE` says

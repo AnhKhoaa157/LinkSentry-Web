@@ -60,3 +60,35 @@ jobs:
           name: backend-test-report
           path: backend/build/reports/tests/test
           retention-days: 7
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: docker build --tag linksentry-api .
+
+      # AOTMode=on makes Java refuse to start when the cache cannot be used. The
+      # memory limit matches Render's free instance: the cache once loaded on a
+      # large machine and failed there.
+      - name: Check that the start-up cache loads
+        run: >-
+          docker run --rm --memory 512m --entrypoint java linksentry-api
+          -XX:AOTMode=on -XX:AOTCache=/app/app.aot -cp /app/app.jar -version
+
+      - name: Start the image with a database
+        run: |
+          docker network create smoke
+          docker run --detach --name db --network smoke --env POSTGRES_USER=linksentry \
+            --env POSTGRES_PASSWORD=smoke-test-only postgres:17-alpine
+          until docker exec db pg_isready --host 127.0.0.1 --username linksentry; do sleep 1; done
+          docker run --detach --name api --network smoke --memory 512m --publish 8080:8080 \
+            --env SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/linksentry \
+            --env SPRING_DATASOURCE_PASSWORD=smoke-test-only linksentry-api
+          curl --fail --silent --show-error --retry 60 --retry-delay 1 --retry-all-errors \
+            http://localhost:8080/api/v1/health/database || { docker logs api; exit 1; }
+          docker logs api 2>&1 | grep 'Started LinkSentryApplication'
