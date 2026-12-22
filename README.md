@@ -428,10 +428,28 @@ The current registry is manually curated local data containing:
 | ABBANK | `abbank.vn` |
 | PVcomBank | `pvcombank.com.vn` |
 | Giao Hàng Nhanh | `ghn.vn` |
+| KienlongBank | `kienlongbank.com` |
+| NCB | `ncb-bank.vn` |
+| Vietbank | `vietbank.com.vn` |
+| VietABank | `vietabank.com.vn` |
+| BAOVIET Bank | `baovietbank.vn` |
+| FE CREDIT | `fecredit.com.vn` |
+| Home Credit | `homecredit.vn`, `homepaylater.vn`, `homecredit.net`, `homecredit.co.id`, `homecredit.ph`, `homecredit.co.in`, `homecredit.cz`, `homecredit.cn` |
+| Vietnam Airlines | `vietnamairlines.com` |
+| Vietjet | `vietjetair.com` |
+| Thế Giới Di Động | `thegioididong.com` |
+| Điện Máy Xanh | `dienmayxanh.com` |
+| FPT Shop | `fptshop.com.vn` |
+| Steam | `steamcommunity.com`, `steampowered.com` |
+| Apple | `apple.com`, `icloud.com`, `appleid.com`, `icloud-content.com`, `cdn-apple.com` |
+| PayPal | `paypal.com`, `paypal-corp.com` |
+| Binance | `binance.com` |
+| Telegram | `telegram.org`, `t.me` |
+| Instagram | `instagram.com` |
 
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
-`vcb` counts as Vietcombank's name. Abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not.
+`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
 
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
@@ -443,7 +461,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), and TikTok (TikTak). It is also off for OCB, MSB, SeABank and Eximbank, whose names other banks and agencies share.
+1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram and Instagram, whose names others share.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Local Punycode decoding followed by a small explicit, hand-curated Latin/Cyrillic/Greek confusable map. Characters outside the map are ignored instead of guessed.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
@@ -1038,7 +1056,7 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 - Static analysis cannot see page content, reputation, redirect destinations, cloaking, or domain takeover.
 - The brand registry is not live and does not cover every brand.
 - Valid Punycode does not mean phishing.
-- Brand lookalike detection covers only the four bounded techniques above; multi-character typos, confusables outside the map, or a name fused with other words, such as `vnpay01.com`, may not be detected.
+- Brand lookalike detection covers only the four bounded techniques above; multi-character typos, confusables outside the map, or a name fused with a word that is not on the list may not be detected.
 - Score and risk level are policy heuristics, not probabilities, and have no accuracy claim.
 - The general rate limiter is in-memory per instance; multiple replicas do not automatically create a global quota. Its per-visitor keys rely on the edge header (`CF-Connecting-IP`) in production.
 - The M6 persistent quota reduces replay after restart and provides concurrency control through PostgreSQL row locking, but it is not device attestation; copied browser storage can still clone a credential until it is revoked.

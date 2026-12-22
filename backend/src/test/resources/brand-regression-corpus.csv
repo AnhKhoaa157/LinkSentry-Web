@@ -215,3 +215,75 @@ ghn-apex|official-apex|https://ghn.vn/|false||0|LOW||
 ghn-subdomain|official-subdomain|https://www.ghn.vn/|false||0|LOW||
 ghn-exact-mismatch|exact-mismatch|https://giaohangnhanh.evil-giaohangnhanh.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Giao Hàng Nhanh;ghn.vn
 ghn-path-query-fragment|path-query-fragment-noop|https://example.com/giaohangnhanh-info?ref=giaohangnhanh#giaohangnhanhsection|false||0|LOW||
+kienlongbank-apex|official-apex|https://kienlongbank.com/|false||0|LOW||
+kienlongbank-subdomain|official-subdomain|https://www.kienlongbank.com/|false||0|LOW||
+kienlongbank-exact-mismatch|exact-mismatch|https://kienlongbank.evil-kienlongbank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||KienlongBank;kienlongbank.com
+kienlongbank-path-query-fragment|path-query-fragment-noop|https://example.com/kienlongbank-info?ref=kienlongbank#kienlongbanksection|false||0|LOW||
+ncb-apex|official-apex|https://ncb-bank.vn/|false||0|LOW||
+ncb-subdomain|official-subdomain|https://www.ncb-bank.vn/|false||0|LOW||
+ncb-exact-mismatch|exact-mismatch|https://ncbbank.evil-ncbbank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||NCB;ncb-bank.vn
+ncb-path-query-fragment|path-query-fragment-noop|https://example.com/ncbbank-info?ref=ncbbank#ncbbanksection|false||0|LOW||
+vietbank-apex|official-apex|https://vietbank.com.vn/|false||0|LOW||
+vietbank-subdomain|official-subdomain|https://www.vietbank.com.vn/|false||0|LOW||
+vietbank-exact-mismatch|exact-mismatch|https://vietbank.evil-vietbank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vietbank;vietbank.com.vn
+vietbank-path-query-fragment|path-query-fragment-noop|https://example.com/vietbank-info?ref=vietbank#vietbanksection|false||0|LOW||
+vietabank-apex|official-apex|https://vietabank.com.vn/|false||0|LOW||
+vietabank-subdomain|official-subdomain|https://www.vietabank.com.vn/|false||0|LOW||
+vietabank-exact-mismatch|exact-mismatch|https://vietabank.evil-vietabank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VietABank;vietabank.com.vn
+vietabank-path-query-fragment|path-query-fragment-noop|https://example.com/vietabank-info?ref=vietabank#vietabanksection|false||0|LOW||
+baovietbank-apex|official-apex|https://baovietbank.vn/|false||0|LOW||
+baovietbank-subdomain|official-subdomain|https://www.baovietbank.vn/|false||0|LOW||
+baovietbank-exact-mismatch|exact-mismatch|https://baovietbank.evil-baovietbank.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||BAOVIET Bank;baovietbank.vn
+baovietbank-path-query-fragment|path-query-fragment-noop|https://example.com/baovietbank-info?ref=baovietbank#baovietbanksection|false||0|LOW||
+fecredit-apex|official-apex|https://fecredit.com.vn/|false||0|LOW||
+fecredit-subdomain|official-subdomain|https://www.fecredit.com.vn/|false||0|LOW||
+fecredit-exact-mismatch|exact-mismatch|https://fecredit.evil-fecredit.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FE CREDIT;fecredit.com.vn
+fecredit-path-query-fragment|path-query-fragment-noop|https://example.com/fecredit-info?ref=fecredit#fecreditsection|false||0|LOW||
+homecredit-apex|official-apex|https://homecredit.vn/|false||0|LOW||
+homecredit-subdomain|official-subdomain|https://www.homecredit.vn/|false||0|LOW||
+homecredit-exact-mismatch|exact-mismatch|https://homecredit.evil-homecredit.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Home Credit;homecredit.vn
+homecredit-path-query-fragment|path-query-fragment-noop|https://example.com/homecredit-info?ref=homecredit#homecreditsection|false||0|LOW||
+vietnamairlines-apex|official-apex|https://vietnamairlines.com/|false||0|LOW||
+vietnamairlines-subdomain|official-subdomain|https://www.vietnamairlines.com/|false||0|LOW||
+vietnamairlines-exact-mismatch|exact-mismatch|https://vietnamairlines.evil-vietnamairlines.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vietnam Airlines;vietnamairlines.com
+vietnamairlines-path-query-fragment|path-query-fragment-noop|https://example.com/vietnamairlines-info?ref=vietnamairlines#vietnamairlinessection|false||0|LOW||
+vietjet-apex|official-apex|https://vietjetair.com/|false||0|LOW||
+vietjet-subdomain|official-subdomain|https://www.vietjetair.com/|false||0|LOW||
+vietjet-exact-mismatch|exact-mismatch|https://vietjetair.evil-vietjetair.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vietjet;vietjetair.com
+vietjet-path-query-fragment|path-query-fragment-noop|https://example.com/vietjetair-info?ref=vietjetair#vietjetairsection|false||0|LOW||
+thegioididong-apex|official-apex|https://thegioididong.com/|false||0|LOW||
+thegioididong-subdomain|official-subdomain|https://www.thegioididong.com/|false||0|LOW||
+thegioididong-exact-mismatch|exact-mismatch|https://thegioididong.evil-thegioididong.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Thế Giới Di Động;thegioididong.com
+thegioididong-path-query-fragment|path-query-fragment-noop|https://example.com/thegioididong-info?ref=thegioididong#thegioididongsection|false||0|LOW||
+dienmayxanh-apex|official-apex|https://dienmayxanh.com/|false||0|LOW||
+dienmayxanh-subdomain|official-subdomain|https://www.dienmayxanh.com/|false||0|LOW||
+dienmayxanh-exact-mismatch|exact-mismatch|https://dienmayxanh.evil-dienmayxanh.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Điện Máy Xanh;dienmayxanh.com
+dienmayxanh-path-query-fragment|path-query-fragment-noop|https://example.com/dienmayxanh-info?ref=dienmayxanh#dienmayxanhsection|false||0|LOW||
+fptshop-apex|official-apex|https://fptshop.com.vn/|false||0|LOW||
+fptshop-subdomain|official-subdomain|https://www.fptshop.com.vn/|false||0|LOW||
+fptshop-exact-mismatch|exact-mismatch|https://fptshop.evil-fptshop.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Shop;fptshop.com.vn
+fptshop-path-query-fragment|path-query-fragment-noop|https://example.com/fptshop-info?ref=fptshop#fptshopsection|false||0|LOW||
+steam-apex|official-apex|https://steamcommunity.com/|false||0|LOW||
+steam-subdomain|official-subdomain|https://www.steamcommunity.com/|false||0|LOW||
+steam-exact-mismatch|exact-mismatch|https://steamcommunity.evil-steamcommunity.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Steam;steamcommunity.com
+steam-path-query-fragment|path-query-fragment-noop|https://example.com/steamcommunity-info?ref=steamcommunity#steamcommunitysection|false||0|LOW||
+apple-apex|official-apex|https://apple.com/|false||0|LOW||
+apple-subdomain|official-subdomain|https://www.apple.com/|false||0|LOW||
+apple-exact-mismatch|exact-mismatch|https://appleid.evil-appleid.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Apple;apple.com
+apple-path-query-fragment|path-query-fragment-noop|https://example.com/appleid-info?ref=appleid#appleidsection|false||0|LOW||
+paypal-apex|official-apex|https://paypal.com/|false||0|LOW||
+paypal-subdomain|official-subdomain|https://www.paypal.com/|false||0|LOW||
+paypal-exact-mismatch|exact-mismatch|https://paypalvn.evil-paypalvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||PayPal;paypal.com
+paypal-path-query-fragment|path-query-fragment-noop|https://example.com/paypalvn-info?ref=paypalvn#paypalvnsection|false||0|LOW||
+binance-apex|official-apex|https://binance.com/|false||0|LOW||
+binance-subdomain|official-subdomain|https://www.binance.com/|false||0|LOW||
+binance-exact-mismatch|exact-mismatch|https://binancevn.evil-binancevn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Binance;binance.com
+binance-path-query-fragment|path-query-fragment-noop|https://example.com/binancevn-info?ref=binancevn#binancevnsection|false||0|LOW||
+telegram-apex|official-apex|https://telegram.org/|false||0|LOW||
+telegram-subdomain|official-subdomain|https://www.telegram.org/|false||0|LOW||
+telegram-exact-mismatch|exact-mismatch|https://telegramvn.evil-telegramvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Telegram;telegram.org
+telegram-path-query-fragment|path-query-fragment-noop|https://example.com/telegramvn-info?ref=telegramvn#telegramvnsection|false||0|LOW||
+instagram-apex|official-apex|https://instagram.com/|false||0|LOW||
+instagram-subdomain|official-subdomain|https://www.instagram.com/|false||0|LOW||
+instagram-exact-mismatch|exact-mismatch|https://instagramvn.evil-instagramvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Instagram;instagram.com
+instagram-path-query-fragment|path-query-fragment-noop|https://example.com/instagramvn-info?ref=instagramvn#instagramvnsection|false||0|LOW||
