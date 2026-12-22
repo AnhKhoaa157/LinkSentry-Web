@@ -89,6 +89,7 @@ public class RateLimitBucketStore {
             case CHAT -> properties.chat();
             case ADMIN -> properties.admin();
             case ADMIN_AUTH_LOGIN -> properties.adminAuthLogin();
+            case OTHER -> properties.other();
         };
     }
 

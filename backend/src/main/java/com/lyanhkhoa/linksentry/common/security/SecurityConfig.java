@@ -71,6 +71,8 @@ import org.springframework.web.filter.CorsFilter;
  *       {@link CorsFilter}, so a disallowed origin never reaches it and an allowed
  *       origin's response — including a {@code 429} — keeps its CORS headers. See
  *       {@code common.ratelimit} for the single-instance, in-memory token buckets.
+ *   <li><strong>Body size limited.</strong> {@link RequestSizeLimitFilter} follows the rate limiter, so
+ *       that its refusals count as requests too, and precedes everything that could read a body.
  *   <li><strong>Admin credentials checked early.</strong> {@link AdminSessionAuthenticationFilter} runs
  *       before {@link AdminApiKeyFilter}, so the admin route gate can recognize a valid browser session
  *       while every request is still rate limited before either credential is evaluated.
@@ -118,7 +120,8 @@ class SecurityConfig {
                 .logout(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterAfter(rateLimitFilter, CorsFilter.class)
-                .addFilterAfter(adminSessionAuthenticationFilter, RateLimitFilter.class)
+                .addFilterAfter(new RequestSizeLimitFilter(), RateLimitFilter.class)
+                .addFilterAfter(adminSessionAuthenticationFilter, RequestSizeLimitFilter.class)
                 .addFilterAfter(adminApiKeyFilter, AdminSessionAuthenticationFilter.class)
                 .addFilterBefore(deviceAuthenticationFilter, AnonymousAuthenticationFilter.class)
                 .addFilterAfter(anonymousTrialFilter, DeviceAuthenticationFilter.class)

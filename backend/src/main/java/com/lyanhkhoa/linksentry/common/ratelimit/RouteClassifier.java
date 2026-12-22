@@ -2,6 +2,7 @@ package com.lyanhkhoa.linksentry.common.ratelimit;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Optional;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
@@ -11,9 +12,11 @@ import org.springframework.stereotype.Component;
  * Decides whether a request counts against a rate-limit bucket.
  *
  * <p>Scan, device, and admin endpoints are limited, matched by exact method and path.
- * Health, actuator health, Swagger/OpenAPI, static files, and CORS preflight are
- * never classified — there is no allow-list to keep in sync because everything
- * other than the matchers below simply falls through unmatched.
+ * Beyond those, only what queries the database is limited, together in one bucket: the
+ * database health check, and any request with an {@code Authorization} header, because the
+ * authentication filters look its credential up whatever the path. Health, actuator health,
+ * Swagger/OpenAPI, and static files without that header are never classified, and neither is a
+ * CORS preflight.
  */
 @Component
 public class RouteClassifier {
@@ -58,9 +61,12 @@ public class RouteClassifier {
     // A wholly separate route family from `admin` above: the browser-facing admin
     // console login, never gated by ADMIN_API_KEY. Only the login attempt itself
     // gets its own strict bucket — a brute-force target — the way scan/device
-    // bootstrap do; the session-check and logout routes do not.
+    // bootstrap do; the session-check and logout routes share the last bucket.
     private final RequestMatcher adminAuthLogin =
             PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.POST, "/api/v1/admin-auth/login");
+
+    private final RequestMatcher databaseHealth =
+            PathPatternRequestMatcher.withDefaults().matcher(HttpMethod.GET, "/api/v1/health/database");
 
     Optional<RateLimitedRoute> classify(HttpServletRequest request) {
         if (scanCreate.matches(request) || batchScanCreate.matches(request)) {
@@ -86,6 +92,9 @@ public class RouteClassifier {
         }
         if (admin.matches(request)) {
             return Optional.of(RateLimitedRoute.ADMIN);
+        }
+        if (databaseHealth.matches(request) || request.getHeader(HttpHeaders.AUTHORIZATION) != null) {
+            return Optional.of(RateLimitedRoute.OTHER);
         }
         return Optional.empty();
     }

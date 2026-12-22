@@ -626,6 +626,8 @@ The error envelope contains `code`, `message`, `traceId`, and `timestamp`, and m
 | `404` | `SCAN_NOT_FOUND` | Malformed, expired, ownerless, or cross-license scan |
 | `409` | `DEVICE_LIMIT_EXCEEDED` | License already has its maximum number of devices |
 | `409` | `DEVICE_ALREADY_ASSIGNED` | Device is active under another license |
+| `413` | `REQUEST_TOO_LARGE` | Body above 256 KB |
+| `415` | `UNSUPPORTED_MEDIA_TYPE` | Body not sent as JSON |
 | `429` | `RATE_LIMITED` | General token bucket is exhausted |
 | `429` | `ANONYMOUS_TRIAL_EXHAUSTED` | M6 trial quota is exhausted |
 | `503` | `TRIAL_QUOTA_UNAVAILABLE` | M6 cannot check or persist the quota |
@@ -644,10 +646,14 @@ The general rate limiter uses in-memory token buckets, independently per route a
 | `scan-lookup` | 30 | 60 | `GET /api/v1/scans`, `/api/v1/scans/insights`, and `/api/v1/scans/{scanId}` |
 | `device` | 5 | 5 | Device bootstrap/status |
 | `explanation` | 5 | 2 | DeepSeek explanation; strictest bucket |
+| `chat` | 6 | 3 | `POST /api/v1/chat` |
 | `admin` | 10 | 10 | `/api/v1/admin/**` |
 | `admin-auth-login` | 5 | 5 | Administrator browser login only |
+| `other` | 30 | 60 | Everything else that queries the database: `/api/v1/health/database`, and any request with an `Authorization` header |
 
 Every request matching a bucket consumes a token before Bean Validation or the controller; malformed bodies and invalid URLs still count against the rate limit. `429 RATE_LIMITED` includes `Retry-After`, but does not disclose quota, bucket key, remote address, or `RateLimit-*` headers.
+
+A body above 256 KB is refused with `413 REQUEST_TOO_LARGE` before it is read into memory; one without a declared length is cut off at that size.
 
 Buckets are keyed by client address. Behind Render, the connection address belongs to the proxy, so the `prod` profile keys on Cloudflare's `CF-Connecting-IP` instead. The header is used only when it appears once and holds one IP literal, parsed without DNS; otherwise the connection address is used. IPv6 addresses are grouped by /64. Each outcome is logged once per process without any address, so after a deploy the Render logs should show `Rate-limit client address header CF-Connecting-IP: present with one IP literal`. On a host without Cloudflare, set `CLIENT_ADDRESS_HEADER` to an empty value.
 

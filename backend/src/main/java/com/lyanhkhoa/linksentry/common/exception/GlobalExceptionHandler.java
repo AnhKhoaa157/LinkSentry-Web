@@ -5,6 +5,8 @@ import com.lyanhkhoa.linksentry.analysis.domain.InvalidUrlException;
 import com.lyanhkhoa.linksentry.chat.ChatLimitException;
 import com.lyanhkhoa.linksentry.chat.ChatUnavailableException;
 import com.lyanhkhoa.linksentry.common.api.ErrorResponse;
+import com.lyanhkhoa.linksentry.common.security.RequestSizeLimitFilter;
+import com.lyanhkhoa.linksentry.common.security.RequestTooLargeException;
 import com.lyanhkhoa.linksentry.explanation.application.ExplanationUnavailableException;
 import com.lyanhkhoa.linksentry.history.application.InvalidScanHistoryRequestException;
 import com.lyanhkhoa.linksentry.history.application.ScanNotFoundException;
@@ -27,6 +29,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -254,12 +258,32 @@ public class GlobalExceptionHandler {
     /** Unparseable or absent request body. */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException exception) {
+        if (exception.contains(RequestTooLargeException.class)) {
+            return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
+                    .body(ErrorResponse.of(
+                            RequestSizeLimitFilter.CODE, RequestSizeLimitFilter.MESSAGE, newTraceId()));
+        }
+
         String traceId = newTraceId();
         // The exception message can quote the offending payload, so it is not logged.
         log.info("Unreadable request body [traceId={}]", traceId);
 
         return ResponseEntity.badRequest()
                 .body(ErrorResponse.of("MALFORMED_REQUEST", "The request body is not valid JSON.", traceId));
+    }
+
+    /** A body that is not declared as JSON. */
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException exception) {
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .body(ErrorResponse.of(
+                        "UNSUPPORTED_MEDIA_TYPE", "Send the request body as application/json.", newTraceId()));
+    }
+
+    /** A client that accepts no JSON, so there is no body it could read either. */
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<Void> handleNotAcceptable(HttpMediaTypeNotAcceptableException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
     }
 
     /** Unknown route. */

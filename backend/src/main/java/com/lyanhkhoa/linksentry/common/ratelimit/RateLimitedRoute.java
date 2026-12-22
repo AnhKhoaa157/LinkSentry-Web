@@ -8,5 +8,6 @@ enum RateLimitedRoute {
     EXPLANATION,
     CHAT,
     ADMIN,
-    ADMIN_AUTH_LOGIN
+    ADMIN_AUTH_LOGIN,
+    OTHER
 }
