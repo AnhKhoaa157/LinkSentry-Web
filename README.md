@@ -23,7 +23,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
 | License types | Implemented | Free (no license), Plus, and Team; see [License types](#license-types) |
 | Private scan history | Implemented | Devices under the same license share retained history; 30 days for Plus, 90 for Team |
-| Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus a right-click "Check this link" menu item |
+| Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus right-click items for a link or a selected text |
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
 | Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
@@ -122,7 +122,7 @@ The URL is treated as **text** from beginning to end. Even when DeepSeek is enab
 ### 2.4 Extension and AI protocols
 
 - The extension uses Chrome/Edge Manifest V3.
-- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the "Check this link" menu item and hands the chosen link to the popup.
+- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the right-click items and hands the chosen links to the popup.
 - DeepSeek is called through its HTTPS OpenAI-compatible Chat Completions API using the JDK `java.net.http.HttpClient`; no DeepSeek SDK is added.
 - The AI request is synchronous, non-streaming, single-attempt, and has a 20-second timeout with no retry.
 - DeepSeek receives JSON mode (`response_format: {"type":"json_object"}`); the backend strictly validates the response before returning it to the client.
@@ -731,7 +731,12 @@ The output is `linksentry/` in the repository root. To load it locally:
 
 The extension inspects the active tab only after the popup opens and reads the raw tab URL again only after the user clicks scan. The URL is not kept in React state, stored, logged, rendered, or opened automatically.
 
-Right-clicking any `http`/`https` link offers **Check this link with LinkSentry** (localized). The service worker parks that link in `chrome.storage.session` (memory only, readable only by the extension, expires after 60 seconds) and opens the popup, which takes it exactly once and scans it. If the browser does not let the popup open by itself, a `1` badge on the toolbar icon asks the user to click it. Like the tab URL, the link never enters React state and is never rendered or logged.
+Two right-click items (localized) hand links to the popup:
+
+- **Check this link with LinkSentry** on any `http`/`https` link.
+- **Check links in the selected text with LinkSentry** on a selected text, such as a message. The service worker finds the links with the web app's `findLinks.ts` and keeps only those, so the text itself is never stored or sent. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
+
+The service worker parks the links in `chrome.storage.session` (memory only, readable only by the extension, expires after 60 seconds) and opens the popup, which takes them exactly once and scans them. If the browser does not let the popup open by itself, a `1` badge on the toolbar icon asks the user to click it. Like the tab URL, a link never enters React state and is never rendered or logged.
 
 Permissions:
 

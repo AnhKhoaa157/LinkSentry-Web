@@ -1,23 +1,30 @@
 /**
- * Hand-off for the "Check this link" context-menu action.
+ * Hand-off for the context-menu actions "Check this link" and "Check links in the
+ * selected text".
  *
- * The service worker cannot show a result, so it parks the link the user
- * right-clicked in `chrome.storage.session` and opens the popup, which takes it
- * exactly once. Session storage stays in memory: it is never written to disk,
+ * The service worker cannot show a result, so it parks the links the user chose
+ * in `chrome.storage.session` and opens the popup, which takes them exactly
+ * once. Of a selected text only its links are parked, never the text itself. Session storage stays in memory: it is never written to disk,
  * it is cleared when the browser closes, and only the extension's own pages and
  * service worker can read it. The entry also expires after a minute, so a link
  * the user never got to is not scanned later by surprise.
  *
- * Nothing here logs or renders the link.
+ * Nothing here logs or renders a link.
  */
+import { TIER_LIMITS } from '@/features/license/tiers';
+
 export const PENDING_LINK_KEY = 'linksentry.pendingLinkScan';
 export const PENDING_LINK_TTL_MS = 60_000;
 
 /** Same ceiling the API enforces, so an oversized link is dropped before it is parked. */
 const MAX_LINK_LENGTH = 2048;
 
-interface PendingLink {
-  url: string;
+/** The most links any license may scan at once; a selected page can hold hundreds. */
+const MAX_LINKS = TIER_LIMITS.TEAM.batch;
+
+interface PendingLinks {
+  /** Empty when the selected text held no link, so that the popup can say so. */
+  urls: string[];
   expiresAt: number;
 }
 
@@ -34,22 +41,21 @@ export function isScannableLink(value: unknown): value is string {
   }
 }
 
-/** Parks {@link url} for the popup. Resolves false, storing nothing, when it is not scannable. */
-export async function parkPendingLink(url: unknown, now: number = Date.now()): Promise<boolean> {
-  if (!isScannableLink(url)) {
-    return false;
-  }
-  const entry: PendingLink = { url, expiresAt: now + PENDING_LINK_TTL_MS };
+/** Parks {@link urls} for the popup, leaving out what cannot be scanned. */
+export async function parkPendingLinks(urls: readonly string[], now: number = Date.now()): Promise<void> {
+  const entry: PendingLinks = {
+    urls: urls.filter(isScannableLink).slice(0, MAX_LINKS),
+    expiresAt: now + PENDING_LINK_TTL_MS,
+  };
   await chrome.storage.session.set({ [PENDING_LINK_KEY]: entry });
-  return true;
 }
 
 /**
- * Removes and returns the parked link. Returns null when there is none, it has
- * expired, it is malformed, or session storage is unavailable. Also clears the
- * toolbar badge that marks a waiting link.
+ * Removes and returns the parked links. Returns null when there are none, they
+ * have expired, the entry is malformed, or session storage is unavailable. Also
+ * clears the toolbar badge that marks a waiting request.
  */
-export async function takePendingLink(now: number = Date.now()): Promise<string | null> {
+export async function takePendingLinks(now: number = Date.now()): Promise<string[] | null> {
   const session = typeof chrome === 'undefined' ? undefined : chrome.storage?.session;
   if (!session) {
     return null;
@@ -70,11 +76,11 @@ export async function takePendingLink(now: number = Date.now()): Promise<string 
   if (typeof stored !== 'object' || stored === null) {
     return null;
   }
-  const { url, expiresAt } = stored as Partial<PendingLink>;
-  if (typeof expiresAt !== 'number' || expiresAt < now || !isScannableLink(url)) {
+  const { urls, expiresAt } = stored as Partial<PendingLinks>;
+  if (typeof expiresAt !== 'number' || expiresAt < now || !Array.isArray(urls)) {
     return null;
   }
-  return url;
+  return urls.every(isScannableLink) ? urls : null;
 }
 
 /** Marks the toolbar icon so the user knows a link is waiting when the popup could not open by itself. */

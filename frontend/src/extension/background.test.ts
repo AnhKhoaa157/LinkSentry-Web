@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const MENU_ID = 'linksentry-check-link';
+const SELECTION_MENU_ID = 'linksentry-check-selection';
 const LINK = 'https://login.example.com.security-check.invalid/account?token=query-sentinel';
 
 type InstalledListener = () => void;
@@ -54,18 +55,26 @@ function click(listeners: { clicked?: ClickListener }, menuItemId: string, linkU
   listeners.clicked?.({ menuItemId, linkUrl, editable: false } as chrome.contextMenus.OnClickData);
 }
 
+function clickSelection(listeners: { clicked?: ClickListener }, selectionText: string) {
+  listeners.clicked?.({
+    menuItemId: SELECTION_MENU_ID,
+    selectionText,
+    editable: false,
+  } as chrome.contextMenus.OnClickData);
+}
+
 describe('extension service worker', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it('adds a localized "Check this link" item for http(s) links on install', async () => {
+  it('adds localized items for http(s) links and for selected text on install', async () => {
     const { chromeStub, listeners } = stubChrome({ storedLocale: 'vi' });
     await loadWorker();
 
     listeners.installed?.();
 
-    await vi.waitFor(() => expect(chromeStub.contextMenus.create).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(chromeStub.contextMenus.create).toHaveBeenCalledTimes(2));
     expect(chromeStub.contextMenus.removeAll).toHaveBeenCalledOnce();
     expect(chromeStub.contextMenus.create).toHaveBeenCalledWith({
       id: MENU_ID,
@@ -73,9 +82,14 @@ describe('extension service worker', () => {
       contexts: ['link'],
       targetUrlPatterns: ['http://*/*', 'https://*/*'],
     });
+    expect(chromeStub.contextMenus.create).toHaveBeenCalledWith({
+      id: SELECTION_MENU_ID,
+      title: 'Kiểm tra link trong đoạn đã chọn bằng LinkSentry',
+      contexts: ['selection'],
+    });
   });
 
-  it('retitles the item when the popup language changes, and ignores other storage changes', async () => {
+  it('retitles the items when the popup language changes, and ignores other storage changes', async () => {
     const { chromeStub, listeners } = stubChrome();
     await loadWorker();
 
@@ -83,10 +97,10 @@ describe('extension service worker', () => {
     listeners.changed?.({ 'linksentry.locale': { newValue: 'en' } }, 'session');
     listeners.changed?.({ 'linksentry.theme': { newValue: 'dark' } }, 'local');
 
-    expect(chromeStub.contextMenus.update).toHaveBeenCalledOnce();
-    expect(chromeStub.contextMenus.update).toHaveBeenCalledWith(MENU_ID, {
-      title: 'Check this link with LinkSentry',
-    });
+    expect(chromeStub.contextMenus.update.mock.calls).toEqual([
+      [MENU_ID, { title: 'Check this link with LinkSentry' }],
+      [SELECTION_MENU_ID, { title: 'Check links in the selected text with LinkSentry' }],
+    ]);
   });
 
   it('parks the chosen link and opens the popup', async () => {
@@ -96,8 +110,36 @@ describe('extension service worker', () => {
     click(listeners, MENU_ID, LINK);
 
     await vi.waitFor(() => expect(chromeStub.action.openPopup).toHaveBeenCalledOnce());
-    await vi.waitFor(() => expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ url: LINK }));
+    await vi.waitFor(() => expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [LINK] }));
     expect(chromeStub.action.setBadgeText).not.toHaveBeenCalled();
+  });
+
+  it('parks only the links of a selected text, not the text itself', async () => {
+    const { chromeStub, listeners, session } = stubChrome();
+    await loadWorker();
+
+    clickSelection(
+      listeners,
+      'Chi Lan oi, the bi khoa. Vao vcb-rewards.com hoac https://vietcombank.com.vn/ho-tro nhe',
+    );
+
+    await vi.waitFor(() => expect(chromeStub.action.openPopup).toHaveBeenCalledOnce());
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toEqual({
+        urls: ['https://vcb-rewards.com', 'https://vietcombank.com.vn/ho-tro'],
+        expiresAt: expect.any(Number) as number,
+      }),
+    );
+  });
+
+  it('opens the popup for a selected text without a link too, so that it can say so', async () => {
+    const { chromeStub, listeners, session } = stubChrome();
+    await loadWorker();
+
+    clickSelection(listeners, 'Hen gap chi luc 8h');
+
+    await vi.waitFor(() => expect(chromeStub.action.openPopup).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [] }));
   });
 
   it('falls back to a toolbar badge when the popup cannot open by itself', async () => {
@@ -107,7 +149,7 @@ describe('extension service worker', () => {
     click(listeners, MENU_ID, LINK);
 
     await vi.waitFor(() => expect(chromeStub.action.setBadgeText).toHaveBeenCalledWith({ text: '1' }));
-    expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ url: LINK });
+    expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [LINK] });
   });
 
   it('ignores other menu items and links that are not http(s)', async () => {

@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { getActiveTabUrl } from '@/extension/lib/activeTabUrl';
-import { takePendingLink } from '@/extension/lib/pendingLinkScan';
+import { takePendingLinks } from '@/extension/lib/pendingLinkScan';
 import { LanguageSwitcher } from '@/extension/components/LanguageSwitcher';
+import { PopupResult } from '@/extension/components/PopupResult';
+import { SelectionScan } from '@/extension/components/SelectionScan';
 import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
-import { ExplainResult } from '@/features/explanation/components/ExplainResult';
 import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCard';
 import { useLicense } from '@/features/license/context/useLicense';
+import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
-import { FindingsList } from '@/features/scanner/components/FindingsList';
-import { NextSteps } from '@/features/scanner/components/NextSteps';
-import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { buildOfficialWebAppUrl, env } from '@/lib/config/env';
 import type { Translate } from '@/lib/i18n/LocaleContext';
@@ -25,8 +24,14 @@ const TITLE_ID = 'popup-title';
 
 type TabPhase = 'checking' | 'ready' | 'unsupported';
 
-/** What the shown result belongs to: the active tab, or a link chosen from the right-click menu. */
-type ScanSource = 'tab' | 'link';
+/** What the shown result belongs to: the active tab, or what was chosen from the right-click menu. */
+type ScanSource = 'tab' | 'link' | 'selection';
+
+/** Status lines for a right-click choice, while it is scanned and once it is done. */
+const CHOICE_STATUS = {
+  link: { pending: 'popup.status.linkScanning', done: 'popup.status.linkResult' },
+  selection: { pending: 'popup.status.selectionScanning', done: 'popup.status.selectionResult' },
+} as const;
 
 function displayMessage(t: Translate, error: NormalizedApiError): string {
   return error.code === 'RATE_LIMITED' ? t('popup.status.rateLimited') : error.message;
@@ -42,26 +47,29 @@ function statusText(t: Translate, phase: TabPhase): string {
 /**
  * The extension popup classifies the active tab on open, then re-reads and
  * submits it only after an explicit click. When it was opened from the
- * "Check this link" context-menu item instead, it takes the parked link once
- * (see pendingLinkScan.ts) and scans it straight away, since choosing that menu
+ * right-click menu instead, it takes the parked links once (see
+ * pendingLinkScan.ts) and scans them straight away, since choosing that menu
  * item is the explicit request.
  *
- * Neither URL is ever put in React state: only a `ready`/`unsupported`
+ * No URL is ever put in React state: only a `ready`/`unsupported`
  * classification and the result's source are. Raw URL data is held only inside
  * the submitting function while the direct request is in flight; it is never
  * put in React or TanStack Query state, satisfying the
  * never-render/never-persist requirement in docs/SECURITY_BOUNDARY.md.
  */
 export function Popup() {
-  const { ensureReady } = useLicense();
+  const { ensureReady, accessTier, isLoading: isLicenseLoading } = useLicense();
   const { locale, t } = useLocale();
   const [tabPhase, setTabPhase] = useState<TabPhase>('checking');
   const scanButtonRef = useRef<HTMLButtonElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [isPending, setIsPending] = useState(false);
   const [scanSource, setScanSource] = useState<ScanSource>('tab');
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
   const [webAppConfigError, setWebAppConfigError] = useState(false);
+  const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
+  const selectionLinksRef = useRef<string[]>([]);
 
   /**
    * Reads one URL and submits it, recording only the outcome. `readUrl` returns
@@ -70,6 +78,7 @@ export function Popup() {
   const submitScan = useCallback(
     async (readUrl: () => Promise<string | null>, requestLocale: Locale, source: ScanSource) => {
       setScanSource(source);
+      setIsSelectionEmpty(false);
       setIsPending(true);
       setScanResponse(null);
       setApiError(null);
@@ -92,18 +101,31 @@ export function Popup() {
     [ensureReady],
   );
 
-  // A link chosen from the right-click menu. The stored language is read
+  // What was chosen from the right-click menu. The stored language is read
   // directly because the locale context may not have loaded it yet, and the
   // server localizes the findings it returns.
   useEffect(() => {
-    void takePendingLink().then(async (link) => {
-      if (link === null) {
-        return;
+    void takePendingLinks().then(async (links) => {
+      const [first, ...others] = links ?? [];
+      if (links !== null && first === undefined) {
+        setIsSelectionEmpty(true);
+      } else if (first !== undefined && others.length > 0) {
+        selectionLinksRef.current = [first, ...others];
+        setIsPending(true);
+        setScanSource('selection');
+      } else if (first !== undefined) {
+        const requestLocale = (await localeStorage.get()) ?? getBrowserLocale();
+        await submitScan(async () => first, requestLocale, 'link');
       }
-      const requestLocale = (await localeStorage.get()) ?? getBrowserLocale();
-      await submitScan(async () => link, requestLocale, 'link');
     });
   }, [submitScan]);
+
+  const takeSelectionLinks = useCallback(() => {
+    const links = selectionLinksRef.current;
+    selectionLinksRef.current = [];
+    return links;
+  }, []);
+  const finishSelection = useCallback(() => setIsPending(false), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -133,7 +155,9 @@ export function Popup() {
 
   useEffect(() => {
     if (!isPending && (scanResponse !== null || apiError !== null)) {
-      scanButtonRef.current?.focus();
+      scanButtonRef.current?.focus({ preventScroll: true });
+      // The browser caps the popup's height, so a result starts below its edge.
+      resultRef.current?.scrollIntoView({ block: 'start' });
     }
   }, [isPending, scanResponse, apiError]);
 
@@ -164,12 +188,15 @@ export function Popup() {
   }
 
   const canScan = tabPhase === 'ready' && !isPending;
-  const showingLink = scanSource === 'link' && (isPending || scanResponse !== null);
-  const statusMessage = showingLink
-    ? isPending
-      ? t('popup.status.linkScanning')
-      : t('popup.status.linkResult')
-    : statusText(t, tabPhase);
+  const choice =
+    scanSource === 'selection' || (scanSource === 'link' && (isPending || scanResponse !== null))
+      ? scanSource
+      : null;
+  const statusMessage = isSelectionEmpty
+    ? t('popup.status.selectionEmpty')
+    : choice !== null
+      ? t(CHOICE_STATUS[choice][isPending ? 'pending' : 'done'])
+      : statusText(t, tabPhase);
 
   return (
     <main className="popup-shell">
@@ -179,7 +206,9 @@ export function Popup() {
             <img src="./icons/logo-mark.png" alt="" className="popup-brand-mark" />
           </span>
           <div className="popup-brand-copy">
-            <p className="popup-eyebrow">{showingLink ? t('popup.eyebrow.link') : t('popup.eyebrow')}</p>
+            <p className="popup-eyebrow">
+              {t(choice === null ? 'popup.eyebrow' : `popup.eyebrow.${choice}`)}
+            </p>
             <h1 id={TITLE_ID}>{t('popup.title')}</h1>
           </div>
           <div className="popup-controls">
@@ -193,7 +222,9 @@ export function Popup() {
           role="status"
           aria-live="polite"
           className="popup-tab-status"
-          data-phase={showingLink ? (isPending ? 'checking' : 'ready') : tabPhase}
+          data-phase={
+            isSelectionEmpty ? 'unsupported' : choice !== null ? (isPending ? 'checking' : 'ready') : tabPhase
+          }
         >
           <span aria-hidden="true" className="popup-status-dot" />
           {statusMessage}
@@ -256,51 +287,18 @@ export function Popup() {
         </div>
       ) : null}
 
+      {scanSource === 'selection' && !isLicenseLoading ? (
+        <SelectionScan
+          takeLinks={takeSelectionLinks}
+          limit={TIER_LIMITS[accessTier ?? 'FREE'].batch}
+          onSettled={finishSelection}
+        />
+      ) : null}
+
       {scanResponse ? (
-        <section className="popup-result" aria-live="polite">
-          <div className="popup-score-card">
-            <div className="popup-score-card__topline">
-              <p className="popup-section-label">{t('popup.result.label')}</p>
-              <RiskBadge riskLevel={scanResponse.data.riskLevel} />
-            </div>
-            <div className="popup-score-card__body">
-              <p className="popup-score">
-                <span>{scanResponse.data.score}</span>
-                <small>/100</small>
-              </p>
-              <div className="popup-score-track" aria-hidden="true">
-                <span style={{ width: `${scanResponse.data.score}%` }} />
-              </div>
-            </div>
-          </div>
-
-          <div className="popup-findings">
-            <div className="popup-section-heading">
-              <h2>{t('popup.result.findingsHeading')}</h2>
-              <span>{scanResponse.data.findings.length}</span>
-            </div>
-            <FindingsList findings={scanResponse.data.findings} />
-          </div>
-
-          {/* Only risk level, score, registrable domain, and finding titles are
-              handed on — never scanResponse.data.input. */}
-          <NextSteps
-            riskLevel={scanResponse.data.riskLevel}
-            score={scanResponse.data.score}
-            registrableDomain={scanResponse.data.normalized.registrableDomain}
-            findings={scanResponse.data.findings}
-            analyzedAt={scanResponse.data.analyzedAt}
-          />
-
-          {/* AI advisory is only ever reachable for a licensed device: `scanId` is
-              `null` for every trial (unlicensed) scan, since the backend only
-              persists scan history for a licensed device's request
-              (docs/ARCHITECTURE.md §5). `ExplainResult` itself also self-gates on
-              a `null` id, so this mirrors the same server-truth check
-              `Scanner.tsx` already uses on the web — a trial device sees only the
-              core scan flow above, with no AI section at all. */}
-          <ExplainResult scanId={scanResponse.data.scanId} />
-        </section>
+        <div ref={resultRef}>
+          <PopupResult data={scanResponse.data} />
+        </div>
       ) : null}
     </main>
   );
