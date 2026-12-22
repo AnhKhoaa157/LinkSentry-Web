@@ -622,6 +622,7 @@ export const en = {
   'methodology.signal.lexical.title': 'Lexical patterns',
   'methodology.signal.lexical.body':
     'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, random-looking names, free website hosts, suspicious addresses embedded in the link, obfuscation, unusual length, and known shorteners.',
+  'methodology.levelsHeading': 'What does a score mean?',
   'methodology.limitTitle': 'What this cannot tell you',
   'methodology.limit.1': 'A low score is not evidence that a link is safe.',
   'methodology.limit.2': 'A high score is not proof of malice.',

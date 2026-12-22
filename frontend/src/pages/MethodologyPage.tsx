@@ -1,4 +1,7 @@
 import { Card } from '@/components/ui/Card';
+import { RiskBadge } from '@/features/scanner/components/RiskBadge';
+import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
+import type { RiskLevel } from '@/features/scanner/schemas/scanResponse';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -10,6 +13,14 @@ const signals = [
   ['methodology.signal.host.title', 'methodology.signal.host.body'],
   ['methodology.signal.lexical.title', 'methodology.signal.lexical.body'],
 ] as const satisfies ReadonlyArray<readonly [TranslationKey, TranslationKey]>;
+
+/** The server's bands (`DefaultRiskScorer`), for reading only: no page works out a level from a score. */
+const levels = [
+  ['LOW', '0–9'],
+  ['MODERATE', '10–39'],
+  ['HIGH', '40–69'],
+  ['CRITICAL', '70–100'],
+] as const satisfies ReadonlyArray<readonly [RiskLevel, string]>;
 
 const limits = ['methodology.limit.1', 'methodology.limit.2', 'methodology.limit.3'] as const;
 
@@ -54,15 +65,35 @@ export function MethodologyPage() {
           <p className="body-secondary text-sm leading-6">{t('methodology.signalsIntro')}</p>
         </div>
 
-        <ol className="grid gap-3 md:grid-cols-2">
-          {signals.map(([titleKey, bodyKey], index) => (
+        <ul className="grid gap-3 md:grid-cols-2">
+          {signals.map(([titleKey, bodyKey]) => (
             <li key={titleKey} className="surface-inset p-5">
-              <p className="eyebrow">0{index + 1}</p>
-              <h3 className="text-content-primary mt-3 text-sm font-bold">{t(titleKey)}</h3>
+              <h3 className="text-content-primary text-sm font-bold">{t(titleKey)}</h3>
               <p className="body-secondary mt-2 text-sm leading-6">{t(bodyKey)}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      <section aria-labelledby="levels-heading" className="space-y-5">
+        <div className="max-w-2xl space-y-3">
+          <p className="eyebrow">03</p>
+          <h2 id="levels-heading" className="section-title text-content-primary">
+            {t('methodology.levelsHeading')}
+          </h2>
+        </div>
+
+        <dl className="surface-panel divide-border-default divide-y">
+          {levels.map(([level, range]) => (
+            <div key={level} className="grid gap-2 p-5 sm:grid-cols-[15rem_1fr] sm:items-center sm:gap-6">
+              <dt className="flex items-center gap-3">
+                <span className="text-content-primary w-16 font-bold tabular-nums">{range}</span>
+                <RiskBadge riskLevel={level} />
+              </dt>
+              <dd className="body-secondary text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[level])}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <Card title={t('methodology.limitTitle')}>

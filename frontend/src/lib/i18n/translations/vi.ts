@@ -610,6 +610,7 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.signal.lexical.title': 'Từ ngữ và hình dạng của link',
   'methodology.signal.lexical.body':
     'Xem link có từ mời gọi như đăng nhập, xác minh, trúng thưởng, hoàn tiền; đuôi tên miền hay bị lạm dụng; tên như gõ ngẫu nhiên; trang web miễn phí; link rút gọn; link mở chat hoặc biểu mẫu; và các cách che giấu địa chỉ.',
+  'methodology.levelsHeading': 'Điểm nói lên điều gì?',
   'methodology.limitTitle': 'Những điều LinkSentry không biết',
   'methodology.limit.1': 'Điểm thấp không chứng minh link an toàn.',
   'methodology.limit.2': 'Điểm cao không chứng minh chắc chắn link có ý xấu.',
