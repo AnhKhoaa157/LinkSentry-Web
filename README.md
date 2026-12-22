@@ -418,10 +418,20 @@ The current registry is manually curated local data containing:
 | J&T Express | `jtexpress.vn`, `jtexpress.com`, `jtexpress.sg`, `jtexpress.my`, `jtexpress.ph`, `jtexpress.co.th`, `jtexpress.com.br`, `jtexpress.com.cn` |
 | TikTok | `tiktok.com`, `tiktokshop.com`, `tiktokv.com`, `tiktokcdn.com` |
 | Netflix | `netflix.com`, `netflix.net`, `netflix.shop` |
+| SHB | `shb.com.vn`, `shb.la` |
+| OCB | `ocb.com.vn` |
+| MSB | `msb.com.vn` |
+| SeABank | `seabank.com.vn`, `seanet.vn` |
+| Eximbank | `eximbank.com.vn` |
+| LPBank | `lpbank.com.vn`, `lienvietpostbank.com.vn` |
+| Nam A Bank | `namabank.com.vn` |
+| ABBANK | `abbank.vn` |
+| PVcomBank | `pvcombank.com.vn` |
+| Giao Hàng Nhanh | `ghn.vn` |
 
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
-`vcb` counts as Vietcombank's name. Abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not.
+`vcb` counts as Vietcombank's name. Abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not.
 
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
@@ -433,7 +443,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), and TikTok (TikTak).
+1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), and TikTok (TikTak). It is also off for OCB, MSB, SeABank and Eximbank, whose names other banks and agencies share.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Local Punycode decoding followed by a small explicit, hand-curated Latin/Cyrillic/Greek confusable map. Characters outside the map are ignored instead of guessed.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.

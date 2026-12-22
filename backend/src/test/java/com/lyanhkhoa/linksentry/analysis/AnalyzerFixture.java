@@ -144,7 +144,17 @@ final class AnalyzerFixture {
             new Brand("vnpost", "Bưu điện Việt Nam", List.of("vnpost", "vietnampost"), List.of(), List.of("vnpost.vn", "vietnampost.vn"), false),
             new Brand("jtexpress", "J&T Express", List.of("jtexpress"), List.of(), List.of("jtexpress.vn", "jtexpress.com", "jtexpress.sg", "jtexpress.my", "jtexpress.ph", "jtexpress.co.th", "jtexpress.com.br", "jtexpress.com.cn"), false),
             new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), false),
-            new Brand("netflix", "Netflix", List.of("netflix"), List.of("netflix.com", "netflix.net", "netflix.shop")));
+            new Brand("netflix", "Netflix", List.of("netflix"), List.of("netflix.com", "netflix.net", "netflix.shop")),
+            new Brand("shb", "SHB", List.of("shbbank", "shbfinance"), List.of("shb"), List.of("shb.com.vn", "shb.la"), true),
+            new Brand("ocb", "OCB", List.of("ocbbank", "ocbomni"), List.of("ocb"), List.of("ocb.com.vn"), false),
+            new Brand("msb", "MSB", List.of("msbbank", "msbmbank"), List.of("msb"), List.of("msb.com.vn"), false),
+            new Brand("seabank", "SeABank", List.of("seabankvn", "seamobile"), List.of("seabank"), List.of("seabank.com.vn", "seanet.vn"), false),
+            new Brand("eximbank", "Eximbank", List.of("eximbankvn"), List.of("eximbank"), List.of("eximbank.com.vn"), false),
+            new Brand("lpbank", "LPBank", List.of("lpbank", "lienvietpostbank"), List.of(), List.of("lpbank.com.vn", "lienvietpostbank.com.vn"), false),
+            new Brand("namabank", "Nam A Bank", List.of("namabank"), List.of(), List.of("namabank.com.vn"), true),
+            new Brand("abbank", "ABBANK", List.of("abbank"), List.of(), List.of("abbank.vn"), false),
+            new Brand("pvcombank", "PVcomBank", List.of("pvcombank"), List.of(), List.of("pvcombank.com.vn"), true),
+            new Brand("ghn", "Giao Hàng Nhanh", List.of("giaohangnhanh"), List.of("ghn"), List.of("ghn.vn"), true));
 
     private AnalyzerFixture() {
     }

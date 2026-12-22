@@ -410,6 +410,62 @@ linksentry:
         display-name: Netflix
         tokens: netflix
         official-domains: netflix.com,netflix.net,netflix.shop
+      # Domains named on each bank's or carrier's own site, found by web search on
+      # 2026-12-22 without opening the sites; lienvietpostbank.com.vn, LPBank's old
+      # name, comes from the Vietnam Banks Association. typo-matching is off for names
+      # one edit from another bank, and for the names of other countries' banks.
+      - id: shb
+        display-name: SHB
+        tokens: shbbank,shbfinance
+        short-names: shb
+        official-domains: shb.com.vn,shb.la
+      - id: ocb
+        display-name: OCB
+        tokens: ocbbank,ocbomni
+        short-names: ocb
+        official-domains: ocb.com.vn
+        typo-matching: false
+      - id: msb
+        display-name: MSB
+        tokens: msbbank,msbmbank
+        short-names: msb
+        official-domains: msb.com.vn
+        typo-matching: false
+      - id: seabank
+        display-name: SeABank
+        tokens: seabankvn,seamobile
+        short-names: seabank
+        official-domains: seabank.com.vn,seanet.vn
+        typo-matching: false
+      - id: eximbank
+        display-name: Eximbank
+        tokens: eximbankvn
+        short-names: eximbank
+        official-domains: eximbank.com.vn
+        typo-matching: false
+      - id: lpbank
+        display-name: LPBank
+        tokens: lpbank,lienvietpostbank
+        official-domains: lpbank.com.vn,lienvietpostbank.com.vn
+        typo-matching: false
+      - id: namabank
+        display-name: Nam A Bank
+        tokens: namabank
+        official-domains: namabank.com.vn
+      - id: abbank
+        display-name: ABBANK
+        tokens: abbank
+        official-domains: abbank.vn
+        typo-matching: false
+      - id: pvcombank
+        display-name: PVcomBank
+        tokens: pvcombank
+        official-domains: pvcombank.com.vn
+      - id: ghn
+        display-name: Giao Hàng Nhanh
+        tokens: giaohangnhanh
+        short-names: ghn
+        official-domains: ghn.vn
 
 logging:
   level:
