@@ -27,6 +27,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
 | Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
+| Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -201,6 +202,8 @@ Rules in `analysis.domain` and `analysis.rules` must not import Spring, JPA, Jac
    ```
 
 6. `GET /api/v1/devices/me` returns the current state: `PENDING`, `LICENSED`, `EXPIRED`, or `REVOKED`.
+
+If this setup fails, for example because the server is unreachable, the next scan repeats it first.
 
 If the server no longer recognizes the credential (`INVALID_DEVICE_CREDENTIAL`), the client deletes it and bootstraps a new installation. If the device is merely pending, expired, or revoked, the client **does not** delete the credential because it remains the valid identity of that installation.
 
@@ -638,15 +641,31 @@ Main routes:
 
 The frontend uses React, TypeScript, and Vite. It has a shared Axios client, TanStack Query for server state, and Zod for request/response validation. The frontend does not calculate scores, risk levels, or findings; the backend is the source of truth.
 
+#### Pasting a whole message
+
+The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent.
+
+- A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
+- A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, as in `vietcombank.com.vn'@x@evil.top`, that text stays whole.
+- One link is filled in and scanned. Several links all go to the batch form, because a scam message can put a genuine link before the fake one.
+
+#### When the server is asleep
+
+The free Render plan stops the backend after 15 idle minutes, and starting it again takes about 3 minutes. `src/lib/api/serverWake.ts` handles this for the web app, the administrator console, and the extension:
+
+- If the server has not answered in the last 10 minutes, a request first waits until `GET /api/v1/health` answers. The request itself is sent once, so a scan is never counted twice.
+- After 3 seconds of waiting, a notice explains the delay. A scan submitted meanwhile runs by itself once the server is up, unless the user cancels it, edits the link, or leaves the page.
+- After 6 minutes without an answer, the request fails with a connection error.
+
 #### Installing the app and sharing links into it
 
-The web app is an installable PWA (`public/manifest.webmanifest`). On Android, choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link as soon as the installation is ready. iOS Safari does not support share targets.
+The web app is an installable PWA (`public/manifest.webmanifest`). On Android, choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link, or the links in a shared message. iOS Safari does not support share targets.
 
-The shared link never reaches a server log or the browser history:
+What was shared never reaches a server log or the browser history:
 
-1. The manifest's `share_target` sends the share as a `POST` to `/share-target`, so the link travels in the request body, not the URL.
-2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the first http(s) link from the `url`, `text`, or `title` field in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
-3. The page removes the marker from the address bar and takes the link from the service worker over a `MessageChannel`, exactly once.
+1. The manifest's `share_target` sends the share as a `POST` to `/share-target`, so it travels in the request body, not the URL.
+2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the `url`, `text`, and `title` fields in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
+3. The page removes the marker from the address bar, takes the fields from the service worker over a `MessageChannel`, exactly once, and uses the first one that contains a link.
 
 The service worker caches nothing and handles no other request.
 

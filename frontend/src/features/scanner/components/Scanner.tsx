@@ -5,14 +5,20 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
+import { findLinks } from '@/features/scanner/findLinks';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
+import { useServerWakingSince } from '@/lib/api/serverWake';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/pwa/sharedLaunch';
 
-type SharedNotice = 'receiving' | 'missing';
+const NOTICE_KEYS = {
+  receiving: 'scanner.shared.receiving',
+  missing: 'scanner.shared.missing',
+  extracted: 'scanner.message.oneLink',
+} as const;
 
 const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
@@ -23,24 +29,30 @@ function displayMessage(t: ReturnType<typeof useLocale>['t'], error: NormalizedA
 }
 
 /**
- * The real scanner: a validated text form plus a server-owned result. A link
- * shared into the installed app from the system share sheet is filled in and
- * scanned as soon as the device installation is ready.
+ * The real scanner: a validated text form plus a server-owned result. It takes a
+ * link, or a whole message to find the links in; only links are ever sent. Text
+ * shared into the installed app from the system share sheet is scanned at once.
+ * A scan started while the server sleeps runs by itself once the server is up.
  */
 export function Scanner() {
-  const { isLicensed, isLoading: isLicenseLoading } = useLicense();
+  const { isLicensed, ensureReady } = useLicense();
+  const isServerWaking = useServerWakingSince() !== null;
   const { locale, t } = useLocale();
   const [url, setUrl] = useState('');
   const [clientError, setClientError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
   const [isBatchPending, setIsBatchPending] = useState(false);
   const [scannerMode, setScannerMode] = useState<'single' | 'batch'>('single');
+  const [messageLinks, setMessageLinks] = useState<readonly string[]>([]);
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
-  const [sharedNotice, setSharedNotice] = useState<SharedNotice | null>(() =>
+  const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
     hasPendingSharedLaunch() ? 'receiving' : null,
   );
   const urlInputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const messageLinksRef = useRef<HTMLParagraphElement>(null);
+  const activeScanRef = useRef<AbortController | null>(null);
 
   const serverFieldError = apiError?.fieldErrors?.url ?? null;
 
@@ -50,33 +62,76 @@ export function Scanner() {
     }
   }, [serverFieldError]);
 
-  const submitUrl = useCallback(
-    (value: string) => {
-      const parsed = scanRequestSchema.safeParse({ url: value });
+  // On most screens the score starts below the fold.
+  useEffect(() => {
+    if (scanResponse !== null) {
+      resultRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [scanResponse]);
+
+  useEffect(() => {
+    if (messageLinks.length > 0) {
+      messageLinksRef.current?.focus();
+    }
+  }, [messageLinks]);
+
+  // A scan still waiting for the server must not use up quota once nobody can see its result.
+  useEffect(() => () => activeScanRef.current?.abort(), []);
+
+  const submitText = useCallback(
+    (text: string) => {
+      const links = findLinks(text);
+      if (links.length > 1) {
+        // A scam message can put a genuine link first, so never pick one silently.
+        setMessageLinks(links);
+        setScannerMode('batch');
+        return;
+      }
+
+      const parsed = scanRequestSchema.safeParse({ url: links[0] ?? '' });
       if (!parsed.success) {
-        setClientError(localizeValidationMessage(t, parsed.error.issues[0]?.message));
+        const issue = parsed.error.issues[0]?.message;
+        setClientError(
+          links.length === 0 && text.trim() !== ''
+            ? t('scanner.noLink')
+            : localizeValidationMessage(t, issue),
+        );
         urlInputRef.current?.focus();
         return;
       }
 
+      const scan = new AbortController();
+      activeScanRef.current = scan;
+      setUrl(parsed.data.url);
+      setNotice(/\s/.test(text.trim()) ? 'extracted' : null);
       setClientError(null);
       setIsPending(true);
       setScanResponse(null);
       setApiError(null);
-      void postScan(parsed.data.url, { locale })
-        .then((response) => setScanResponse(response))
-        .catch((error: unknown) => setApiError(normalizeApiError(error)))
-        .finally(() => setIsPending(false));
+      void (async () => {
+        try {
+          await ensureReady();
+          const response = await postScan(parsed.data.url, { locale, signal: scan.signal });
+          if (scan.signal.aborted) {
+            return;
+          }
+          setScanResponse(response);
+        } catch (error: unknown) {
+          if (scan.signal.aborted) {
+            return;
+          }
+          setApiError(normalizeApiError(error));
+        }
+        setIsPending(false);
+      })();
     },
-    [locale, t],
+    [ensureReady, locale, t],
   );
 
-  // Choosing LinkSentry in the share sheet is the request to scan. Taking the link
-  // starts right away; the scan waits until the device installation that the trial
-  // quota needs is ready.
+  // Choosing LinkSentry in the share sheet is the request to scan.
   useEffect(() => {
     const shared = startSharedLaunch();
-    if (shared === null || isLicenseLoading) {
+    if (shared === null) {
       return undefined;
     }
     let active = true;
@@ -84,38 +139,41 @@ export function Scanner() {
       if (!active || !claimSharedLaunch()) {
         return;
       }
-      if (result.kind === 'link') {
-        setSharedNotice(null);
-        setUrl(result.url);
-        submitUrl(result.url);
+      if (result.kind === 'text') {
+        setNotice(null);
+        setUrl(result.text);
+        submitText(result.text);
       } else {
-        setSharedNotice(result.kind === 'missing' ? 'missing' : null);
+        setNotice(result.kind === 'missing' ? 'missing' : null);
       }
     });
     return () => {
       active = false;
     };
-  }, [isLicenseLoading, submitUrl]);
+  }, [submitText]);
+
+  function cancelScan() {
+    activeScanRef.current?.abort();
+    setIsPending(false);
+  }
 
   function handleChange(value: string) {
+    cancelScan();
     setUrl(value);
     setClientError(null);
     setScanResponse(null);
     setApiError(null);
-    setSharedNotice(null);
+    setNotice(null);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    submitUrl(url);
+    if (window.matchMedia?.('(pointer: coarse)').matches) {
+      // Closes the on-screen keyboard, which would cover the result.
+      urlInputRef.current?.blur();
+    }
+    submitText(url);
   }
-
-  const sharedStatus =
-    sharedNotice === 'receiving'
-      ? t('scanner.shared.receiving')
-      : sharedNotice === 'missing'
-        ? t('scanner.shared.missing')
-        : null;
 
   const activeErrorId =
     clientError !== null ? CLIENT_ERROR_ID : serverFieldError !== null ? SERVER_FIELD_ERROR_ID : null;
@@ -196,15 +254,11 @@ export function Scanner() {
               />
               <button
                 type="submit"
-                disabled={isPending || isLicenseLoading}
+                disabled={isPending}
                 aria-busy={isPending}
                 className="ui-button ui-button-primary shrink-0 px-6"
               >
-                {isPending
-                  ? t('scanner.analyzing')
-                  : isLicenseLoading
-                    ? t('scanner.initializing')
-                    : t('scanner.submit')}
+                {isPending ? t(isServerWaking ? 'server.waiting' : 'scanner.analyzing') : t('scanner.submit')}
               </button>
             </div>
 
@@ -214,10 +268,28 @@ export function Scanner() {
               </p>
             ) : null}
 
-            {sharedStatus ? (
-              <p role="status" className="body-secondary mt-2 text-sm">
-                {sharedStatus}
+            {notice ? (
+              <p role="status" className="body-secondary mt-2 text-sm leading-6">
+                {t(NOTICE_KEYS[notice])}
               </p>
+            ) : null}
+
+            {isPending && isServerWaking ? (
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <p role="status" className="text-content-primary text-sm font-bold">
+                  {t('scanner.queued')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    cancelScan();
+                    urlInputRef.current?.focus();
+                  }}
+                  className="ui-button ui-button-secondary"
+                >
+                  {t('scanner.cancel')}
+                </button>
+              </div>
             ) : null}
           </form>
 
@@ -241,7 +313,7 @@ export function Scanner() {
           ) : null}
 
           {scanResponse ? (
-            <div className="border-border-default mt-8 border-t pt-7">
+            <div ref={resultRef} className="border-border-default mt-8 border-t pt-7">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="eyebrow">{t('scanner.resultHeading')}</p>
@@ -282,7 +354,20 @@ export function Scanner() {
         </div>
 
         <div hidden={scannerMode !== 'batch'}>
-          <BatchScanner onPendingChange={setIsBatchPending} />
+          {messageLinks.length > 0 ? (
+            <p
+              ref={messageLinksRef}
+              tabIndex={-1}
+              className="surface-inset text-content-primary mb-5 p-4 text-sm leading-6"
+            >
+              {t('scanner.message.manyLinks', { count: messageLinks.length })}
+            </p>
+          ) : null}
+          <BatchScanner
+            key={messageLinks.join('\n')}
+            initialInput={messageLinks.join('\n')}
+            onPendingChange={setIsBatchPending}
+          />
         </div>
       </div>
     </section>

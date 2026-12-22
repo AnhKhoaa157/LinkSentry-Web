@@ -1,13 +1,15 @@
-import { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
+import axios, { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { apiClient } from '@/lib/api/client';
+import { markServerAnswered, markServerSilent } from '@/lib/api/serverWake';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 
 describe('apiClient device credential boundary', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
+    markServerAnswered();
   });
 
   it('attaches the stored device credential as Authorization: Device <credential>', async () => {
@@ -91,5 +93,64 @@ describe('apiClient device credential boundary', () => {
     expect(serialized).not.toContain(rawUrl);
     expect(serialized).not.toContain('query-sentinel');
     expect(serialized).not.toContain('fragment-sentinel');
+  });
+});
+
+describe('apiClient and a sleeping server', () => {
+  const ok: AxiosAdapter = async (config) => ({
+    data: { ok: true },
+    status: 200,
+    statusText: 'OK',
+    headers: new AxiosHeaders(),
+    config,
+  });
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+    markServerSilent();
+  });
+
+  it('sends a request once, only after the server is up, with the credential stored by then', async () => {
+    let wake: (() => void) | undefined;
+    vi.spyOn(axios, 'get').mockReturnValue(
+      new Promise((resolve) => {
+        wake = () => resolve({ data: { status: 'UP' } });
+      }),
+    );
+    const adapter = vi.fn(ok);
+
+    const request = apiClient.post('/api/v1/scans', { url: 'https://example.com/' }, { adapter });
+    await Promise.resolve();
+    expect(adapter).not.toHaveBeenCalled();
+
+    await deviceCredentialStorage.set('credential-from-meanwhile');
+    wake?.();
+    await request;
+    expect(adapter).toHaveBeenCalledOnce();
+    expect(adapter.mock.calls[0]?.[0].headers.get('Authorization')).toBe('Device credential-from-meanwhile');
+  });
+
+  it.each([
+    ['no answer', undefined],
+    ['an answer from the host instead of the API', '<html>502 Bad Gateway</html>'],
+  ])('checks the server again after %s, and never repeats the failed request itself', async (_, body) => {
+    const health = vi.spyOn(axios, 'get').mockResolvedValue({ data: { status: 'UP' } });
+    const failing = vi.fn<AxiosAdapter>(async (config) => {
+      const response =
+        body === undefined
+          ? undefined
+          : { status: 502, statusText: 'Bad Gateway', headers: new AxiosHeaders(), config, data: body };
+      throw new AxiosError('Request failed', AxiosError.ERR_NETWORK, config, null, response);
+    });
+    markServerAnswered();
+
+    await expect(apiClient.post('/api/v1/scans', {}, { adapter: failing })).rejects.toBeDefined();
+    expect(failing).toHaveBeenCalledOnce();
+    expect(health).not.toHaveBeenCalled();
+
+    await apiClient.get('/api/v1/devices/me', { adapter: ok });
+    await apiClient.get('/api/v1/devices/me', { adapter: ok });
+    expect(health).toHaveBeenCalledOnce();
   });
 });

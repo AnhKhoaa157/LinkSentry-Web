@@ -4,7 +4,7 @@ const LINK = 'https://login.vietcombank.com.vn.evil-domain.xyz/account';
 
 async function loadWith(options: { launch: boolean }) {
   vi.resetModules();
-  const takeSharedLink = vi.fn().mockResolvedValue({ kind: 'link', url: LINK });
+  const takeSharedLink = vi.fn().mockResolvedValue({ kind: 'text', text: LINK });
   vi.doMock('@/pwa/sharedLinkClient', () => ({
     isSharedLaunch: () => options.launch,
     takeSharedLink,
@@ -36,7 +36,7 @@ describe('shared launch', () => {
     const second = startSharedLaunch();
     expect(second).toBe(first);
     expect(takeSharedLink).toHaveBeenCalledOnce();
-    expect(await first).toEqual({ kind: 'link', url: LINK });
+    expect(await first).toEqual({ kind: 'text', text: LINK });
 
     expect(claimSharedLaunch()).toBe(true);
     expect(claimSharedLaunch()).toBe(false);

@@ -24,6 +24,9 @@ vi.mock('@/features/license/api/device', () => ({
   }),
 }));
 
+// jsdom has no layout, so it does not implement scrolling.
+Element.prototype.scrollIntoView = vi.fn();
+
 // Unmount between tests so a leftover tree cannot satisfy the next test's query.
 afterEach(() => {
   cleanup();

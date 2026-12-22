@@ -1,11 +1,13 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders } from 'axios';
+import { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Scanner } from '@/features/scanner/components/Scanner';
-import { getDeviceStatus } from '@/features/license/api/device';
+import { bootstrapDevice, getDeviceStatus } from '@/features/license/api/device';
+import type { DeviceBootstrapResponse } from '@/features/license/schemas/deviceResponse';
 import { apiClient } from '@/lib/api/client';
+import { markServerAnswered, useServerWakingSince } from '@/lib/api/serverWake';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/pwa/sharedLaunch';
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -15,6 +17,12 @@ vi.mock('@/pwa/sharedLaunch', () => ({
   hasPendingSharedLaunch: vi.fn(),
   startSharedLaunch: vi.fn(),
   claimSharedLaunch: vi.fn(),
+}));
+
+// Whether the server is asleep is driven per test too.
+vi.mock('@/lib/api/serverWake', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/api/serverWake')>()),
+  useServerWakingSince: vi.fn(),
 }));
 
 const SHARED_URL = 'http://login.example.com.security-check.invalid/account';
@@ -30,7 +38,10 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const HINT_TEXT = 'Paste a link to analyse its structure. LinkSentry never visits it.';
+const HINT_TEXT =
+  'Paste a link, or a whole message that contains one. LinkSentry reads the link as text and never visits it.';
+const NO_LINK_TEXT =
+  'No link found. Paste a link such as https://example.com, or a whole message that contains one.';
 
 const urlInput = () => screen.getByLabelText(/suspicious url/i);
 const analyzeButton = () => screen.getByRole('button', { name: /analyze/i });
@@ -89,11 +100,12 @@ describe('Scanner', () => {
     vi.mocked(hasPendingSharedLaunch).mockReturnValue(false);
     vi.mocked(startSharedLaunch).mockReturnValue(null);
     vi.mocked(claimSharedLaunch).mockReturnValue(true);
+    vi.mocked(useServerWakingSince).mockReturnValue(null);
   });
 
-  it('fills in and scans a link shared from the share sheet once the installation is ready', async () => {
+  it('fills in and scans a link shared from the share sheet', async () => {
     vi.mocked(hasPendingSharedLaunch).mockReturnValue(true);
-    vi.mocked(startSharedLaunch).mockReturnValue(Promise.resolve({ kind: 'link', url: SHARED_URL }));
+    vi.mocked(startSharedLaunch).mockReturnValue(Promise.resolve({ kind: 'text', text: SHARED_URL }));
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
 
     renderWithProviders(<Scanner />);
@@ -132,7 +144,7 @@ describe('Scanner', () => {
 
   it('never scans a shared link that another mount already claimed', async () => {
     vi.mocked(hasPendingSharedLaunch).mockReturnValue(true);
-    vi.mocked(startSharedLaunch).mockReturnValue(Promise.resolve({ kind: 'link', url: SHARED_URL }));
+    vi.mocked(startSharedLaunch).mockReturnValue(Promise.resolve({ kind: 'text', text: SHARED_URL }));
     vi.mocked(claimSharedLaunch).mockReturnValue(false);
     const postSpy = vi.spyOn(apiClient, 'post');
 
@@ -215,7 +227,7 @@ describe('Scanner', () => {
     expect(analysed.closest('[aria-live="polite"]')).not.toBeNull();
   });
 
-  it('rejects an invalid URL client-side without calling the API', async () => {
+  it('rejects text without a link client-side, without calling the API', async () => {
     const postSpy = vi.spyOn(apiClient, 'post');
     const user = userEvent.setup();
 
@@ -223,7 +235,7 @@ describe('Scanner', () => {
     await user.type(urlInput(), 'not-a-url');
     await user.click(analyzeButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/http:\/\/ or https:\/\//i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(NO_LINK_TEXT);
     expect(postSpy).not.toHaveBeenCalled();
   });
 
@@ -239,7 +251,7 @@ describe('Scanner', () => {
 
     expect(urlInput()).toHaveFocus();
     expect(urlInput()).toHaveAttribute('aria-invalid', 'true');
-    expect(describedByText(urlInput())).toEqual([HINT_TEXT, 'Enter a URL starting with http:// or https://']);
+    expect(describedByText(urlInput())).toEqual([HINT_TEXT, NO_LINK_TEXT]);
   });
 
   it('shows the backend message and field error for a 400 INVALID_URL response', async () => {
@@ -398,7 +410,7 @@ describe('Scanner', () => {
     await user.type(urlInput(), 'https://example.com');
     await user.click(analyzeButton());
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry api/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry server/i);
     expect(urlInput()).toHaveAttribute('aria-invalid', 'false');
     expect(describedByText(urlInput())).toEqual([HINT_TEXT]);
     expect(analyzeButton()).toHaveFocus();
@@ -436,5 +448,116 @@ describe('Scanner', () => {
     await user.click(singleMode);
     expect(urlInput()).toBeVisible();
     expect(singleMode).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('finds the link in a pasted message, sends nothing but the link, and says so', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.click(urlInput());
+    await user.paste('VCB: TK 0071000 cua quy khach bi khoa. Truy cap vcb-xacthuc.top/a de mo khoa.\n');
+    await user.click(analyzeButton());
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledOnce();
+    expect(postSpy.mock.calls[0]?.[1]).toEqual({ url: 'https://vcb-xacthuc.top/a' });
+    expect(urlInput()).toHaveValue('https://vcb-xacthuc.top/a');
+    expect(screen.getByText(/only the link is sent; the rest never leaves your device/i)).toBeInTheDocument();
+  });
+
+  it('never picks one of several links: it lists them all for a batch scan', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.click(urlInput());
+    await user.paste('Vietcombank (https://vietcombank.com.vn): xac minh tai vcb-xacthuc.top/a');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText(/your message has 2 links/i)).toHaveFocus();
+    expect(screen.getByLabelText('URLs to analyze')).toBeVisible();
+    expect(screen.getByLabelText('URLs to analyze')).toHaveValue(
+      'https://vietcombank.com.vn\nhttps://vcb-xacthuc.top/a',
+    );
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('brings the result, but not an error, into view', async () => {
+    vi.spyOn(apiClient, 'post')
+      .mockRejectedValueOnce(new AxiosError('Network Error', AxiosError.ERR_NETWORK))
+      .mockResolvedValueOnce({ data: validScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'https://example.com');
+    await user.click(analyzeButton());
+    await screen.findByRole('alert');
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+
+    await user.click(analyzeButton());
+    await screen.findByText('25');
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: 'nearest' });
+  });
+
+  describe('while the server is asleep', () => {
+    /** Starts a scan that has to wait for the installation, and returns how to end that wait. */
+    async function submitWhileAsleep() {
+      let wake: ((response: DeviceBootstrapResponse) => void) | undefined;
+      vi.mocked(bootstrapDevice).mockReturnValueOnce(
+        new Promise((resolve) => {
+          wake = resolve;
+        }),
+      );
+      vi.mocked(useServerWakingSince).mockReturnValue(Date.now());
+      const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+      const user = userEvent.setup();
+      const view = renderWithProviders(<Scanner />);
+      await user.type(urlInput(), 'https://example.com');
+      await user.click(analyzeButton());
+
+      return {
+        postSpy,
+        user,
+        view,
+        wakeServer: () =>
+          act(async () => {
+            vi.mocked(useServerWakingSince).mockReturnValue(null);
+            wake?.({ deviceId: 'device-1', activationCode: 'AAAA-BBBB', credential: 'credential-1' });
+          }),
+      };
+    }
+
+    it('accepts a scan, says that it is waiting, and runs it once the server is up', async () => {
+      const { postSpy, wakeServer } = await submitWhileAsleep();
+
+      expect(screen.getByRole('button', { name: 'Waiting for the server…' })).toBeDisabled();
+      expect(screen.getByText('Your link will be scanned as soon as the server is ready.')).toBeVisible();
+      expect(postSpy).not.toHaveBeenCalled();
+
+      await wakeServer();
+      expect(await screen.findByText('25')).toBeInTheDocument();
+      expect(postSpy).toHaveBeenCalledOnce();
+      expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+    });
+
+    it.each<[string, (setup: Awaited<ReturnType<typeof submitWhileAsleep>>) => Promise<void> | void]>([
+      ['the visitor cancels it', ({ user }) => user.click(screen.getByRole('button', { name: 'Cancel' }))],
+      ['the link is edited', ({ user }) => user.type(urlInput(), '/other')],
+      ['the visitor leaves the page', ({ view }) => view.unmount()],
+    ])('drops the waiting scan when %s', async (_, drop) => {
+      const setup = await submitWhileAsleep();
+      // From here on, use the real client, which does not send an aborted request.
+      setup.postSpy.mockRestore();
+      const send = vi.fn<AxiosAdapter>().mockRejectedValue(new Error('sent'));
+      vi.spyOn(apiClient.defaults, 'adapter', 'get').mockReturnValue(send);
+      markServerAnswered();
+
+      await drop(setup);
+      await setup.wakeServer();
+
+      expect(send).not.toHaveBeenCalled();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
   });
 });

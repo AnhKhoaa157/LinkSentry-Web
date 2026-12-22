@@ -8,7 +8,8 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 
 function Consumer() {
-  const { state, activationCode, licenseExpiresAt, isLoading, isLicensed, refresh } = useLicense();
+  const { state, activationCode, licenseExpiresAt, isLoading, isLicensed, ensureReady, refresh } =
+    useLicense();
   return (
     <div>
       <p data-testid="state">{isLoading ? 'loading' : (state ?? 'unknown')}</p>
@@ -17,6 +18,9 @@ function Consumer() {
       <p data-testid="licensed">{String(isLicensed)}</p>
       <button type="button" onClick={() => void refresh()}>
         refresh
+      </button>
+      <button type="button" onClick={() => void ensureReady().catch(() => undefined)}>
+        get ready
       </button>
     </div>
   );
@@ -146,6 +150,28 @@ describe('LicenseProvider', () => {
 
     await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('LICENSED'));
     expect(getDeviceStatus).toHaveBeenCalledTimes(2);
+  });
+
+  it('repeats a failed setup when a scan needs it, but never creates a second installation', async () => {
+    vi.mocked(bootstrapDevice)
+      .mockRejectedValueOnce(Object.assign(new Error('network down'), { isNetworkError: true }))
+      .mockResolvedValue({ deviceId: 'device-4', activationCode: 'AAAA-BBBB', credential: 'credential-4' });
+    const user = userEvent.setup();
+
+    render(
+      <LicenseProvider clientLabel="web">
+        <Consumer />
+      </LicenseProvider>,
+    );
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('unknown'));
+    expect(bootstrapDevice).toHaveBeenCalledOnce();
+
+    await user.click(screen.getByRole('button', { name: 'get ready' }));
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('PENDING'));
+    await expect(deviceCredentialStorage.get()).resolves.toBe('credential-4');
+
+    await user.click(screen.getByRole('button', { name: 'get ready' }));
+    expect(bootstrapDevice).toHaveBeenCalledTimes(2);
   });
 
   it('sends the provided client label on bootstrap', async () => {

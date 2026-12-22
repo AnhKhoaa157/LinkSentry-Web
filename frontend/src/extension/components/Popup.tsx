@@ -3,9 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { getActiveTabUrl } from '@/extension/lib/activeTabUrl';
 import { takePendingLink } from '@/extension/lib/pendingLinkScan';
 import { LanguageSwitcher } from '@/extension/components/LanguageSwitcher';
+import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 import { ExplainResult } from '@/features/explanation/components/ExplainResult';
 import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCard';
+import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
@@ -51,6 +53,7 @@ function statusText(t: Translate, phase: TabPhase): string {
  * never-render/never-persist requirement in docs/SECURITY_BOUNDARY.md.
  */
 export function Popup() {
+  const { ensureReady } = useLicense();
   const { locale, t } = useLocale();
   const [tabPhase, setTabPhase] = useState<TabPhase>('checking');
   const scanButtonRef = useRef<HTMLButtonElement>(null);
@@ -78,6 +81,7 @@ export function Popup() {
           return;
         }
 
+        await ensureReady();
         setScanResponse(await postScan(url, { locale: requestLocale }));
       } catch (error) {
         setApiError(normalizeApiError(error));
@@ -85,7 +89,7 @@ export function Popup() {
         setIsPending(false);
       }
     },
-    [],
+    [ensureReady],
   );
 
   // A link chosen from the right-click menu. The stored language is read
@@ -195,6 +199,8 @@ export function Popup() {
           {statusMessage}
         </p>
       </section>
+
+      <ServerWakeNotice />
 
       <section className="popup-license-panel" aria-label={t('popup.license.panelLabel')}>
         <LicenseStatusCard variant="compact" />

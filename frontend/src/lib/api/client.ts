@@ -3,6 +3,7 @@ import axios from 'axios';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { env } from '@/lib/config/env';
 import { normalizeApiError } from '@/lib/api/errors';
+import { markServerAnswered, markServerSilent, waitForServer } from '@/lib/api/serverWake';
 
 /**
  * The single Axios instance every request goes through, so the base URL, the
@@ -24,7 +25,8 @@ export const apiClient = axios.create({
 });
 
 /**
- * Attaches the device credential, when one is stored, as `Authorization: Device <credential>`.
+ * Waits for a sleeping server, then attaches the device credential, when one is stored, as
+ * `Authorization: Device <credential>`.
  * Async because `chrome.storage.local` (the extension's backend) is itself async — Axios awaits a
  * Promise returned from a request interceptor before sending the request.
  *
@@ -34,6 +36,7 @@ export const apiClient = axios.create({
  * ever discards it.
  */
 apiClient.interceptors.request.use(async (config) => {
+  await waitForServer();
   const credential = await deviceCredentialStorage.get();
   if (credential) {
     config.headers.set('Authorization', `Device ${credential}`);
@@ -42,8 +45,17 @@ apiClient.interceptors.request.use(async (config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    markServerAnswered();
+    return response;
+  },
   // Do not let an AxiosError carrying Authorization or a submitted request
   // body enter a query cache or a component state holder.
-  (error: unknown) => Promise.reject(normalizeApiError(error)),
+  (error: unknown) => {
+    const apiError = normalizeApiError(error);
+    if (apiError.isNetworkError || apiError.code === undefined) {
+      markServerSilent();
+    }
+    return Promise.reject(apiError);
+  },
 );

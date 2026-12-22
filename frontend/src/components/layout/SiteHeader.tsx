@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 
 import { Brand } from '@/components/layout/Brand';
+import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 import { LicenseBadge } from '@/features/license/components/LicenseBadge';
@@ -54,6 +55,8 @@ export function SiteHeader() {
           <LanguageSwitcher />
         </div>
       </div>
+
+      <ServerWakeNotice />
     </header>
   );
 }

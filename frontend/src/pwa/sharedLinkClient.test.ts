@@ -37,7 +37,7 @@ describe('takeSharedLink', () => {
 
   it('does nothing on an ordinary page load', async () => {
     window.history.replaceState(null, '', '/?other=1');
-    const postMessage = stubServiceWorker({ url: LINK });
+    const postMessage = stubServiceWorker({ texts: [LINK] });
 
     expect(await takeSharedLink()).toEqual({ kind: 'none' });
     expect(postMessage).not.toHaveBeenCalled();
@@ -45,16 +45,17 @@ describe('takeSharedLink', () => {
   });
 
   it('removes the launch marker and takes the link from the service worker', async () => {
-    const postMessage = stubServiceWorker({ url: LINK });
+    const message = 'Tai khoan bi khoa, truy cap ' + LINK;
+    const postMessage = stubServiceWorker({ texts: ['', message, 'Vietcombank.com.vn'] });
 
-    expect(await takeSharedLink()).toEqual({ kind: 'link', url: LINK });
+    expect(await takeSharedLink()).toEqual({ kind: 'text', text: message });
     expect(postMessage).toHaveBeenCalledWith({ type: TAKE_SHARED_LINK }, expect.any(Array));
     expect(window.location.search).toBe('');
     expect(window.location.href).not.toContain('evil-domain');
   });
 
-  it('reports a missing link when the worker holds none', async () => {
-    stubServiceWorker({ url: null });
+  it('reports a missing link when what was shared holds none', async () => {
+    stubServiceWorker({ texts: ['Only words'] });
 
     expect(await takeSharedLink()).toEqual({ kind: 'missing' });
     expect(window.location.search).toBe('');
@@ -64,7 +65,7 @@ describe('takeSharedLink', () => {
     expect(await takeSharedLink()).toEqual({ kind: 'missing' });
 
     window.history.replaceState(null, '', '/?shared=1');
-    stubServiceWorker({ url: LINK }, { ready: false });
+    stubServiceWorker({ texts: [LINK] }, { ready: false });
     expect(await takeSharedLink(20)).toEqual({ kind: 'missing' });
   });
 });

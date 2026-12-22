@@ -24,7 +24,7 @@ export interface NormalizedApiError {
   readonly isNetworkError: boolean;
 }
 
-const NETWORK_MESSAGE = 'Could not reach the LinkSentry API. Check that the backend is running.';
+const NETWORK_MESSAGE = 'Could not reach the LinkSentry server. Check your connection and try again.';
 const UNEXPECTED_MESSAGE = 'Something went wrong. Please try again.';
 
 export function isNormalizedApiError(error: unknown): error is NormalizedApiError {

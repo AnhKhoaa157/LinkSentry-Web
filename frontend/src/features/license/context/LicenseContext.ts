@@ -12,6 +12,11 @@ export interface LicenseContextValue {
   readonly isLicensed: boolean;
   /** `null` until the first status check settles. */
   readonly accessTier: AccessTier | null;
+  /**
+   * Resolves once this installation can send a scan. Waits for the setup that starts with the page,
+   * and repeats it if it failed, for example because the server was unreachable.
+   */
+  readonly ensureReady: () => Promise<void>;
   /** Re-checks status against the server, e.g. after the user has sent their code to an admin. */
   readonly refresh: () => Promise<void>;
 }

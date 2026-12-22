@@ -10,6 +10,7 @@ import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { normalizeApiError, type ApiError, type NormalizedApiError } from '@/lib/api/errors';
+import { useServerWakingSince } from '@/lib/api/serverWake';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 type BatchRowStatus = 'invalid' | 'queued' | 'scanning' | 'complete' | 'failed' | 'skipped';
@@ -23,6 +24,8 @@ interface BatchRow {
 }
 
 interface BatchScannerProps {
+  /** Links to start with, one per line, such as those found in a pasted message. */
+  readonly initialInput?: string;
   readonly onPendingChange: (isPending: boolean) => void;
 }
 
@@ -36,16 +39,18 @@ const BATCH_STATUS_KEYS: Record<BatchRowStatus, TranslationKey> = {
 };
 
 /** Runs a bounded list through the backend batch endpoint and renders safe per-item outcomes. */
-export function BatchScanner({ onPendingChange }: BatchScannerProps) {
-  const { isLoading: isLicenseLoading, accessTier } = useLicense();
+export function BatchScanner({ initialInput = '', onPendingChange }: BatchScannerProps) {
+  const { isLoading: isLicenseLoading, accessTier, ensureReady } = useLicense();
+  const isServerWaking = useServerWakingSince() !== null;
   const batchLimit = TIER_LIMITS[accessTier ?? 'FREE'].batch;
   const { locale, t } = useLocale();
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(initialInput);
   const [rows, setRows] = useState<BatchRow[]>([]);
   const [inputError, setInputError] = useState<'empty' | 'tooMany' | null>(null);
   const [isPending, setIsPending] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
   const activeRequestRef = useRef<AbortController | null>(null);
+  const resultsRef = useRef<HTMLElement>(null);
   const inputId = useId();
   const hintId = useId();
   const errorId = useId();
@@ -56,6 +61,14 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
     },
     [],
   );
+
+  // On most screens the results start below the fold.
+  const hasResults = rows.length > 0 && !isPending;
+  useEffect(() => {
+    if (hasResults) {
+      resultsRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [hasResults]);
 
   const validRowCount = rows.filter((row) => row.status !== 'invalid').length;
   const processedRowCount = rows.filter((row) => row.status === 'complete' || row.status === 'failed').length;
@@ -110,6 +123,7 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
         updateRow(line.lineNumber, { status: 'scanning' });
       }
 
+      await ensureReady();
       const response = await postBatchScan(
         validLines.map((line) => line.url),
         { locale, signal: controller.signal },
@@ -217,11 +231,13 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
               aria-busy={isPending}
               className="ui-button ui-button-primary"
             >
-              {isPending
-                ? t('scanner.batch.starting')
-                : isLicenseLoading
-                  ? t('scanner.initializing')
-                  : t('scanner.batch.start')}
+              {isServerWaking && (isPending || isLicenseLoading)
+                ? t('server.waiting')
+                : isPending
+                  ? t('scanner.batch.starting')
+                  : isLicenseLoading
+                    ? t('scanner.initializing')
+                    : t('scanner.batch.start')}
             </button>
             {completedResponses.length > 0 ? (
               <button
@@ -238,7 +254,7 @@ export function BatchScanner({ onPendingChange }: BatchScannerProps) {
       </div>
 
       {rows.length > 0 ? (
-        <section aria-labelledby={inputId + '-results-heading'} className="space-y-3">
+        <section ref={resultsRef} aria-labelledby={inputId + '-results-heading'} className="space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 id={inputId + '-results-heading'} className="text-content-primary text-base font-bold">

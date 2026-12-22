@@ -33,7 +33,7 @@ describe('HealthStatus', () => {
     renderWithProviders(<HealthStatus />);
 
     expect(await screen.findByText('Offline')).toBeInTheDocument();
-    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry api/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry server/i);
     expect(screen.getByRole('button', { name: /retry/i })).toBeEnabled();
   });
 

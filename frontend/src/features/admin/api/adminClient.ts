@@ -6,6 +6,7 @@ import {
   notifyAdminUnauthorized,
 } from '@/features/admin/sessionStorage';
 import { normalizeApiError } from '@/lib/api/errors';
+import { markServerAnswered, waitForServer } from '@/lib/api/serverWake';
 import { env } from '@/lib/config/env';
 
 /**
@@ -24,7 +25,8 @@ export const adminApiClient = axios.create({
   withCredentials: false,
 });
 
-adminApiClient.interceptors.request.use((config) => {
+adminApiClient.interceptors.request.use(async (config) => {
+  await waitForServer();
   const token = getAdminAccessToken();
   if (token) {
     config.headers.set('Authorization', `Bearer ${token}`);
@@ -33,7 +35,10 @@ adminApiClient.interceptors.request.use((config) => {
 });
 
 adminApiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    markServerAnswered();
+    return response;
+  },
   (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       clearAdminAccessToken();

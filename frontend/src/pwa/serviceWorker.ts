@@ -2,7 +2,7 @@
  * The web app's service worker, built to /sw.js (see vite.config.ts).
  *
  * Its only job is the Web Share Target: it answers the share POST without the
- * network and hands the link to the page (see shareTarget.ts). It caches
+ * network and hands the shared text to the page (see shareTarget.ts). It caches
  * nothing and leaves every other request to the network as usual.
  */
 import { createShareInbox, handleShareRequest, SHARE_TARGET_PATH, TAKE_SHARED_LINK } from '@/pwa/shareTarget';
@@ -53,6 +53,6 @@ worker.addEventListener('message', (event) => {
   const port = event.ports[0];
   const type = (event.data as { type?: unknown } | null)?.type;
   if (port !== undefined && type === TAKE_SHARED_LINK) {
-    port.postMessage({ url: inbox.take() });
+    port.postMessage({ texts: inbox.take() });
   }
 });

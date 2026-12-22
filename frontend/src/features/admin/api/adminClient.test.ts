@@ -2,11 +2,13 @@ import { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { adminApiClient } from '@/features/admin/api/adminClient';
+import { markServerAnswered } from '@/lib/api/serverWake';
 
 describe('adminApiClient authentication boundary', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     sessionStorage.clear();
+    markServerAnswered();
   });
 
   it('attaches the admin sessionStorage bearer, never the end-user key, and never localStorage', async () => {
