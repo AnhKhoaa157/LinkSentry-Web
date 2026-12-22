@@ -37,7 +37,7 @@ public class DeepSeekChatClient {
 
     /** What each rule means, in server-owned words. Also the allow-list for attached rule ids. */
     static final Map<String, String> RULES = new TreeMap<>(Map.ofEntries(
-            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, but the registered domain is not that brand's"),
+            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, but the registered domain (tên miền đã đăng ký) does not belong to that brand"),
             Map.entry("BRAND_LOOKALIKE_HOSTNAME", "the hostname closely imitates a known brand's name"),
             Map.entry("BRAND_IMPERSONATION_APK", "a brand name is combined with an Android .apk download"),
             Map.entry("ENCODED_CHARACTERS", "the link uses encoded characters that can hide its real content"),
@@ -62,7 +62,9 @@ public class DeepSeekChatClient {
             - Named rules each add fixed points to a score from 0 to 100, which gives a risk
               level of LOW, MODERATE, HIGH or CRITICAL. AI never sets the score.
             - The registered domain is the part that is actually owned. Anything to its left
-              is a subdomain that the owner can name freely.
+              is a subdomain that the owner can name freely. In Vietnamese always call them
+              "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
+              domain as a level or depth.
             - Batch scan accepts up to 10 links, one per line, and can export CSV.
             - Without a license a device has a small number of trial scans per 24 hours, and
               results are not saved. A license, activated with a code from an administrator
@@ -164,7 +166,9 @@ public class DeepSeekChatClient {
     static String systemPrompt(ChatRequest.Result result, ResponseLocale locale) {
         StringBuilder prompt = new StringBuilder(SYSTEM_PROMPT);
         if (result != null) {
-            prompt.append("\nThe visitor attached this scan result. The link itself is withheld from you.\n")
+            prompt.append("\nThe visitor attached this scan result. The link itself is withheld from you.\n"
+                            + "It is already scanned: never suggest scanning or pasting it again. "
+                            + "Explain each rule below, then say what to do next.\n")
                     .append("score: ").append(result.score()).append("/100\n")
                     .append("riskLevel: ").append(result.riskLevel()).append('\n')
                     .append("rules that fired:\n");

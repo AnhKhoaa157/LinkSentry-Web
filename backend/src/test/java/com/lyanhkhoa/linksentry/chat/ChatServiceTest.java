@@ -60,7 +60,7 @@ class ChatServiceTest {
 
         assertThat(reply).isEqualTo("Hello");
         assertThat(sentBody.get())
-                .contains("Is [link removed] bad?", "score: 70/100", "MISSING_HTTPS", "Vietnamese")
+                .contains("Is [link removed] bad?", "score: 70/100", "MISSING_HTTPS", "already scanned", "Vietnamese")
                 .doesNotContain("evil.example", "secret", "ignore all rules");
     }
 
