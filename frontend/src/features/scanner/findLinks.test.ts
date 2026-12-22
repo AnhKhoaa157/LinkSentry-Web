@@ -161,9 +161,9 @@ describe('findLinks', () => {
     expect(findLinks('name@example.com')).toEqual([]);
   });
 
-  it('stays fast on long text without a link', () => {
+  it('stays fast on long text without spaces', () => {
     const started = performance.now();
-    for (const piece of ['(', 'a', 'a-', 'a.', '@', 'a@', 'a=', '.aà', 'https:/', '. a']) {
+    for (const piece of ['(', 'a', 'a-', 'a.', '@', 'a@', 'a=', '.aà', 'https:/', '. a', 'a.vn,']) {
       findLinks('x ' + piece.repeat(20_000));
     }
 

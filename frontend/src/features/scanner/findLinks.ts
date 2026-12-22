@@ -122,12 +122,15 @@ function linksIn(run: string, isMessage: boolean): FoundLink[] {
  * the ones in {@link found}, as in "vietcombank.com.vn'@x@evil.top".
  */
 function keepRealHosts(run: string, found: FoundLink[]): FoundLink[] {
-  return found.map((item) => {
+  return found.map((item, index) => {
     const whole = run.slice(item.start, item.start + MAX_LINK_LENGTH).replace(TRAILING_PUNCTUATION, '');
     const hostEnd = item.start + (HOST_PART.exec(whole)?.[0].length ?? 0);
-    const last = found.filter((other) => other.start < hostEnd).at(-1) ?? item;
+    let last = index;
+    while ((found[last + 1]?.start ?? hostEnd) < hostEnd) {
+      last++;
+    }
     const host = hostOf(whole);
-    const shown = hostOf(last.link);
+    const shown = hostOf((found[last] ?? item).link);
     const at = host.lastIndexOf(shown);
     const isRealHost =
       at >= 0 &&
