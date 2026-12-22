@@ -35,6 +35,18 @@ test('fits the smallest phones, with the score clear of the menu', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('keeps the chat button out of the text while a phone scrolls down', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 700 });
+  await page.goto('/methodology');
+  const launcher = page.getByRole('button', { name: 'Mở khung chat trợ giúp' });
+  await expect(launcher).toBeInViewport();
+
+  await page.mouse.wheel(0, 600);
+  await expect(launcher).not.toBeInViewport();
+  await page.mouse.wheel(0, -100);
+  await expect(launcher).toBeInViewport();
+});
+
 test('finds the links in a whole message and sends only them', async ({ page, api }) => {
   await page.goto('/');
 

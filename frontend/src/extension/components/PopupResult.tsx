@@ -11,9 +11,9 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
 
   return (
     <section className="popup-result" aria-live="polite">
-      <div className="popup-score-card">
+      <div className="popup-score-card" data-risk={data.riskLevel}>
         <div className="popup-score-card__topline">
-          <p className="popup-section-label">{t('popup.result.label')}</p>
+          <h2 className="popup-section-label">{t('popup.result.label')}</h2>
           <RiskBadge riskLevel={data.riskLevel} />
         </div>
         <div className="popup-score-card__body">
@@ -25,14 +25,11 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
             <span style={{ width: `${data.score}%` }} />
           </div>
         </div>
-      </div>
-
-      <div className="popup-findings">
-        <div className="popup-section-heading">
-          <h2>{t('popup.result.findingsHeading')}</h2>
-          <span>{data.findings.length}</span>
-        </div>
-        <FindingsList findings={data.findings} titleAs="h3" />
+        {data.normalized.registrableDomain !== null ? (
+          <p className="popup-score-domain">
+            {t('popup.result.domain')} <b>{data.normalized.registrableDomain}</b>
+          </p>
+        ) : null}
       </div>
 
       {/* Only risk level, score, registrable domain, finding titles and the date are
@@ -44,6 +41,14 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
         findings={data.findings}
         analyzedAt={data.analyzedAt}
       />
+
+      <div className="popup-findings">
+        <div className="popup-section-heading">
+          <h2>{t('popup.result.findingsHeading')}</h2>
+          <span>{data.findings.length}</span>
+        </div>
+        <FindingsList findings={data.findings} titleAs="h3" />
+      </div>
 
       {/* AI advisory is only ever reachable for a licensed device: `scanId` is
           `null` for every trial (unlicensed) scan, since the backend only

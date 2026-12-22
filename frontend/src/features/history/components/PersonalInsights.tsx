@@ -34,7 +34,7 @@ export function PersonalInsights() {
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">{t('history.insights.eyebrow')}</p>
-          <h2 id="history-insights-heading" className="section-title text-content-primary">
+          <h2 id="history-insights-heading" className="section-title text-content-primary mt-1">
             {t('history.insights.title')}
           </h2>
           <p className="body-secondary mt-2 max-w-2xl text-sm leading-6">
@@ -139,7 +139,7 @@ function InsightsContent({
         <h3 id="history-insights-summary-heading" className="sr-only">
           {t('history.insights.summaryHeading')}
         </h3>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <InsightCard label={t('history.insights.totalLabel')} value={data.totalScans} />
           <InsightCard label={t('history.insights.last7Label')} value={data.scansLast7Days} />
           <InsightCard label={t('history.insights.previous7Label')} value={data.previous7Days} />

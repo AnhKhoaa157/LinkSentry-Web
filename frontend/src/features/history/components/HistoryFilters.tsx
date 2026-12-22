@@ -81,7 +81,7 @@ export function HistoryFilters({ filters, onChange, t }: HistoryFiltersProps) {
               {t('history.filters.reset')}
             </button>
           ) : null}
-          <p className="body-muted text-xs" aria-live="polite">
+          <p className={hasActiveFilters ? 'body-muted text-xs' : 'sr-only'} aria-live="polite">
             {hasActiveFilters ? t('history.filters.active') : t('history.filters.none')}
           </p>
         </div>

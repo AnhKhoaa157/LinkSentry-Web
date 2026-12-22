@@ -237,7 +237,7 @@ export function Scanner() {
             onClick={() => setScannerMode('single')}
             className={
               scannerMode === 'single'
-                ? 'bg-surface-panel text-content-primary rounded-full px-4 py-2 text-sm font-bold shadow-sm'
+                ? 'bg-accent-soft text-accent-strong rounded-full px-4 py-2 text-sm font-bold'
                 : 'text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm font-bold'
             }
           >
@@ -250,7 +250,7 @@ export function Scanner() {
             onClick={() => setScannerMode('batch')}
             className={
               scannerMode === 'batch'
-                ? 'bg-surface-panel text-content-primary rounded-full px-4 py-2 text-sm font-bold shadow-sm'
+                ? 'bg-accent-soft text-accent-strong rounded-full px-4 py-2 text-sm font-bold'
                 : 'text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm font-bold'
             }
           >
