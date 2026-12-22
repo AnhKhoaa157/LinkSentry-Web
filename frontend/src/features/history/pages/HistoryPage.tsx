@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { HistoryList } from '@/features/history/components/HistoryList';
 import { HistoryFilters } from '@/features/history/components/HistoryFilters';
 import { PersonalInsights } from '@/features/history/components/PersonalInsights';
@@ -71,14 +72,13 @@ function LicensedHistory() {
           {query.isError && query.data === undefined ? (
             <HistoryError title={historyErrorTitle(t, query.error)}>
               <p>{historyErrorBody(t, query.error)}</p>
-              <button
-                type="button"
+              <BusyButton
                 onClick={() => void query.refetch()}
-                disabled={query.isFetching}
+                isBusy={query.isFetching}
                 className="ui-button ui-button-secondary mt-5"
               >
                 {query.isFetching ? t('common.retrying') : t('common.retry')}
-              </button>
+              </BusyButton>
             </HistoryError>
           ) : null}
 
@@ -138,14 +138,13 @@ function HistoryResults({
         ) : null}
 
         {query.hasNextPage ? (
-          <button
-            type="button"
+          <BusyButton
             onClick={() => void query.fetchNextPage()}
-            disabled={query.isFetchingNextPage}
+            isBusy={query.isFetchingNextPage}
             className="ui-button ui-button-secondary"
           >
             {query.isFetchingNextPage ? t('history.loadingMore') : t('history.loadMore')}
-          </button>
+          </BusyButton>
         ) : (
           <p role="status" className="body-muted text-sm">
             {t('history.finalPage')}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { DEFAULT_SCAN_INSIGHTS_WINDOW_DAYS } from '@/features/history/api/getScanInsights';
 import { useScanInsightsQuery } from '@/features/history/api/useScanInsightsQuery';
 import {
@@ -68,14 +69,13 @@ export function PersonalInsights() {
         <div role="alert" className="ui-alert p-4 text-sm" aria-live="assertive">
           <p className="font-bold">{t('history.insights.refreshErrorTitle')}</p>
           <p className="mt-1">{t('history.insights.refreshErrorBody')}</p>
-          <button
-            type="button"
+          <BusyButton
             className="ui-button ui-button-secondary mt-4"
             onClick={() => void query.refetch()}
-            disabled={query.isFetching}
+            isBusy={query.isFetching}
           >
             {query.isFetching ? t('common.retrying') : t('common.retry')}
-          </button>
+          </BusyButton>
         </div>
       ) : null}
 
@@ -117,14 +117,9 @@ function InsightsError({
     <div role="alert" className="ui-alert p-5 text-sm" aria-live="assertive">
       <h3 className="text-base font-bold">{t('history.insights.errorTitle')}</h3>
       <p className="mt-2 leading-6">{t('history.insights.errorBody')}</p>
-      <button
-        type="button"
-        className="ui-button ui-button-secondary mt-4"
-        onClick={onRetry}
-        disabled={isRetrying}
-      >
+      <BusyButton className="ui-button ui-button-secondary mt-4" onClick={onRetry} isBusy={isRetrying}>
         {isRetrying ? t('common.retrying') : t('common.retry')}
-      </button>
+      </BusyButton>
     </div>
   );
 }

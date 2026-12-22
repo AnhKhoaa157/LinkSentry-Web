@@ -669,7 +669,9 @@ describe('Scanner', () => {
     it('accepts a scan, says that it is waiting, and runs it once the server is up', async () => {
       const { postSpy, wakeServer } = await submitWhileAsleep();
 
-      expect(screen.getByRole('button', { name: 'Waiting for the server…' })).toBeDisabled();
+      const waitingButton = screen.getByRole('button', { name: 'Waiting for the server…' });
+      expect(waitingButton).toHaveAttribute('aria-disabled', 'true');
+      expect(waitingButton).toHaveFocus();
       expect(screen.getByText('Your link will be scanned as soon as the server is ready.')).toBeVisible();
       expect(postSpy).not.toHaveBeenCalled();
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { BusyButton } from '@/components/ui/BusyButton';
 import { Badge } from '@/components/ui/Badge';
 import { useLicense } from '@/features/license/context/useLicense';
 import { TIER_NAMES } from '@/features/license/tiers';
@@ -134,14 +135,13 @@ export function LicenseStatusCard({ variant = 'default' }: LicenseStatusCardProp
         </div>
       ) : null}
 
-      <button
-        type="button"
+      <BusyButton
         onClick={() => void handleRefresh()}
-        disabled={isRefreshing}
-        className="license-status-card__refresh ui-button ui-button-quiet px-0 underline underline-offset-4 disabled:opacity-50"
+        isBusy={isRefreshing}
+        className="license-status-card__refresh ui-button ui-button-quiet px-0 underline underline-offset-4 aria-disabled:opacity-50"
       >
         {isRefreshing ? t('license.checkingAgain') : t('license.checkAgain')}
-      </button>
+      </BusyButton>
     </div>
   );
 }
