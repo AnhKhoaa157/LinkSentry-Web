@@ -203,6 +203,10 @@ export const vi: Record<TranslationKey, string> = {
     'Dán một link, hoặc cả tin nhắn có chứa link. LinkSentry chỉ đọc link dưới dạng văn bản và không bao giờ mở nó.',
   'scanner.placeholder': 'https://login.example.com.security-check.invalid/account',
   'scanner.submit': 'Phân tích URL',
+  'scanner.paste': 'Dán và kiểm tra',
+  'scanner.paste.empty': 'Chưa có chữ nào được sao chép. Hãy sao chép link hoặc tin nhắn rồi bấm lại.',
+  'scanner.paste.blocked':
+    'Trình duyệt không cho đọc nội dung đã sao chép. Hãy nhấn giữ vào ô ở trên rồi chọn “Dán”.',
   'scanner.analyzing': 'Đang phân tích…',
   'scanner.initializing': 'Đang chuẩn bị cài đặt…',
   'scanner.queued': 'Link sẽ được quét ngay khi máy chủ sẵn sàng.',

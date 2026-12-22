@@ -6,6 +6,7 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
+import { PasteButton } from '@/features/scanner/components/PasteButton';
 import { QrReader } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { findLinks } from '@/features/scanner/findLinks';
@@ -26,6 +27,8 @@ const NOTICE_KEYS = {
   qrLink: 'scanner.qr.link',
   qrTransfer: 'scanner.qr.transfer',
   qrOther: 'scanner.qr.other',
+  pasteEmpty: 'scanner.paste.empty',
+  pasteBlocked: 'scanner.paste.blocked',
 } as const;
 
 const HINT_ID = 'scanner-url-hint';
@@ -188,6 +191,11 @@ export function Scanner() {
     }
   }
 
+  function handlePaste(text: string) {
+    handleChange(text);
+    submitText(text);
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (window.matchMedia?.('(pointer: coarse)').matches) {
@@ -282,6 +290,10 @@ export function Scanner() {
               >
                 {isPending ? t(isServerWaking ? 'server.waiting' : 'scanner.analyzing') : t('scanner.submit')}
               </BusyButton>
+              <PasteButton
+                onPaste={handlePaste}
+                onFail={(reason) => setNotice(reason === 'empty' ? 'pasteEmpty' : 'pasteBlocked')}
+              />
             </div>
 
             {clientError ? (

@@ -1111,6 +1111,20 @@ html.dark {
     font-size: clamp(2.15rem, 13vw, 3.5rem);
   }
 
+  /* Keeps the field to paste a link into on the first screen of a phone. */
+  .home-page {
+    gap: 1.5rem;
+  }
+
+  .home-page .display-title {
+    font-size: clamp(1.9rem, 9vw, 3.5rem);
+  }
+
+  .home-page .scanner-panel__mode,
+  .home-page .scanner-panel__header .eyebrow {
+    display: none;
+  }
+
   .history-table-shell {
     overflow: visible;
     border: 0;

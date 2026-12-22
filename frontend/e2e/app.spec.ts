@@ -47,6 +47,31 @@ test('points out the signs of a message without a link, and sends nothing', asyn
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+test('scans what was copied with one tap on a phone', async ({ page, api, isMobile }) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const pasteButton = page.getByRole('button', { name: 'Dán và kiểm tra' });
+  if (!isMobile) {
+    await expect(pasteButton).toBeHidden();
+    return;
+  }
+  // Without scrolling first.
+  await expect(pasteButton).toBeInViewport({ ratio: 1 });
+
+  await page.evaluate(() => navigator.clipboard.writeText(' '));
+  await pasteButton.click();
+  await expect(page.getByText('Chưa có chữ nào được sao chép.')).toBeVisible();
+
+  await page.evaluate(
+    (text) => navigator.clipboard.writeText(text),
+    `Chào chị,\nxác minh tại\n${SUSPICIOUS}`,
+  );
+  await pasteButton.click();
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+  await expectAccessible(page);
+});
+
 test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   await page.goto('/');
   await page.evaluate(
