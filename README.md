@@ -361,7 +361,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
 | `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup. Abbreviations that other organisations share need a second sign, see 5.2 |
-| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM | 20 | One-character typo, hyphen collapse, ASCII lookalike spelling, or Unicode confusable |
+| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM or HIGH | 20 or 30 | One-character typo, hyphen collapse, ASCII lookalike spelling, or accented and foreign letters (HIGH, 30) |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
 | `PUNYCODE_HOST` | A hostname label starts with `xn--` | MEDIUM | 15 | Punycode can be legitimate; this is only a review signal |
 | `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
@@ -463,7 +463,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 1. Exactly one edit: insertion, deletion, substitution, or adjacent transposition. The token must be at least five characters long. It is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram and Instagram, whose names others share.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
-3. Local Punycode decoding followed by a small explicit, hand-curated Latin/Cyrillic/Greek confusable map. Characters outside the map are ignored instead of guessed.
+3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
 
 `BRAND_DOMAIN_MISMATCH` and `BRAND_LOOKALIKE_HOSTNAME` do not read the path, query, fragment, credentials, DNS, or page content; `BRAND_IMPERSONATION_APK` reads only whether the path's final segment ends in `.apk`. Evidence names only the brand display name, official domain, and general signal type; it does not echo attacker-controlled hostnames or labels.
@@ -638,7 +638,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.5.0"
+    "engineVersion": "0.6.0"
   }
 }
 ```
@@ -936,7 +936,7 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.5.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.6.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
@@ -1057,7 +1057,7 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 - Static analysis cannot see page content, reputation, redirect destinations, cloaking, or domain takeover.
 - The brand registry is not live and does not cover every brand.
 - Valid Punycode does not mean phishing.
-- Brand lookalike detection covers only the four bounded techniques above; multi-character typos, confusables outside the map, or a name fused with a word that is not on the list may not be detected.
+- Brand lookalike detection covers only the four bounded techniques above; multi-character typos, or a name fused with a word that is not on the list may not be detected.
 - Score and risk level are policy heuristics, not probabilities, and have no accuracy claim.
 - The general rate limiter is in-memory per instance; multiple replicas do not automatically create a global quota. Its per-visitor keys rely on the edge header (`CF-Connecting-IP`) in production.
 - The M6 persistent quota reduces replay after restart and provides concurrency control through PostgreSQL row locking, but it is not device attestation; copied browser storage can still clone a credential until it is revoked.

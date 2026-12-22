@@ -223,7 +223,18 @@ class RegressionCorpusTest {
                 "https://" + IDNA_PROCESSOR.toAscii(confusableLabel) + ".net/");
 
         assertRuleIds(result, "BRAND_LOOKALIKE_HOSTNAME", "PUNYCODE_HOST");
-        assertThat(result.findings().get(0).evidence()).contains("Vietcombank").contains("lookalike character");
+        assertThat(result.findings().get(0).evidence()).contains("Vietcombank").contains("accented or foreign letter");
+        assertThat(result.score()).isEqualTo(45);
+        assertThat(result.riskLevel()).isEqualTo(RiskLevel.HIGH);
+    }
+
+    @Test
+    @DisplayName("a name written wholly in Cyrillic letters that look like Apple's is a brand lookalike")
+    void wholeNameInAnotherAlphabet() {
+        AnalysisResult result = analyzer.analyze("https://xn--80ak6aa92e.com/");
+
+        assertRuleIds(result, "BRAND_LOOKALIKE_HOSTNAME", "PUNYCODE_HOST");
+        assertThat(result.findings().get(0).evidence()).contains("Apple");
     }
 
     @Test
@@ -269,7 +280,7 @@ class RegressionCorpusTest {
     @Test
     @DisplayName("a punycode host fires only PUNYCODE_HOST and scores MODERATE")
     void punycodeHost() {
-        AnalysisResult result = analyzer.analyze("https://xn--80ak6aa92e.com/");
+        AnalysisResult result = analyzer.analyze("https://xn--mnchen-3ya.de/");
 
         assertRuleIds(result, "PUNYCODE_HOST");
         assertThat(result.score()).isEqualTo(15);

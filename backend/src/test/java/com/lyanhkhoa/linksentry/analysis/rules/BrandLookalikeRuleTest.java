@@ -8,6 +8,8 @@ import com.lyanhkhoa.linksentry.analysis.normalization.IdnaProcessor;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class BrandLookalikeRuleTest {
 
@@ -112,7 +114,28 @@ class BrandLookalikeRuleTest {
         var finding = rule.analyze(url);
 
         assertThat(finding).isPresent();
-        assertThat(finding.get().evidence()).contains("lookalike character");
+        assertThat(finding.get().evidence()).contains("accented or foreign letter");
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "vietcömbank.com", // accent
+                "vıetcombank.com", // dotless i
+                "vietcombαnk.com", // Greek
+                "vietcombanк.com", // Cyrillic k, not in Unicode's table
+                "vietcömbank-login.com",
+                "vietcömbankonline.com"
+            })
+    @DisplayName("a brand name written with an accented or foreign letter fires with the lookalike signal")
+    void accentedOrForeignLetterFires(String host) {
+        String asciiHost = IDNA_PROCESSOR.toAscii(host);
+
+        assertThat(rule.analyze(urlFor(asciiHost, asciiHost, List.of(), "/")))
+                .hasValueSatisfying(finding -> {
+                    assertThat(finding.evidence()).contains("accented or foreign letter");
+                    assertThat(finding.points()).isEqualTo(30);
+                });
     }
 
     @Test
@@ -127,7 +150,7 @@ class BrandLookalikeRuleTest {
         var finding = rule.analyze(url);
 
         assertThat(finding).isPresent();
-        assertThat(finding.get().evidence()).contains("lookalike character");
+        assertThat(finding.get().evidence()).contains("accented or foreign letter");
     }
 
     @Test

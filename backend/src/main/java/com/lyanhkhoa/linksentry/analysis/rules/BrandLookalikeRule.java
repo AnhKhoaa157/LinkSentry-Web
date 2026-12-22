@@ -1,14 +1,14 @@
 package com.lyanhkhoa.linksentry.analysis.rules;
 
+import com.ibm.icu.text.SpoofChecker;
 import com.lyanhkhoa.linksentry.analysis.domain.AnalysisRule;
 import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -40,14 +40,13 @@ import java.util.stream.Stream;
  *       applies for the same reason: a short token (e.g. {@code acb}) collapses out
  *       of too many unrelated hyphenated labels (e.g. {@code a-c-b}) to be a
  *       reliable signal.
- *   <li><strong>Unicode confusable substitution.</strong> A Punycode label
- *       ({@code xn--...}) is decoded locally into {@link DomainFeatures} — no
- *       network call, no external service — and every character is looked up in a
- *       small, explicit, hand-curated map of common Latin/Cyrillic/Greek lookalike
- *       letters ({@link #CONFUSABLE_MAP}). If every character maps to plain ASCII
- *       and the substituted string exactly equals a configured token, and at least
- *       one character actually needed substitution, this fires. A label containing
- *       any character outside that small map is left alone rather than guessed at.
+ *   <li><strong>Accented and foreign letters.</strong> A Punycode label ({@code xn--...})
+ *       is decoded locally into {@link DomainFeatures} — no network call, no external
+ *       service — and read the way a hurried eye reads it: without accents, and with every
+ *       letter that Unicode lists as confusable (UTS #39) as the letter it resembles. It
+ *       fires when a hyphen-separated part with such a letter equals a token or short name,
+ *       or starts or ends with a token of length 5 or more, and when the whole label equals
+ *       the display name: "vietcömbank", "shopéevn" and an "apple" with a Cyrillic "а".
  *   <li><strong>ASCII lookalike spelling.</strong> A label, or one of its
  *       hyphen-separated parts, equals a token of length 4 or more once {@code rn}
  *       is read as {@code m}, {@code vv} as {@code w}, and {@code 0 1 3 4 5} as
@@ -68,17 +67,12 @@ public final class BrandLookalikeRule implements AnalysisRule {
     /** Stable machine-readable identifier for this rule. */
     public static final String RULE_ID = "BRAND_LOOKALIKE_HOSTNAME";
 
-    /** Weaker, inferential signal than an exact brand/domain mismatch. */
-    private static final Severity SEVERITY = Severity.MEDIUM;
-
-    private static final int POINTS = 20;
-
     /**
      * Shared floor for the typo and hyphen-collapse signals: below this length, a
      * single ASCII edit — or a hyphen split that happens to collapse back to the
      * token — collides with too many unrelated short words to be a reliable
-     * signal. Does not apply to the confusable-character signal, which is already
-     * an exact match after substitution, not an edit-distance heuristic.
+     * signal. Does not apply to a name spelled in full with accented or foreign letters,
+     * which is an exact match, not an edit-distance heuristic.
      */
     private static final int MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS = 5;
 
@@ -92,25 +86,35 @@ public final class BrandLookalikeRule implements AnalysisRule {
 
     private static final String EXPLANATION =
             "Part of this address closely resembles the name of a known brand — for "
-                    + "example a single swapped character or a lookalike letter from another "
-                    + "alphabet — but the domain actually registered for this link does not "
+                    + "example a single swapped character, an added accent or a lookalike letter "
+                    + "from another alphabet — but the domain actually registered for this link does not "
                     + "belong to that brand. This is a common technique for impersonating a "
                     + "trusted organisation's login or account pages. This does not prove the "
                     + "link is malicious, but it is worth verifying before entering any "
                     + "credentials.";
 
-    private static final String SIGNAL_ONE_CHARACTER_TYPO = "one-character typo";
-    private static final String SIGNAL_HYPHEN_OBFUSCATION = "hyphen-separated obfuscation";
-    private static final String SIGNAL_LOOKALIKE_CHARACTER = "lookalike character";
+    /** How the name is disguised, which decides how much the finding weighs. */
+    private enum Signal {
+        ONE_CHARACTER_TYPO("one-character typo", Severity.MEDIUM, 20),
+        HYPHEN_OBFUSCATION("hyphen-separated obfuscation", Severity.MEDIUM, 20),
+        LOOKALIKE_SPELLING("lookalike character", Severity.MEDIUM, 20),
+        /** As strong as naming the brand outright: no one writes a brand's name this way by accident. */
+        ACCENTED_OR_FOREIGN_LETTER("accented or foreign letter", Severity.HIGH, 30);
 
-    /**
-     * Small, explicit, hand-curated map of lowercase Latin/Cyrillic/Greek letters
-     * that are visually indistinguishable (or nearly so) from a Latin ASCII letter.
-     * Deliberately not exhaustive: an unmapped non-ASCII character is left alone
-     * rather than guessed at, which is why this is a conservative signal and not a
-     * general "strip non-ASCII" heuristic.
-     */
-    private static final Map<Integer, Character> CONFUSABLE_MAP = buildConfusableMap();
+        private final String label;
+        private final Severity severity;
+        private final int points;
+
+        Signal(String label, Severity severity, int points) {
+            this.label = label;
+            this.severity = severity;
+            this.points = points;
+        }
+    }
+
+    /** The Unicode table of letters that look alike; it works offline and is safe for use by many threads. */
+    private static final SpoofChecker CONFUSABLES =
+            new SpoofChecker.Builder().setChecks(SpoofChecker.CONFUSABLE).build();
 
     private final BrandRegistry registry;
     private final FusedBrandName fusedNames;
@@ -148,18 +152,19 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 continue;
             }
 
-            Optional<String> signal = findLookalikeSignal(labels, brand);
+            Optional<Signal> signal = findLookalikeSignal(labels, brand);
             if (signal.isPresent()) {
                 String evidence = brand.displayName() + " official domain(s): "
-                        + String.join(", ", brand.officialDomains()) + "; signal: " + signal.get();
-                return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION, evidence));
+                        + String.join(", ", brand.officialDomains()) + "; signal: " + signal.get().label;
+                return Optional.of(RuleFinding.of(
+                        RULE_ID, signal.get().severity, signal.get().points, TITLE, EXPLANATION, evidence));
             }
         }
 
         return Optional.empty();
     }
 
-    private Optional<String> findLookalikeSignal(List<DomainFeatures.Label> labels, Brand brand) {
+    private Optional<Signal> findLookalikeSignal(List<DomainFeatures.Label> labels, Brand brand) {
         for (DomainFeatures.Label label : labels) {
             if (label.value().isEmpty()) {
                 continue;
@@ -170,7 +175,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
                         && token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
                         && !ORDINARY_NAMES.contains(label.value())
                         && isSingleEditAway(label.value(), token)) {
-                    return Optional.of(SIGNAL_ONE_CHARACTER_TYPO);
+                    return Optional.of(Signal.ONE_CHARACTER_TYPO);
                 }
             }
 
@@ -178,24 +183,17 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 for (String token : brand.tokens()) {
                     if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
                             && label.hyphenCollapsed().equals(token)) {
-                        return Optional.of(SIGNAL_HYPHEN_OBFUSCATION);
+                        return Optional.of(Signal.HYPHEN_OBFUSCATION);
                     }
                 }
             }
 
             if (hasLookalikeSpelling(label, brand)) {
-                return Optional.of(SIGNAL_LOOKALIKE_CHARACTER);
+                return Optional.of(Signal.LOOKALIKE_SPELLING);
             }
 
-            if (label.isPunycode()) {
-                Optional<String> normalized = confusableNormalize(label.punycodeDecoded());
-                if (normalized.isPresent()) {
-                    for (String token : brand.tokens()) {
-                        if (normalized.get().equals(token)) {
-                            return Optional.of(SIGNAL_LOOKALIKE_CHARACTER);
-                        }
-                    }
-                }
+            if (label.isPunycode() && looksLike(label.punycodeDecoded(), brand)) {
+                return Optional.of(Signal.ACCENTED_OR_FOREIGN_LETTER);
             }
         }
         return Optional.empty();
@@ -226,31 +224,35 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 .replace('5', 's');
     }
 
+    /** Whether an accented or foreign letter makes this decoded label look like the brand's name. */
+    private static boolean looksLike(String unicodeLabel, Brand brand) {
+        boolean partMatches = Arrays.stream(unicodeLabel.split("-"))
+                // A part in plain ASCII is no imitation by a letter; the other checks have read it.
+                .filter(part -> !part.chars().allMatch(character -> character < 128))
+                .map(BrandLookalikeRule::asSeen)
+                .anyMatch(seen -> Stream.concat(brand.tokens().stream(), brand.shortNames().stream())
+                                .anyMatch(name -> seen.equals(asSeen(name)))
+                        || brand.tokens().stream()
+                                .filter(token -> token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS)
+                                .map(BrandLookalikeRule::asSeen)
+                                .anyMatch(token -> seen.startsWith(token) || seen.endsWith(token)));
+        return partMatches
+                || asSeen(unicodeLabel.replace("-", ""))
+                        .equals(asSeen(brand.displayName().toLowerCase(Locale.ROOT).replace(" ", "")));
+    }
+
     /**
-     * Maps every character of {@code unicodeLabel} through {@link #CONFUSABLE_MAP},
-     * falling back to the character itself when it is already plain ASCII.
-     * Returns empty when the label contains a non-ASCII character absent from the
-     * map (refuse to guess) or when no character actually needed substitution
-     * (nothing to flag).
+     * A form that two texts share when they look alike. It is only for comparing: {@code m}
+     * becomes {@code rn}, for example. Unicode does not list the Cyrillic and Greek k and t.
      */
-    private static Optional<String> confusableNormalize(String unicodeLabel) {
-        StringBuilder normalized = new StringBuilder(unicodeLabel.length());
-        boolean sawConfusable = false;
-        int index = 0;
-        while (index < unicodeLabel.length()) {
-            int codePoint = unicodeLabel.codePointAt(index);
-            Character replacement = CONFUSABLE_MAP.get(codePoint);
-            if (replacement != null) {
-                normalized.append(replacement.charValue());
-                sawConfusable = true;
-            } else if (codePoint < 128) {
-                normalized.append((char) codePoint);
-            } else {
-                return Optional.empty();
-            }
-            index += Character.charCount(codePoint);
-        }
-        return sawConfusable ? Optional.of(normalized.toString()) : Optional.empty();
+    private static String asSeen(String text) {
+        String latin = DomainFeatures.Label.withoutAccents(text)
+                .replace('к', 'k')
+                .replace('κ', 'k')
+                .replace('т', 't')
+                .replace('τ', 't');
+        // The table writes a crossed letter such as "ł" as the letter and a mark.
+        return DomainFeatures.Label.withoutAccents(CONFUSABLES.getSkeleton(latin));
     }
 
     /**
@@ -314,30 +316,5 @@ public final class BrandLookalikeRule implements AnalysisRule {
             j++;
         }
         return true;
-    }
-
-    private static Map<Integer, Character> buildConfusableMap() {
-        Map<Integer, Character> map = new HashMap<>();
-        // Cyrillic lowercase letters visually identical (or near-identical) to Latin.
-        map.put(0x0430, 'a'); // а
-        map.put(0x0435, 'e'); // е
-        map.put(0x043E, 'o'); // о
-        map.put(0x0440, 'p'); // р
-        map.put(0x0441, 'c'); // с
-        map.put(0x0443, 'y'); // у
-        map.put(0x0445, 'x'); // х
-        map.put(0x0456, 'i'); // і
-        map.put(0x0455, 's'); // ѕ
-        map.put(0x0458, 'j'); // ј
-        map.put(0x0501, 'd'); // ԁ
-        // Greek lowercase letters visually identical (or near-identical) to Latin.
-        map.put(0x03B1, 'a'); // α
-        map.put(0x03BF, 'o'); // ο
-        map.put(0x03C1, 'p'); // ρ
-        map.put(0x03B9, 'i'); // ι
-        map.put(0x03BA, 'k'); // κ
-        map.put(0x03C4, 't'); // τ
-        map.put(0x03C5, 'y'); // υ
-        return Map.copyOf(map);
     }
 }

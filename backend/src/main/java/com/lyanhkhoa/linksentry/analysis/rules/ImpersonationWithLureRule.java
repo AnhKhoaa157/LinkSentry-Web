@@ -1,12 +1,14 @@
 package com.lyanhkhoa.linksentry.analysis.rules;
 
 import com.lyanhkhoa.linksentry.analysis.domain.AnalysisRule;
+import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Adds weight when an impersonation signal and a sensitive request occur together
@@ -73,7 +75,11 @@ public final class ImpersonationWithLureRule implements AnalysisRule {
     @Override
     public Optional<RuleFinding> analyze(NormalizedUrl url) {
         Objects.requireNonNull(url, "url");
-        String hostAndPath = url.asciiHost() + "/" + Objects.requireNonNullElse(url.path(), "");
+        // Without accents, "đăng-nhập" is read as the word dang-nhap.
+        String host = url.domainFeatures().labels().stream()
+                .map(DomainFeatures.Label::withoutAccents)
+                .collect(Collectors.joining("."));
+        String hostAndPath = host + "/" + Objects.requireNonNullElse(url.path(), "");
         boolean asks = lures.appearIn(hostAndPath)
                 || registry.brands().stream().anyMatch(brand -> fusedNames.hasBait(url, brand));
         if (!asks || !anyFires(impersonationRules, url)) {
