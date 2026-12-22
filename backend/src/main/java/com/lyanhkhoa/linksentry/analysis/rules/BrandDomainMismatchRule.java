@@ -30,6 +30,9 @@ import java.util.Optional;
  * counts only on an often-abused domain ending or beside a bait word in its own label:
  * {@code tcb-otp.com} names Techcombank, {@code tcb-bank.com.tw} does not.
  *
+ * <p>A brand name joined to other characters, as in {@code vnpay01.com}, is read by
+ * {@link FusedBrandName}.
+ *
  * <p>When several configured brands match, exactly one is chosen — the first, in
  * {@link BrandRegistry} order, whose token matched — and only that brand's domains
  * are compared. This rule never contributes more than one finding.
@@ -57,15 +60,19 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     private final BrandRegistry registry;
     private final AnalysisRule abusedTld;
     private final LureWords lures;
+    private final FusedBrandName fusedNames;
 
     /**
      * @param abusedTld reports a domain ending that is cheap to register
      * @param lures     words that ask for something sensitive, see {@link LureWords}
+     * @param fusedNames finds a brand name joined to other characters
      */
-    public BrandDomainMismatchRule(BrandRegistry registry, AnalysisRule abusedTld, List<String> lures) {
+    public BrandDomainMismatchRule(
+            BrandRegistry registry, AnalysisRule abusedTld, List<String> lures, FusedBrandName fusedNames) {
         this.registry = Objects.requireNonNull(registry, "registry");
         this.abusedTld = Objects.requireNonNull(abusedTld, "abusedTld");
         this.lures = new LureWords(lures);
+        this.fusedNames = Objects.requireNonNull(fusedNames, "fusedNames");
     }
 
     @Override
@@ -96,7 +103,7 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
 
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
-        if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)) {
+        if (brand.tokens().stream().anyMatch(host.hostTokens()::contains) || fusedNames.isIn(url, brand)) {
             return true;
         }
         return host.labels().stream()

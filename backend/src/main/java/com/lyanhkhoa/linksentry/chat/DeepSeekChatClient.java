@@ -38,7 +38,7 @@ public class DeepSeekChatClient {
 
     /** What each rule means, in server-owned words. Also the allow-list for attached rule ids. */
     static final Map<String, String> RULES = new TreeMap<>(Map.ofEntries(
-            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, or an abbreviation such as VCB (one that other organisations share, such as TCB, needs a second sign), but the registered domain (tên miền đã đăng ký) does not belong to that brand"),
+            Map.entry("BRAND_DOMAIN_MISMATCH", "the hostname names a known brand, or an abbreviation such as VCB (one that other organisations share, such as TCB, needs a second sign; a brand name joined to digits or a bait word, as in vnpay01, also counts), but the registered domain (tên miền đã đăng ký) does not belong to that brand"),
             Map.entry("BRAND_LOOKALIKE_HOSTNAME", "the hostname closely imitates a known brand's name"),
             Map.entry("BRAND_IMPERSONATION_APK", "a brand name is combined with an Android .apk download"),
             Map.entry("ENCODED_CHARACTERS", "the link uses encoded characters that can hide its real content"),
@@ -51,6 +51,7 @@ public class DeepSeekChatClient {
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "the host is a private or special-use address"),
             Map.entry("SUSPICIOUS_KEYWORDS", "a subdomain uses a sensitive word such as login or verify, or any part of the hostname uses a Vietnamese scam phrase such as xac-minh or trung-thuong"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "the hostname imitates a Vietnamese government address but is not under .gov.vn"),
+            Map.entry("FAKE_VN_DOMAIN_ENDING", "the registered domain starts with vn-, so the part in front only looks like a .vn address"),
             Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone"),
             Map.entry("FREE_HOSTING_PAGE", "the page is on a free website host where anyone can publish; a weak signal alone"),
             Map.entry("BRAND_ON_FREE_HOSTING", "a page on a free website host has a known brand in its page name"),

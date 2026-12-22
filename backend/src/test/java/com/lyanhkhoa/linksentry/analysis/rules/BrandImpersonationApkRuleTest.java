@@ -25,7 +25,8 @@ class BrandImpersonationApkRuleTest {
     private static final BrandRegistry REGISTRY = new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK));
 
     private final BrandImpersonationApkRule rule =
-            new BrandImpersonationApkRule(REGISTRY);
+            new BrandImpersonationApkRule(
+                    REGISTRY, new FusedBrandName(new OftenAbusedTldRule(List.of("top")), List.of("login")));
     private final DefaultUrlNormalizer normalizer = new DefaultUrlNormalizer();
 
     @Test

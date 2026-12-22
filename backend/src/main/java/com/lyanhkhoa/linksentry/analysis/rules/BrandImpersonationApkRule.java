@@ -38,14 +38,20 @@ public final class BrandImpersonationApkRule implements AnalysisRule {
     private static final int POINTS = 20;
 
     private final List<BrandMatcher> brandMatchers;
+    private final FusedBrandName fusedNames;
 
-    /** Creates the approved composite rule for the curated registry. */
-    public BrandImpersonationApkRule(BrandRegistry registry) {
+    /**
+     * Creates the approved composite rule for the curated registry.
+     *
+     * @param fusedNames finds a brand name joined to other characters
+     */
+    public BrandImpersonationApkRule(BrandRegistry registry, FusedBrandName fusedNames) {
         Objects.requireNonNull(registry, "registry");
+        this.fusedNames = Objects.requireNonNull(fusedNames, "fusedNames");
         this.brandMatchers = registry.brands().stream()
                 .map(brand -> new BrandMatcher(
                         brand,
-                        new BrandLookalikeRule(new BrandRegistry(List.of(brand)))))
+                        new BrandLookalikeRule(new BrandRegistry(List.of(brand)), fusedNames)))
                 .toList();
     }
 
@@ -77,7 +83,7 @@ public final class BrandImpersonationApkRule implements AnalysisRule {
         Set<String> hostTokens = url.domainFeatures().hostTokens();
         for (BrandMatcher matcher : brandMatchers) {
             Brand brand = matcher.brand();
-            boolean exactMatch = brand.tokens().stream().anyMatch(hostTokens::contains);
+            boolean exactMatch = brand.tokens().stream().anyMatch(hostTokens::contains) || fusedNames.isIn(url, brand);
             boolean lookalikeMatch = !exactMatch && matcher.lookalikeRule().analyze(url).isPresent();
             if (!exactMatch && !lookalikeMatch) {
                 continue;

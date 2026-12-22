@@ -22,7 +22,7 @@ class AnalysisConfigRuleSetTest {
                 new RulesProperties.FakeGovernmentDomain(List.of("vneid")),
                 new RulesProperties.OftenAbusedTld(List.of("top")),
                 new RulesProperties.FreeHosting(List.of("pages.dev"), List.of("sites.google.com")),
-                new RulesProperties.ImpersonationLures(List.of("login")));
+                new RulesProperties.ImpersonationLures(List.of("login"), List.of("lucky")));
         BrandRegistry brandRegistry = new BrandRegistry(List.of(
                 new Brand("example", "Example", List.of("example"), List.of("example.com"))));
 
@@ -44,6 +44,7 @@ class AnalysisConfigRuleSetTest {
                         "ENCODED_CHARACTERS",
                         "KNOWN_URL_SHORTENER",
                         "FAKE_GOVERNMENT_DOMAIN",
+                        "FAKE_VN_DOMAIN_ENDING",
                         "OFTEN_ABUSED_TLD",
                         "FREE_HOSTING_PAGE",
                         "BRAND_ON_FREE_HOSTING",

@@ -309,6 +309,7 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.excessiveSubdomains': 'Cấu trúc tên miền phụ sâu bất thường',
   'history.rule.excessiveUrlLength': 'URL dài bất thường',
   'history.rule.fakeGovernmentDomain': 'Bắt chước tên miền cơ quan nhà nước',
+  'history.rule.fakeVnDomainEnding': 'Trông như có đuôi .vn',
   'history.rule.ipLiteralHost': 'Dùng địa chỉ IP thay cho tên miền',
   'history.rule.knownUrlShortener': 'Dùng dịch vụ rút gọn URL đã biết',
   'history.rule.missingHttps': 'Thiếu HTTPS',

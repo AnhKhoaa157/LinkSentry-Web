@@ -24,7 +24,9 @@ class BrandLookalikeRuleTest {
     private static final Brand ACB = new Brand("acb", "ACB", List.of("acb"), List.of("acb.com.vn"));
 
     private final BrandLookalikeRule rule =
-            new BrandLookalikeRule(new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK, ACB)));
+            new BrandLookalikeRule(
+                    new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK, ACB)),
+                    new FusedBrandName(new OftenAbusedTldRule(List.of("top")), List.of("login")));
 
     @Test
     @DisplayName("a one-character substitution typo of a long token fires with the typo signal")

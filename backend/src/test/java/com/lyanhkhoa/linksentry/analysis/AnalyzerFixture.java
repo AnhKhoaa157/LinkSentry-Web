@@ -14,7 +14,9 @@ import com.lyanhkhoa.linksentry.analysis.rules.EncodedCharactersRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveSubdomainsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ExcessiveUrlLengthRule;
 import com.lyanhkhoa.linksentry.analysis.rules.FakeGovernmentDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FakeVnDomainEndingRule;
 import com.lyanhkhoa.linksentry.analysis.rules.FreeHostingPageRule;
+import com.lyanhkhoa.linksentry.analysis.rules.FusedBrandName;
 import com.lyanhkhoa.linksentry.analysis.rules.ImpersonationWithLureRule;
 import com.lyanhkhoa.linksentry.analysis.rules.IpLiteralHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.KnownUrlShortenerRule;
@@ -69,6 +71,9 @@ final class AnalyzerFixture {
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
                     + "doi-diem,diem-thuong,reward,rewards,priority")
                     .split(","));
+    private static final List<String> FUSED_WORDS = List.of(
+            "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
+            "vay-tien", "tin-dung");
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz");
 
@@ -153,16 +158,19 @@ final class AnalyzerFixture {
         BrandRegistry brandRegistry = productionBrandRegistry();
         AnalysisRule ipLiteral = new IpLiteralHostRule();
         AnalysisRule abusedTld = new OftenAbusedTldRule(ABUSED_TLDS);
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, LURES);
-        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry);
+        FusedBrandName fusedNames =
+                new FusedBrandName(abusedTld, Stream.concat(LURES.stream(), FUSED_WORDS.stream()).toList());
+        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, LURES, fusedNames);
+        AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry, fusedNames);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(KNOWN_SHORTENERS);
         AnalysisRule fakeGovernment = new FakeGovernmentDomainRule(AGENCY_TOKENS);
+        AnalysisRule fakeVnEnding = new FakeVnDomainEndingRule();
         AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
         AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
-                List.of(brandMismatch, brandLookalike, fakeGovernment, brandOnFreeHosting);
+                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandOnFreeHosting);
         return List.of(
                 new MissingHttpsRule(),
                 ipLiteral,
@@ -179,11 +187,12 @@ final class AnalyzerFixture {
                                 .toList()),
                 brandMismatch,
                 brandLookalike,
-                new BrandImpersonationApkRule(brandRegistry),
+                new BrandImpersonationApkRule(brandRegistry, fusedNames),
                 punycode,
                 new EncodedCharactersRule(),
                 shortener,
                 fakeGovernment,
+                fakeVnEnding,
                 abusedTld,
                 freeHostingPage,
                 brandOnFreeHosting,
@@ -195,7 +204,9 @@ final class AnalyzerFixture {
                 new ImpersonationWithLureRule(
                         impersonation,
                         List.of(abusedTld, freeHostingPage, randomDomain),
-                        LURES));
+                        LURES,
+                        brandRegistry,
+                        fusedNames));
     }
 
     /** All curated brands, in {@code application.yml}'s configured order. */

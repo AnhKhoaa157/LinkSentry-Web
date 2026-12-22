@@ -29,6 +29,7 @@ public final class FindingCopyLocalizer {
             Map.entry("PUNYCODE_HOST", "Domain name uses internationalised (Punycode) encoding"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "Address uses a private or special-use IP range"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "Address imitates a Vietnamese government domain"),
+            Map.entry("FAKE_VN_DOMAIN_ENDING", "Address only appears to end in .vn"),
             Map.entry("OFTEN_ABUSED_TLD", "Domain ending is often abused"),
             Map.entry("FREE_HOSTING_PAGE", "Page on a free website host"),
             Map.entry("BRAND_ON_FREE_HOSTING", "Free website page names a known brand"),
@@ -98,6 +99,11 @@ public final class FindingCopyLocalizer {
                     new FindingCopy(
                             "Địa chỉ bắt chước tên miền cơ quan nhà nước",
                             "Địa chỉ này có chữ \"gov\" và dấu hiệu của cơ quan nhà nước Việt Nam, nhưng không được đăng ký dưới đuôi .gov.vn, là đuôi chỉ dành cho cơ quan nhà nước Việt Nam. Điều này không chứng minh liên kết độc hại, nhưng bạn nên kiểm tra lại qua trang .gov.vn của cơ quan đó trước.")),
+            Map.entry(
+                    "FAKE_VN_DOMAIN_ENDING",
+                    new FindingCopy(
+                            "Địa chỉ chỉ trông như có đuôi .vn",
+                            "Tên miền đã đăng ký của địa chỉ này bắt đầu bằng \"vn-\", nên phần đứng trước trông giống một địa chỉ .vn của Việt Nam nhưng không phải. Các liên kết lừa đảo hay dùng cách viết này. Điều này không chứng minh liên kết độc hại, nhưng bạn nên tự gõ địa chỉ chính thức của tổ chức đó.")),
             Map.entry(
                     "OFTEN_ABUSED_TLD",
                     new FindingCopy(

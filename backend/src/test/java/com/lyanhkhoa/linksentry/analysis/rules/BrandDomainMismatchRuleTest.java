@@ -27,7 +27,8 @@ class BrandDomainMismatchRuleTest {
             new BrandDomainMismatchRule(
                     new BrandRegistry(List.of(VIETCOMBANK, TECHCOMBANK)),
                     new OftenAbusedTldRule(List.of("top")),
-                    List.of("login", "xac-thuc"));
+                    List.of("login", "xac-thuc"),
+                    new FusedBrandName(new OftenAbusedTldRule(List.of("top")), List.of("login", "khach-san")));
 
     @Test
     @DisplayName("the official domain itself produces no finding")
