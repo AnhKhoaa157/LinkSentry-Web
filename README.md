@@ -734,6 +734,7 @@ Facebook, Google and other sites replace the links on their pages with one of th
 `messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, or claiming to be a relative with a new number. This also works for a message without a link.
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
+- News such as a relative in hospital or a private video counts only when the message also asks for money.
 - It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 

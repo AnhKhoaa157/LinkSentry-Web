@@ -224,7 +224,10 @@ export const vi: Record<TranslationKey, string> = {
     'Tin thật đôi khi cũng có những điểm này, còn tin lừa đảo có thể không có điểm nào. LinkSentry tìm chúng ngay trên thiết bị của bạn và không gửi tin nhắn đi đâu.',
   'scanner.signs.secret.what': 'Tin đòi mã OTP, mật khẩu hoặc số thẻ.',
   'scanner.signs.secret.advice': 'Ngân hàng không hỏi những thứ này qua tin nhắn hay điện thoại.',
-  'scanner.signs.login.what': 'Tin bảo bạn đăng nhập, xác minh hoặc cập nhật qua link.',
+  'scanner.signs.blackmail.what': 'Tin dọa tung ảnh hoặc clip riêng tư.',
+  'scanner.signs.blackmail.advice':
+    'Đừng chuyển tiền, vì họ sẽ đòi tiếp. Hãy giữ lại tin nhắn và báo công an.',
+  'scanner.signs.login.what': 'Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.',
   'scanner.signs.login.advice': 'Hãy tự mở ứng dụng chính thức thay vì bấm link.',
   'scanner.signs.app.what': 'Tin bảo bạn cài ứng dụng hoặc mở tệp.',
   'scanner.signs.app.advice': 'Chỉ cài ứng dụng từ App Store hoặc Google Play.',
