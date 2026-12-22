@@ -157,6 +157,22 @@ test('leads from a risky result to what to do after a click', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Đã chuyển tiền' })).toBeInViewport();
 });
 
+test('gives chat apps a title and a picture for each page people share', async ({ request }) => {
+  for (const [path, title] of [
+    ['/', 'LinkSentry: link này có gì đáng ngờ?'],
+    ['/help.html', 'Lỡ bấm rồi thì làm gì?'],
+    ['/quiz.html', 'Link thật hay giả?'],
+  ] as const) {
+    const html = await (await request.get(path)).text();
+    expect(html).toContain(`<meta property="og:title" content="${title}" />`);
+    const image = /og:image" content="https:\/\/link-sentry-web\.vercel\.app(\/brand\/share-\w+\.jpg)"/.exec(
+      html,
+    );
+    const response = await request.get(image?.[1] ?? '/missing');
+    expect(response.headers()['content-type']).toBe('image/jpeg');
+  }
+});
+
 test('explains the answers of the quiz', async ({ page, api }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Chơi thử' }).click();

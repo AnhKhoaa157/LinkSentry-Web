@@ -44,6 +44,9 @@ export const vi: Record<TranslationKey, string> = {
   'footer.staticOnly': 'Chỉ phân tích tĩnh — không URL nào được gửi bị truy cập.',
 
   'home.eyebrow': 'Phân tích liên kết có giải thích',
+  'app.title': 'LinkSentry: link này có gì đáng ngờ?',
+  'app.skipToContent': 'Tới nội dung chính',
+
   'home.title': 'Dừng lại trước khi nhấp.',
   'home.description':
     'Dán một URL đáng ngờ để xem tên miền đã đăng ký, tín hiệu rủi ro và bước xử lý thực tế — không mở đích đến.',
