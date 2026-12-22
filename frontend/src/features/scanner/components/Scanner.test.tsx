@@ -160,6 +160,40 @@ describe('Scanner', () => {
     expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
   });
 
+  it('scans the real address after a name that hides it, and points the name out', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.click(urlInput());
+    await user.paste('https://vietcombank.com.vn@vcb-xacthuc.top/a');
+    await user.click(analyzeButton());
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(screen.getByText(/has a name before “@”/)).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith(
+      '/api/v1/scans',
+      { url: 'https://vcb-xacthuc.top/a' },
+      expect.anything(),
+    );
+  });
+
+  it.each(['https://', 'https://example.com:99999/', 'https://[1/'])(
+    'spends no scan on %s, which no browser opens',
+    async (link) => {
+      const postSpy = vi.spyOn(apiClient, 'post');
+      const user = userEvent.setup();
+      renderWithProviders(<Scanner />);
+
+      await user.click(urlInput());
+      await user.paste(link);
+      await user.click(analyzeButton());
+
+      expect(await screen.findByRole('alert')).toBeInTheDocument();
+      expect(postSpy).not.toHaveBeenCalled();
+    },
+  );
+
   it('scans what was copied with one tap, in place of what was there before', async () => {
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();

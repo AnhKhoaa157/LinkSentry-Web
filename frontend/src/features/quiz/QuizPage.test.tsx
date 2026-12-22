@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { drawGame, GAME_LENGTH, QUESTIONS, shuffled } from '@/features/quiz/questions';
 import { QuizPage } from '@/features/quiz/QuizPage';
 import { findLinks } from '@/features/scanner/findLinks';
+import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { apiClient } from '@/lib/api/client';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
@@ -28,7 +29,7 @@ describe('quiz questions', () => {
     expect(new Set(QUESTIONS.map((question) => question.id)).size).toBe(30);
     for (const question of QUESTIONS) {
       const link = question.link.join('');
-      expect(findLinks(link)).toEqual([link]);
+      expect(findLinks(link)).toEqual([withoutNameBeforeHost(link)]);
       // The browser agrees on where the host ends, also in the "@" question.
       expect(('.' + new URL(link).hostname).endsWith('.' + question.link[1])).toBe(true);
     }

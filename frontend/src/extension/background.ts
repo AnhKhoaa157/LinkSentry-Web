@@ -16,7 +16,8 @@
  */
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
 import { findLinks } from '@/features/scanner/findLinks';
-import { messageSigns } from '@/features/scanner/messageSigns';
+import { linkSigns, messageSigns } from '@/features/scanner/messageSigns';
+import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
@@ -86,7 +87,7 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
     return { urls: findLinks(text), signs: messageSigns(text) };
   }
   return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl)
-    ? { urls: [unwrapLink(info.linkUrl)], signs: [] }
+    ? { urls: [withoutNameBeforeHost(unwrapLink(info.linkUrl))], signs: linkSigns([info.linkUrl]) }
     : null;
 }
 

@@ -127,6 +127,20 @@ describe('extension service worker', () => {
     );
   });
 
+  it('parks the real address of a link with a name before its host, and says so', async () => {
+    const { listeners, session } = stubChrome();
+    await loadWorker();
+
+    click(listeners, MENU_ID, LINK.replace('//', '//vietcombank.com.vn@'));
+
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({
+        urls: [LINK],
+        signs: ['nameBeforeHost'],
+      }),
+    );
+  });
+
   it('parks only the links of a selected text and the names of its scam signs, not the text itself', async () => {
     const { chromeStub, listeners, session } = stubChrome();
     await loadWorker();

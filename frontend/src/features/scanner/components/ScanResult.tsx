@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { useChat } from '@/features/chat/ChatContext';
@@ -10,13 +11,15 @@ import { useLocale } from '@/lib/i18n/useLocale';
 
 interface Props {
   readonly data: ScanData;
+  /** What else stood out in the pasted text; the score knows nothing of it. */
+  readonly signs?: ReactNode;
 }
 
 /**
  * The backend-owned risk state first, then what to do about it, then the reasons and
  * whose link it is. The submitted value stays a plain text node.
  */
-export function ScanResult({ data }: Props) {
+export function ScanResult({ data, signs }: Props) {
   const { locale, t } = useLocale();
   const chat = useChat();
   const analyzedDate = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
@@ -66,6 +69,8 @@ export function ScanResult({ data }: Props) {
         </div>
       </div>
 
+      {signs}
+
       <NextSteps
         riskLevel={data.riskLevel}
         score={data.score}
@@ -74,7 +79,8 @@ export function ScanResult({ data }: Props) {
         analyzedAt={data.analyzedAt}
       />
 
-      {data.riskLevel === 'LOW' ? null : (
+      {/* The signs hold the same link. */}
+      {data.riskLevel === 'LOW' || signs ? null : (
         <Link
           to="/help"
           className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4"

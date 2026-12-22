@@ -327,7 +327,9 @@ export function Scanner() {
             ) : null}
           </form>
 
-          {scannerMode === 'single' ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
+          {scannerMode === 'single' && !scanResponse ? (
+            <MessageSigns signs={signs} helpLink={helpLink} />
+          ) : null}
 
           {apiError ? (
             <div role="alert" className="ui-alert mt-5 p-4">
@@ -350,7 +352,11 @@ export function Scanner() {
 
           {scanResponse ? (
             <div ref={resultRef} className="border-border-default mt-8 border-t">
-              <ScanResult data={scanResponse.data} />
+              {/* The page scrolls to the score, so the signs stand below it to be seen. */}
+              <ScanResult
+                data={scanResponse.data}
+                signs={signs.length > 0 ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
+              />
 
               <div className="border-border-default mt-6 border-t pt-4">
                 {isLicensed && scanResponse.data.scanId ? (

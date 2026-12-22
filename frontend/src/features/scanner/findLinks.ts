@@ -10,6 +10,7 @@
  * A link's host is never cut short, because the result must not look better than the link does.
  */
 
+import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
 
 /** Endings that hardly ever begin a sentence. */
@@ -80,10 +81,11 @@ interface FoundLink {
 
 /**
  * Each distinct link in {@link text}, in order. Text that is one full link is returned as it is. A
- * link wrapped by a site such as Facebook gives the address inside it, see `unwrapLink.ts`.
+ * link wrapped by a site such as Facebook gives the address inside it, see `unwrapLink.ts`, and a
+ * name before the host is left out, see `nameBeforeHost.ts`.
  */
 export function findLinks(text: string): string[] {
-  return [...new Set(findWrittenLinks(text).map(unwrapLink))];
+  return [...new Set(findWrittenLinks(text).map((link) => withoutNameBeforeHost(unwrapLink(link))))];
 }
 
 /** The text as links are looked for in it, so without the tricks that hide one. */

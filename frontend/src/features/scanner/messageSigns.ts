@@ -6,9 +6,12 @@
  */
 
 import { findWrittenLinks, readableText } from '@/features/scanner/findLinks';
+import { hasNameBeforeHost } from '@/features/scanner/nameBeforeHost';
+import { unwrapLink } from '@/features/scanner/unwrapLink';
 
 /** In the order they are shown: what costs a reader the most comes first. */
 export const MESSAGE_SIGNS = [
+  'nameBeforeHost',
   'secret',
   'blackmail',
   'login',
@@ -34,7 +37,7 @@ const SECRET =
  * Patterns for lower-case text without accents and punctuation, because scam messages are written
  * both with and without Vietnamese accents. Each clause is read on its own.
  */
-const PATTERNS: Record<MessageSign, RegExp> = {
+const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   secret: anyOf(
     `(?:cung cap|gui|doc|nhap|dien|khai bao|xac (?:nhan|minh)) (?:[a-z0-9]+ ){0,4}${SECRET}`,
     `cho (?:toi|em|minh|anh|chi|shop|ben) (?:[a-z0-9]+ ){0,4}${SECRET}`,
@@ -174,9 +177,18 @@ const LINK_ELSEWHERE = anyOf(
 /** Fewer words than this are a note next to a link, not a message to read closely. */
 const MIN_WORDS = 5;
 
-/** The signs in {@link text}, or none when it is only a link or a few words. */
+/** The signs in {@link text}. A link alone, or with a few words, only has signs of its own. */
 export function messageSigns(text: string): MessageSign[] {
   const links = findWrittenLinks(text);
+  return [...linkSigns(links), ...wordSigns(text, links)];
+}
+
+/** What stands out in how links are written, which the server cannot tell from the address alone. */
+export function linkSigns(links: readonly string[]): MessageSign[] {
+  return links.some((link) => hasNameBeforeHost(unwrapLink(link))) ? ['nameBeforeHost'] : [];
+}
+
+function wordSigns(text: string, links: readonly string[]): MessageSign[] {
   let rest = readableText(text);
   for (const link of links) {
     // The words of a link are for the scan. Links typed without a scheme are found with one.

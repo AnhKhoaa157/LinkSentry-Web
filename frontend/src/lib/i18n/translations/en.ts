@@ -210,9 +210,12 @@ export const en = {
     'This link comes from your message. Only the link is sent; the rest never leaves your device. If the message has another link, paste that one separately.',
   'scanner.message.manyLinks':
     'Your message has {count} links. A scam message can put a genuine link next to a fake one, so scan them all. Only these links are sent; the rest never leaves your device.',
-  'scanner.signs.heading': 'Read this message again',
+  'scanner.signs.heading': 'Look closely at this',
   'scanner.signs.note':
     'Genuine messages do some of these things too, and a scam may do none of them. LinkSentry looks for them on your device and sends the message nowhere.',
+  'scanner.signs.nameBeforeHost.what': 'The link has a name before “@” to look like another site.',
+  'scanner.signs.nameBeforeHost.advice':
+    'That name is not where the link leads. LinkSentry left it out and checks only the real address after it.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
   'scanner.signs.blackmail.what': 'It threatens to share private photos or videos.',

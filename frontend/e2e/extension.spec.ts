@@ -83,7 +83,7 @@ test('points out the scam signs in a selected text without a link, and sends non
   );
 
   await expect(popup.locator('.popup-tab-status')).toContainText('nhưng đoạn này có vài điểm');
-  await expect(popup.getByText('Đọc kỹ lại tin nhắn này')).toBeInViewport();
+  await expect(popup.getByText('Có điểm cần xem kỹ')).toBeInViewport();
   await expect(popup.getByText('Người gửi xưng là công an, cán bộ hoặc nhân viên.')).toBeVisible();
   expect(JSON.stringify(api.posts)).not.toContain('gia đình');
   await expectAccessible(popup);
