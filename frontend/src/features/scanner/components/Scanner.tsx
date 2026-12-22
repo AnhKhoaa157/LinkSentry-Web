@@ -14,6 +14,7 @@ import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns'
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
+import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { useServerWakingSince } from '@/lib/api/serverWake';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
@@ -23,6 +24,7 @@ import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/
 const NOTICE_KEYS = {
   receiving: 'scanner.shared.receiving',
   missing: 'scanner.shared.missing',
+  unwrapped: 'scanner.unwrapped',
   extracted: 'scanner.message.oneLink',
   qrLink: 'scanner.qr.link',
   qrTransfer: 'scanner.qr.transfer',
@@ -116,7 +118,8 @@ export function Scanner() {
       const scan = new AbortController();
       activeScanRef.current = scan;
       setUrl(parsed.data.url);
-      setNotice(/\s/.test(text.trim()) ? 'extracted' : null);
+      const pasted = text.trim();
+      setNotice(/\s/.test(pasted) ? 'extracted' : unwrapLink(pasted) === pasted ? null : 'unwrapped');
       setClientError(null);
       setIsPending(true);
       setScanResponse(null);

@@ -116,6 +116,17 @@ describe('extension service worker', () => {
     expect(chromeStub.action.setBadgeText).not.toHaveBeenCalled();
   });
 
+  it('parks the address inside a link that Facebook wrapped', async () => {
+    const { listeners, session } = stubChrome();
+    await loadWorker();
+
+    click(listeners, MENU_ID, `https://l.facebook.com/l.php?u=${encodeURIComponent(LINK)}&h=AT0abc`);
+
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [LINK], signs: [] }),
+    );
+  });
+
   it('parks only the links of a selected text and the names of its scam signs, not the text itself', async () => {
     const { chromeStub, listeners, session } = stubChrome();
     await loadWorker();

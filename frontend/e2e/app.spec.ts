@@ -72,6 +72,16 @@ test('scans what was copied with one tap on a phone', async ({ page, api, isMobi
   await expectAccessible(page);
 });
 
+test('scans the address inside a link copied from Facebook', async ({ page, api }) => {
+  await page.goto('/');
+
+  await submit(page, `https://l.facebook.com/l.php?u=${encodeURIComponent(SUSPICIOUS)}&h=AT0abc`);
+
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible();
+  await expect(page.getByText('LinkSentry kiểm tra địa chỉ thật nằm bên trong.')).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+});
+
 test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   await page.goto('/');
   await page.evaluate(

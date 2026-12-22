@@ -725,6 +725,8 @@ The frontend uses React, TypeScript, and Vite. It has a shared Axios client, Tan
 
 The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`.
 
+Facebook, Google and other sites replace the links on their pages with one of their own, such as `l.facebook.com/l.php?u=…`. `unwrapLink.ts` reads the real address inside it, and only that address is checked and sent. The extension does the same.
+
 - A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, as in `vietcombank.com.vn'@x@evil.top`, that text stays whole.
 - One link is filled in and scanned. Several links all go to the batch form, because a scam message can put a genuine link before the fake one.
@@ -793,7 +795,7 @@ The extension inspects the active tab only after the popup opens and reads the r
 
 Two right-click items (localized) hand links to the popup:
 
-- **Check this link with LinkSentry** on any `http`/`https` link.
+- **Check this link with LinkSentry** on any `http`/`https` link. On Facebook, Google and similar pages it checks the address the link leads to.
 - **Check the selected text with LinkSentry** on a selected text, such as a message. The service worker reads it with the web app's `findLinks.ts` and `messageSigns.ts` and keeps only the links and the names of the scam signs, such as `secret` for a message that asks for an OTP, so the text itself is never stored or sent. The popup explains those signs, with or without a link in the text. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
 
 The service worker parks the links in `chrome.storage.session` (memory only, readable only by the extension, expires after 60 seconds) and opens the popup, which takes them exactly once and scans them. If the browser does not let the popup open by itself, a `1` badge on the toolbar icon asks the user to click it. Like the tab URL, a link never enters React state and is never rendered or logged.
