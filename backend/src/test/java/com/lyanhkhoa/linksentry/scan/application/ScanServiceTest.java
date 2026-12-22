@@ -114,12 +114,13 @@ class ScanServiceTest {
         assertThat(vietnamese.data().riskLevel()).isEqualTo(english.data().riskLevel());
         assertThat(vietnamese.data().findings()).extracting(FindingResponse::ruleId)
                 .containsExactlyElementsOf(english.data().findings().stream().map(FindingResponse::ruleId).toList());
-        assertThat(vietnamese.data().findings().get(0).title()).isEqualTo("Giả mạo thương hiệu đi kèm gói ứng dụng Android");
+        assertThat(vietnamese.data().findings().get(0).title()).isEqualTo("Tên thương hiệu đi kèm tệp cài ứng dụng Android");
         assertThat(vietnamese.data().findings().get(0).explanation())
                 .doesNotContain("user", "password", "query", "fragment")
                 .isNotEqualTo(english.data().findings().get(0).explanation());
         assertThat(vietnamese.data().findings().get(0).evidence())
-                .isEqualTo(english.data().findings().get(0).evidence());
+                .startsWith("Tên miền chính thức của Vietcombank: ")
+                .doesNotContain("user", "password", "query", "fragment");
         assertThat(english.data().input()).doesNotContain("user", "password", "query", "fragment");
         assertThat(vietnamese.data().input()).isEqualTo("https://vietcombank.example.com/mobile.apk");
         assertThat(vietnamese.data().input()).doesNotContain("user", "password", "query", "fragment");
@@ -156,8 +157,9 @@ class ScanServiceTest {
         ScanResponse response = service.get(scanId.toString(), OWNER_ID, ResponseLocale.VIETNAMESE);
 
         assertThat(response.data().findings().get(0).title())
-                .isEqualTo("Giả mạo thương hiệu đi kèm gói ứng dụng Android");
-        assertThat(response.data().findings().get(0).evidence()).isEqualTo(finding.evidence());
+                .isEqualTo("Tên thương hiệu đi kèm tệp cài ứng dụng Android");
+        assertThat(response.data().findings().get(0).evidence())
+                .isEqualTo("Tên miền chính thức của Vietcombank: vietcombank.com.vn. Dấu hiệu: tải về tệp .apk");
         assertThat(history.findings().get(0).title()).isEqualTo(finding.title());
         assertThat(history.findings().get(0).explanation()).isEqualTo(finding.explanation());
     }

@@ -19,6 +19,7 @@ import { buildOfficialWebAppUrl, env } from '@/lib/config/env';
 import type { Translate } from '@/lib/i18n/LocaleContext';
 import { getBrowserLocale, type Locale } from '@/lib/i18n/locale';
 import { localeStorage } from '@/lib/i18n/localeStorage';
+import { localizeApiError } from '@/lib/i18n/messages';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 const STATUS_ID = 'popup-tab-status';
@@ -34,10 +35,6 @@ const CHOICE_STATUS = {
   link: { pending: 'popup.status.linkScanning', done: 'popup.status.linkResult' },
   selection: { pending: 'popup.status.selectionScanning', done: 'popup.status.selectionResult' },
 } as const;
-
-function displayMessage(t: Translate, error: NormalizedApiError): string {
-  return error.code === 'RATE_LIMITED' ? t('popup.status.rateLimited') : error.message;
-}
 
 function statusText(t: Translate, phase: TabPhase): string {
   if (phase === 'checking') {
@@ -296,7 +293,7 @@ export function Popup() {
           </div>
         ) : apiError ? (
           <div role="alert" className="popup-error">
-            <p>{displayMessage(t, apiError)}</p>
+            <p>{localizeApiError(t, apiError)}</p>
           </div>
         ) : null}
 

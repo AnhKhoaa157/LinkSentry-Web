@@ -142,6 +142,15 @@ describe('messageSigns', () => {
     expect(messageSigns('Xem giup minh link nay voi nhan-qua.top/trung-thuong nha')).toEqual([]);
   });
 
+  it.each([
+    'hxxps://nhan-qua[.]top/trung-thuong/nhap-ma-otp',
+    'nhan-qua。top/trung-thuong/nhap-ma-otp',
+    'https://nhan-\u200bqua.top/trung-thuong/nhap-ma-otp',
+    'https://l.facebook.com/l.php?u=https%3A%2F%2Fnhan-qua.top%2Ftrung-thuong%2Fnhap-ma-otp',
+  ])('does not read the words of %s either', (link) => {
+    expect(messageSigns(`Xem giup minh link nay voi ${link} nha`)).toEqual([]);
+  });
+
   it.each(['', 'https://example.com', 'bị khóa tài khoản', 'vcb-xacthuc.top trong hom nay'])(
     'needs a message, unlike %j',
     (text) => {

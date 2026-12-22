@@ -276,7 +276,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.mode.single': 'Một link',
   'scanner.mode.batch': 'Nhiều link',
   'scanner.batch.label': 'Các link cần kiểm tra',
-  'scanner.batch.hint': 'Mỗi dòng một link, tối đa {limit} link.',
+  'scanner.batch.hint': 'Mỗi dòng một link, hoặc dán cả tin nhắn. Tối đa {limit} link.',
   'scanner.batch.placeholder': 'https://example.invalid/thu-nhat\nhttps://example.invalid/thu-hai',
   'scanner.batch.error.empty': 'Hãy dán ít nhất một link.',
   'scanner.batch.error.tooMany': 'Mỗi lần chỉ được tối đa {limit} link.',
@@ -399,6 +399,16 @@ export const vi: Record<TranslationKey, string> = {
   'errors.unauthorized': 'Cần có giấy phép để xem kết quả đã lưu này.',
   'errors.forbidden': 'Thiết bị này không được phép xem nội dung đó.',
   'errors.aiUnavailable': 'Giải thích AI hiện không khả dụng.',
+  'errors.server': 'Máy chủ gặp lỗi. Vui lòng thử lại sau.',
+  'errors.unexpected': 'Có lỗi xảy ra. Vui lòng thử lại.',
+  'errors.invalidCredentials': 'Sai tên đăng nhập hoặc mật khẩu.',
+  'errors.licenseNotFound': 'Không tìm thấy giấy phép này.',
+  'errors.licenseRevoked': 'Giấy phép này đã bị thu hồi nên không nhận thêm thiết bị.',
+  'errors.deviceNotFound': 'Không tìm thấy thiết bị này.',
+  'errors.deviceAlreadyAssigned':
+    'Thiết bị này đã thuộc một giấy phép. Hãy thu hồi trước khi chuyển sang giấy phép khác.',
+  'errors.deviceAssignmentNotFound': 'Thiết bị này không có giấy phép nào để thu hồi.',
+  'errors.deviceLimitExceeded': 'Giấy phép này đã đủ số thiết bị tối đa.',
 
   'validation.url.required': 'Hãy dán link cần kiểm tra.',
   'validation.url.maxLength': 'Link chỉ được dài tối đa 2.048 ký tự.',
@@ -765,7 +775,6 @@ export const vi: Record<TranslationKey, string> = {
   'popup.status.ready': 'Sẵn sàng kiểm tra tab này.',
   'popup.status.unsupported':
     'Không kiểm tra được tab này. Hãy mở một trang web http:// hoặc https:// thông thường rồi mở lại popup.',
-  'popup.status.rateLimited': 'Bạn đang kiểm tra hơi nhanh. Vui lòng đợi một chút rồi thử lại.',
   'popup.license.panelLabel': 'Trạng thái giấy phép',
   'popup.scan.button.scan': 'Kiểm tra tab này',
   'popup.scan.button.scanning': 'Đang kiểm tra…',

@@ -36,7 +36,7 @@ function scanData(url: string) {
             points: 70,
             title: 'Tên thương hiệu nằm ngoài tên miền chính thức',
             explanation: 'Tên miền đã đăng ký không thuộc về thương hiệu này.',
-            evidence: hostname,
+            evidence: 'Tên miền chính thức của Vietcombank: vietcombank.com.vn',
           },
         ]
       : [],

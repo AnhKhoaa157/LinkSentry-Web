@@ -281,7 +281,7 @@ export const en = {
   'scanner.mode.single': 'One link',
   'scanner.mode.batch': 'Several links',
   'scanner.batch.label': 'Links to check',
-  'scanner.batch.hint': 'One link per line, up to {limit}.',
+  'scanner.batch.hint': 'One link per line, or a whole message. Up to {limit} links.',
   'scanner.batch.placeholder': 'https://example.invalid/first\nhttps://example.invalid/second',
   'scanner.batch.error.empty': 'Paste at least one link.',
   'scanner.batch.error.tooMany': 'Enter no more than {limit} links at a time.',
@@ -406,6 +406,16 @@ export const en = {
   'errors.unauthorized': 'A license is required to view this private scan.',
   'errors.forbidden': 'This installation does not have permission to view that resource.',
   'errors.aiUnavailable': 'AI explanation is not available right now.',
+  'errors.server': 'The request could not be completed. Please try again later.',
+  'errors.unexpected': 'Something went wrong. Please try again.',
+  'errors.invalidCredentials': 'Username or password is incorrect.',
+  'errors.licenseNotFound': 'The requested license could not be found.',
+  'errors.licenseRevoked': 'This license has been revoked and cannot accept new devices.',
+  'errors.deviceNotFound': 'The requested device could not be found.',
+  'errors.deviceAlreadyAssigned':
+    'This device is already granted to a license. Revoke it first to move it to another license.',
+  'errors.deviceAssignmentNotFound': 'This device has no active license assignment to revoke.',
+  'errors.deviceLimitExceeded': 'This license already has the maximum number of active devices.',
 
   'validation.url.required': 'Enter a URL to analyze.',
   'validation.url.maxLength': 'URL must be at most 2,048 characters.',
@@ -779,7 +789,6 @@ export const en = {
   'popup.status.ready': 'Ready to scan the current tab.',
   'popup.status.unsupported':
     'This tab cannot be analyzed. Open a regular http:// or https:// website, then reopen this popup.',
-  'popup.status.rateLimited': 'Too many scan requests. Wait a moment before trying again.',
   'popup.license.panelLabel': 'License status',
   'popup.scan.button.scan': 'Scan this tab',
   'popup.scan.button.scanning': 'Scanning…',

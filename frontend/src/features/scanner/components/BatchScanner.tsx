@@ -10,13 +10,14 @@ import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import type { TranslationKey } from '@/lib/i18n/translations';
-import { normalizeApiError, type ApiError, type NormalizedApiError } from '@/lib/api/errors';
+import { fromApiError, normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { useServerWakingSince } from '@/lib/api/serverWake';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 type BatchRowStatus = 'invalid' | 'queued' | 'scanning' | 'complete' | 'failed' | 'skipped';
 
 interface BatchRow {
+  readonly id: number;
   readonly lineNumber: number;
   readonly status: BatchRowStatus;
   readonly validationMessage?: string;
@@ -82,10 +83,8 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
     setIsStopped(false);
   }
 
-  function updateRow(lineNumber: number, changes: Partial<BatchRow>) {
-    setRows((current) =>
-      current.map((row) => (row.lineNumber === lineNumber ? { ...row, ...changes } : row)),
-    );
+  function updateRow(id: number, changes: Partial<BatchRow>) {
+    setRows((current) => current.map((row) => (row.id === id ? { ...row, ...changes } : row)));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -102,6 +101,7 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
     setIsStopped(false);
     setRows(
       parsed.lines.map((line) => ({
+        id: line.id,
         lineNumber: line.lineNumber,
         status: line.url === null ? 'invalid' : 'queued',
         ...(line.validationMessage === null ? {} : { validationMessage: line.validationMessage }),
@@ -121,7 +121,7 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
 
     try {
       for (const line of validLines) {
-        updateRow(line.lineNumber, { status: 'scanning' });
+        updateRow(line.id, { status: 'scanning' });
       }
 
       await ensureReady();
@@ -144,11 +144,11 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
           continue;
         }
         if (item.status === 'COMPLETE') {
-          updateRow(line.lineNumber, { status: 'complete', result: item.result });
+          updateRow(line.id, { status: 'complete', result: item.result });
         } else if (item.status === 'FAILED') {
-          updateRow(line.lineNumber, { status: 'failed', error: normalizeBatchItemError(item.error) });
+          updateRow(line.id, { status: 'failed', error: fromApiError(item.error) });
         } else {
-          updateRow(line.lineNumber, { status: 'skipped' });
+          updateRow(line.id, { status: 'skipped' });
         }
       }
 
@@ -156,13 +156,13 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
         response.data.results.some(
           (item) =>
             item.status === 'SKIPPED' ||
-            (item.status === 'FAILED' && shouldStopBatchAfter(normalizeBatchItemError(item.error))),
+            (item.status === 'FAILED' && shouldStopBatchAfter(fromApiError(item.error))),
         ),
       );
     } catch (error: unknown) {
       const normalizedError = normalizeApiError(error);
       for (const line of validLines) {
-        updateRow(line.lineNumber, { status: 'failed', error: normalizedError });
+        updateRow(line.id, { status: 'failed', error: normalizedError });
       }
       setIsStopped(true);
     } finally {
@@ -278,7 +278,7 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
           ) : null}
           <ol className="space-y-3" aria-label={t('scanner.batch.resultsTitle')} aria-busy={isPending}>
             {rows.map((row) => (
-              <li key={row.lineNumber} className="surface-inset min-w-0 p-4 sm:p-5">
+              <li key={row.id} className="surface-inset min-w-0 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-content-primary text-sm font-bold">
                     {t('scanner.batch.row', { number: row.lineNumber })}
@@ -339,15 +339,6 @@ export function BatchScanner({ initialInput = '', onPendingChange }: BatchScanne
       ) : null}
     </div>
   );
-}
-
-function normalizeBatchItemError(error: ApiError): NormalizedApiError {
-  return {
-    message: error.message,
-    code: error.code,
-    fieldErrors: error.fieldErrors,
-    isNetworkError: false,
-  };
 }
 
 function batchErrorMessage(t: ReturnType<typeof useLocale>['t'], error: NormalizedApiError): string {

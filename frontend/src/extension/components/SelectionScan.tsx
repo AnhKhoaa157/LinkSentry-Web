@@ -5,9 +5,10 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { postBatchScan } from '@/features/scanner/api/postBatchScan';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
-import { normalizeApiError } from '@/lib/api/errors';
+import { fromApiError, normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { getBrowserLocale } from '@/lib/i18n/locale';
 import { localeStorage } from '@/lib/i18n/localeStorage';
+import { localizeApiError } from '@/lib/i18n/messages';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 interface Props {
@@ -23,8 +24,8 @@ interface Props {
 
 interface Outcome {
   readonly results: readonly ScanData[];
-  /** Why some links have no result, in the words of the server. */
-  readonly problem: string | null;
+  /** Why some links have no result. */
+  readonly problem: NormalizedApiError | null;
   readonly skipped: number;
 }
 
@@ -53,9 +54,9 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
         const failed = data.results.find((item) => item.status === 'FAILED');
         const highest = Math.max(...results.map((result) => result.score));
         setOpened(results.findIndex((result) => result.score === highest));
-        setOutcome({ results, problem: failed?.error.message ?? null, skipped });
+        setOutcome({ results, problem: failed ? fromApiError(failed.error) : null, skipped });
       } catch (error: unknown) {
-        setOutcome({ results: [], problem: normalizeApiError(error).message, skipped: 0 });
+        setOutcome({ results: [], problem: normalizeApiError(error), skipped: 0 });
       }
       onSettled();
     })();
@@ -70,7 +71,7 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
     <>
       {outcome.problem !== null ? (
         <div role="alert" className="popup-error">
-          <p>{outcome.problem}</p>
+          <p>{localizeApiError(t, outcome.problem)}</p>
         </div>
       ) : null}
       {outcome.skipped > 0 ? (

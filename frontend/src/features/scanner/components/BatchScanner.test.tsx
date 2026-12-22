@@ -111,7 +111,7 @@ describe('BatchScanner', () => {
     const user = userEvent.setup();
 
     renderWithProviders(<BatchScanner onPendingChange={vi.fn()} />);
-    await user.type(batchInput(), 'https://private.invalid/first\nnot a URL\nhttps://private.invalid/third');
+    await user.type(batchInput(), 'https://private.invalid/first\nnot-a-url\nhttps://private.invalid/third');
     await waitFor(() => expect(startButton()).toBeEnabled());
     await user.click(startButton());
 

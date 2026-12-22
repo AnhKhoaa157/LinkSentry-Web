@@ -110,7 +110,7 @@ class ExplanationServiceTest {
         ExplanationResult result = service.explain(SCAN_ID.toString(), OWNER_ID, ResponseLocale.VIETNAMESE);
 
         assertThat(result.keyFindings().get(0).title())
-                .isEqualTo("Tên máy chủ chứa tên thương hiệu nhưng không thuộc tên miền đã đăng ký cho thương hiệu đó");
+                .isEqualTo("Có tên thương hiệu nhưng tên miền không phải của họ");
         assertThat(provider.lastSummary().findings().get(0).title())
                 .isEqualTo("Hostname names a brand it is not registered to");
         assertThat(result.riskLevel()).isEqualTo(RiskLevel.CRITICAL);

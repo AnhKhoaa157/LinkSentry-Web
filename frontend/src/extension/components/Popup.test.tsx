@@ -347,7 +347,7 @@ describe('Popup', () => {
     );
     expect(screen.getByText('Showing the links in the text you selected.')).toBeInTheDocument();
     expect(screen.getByText(/only the first 3 links were scanned; 1 more/i)).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent('No trial scans left today.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Your free trial scan allowance is used up for now.');
     expect(risky).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
     for (const sentinel of [...RAW_URL_SENTINELS, '/ho-tro', 'a.example', 'b.example']) {
@@ -702,6 +702,19 @@ describe('Popup', () => {
     await user.click(scanButton());
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not reach the linksentry server/i);
+  });
+
+  it('explains a failure in Vietnamese too', async () => {
+    stubActiveTab(SCAN_URL);
+    vi.spyOn(apiClient, 'post').mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    const user = userEvent.setup();
+
+    renderWithProviders(<Popup />);
+    await user.click(screen.getByRole('button', { name: 'VI' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Kiểm tra tab này' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra tab này' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Không kết nối được máy chủ LinkSentry.');
   });
 
   it('never logs the raw tab URL or its sensitive parts to the console, success or failure', async () => {

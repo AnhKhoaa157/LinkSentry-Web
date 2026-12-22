@@ -1,8 +1,11 @@
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
+import { findLinks } from '@/features/scanner/findLinks';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { NormalizedApiError } from '@/lib/api/errors';
 
 export interface ParsedBatchScanLine {
+  /** Position in the list; a line can hold several links. */
+  readonly id: number;
   readonly lineNumber: number;
   readonly url: string | null;
   readonly validationMessage: string | null;
@@ -15,12 +18,21 @@ export interface ParsedBatchScanInput {
   readonly error: BatchScanInputError | null;
 }
 
-/** Splits plain text into independently validated, non-empty URL lines. */
+/**
+ * Finds the links on each line, so that a list may also hold bare domains or a whole message. A
+ * line without one is reported, unless it is a sentence next to lines that do hold links.
+ */
 export function parseBatchScanInput(value: string, limit: number): ParsedBatchScanInput {
-  const nonEmptyLines = value
+  const found = value
     .split(/\r\n|\n|\r/)
-    .map((line, index) => ({ lineNumber: index + 1, url: line.trim() }))
-    .filter((line) => line.url.length > 0);
+    .map((line, index) => ({ lineNumber: index + 1, text: line.trim(), links: findLinks(line) }))
+    .filter(({ text }) => text.length > 0);
+  const hasLinks = found.some(({ links }) => links.length > 0);
+  const nonEmptyLines = found
+    .filter(({ text, links }) => links.length > 0 || !hasLinks || !/\s/.test(text))
+    .flatMap(({ lineNumber, text, links }) =>
+      (links.length > 0 ? links : [text]).map((url) => ({ lineNumber, url })),
+    );
 
   if (nonEmptyLines.length === 0) {
     return { lines: [], error: 'empty' };
@@ -31,11 +43,12 @@ export function parseBatchScanInput(value: string, limit: number): ParsedBatchSc
 
   return {
     error: null,
-    lines: nonEmptyLines.map(({ lineNumber, url }) => {
+    lines: nonEmptyLines.map(({ lineNumber, url }, id) => {
       const parsed = scanRequestSchema.safeParse({ url });
       return parsed.success
-        ? { lineNumber, url: parsed.data.url, validationMessage: null }
+        ? { id, lineNumber, url: parsed.data.url, validationMessage: null }
         : {
+            id,
             lineNumber,
             url: null,
             validationMessage: parsed.error.issues[0]?.message ?? 'validation.generic',

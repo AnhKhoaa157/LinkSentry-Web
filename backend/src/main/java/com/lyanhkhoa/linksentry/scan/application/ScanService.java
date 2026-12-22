@@ -302,6 +302,12 @@ public class ScanService {
             ResponseLocale locale) {
         FindingCopyLocalizer.FindingCopy copy = FindingCopyLocalizer.localize(
                 ruleId, title, explanation, locale);
-        return new FindingResponse(ruleId, severity, points, copy.title(), copy.explanation(), evidence);
+        return new FindingResponse(
+                ruleId,
+                severity,
+                points,
+                copy.title(),
+                copy.explanation(),
+                FindingCopyLocalizer.localizeEvidence(evidence, locale));
     }
 }
