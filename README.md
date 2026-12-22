@@ -928,6 +928,7 @@ Run from `frontend/`:
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run `tsc --noEmit` |
 | `npm run test:run` | Run Vitest once |
+| `npm run test:e2e` | Test the built site in Chromium with a fake API: main flows and accessibility, on a phone and a desktop. Run `npx playwright install chromium` once first |
 | `npm run build` | Typecheck and production build |
 | `npm run build:extension` | Build the MV3 popup into root `linksentry/` |
 

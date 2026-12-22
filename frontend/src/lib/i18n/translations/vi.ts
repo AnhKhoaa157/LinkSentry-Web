@@ -446,6 +446,7 @@ export const vi: Record<TranslationKey, string> = {
   'chat.subtitle': 'Giải đáp về LinkSentry và kết quả quét',
   'chat.open': 'Mở khung chat trợ giúp',
   'chat.close': 'Đóng khung chat trợ giúp',
+  'chat.log': 'Cuộc trò chuyện',
   'chat.greeting': 'Chào bạn! Hãy hỏi mình cách LinkSentry hoạt động hoặc ý nghĩa của kết quả.',
   'chat.faqLabel': 'Câu hỏi thường gặp',
   'chat.faq.score.q': 'Điểm số có nghĩa là gì?',

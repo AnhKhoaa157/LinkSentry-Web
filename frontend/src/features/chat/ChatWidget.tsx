@@ -117,7 +117,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
             }
           }}
         >
-          <header className="border-border-default flex items-center justify-between gap-3 border-b px-4 py-3">
+          <div className="border-border-default flex items-center justify-between gap-3 border-b px-4 py-3">
             <div>
               <h2 id={TITLE_ID} className="text-content-primary text-sm font-bold">
                 {t('chat.title')}
@@ -132,9 +132,17 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
             >
               <span aria-hidden="true">✕</span>
             </button>
-          </header>
+          </div>
 
-          <div ref={logRef} role="log" aria-live="polite" className="chat-log">
+          {/* Focusable, so that the keyboard can scroll it. */}
+          <div
+            ref={logRef}
+            role="log"
+            aria-live="polite"
+            aria-label={t('chat.log')}
+            tabIndex={0}
+            className="chat-log"
+          >
             <p className="chat-bubble">{t('chat.greeting')}</p>
             {entries.map((item) => (
               <p key={item.id} className="chat-bubble" data-role={item.role}>

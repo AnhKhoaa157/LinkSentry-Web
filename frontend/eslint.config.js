@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-extension', 'coverage', 'node_modules'] },
+  { ignores: ['dist', 'dist-e2e', 'dist-extension', 'e2e-results', 'coverage', 'node_modules'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
@@ -52,10 +52,21 @@ export default tseslint.config(
     },
   },
   {
-    files: ['vite.config.ts', 'vite.extension.config.ts', 'eslint.config.js'],
+    files: [
+      'vite.config.ts',
+      'vite.e2e.config.ts',
+      'vite.extension.config.ts',
+      'playwright.config.ts',
+      'eslint.config.js',
+    ],
     languageOptions: {
       globals: globals.node,
     },
+  },
+  {
+    // Playwright's fixture callback is called `use`, which looks like the React hook.
+    files: ['e2e/**/*.ts'],
+    rules: { 'react-hooks/rules-of-hooks': 'off' },
   },
   {
     // The MV3 popup runs in an extension page, not a plain web page: it needs
