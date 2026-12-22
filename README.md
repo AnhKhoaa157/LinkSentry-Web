@@ -287,6 +287,7 @@ days, which are environment variables. `frontend/src/features/license/tiers.ts`
 repeats them for display. Licenses created before types existed became Team.
 Over the limit, the API returns `429 LICENSE_SCAN_LIMIT_REACHED`,
 `429 CHAT_LIMIT_REACHED`, or `400 BATCH_LIMIT_EXCEEDED`.
+A Free question that the chatbot could not answer is not counted for that device.
 
 ### Flow D - Analyze one URL
 

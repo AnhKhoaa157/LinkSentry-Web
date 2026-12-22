@@ -36,7 +36,22 @@ public class ChatService {
         List<ChatRequest.Message> messages = request.messages().stream()
                 .map(message -> new ChatRequest.Message(message.role(), LinkRedactor.redact(message.content())))
                 .toList();
-        return client.reply(messages, request.result(), locale);
+        try {
+            return client.reply(messages, request.result(), locale);
+        } catch (ChatUnavailableException exception) {
+            giveBackDailyCall(caller);
+            throw exception;
+        }
+    }
+
+    /**
+     * An unanswered question does not use up one of a visitor's few. It still counts towards the free
+     * cap, which limits the cost. A license has no such cap, so there it counts.
+     */
+    private synchronized void giveBackDailyCall(ChatCaller caller) {
+        if (!caller.licensed()) {
+            callsByCaller.computeIfPresent(caller.key(), (key, used) -> used > 1 ? used - 1 : null);
+        }
     }
 
     private synchronized void takeDailyCall(ChatCaller caller) {
