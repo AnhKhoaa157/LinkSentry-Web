@@ -693,6 +693,12 @@ The scanner accepts a link or a whole message, such as an SMS. `src/features/sca
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, as in `vietcombank.com.vn'@x@evil.top`, that text stays whole.
 - One link is filled in and scanned. Several links all go to the batch form, because a scam message can put a genuine link before the fake one.
 
+`messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, or claiming to be a relative with a new number. This also works for a message without a link.
+
+- It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
+- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
+- The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
+
 #### Scanning a QR code
 
 Below the link field, **Use the camera** and **Choose an image** read a QR code. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
