@@ -1,38 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test as base, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
-import { FakeApi } from './fakeApi.ts';
-
-const SUSPICIOUS = 'https://vietcombank.com.vn.xac-minh-tai-khoan.top/dang-nhap';
-const OFFICIAL = 'https://vietcombank.com.vn/khuyen-mai';
-
-const test = base.extend<{ api: FakeApi }>({
-  api: [
-    async ({ context, page }, use) => {
-      const api = new FakeApi();
-      await api.attach(context);
-      const problems: string[] = [];
-      page.on('pageerror', (error) => problems.push(error.message));
-      page.on('console', (message) => {
-        if (message.text().includes('Content Security Policy')) {
-          problems.push(message.text());
-        }
-      });
-
-      await use(api);
-
-      expect(api.strangers, 'no host but the API may ever be contacted').toEqual([]);
-      expect(problems).toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
-async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations.map(({ id, nodes }) => ({ id, html: nodes.map((node) => node.html) }))).toEqual([]);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThan(1);
-}
+import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
 
 async function submit(page: Page, text: string) {
   await page.getByLabel('URL cần phân tích', { exact: true }).fill(text);

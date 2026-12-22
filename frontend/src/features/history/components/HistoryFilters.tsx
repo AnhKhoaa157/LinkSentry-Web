@@ -113,6 +113,7 @@ function FilterDropdown<T extends string>({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const labelId = useId();
+  const valueId = useId();
   const menuId = useId();
   const filterOptions: readonly (T | null)[] = [null, ...options];
   const selectedIndex = filterOptions.indexOf(value);
@@ -185,14 +186,14 @@ function FilterDropdown<T extends string>({
         ref={triggerRef}
         type="button"
         className="history-filter-select__trigger"
-        aria-labelledby={labelId}
+        aria-labelledby={`${labelId} ${valueId}`}
         aria-controls={menuId}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         onClick={() => (isOpen ? setIsOpen(false) : openAt(selectedIndex))}
         onKeyDown={handleTriggerKeyDown}
       >
-        <span>{selectedLabel}</span>
+        <span id={valueId}>{selectedLabel}</span>
         <ChevronIcon expanded={isOpen} />
       </button>
 

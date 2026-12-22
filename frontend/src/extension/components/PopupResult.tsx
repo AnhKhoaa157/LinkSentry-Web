@@ -32,7 +32,7 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
           <h2>{t('popup.result.findingsHeading')}</h2>
           <span>{data.findings.length}</span>
         </div>
-        <FindingsList findings={data.findings} />
+        <FindingsList findings={data.findings} titleAs="h3" />
       </div>
 
       {/* Only risk level, score, registrable domain, finding titles and the date are

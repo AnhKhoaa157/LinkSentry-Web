@@ -278,8 +278,8 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    const riskSelect = await screen.findByRole('button', { name: 'Risk level' });
-    const ruleSelect = screen.getByRole('button', { name: 'Detected rule' });
+    const riskSelect = await screen.findByRole('button', { name: /^Risk level/ });
+    const ruleSelect = screen.getByRole('button', { name: /^Detected rule/ });
     expect(ruleSelect).toHaveAttribute('aria-expanded', 'false');
     await user.click(riskSelect);
     expect(screen.getByRole('option', { name: 'High risk' })).toBeInTheDocument();
@@ -325,7 +325,7 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    const trigger = await screen.findByRole('button', { name: 'Detected rule' });
+    const trigger = await screen.findByRole('button', { name: /^Detected rule/ });
     trigger.focus();
     await user.keyboard('{ArrowDown}');
 
@@ -365,7 +365,7 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    const ruleSelect = await screen.findByRole('button', { name: 'Detected rule' });
+    const ruleSelect = await screen.findByRole('button', { name: /^Detected rule/ });
     await user.click(ruleSelect);
     expect(screen.queryByRole('option', { name: unknownRuleId })).not.toBeInTheDocument();
     expect(screen.queryByText(unknownRuleId)).not.toBeInTheDocument();
@@ -399,7 +399,7 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    const ruleSelect = await screen.findByRole('button', { name: 'Quy tắc đã phát hiện' });
+    const ruleSelect = await screen.findByRole('button', { name: /^Quy tắc đã phát hiện/ });
     await user.click(ruleSelect);
     expect(screen.getByRole('option', { name: 'Thiếu HTTPS' })).toBeInTheDocument();
     expect(screen.queryByText('MISSING_HTTPS')).not.toBeInTheDocument();
