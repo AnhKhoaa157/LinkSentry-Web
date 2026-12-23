@@ -34,9 +34,9 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
-| Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; nothing is looked up or sent |
-| Common scams | Implemented | Eight usual scams at `/scams`, each with a sample message to try |
-| Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 30, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
+| Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
+| Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
+| Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -816,15 +816,15 @@ The free Render plan stops the backend after 15 idle minutes, and starting it ag
 - After 3 seconds of waiting, a notice explains the delay. A scan submitted meanwhile runs by itself once the server is up, unless the user cancels it, edits the link, or leaves the page.
 - After 6 minutes without an answer, the request fails with a connection error.
 
-#### Installing the app and sharing links into it
+#### Installing the app and sharing into it
 
-The web app is an installable PWA (`public/manifest.webmanifest`). On Android, tap **Install LinkSentry** on the home page, or choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link, or the links in a shared message. iOS Safari does not support share targets.
+The web app is an installable PWA (`public/manifest.webmanifest`). On Android, tap **Install LinkSentry** on the home page, or choose **Install app** or **Add to Home screen** in the browser menu. Afterwards, **Share → LinkSentry** from any app (Zalo, Messenger, SMS, the browser) opens LinkSentry and scans the shared link, or the links in a shared message. A shared picture, such as a screenshot of a chat, is read on the phone like one chosen on the page. An app installed before this was added offers pictures once Android has refreshed it, which can take a few days; installing it again is quicker. iOS Safari does not support share targets.
 
 What was shared never reaches a server log or the browser history:
 
 1. The manifest's `share_target` sends the share as a `POST` to `/share-target`, so it travels in the request body, not the URL.
-2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the `url`, `text`, and `title` fields in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
-3. The page removes the marker from the address bar, takes the fields from the service worker over a `MessageChannel`, exactly once, and uses the first one that contains a link.
+2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the `url`, `text`, `title` and `image` fields in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
+3. The page removes the marker from the address bar, takes the fields from the service worker over a `MessageChannel`, exactly once, and uses the first text that contains a link, or else the picture, or else the text.
 
 The service worker caches nothing and handles no other request.
 

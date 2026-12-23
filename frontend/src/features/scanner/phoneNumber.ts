@@ -3,6 +3,8 @@
  * looked up or sent, and it cannot tell who uses the number.
  */
 
+import { findWrittenLinks } from '@/features/scanner/findLinks';
+
 export type PhoneKind =
   'mobile' | 'landline' | 'paidHotline' | 'freeHotline' | 'emergency' | 'report' | 'foreign' | 'unknown';
 
@@ -63,6 +65,38 @@ export function readPhoneNumber(text: string): PhoneNumber | null {
   // "+84 1900 1234" is dialled without the zero.
   const number = /^01[89]00/.test(national) ? national.slice(1) : national;
   return { kind: vietnameseKind(number), number };
+}
+
+/** "+855 12 345 678" or "1900 1234" inside a sentence. */
+const IN_A_MESSAGE = /(?<![\w.+/-])(?:\+[1-9](?:[ .()-]{0,2}\d){7,14}|1900(?:[ .-]?\d){4,6})(?![\w%])/g;
+/** An amount such as "+12.500.000" or "+1 200 000 VND", as in a note from a bank. */
+const AMOUNT = /^\+\d{1,3}(?:([ .])\d{3})(?:\1\d{3})*$/;
+const CURRENCY = /^\s?(?:vn[dđ]|[dđ]|usd|đồng|dong|k|tr)(?![\p{L}\d])/iu;
+
+/**
+ * The numbers in a message that are worth a warning by themselves: foreign ones, and hotlines that
+ * charge the caller. Ordinary Vietnamese numbers say nothing about who sent the message.
+ */
+export function findCostlyNumbers(message: string): PhoneNumber[] {
+  let text = message.normalize('NFKC');
+  for (const link of findWrittenLinks(text)) {
+    text = text.replaceAll(link, ' ');
+  }
+  const found = new Map<string, PhoneNumber>();
+  for (const match of text.matchAll(IN_A_MESSAGE)) {
+    const [written] = match;
+    const phone = readPhoneNumber(written);
+    const isAmount = AMOUNT.test(written) || CURRENCY.test(text.slice(match.index + written.length));
+    if (phone !== null && !isAmount && (phone.kind === 'paidHotline' || isRealForeign(phone))) {
+      found.set(phone.number, phone);
+    }
+  }
+  return [...found.values()];
+}
+
+/** Among other digits, only a country code that exists makes a number foreign. */
+function isRealForeign({ kind, number, region }: PhoneNumber): boolean {
+  return kind === 'foreign' && (region !== undefined || /^\+1[2-9]\d{9}$/.test(number));
 }
 
 function vietnameseKind(number: string): PhoneKind {

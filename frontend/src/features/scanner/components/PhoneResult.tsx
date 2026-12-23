@@ -1,13 +1,11 @@
+import { useCountryName } from '@/features/scanner/components/useCountryName';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** What a phone number itself tells, and what to do. Never a verdict on who is calling. */
 export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
-  const { locale, t } = useLocale();
-  const country =
-    phone.region === undefined
-      ? undefined
-      : new Intl.DisplayNames([locale], { type: 'region' }).of(phone.region);
+  const { t } = useLocale();
+  const country = useCountryName()(phone);
 
   return (
     <section aria-labelledby="phone-heading" className="surface-inset mt-5 p-4 sm:p-5">

@@ -44,8 +44,13 @@ describe('web app manifest', () => {
     expect(manifest.share_target).toEqual({
       action: SHARE_TARGET_PATH,
       method: 'POST',
-      enctype: 'application/x-www-form-urlencoded',
-      params: { title: 'title', text: 'text', url: 'url' },
+      enctype: 'multipart/form-data',
+      params: {
+        title: 'title',
+        text: 'text',
+        url: 'url',
+        files: [{ name: 'image', accept: ['image/*'] }],
+      },
     });
   });
 
