@@ -709,6 +709,8 @@ export const en = {
   'chat.privacy': 'AI answers can be wrong. Your messages go to DeepSeek, so leave out personal information.',
   'chat.linkNotice':
     'I do not take links here, so this message was not sent. Paste it into the scanner on the home page, then choose “Ask the assistant” on the result.',
+  'chat.emailNotice':
+    'Your message holds an e-mail address, so it was not sent, to keep that address private. To check a sender, paste the address alone into the scanner on the home page. To go on asking here, leave the address out.',
   'chat.limitReached':
     'You have used all of today’s questions. The common questions still work, and a license raises the limit.',
   'chat.askAboutResult': 'Ask the assistant',
