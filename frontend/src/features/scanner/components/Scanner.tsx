@@ -144,7 +144,11 @@ export function Scanner() {
       }
       const url = sender === null ? (links[0] ?? '') : `https://${sender.domain}`;
 
-      const inMessage = { signs: messageSigns(submitted), messagePhones: findCostlyNumbers(submitted) };
+      const inMessage = {
+        // The name before the "@" is a mailbox here, not a trick.
+        signs: isMailLink ? [] : messageSigns(submitted),
+        messagePhones: findCostlyNumbers(submitted),
+      };
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         show({ ...inMessage, messageLinks: links });

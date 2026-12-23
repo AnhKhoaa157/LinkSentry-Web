@@ -275,6 +275,18 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('does not take the name in a mailto link for a trick', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'mailto:a@vcb-xt.example?subject=Hi');
+    await user.click(analyzeButton());
+
+    await waitFor(() => expect(postSpy).toHaveBeenCalled());
+    expect(postSpy.mock.calls[0]?.[1]).toMatchObject({ url: 'https://vcb-xt.example' });
+    expect(screen.queryByText(/name (?:placed )?(?:in front of|before)/i)).not.toBeInTheDocument();
+  });
+
   it('says when a QR code holds no link', async () => {
     vi.mocked(readQrFromImage).mockResolvedValue('WIFI:S:quancafe.vn;T:WPA;P:12345678;;');
     const postSpy = vi.spyOn(apiClient, 'post');
