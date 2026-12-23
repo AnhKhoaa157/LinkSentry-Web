@@ -143,7 +143,7 @@ describe('ExplainResult', () => {
 
     await user.click(screen.getByRole('button', { name: 'Explain this result' }));
 
-    expect(await screen.findByText('HIGH LEXICAL RISK')).toBeInTheDocument();
+    expect(await screen.findByText('HIGH RISK')).toBeInTheDocument();
     expect(screen.getByText('What LinkSentry detected')).toBeInTheDocument();
     expect(screen.getByText('Hostname names a brand it is not registered to')).toBeInTheDocument();
     expect(screen.getByText('Generic rule explanation text.')).toBeInTheDocument();
@@ -170,9 +170,7 @@ describe('ExplainResult', () => {
     await user.click(screen.getByRole('button', { name: 'Explain this result' }));
 
     expect(
-      await screen.findByText(
-        'No lexical signals were detected by the current rules. This does not mean the link is safe.',
-      ),
+      await screen.findByText('The current rules found no sign. This does not mean the link is safe.'),
     ).toBeInTheDocument();
   });
 

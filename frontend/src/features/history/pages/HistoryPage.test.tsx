@@ -162,7 +162,7 @@ describe('HistoryPage', () => {
 
     renderWithProviders(<HistoryPage />);
 
-    expect(await screen.findByRole('heading', { name: /no retained scans yet/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /nothing saved yet/i })).toBeInTheDocument();
     expect(screen.getByText(/trial scans are never saved/i)).toBeInTheDocument();
   });
 
@@ -193,8 +193,8 @@ describe('HistoryPage', () => {
 
     const { container } = renderWithProviders(<HistoryPage />);
 
-    expect(await screen.findByRole('heading', { name: /retained scans/i })).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: /private retained scan summaries/i })).toHaveClass(
+    expect(await screen.findByRole('heading', { name: /saved scans/i })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: /private summary of the saved scans/i })).toHaveClass(
       'history-table',
     );
     expect(container.querySelector('.history-table__row')).toBeInTheDocument();
@@ -352,7 +352,7 @@ describe('HistoryPage', () => {
     expect(screen.queryByText('MISSING_HTTPS')).not.toBeInTheDocument();
     expect(screen.queryByText('SUSPICIOUS_KEYWORDS')).not.toBeInTheDocument();
     expect(screen.getByText('3 scans')).toBeInTheDocument();
-    expect(screen.getByText('2 scans (40%)')).toBeInTheDocument();
+    expect(screen.getByText('2 (40%)')).toBeInTheDocument();
     expect(getSpy).toHaveBeenCalledWith(
       SCAN_INSIGHTS_ENDPOINT,
       expect.objectContaining({ params: { windowDays: 30 }, signal: expect.anything() }),

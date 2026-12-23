@@ -112,7 +112,7 @@ describe('ScanResult', () => {
     renderWithProviders(<ScanResult data={{ ...baseData, score: 0, riskLevel: 'LOW', findings: [] }} />);
 
     expect(screen.getByText('Low risk')).toBeInTheDocument();
-    expect(screen.getByText(/No signals were detected by the current rules/i)).toBeInTheDocument();
+    expect(screen.getByText(/The current rules found no sign/i)).toBeInTheDocument();
     expect(screen.getByText(/does not mean the link is safe/i)).toBeInTheDocument();
   });
 
@@ -174,6 +174,6 @@ describe('ScanResult', () => {
     expect(copied).toContain('Registered domain: security-check.invalid');
     expect(copied).toContain('- Subdomain uses a sensitive-sounding word');
     expect(copied).toContain('- Unusually deep subdomain structure');
-    expect(copied).toContain('Do not open, sign in to, download from, or forward the link.');
+    expect(copied).toContain('Do not open, sign in to, download from, or forward this link.');
   });
 });

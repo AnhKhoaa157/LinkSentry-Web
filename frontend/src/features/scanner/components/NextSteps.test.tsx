@@ -68,10 +68,10 @@ async function copiedTextFor(props: Partial<typeof baseProps> = {}): Promise<str
 
 describe('NextSteps guidance', () => {
   const cases: ReadonlyArray<readonly [RiskLevel, RegExp]> = [
-    ['LOW', /No strong lexical risk signals were detected\. Still verify the sender/],
-    ['MODERATE', /Review the registered domain carefully\./],
-    ['HIGH', /Avoid opening the link or entering credentials\./],
-    ['CRITICAL', /Do not open, sign in to, download from, or forward the link\./],
+    ['LOW', /No clear sign was found\. Still look at who sent the link/],
+    ['MODERATE', /Look closely at the registered domain\./],
+    ['HIGH', /Do not open this link, and do not enter a password or an OTP\./],
+    ['CRITICAL', /Do not open, sign in to, download from, or forward this link\./],
   ];
 
   it.each(cases)('renders the %s recommendation', (riskLevel, expected) => {
@@ -86,7 +86,7 @@ describe('NextSteps guidance', () => {
       <NextSteps {...baseProps} riskLevel="LOW" score={0} findings={[]} />,
     );
 
-    expect(screen.getByText(/No strong lexical risk signals were detected/)).toBeInTheDocument();
+    expect(screen.getByText(/No clear sign was found/)).toBeInTheDocument();
 
     // "Copy safe summary" is a control label, not a verdict. What must never
     // appear is an affirmative claim about the destination.
@@ -111,8 +111,8 @@ describe('NextSteps safe summary', () => {
         'Findings:',
         '- Subdomain uses a sensitive-sounding word',
         '- Connection is not encrypted',
-        'Recommended action: Avoid opening the link or entering credentials. Verify the request through the organization’s official app, website, or support channel.',
-        'Note: Lexical analysis inspects only the text of a link. It cannot prove that a destination is safe.',
+        'Recommended action: Do not open this link, and do not enter a password or an OTP. Ask the organization through its official app, website or phone number.',
+        'Note: LinkSentry only reads the text of a link. It cannot prove that a link is safe.',
       ].join('\n'),
     );
   });
@@ -143,17 +143,16 @@ describe('NextSteps safe summary', () => {
     // The word "safe" is permitted in exactly one place: the negated caveat that
     // docs/SECURITY_BOUNDARY.md §4 requires. Remove that sentence and no claim
     // about safety may remain anywhere in the copied text.
-    const caveat =
-      'Note: Lexical analysis inspects only the text of a link. It cannot prove that a destination is safe.';
+    const caveat = 'Note: LinkSentry only reads the text of a link. It cannot prove that a link is safe.';
     expect(copied).toContain(caveat);
     expect(copied.replace(caveat, '')).not.toMatch(/safe/i);
   });
 
   it.each([
-    ['LOW', 'Recommended action: No strong lexical risk signals were detected.'],
-    ['MODERATE', 'Recommended action: Review the registered domain carefully.'],
-    ['HIGH', 'Recommended action: Avoid opening the link or entering credentials.'],
-    ['CRITICAL', 'Recommended action: Do not open, sign in to, download from, or forward the link.'],
+    ['LOW', 'Recommended action: No clear sign was found.'],
+    ['MODERATE', 'Recommended action: Look closely at the registered domain.'],
+    ['HIGH', 'Recommended action: Do not open this link, and do not enter a password or an OTP.'],
+    ['CRITICAL', 'Recommended action: Do not open, sign in to, download from, or forward this link.'],
   ] as ReadonlyArray<readonly [RiskLevel, string]>)(
     'copies the %s action that matches the rendered guidance',
     async (riskLevel, expected) => {
@@ -214,7 +213,9 @@ describe('NextSteps copy status', () => {
     });
 
     // The guidance survives the failure, and the raw rejection text is not shown.
-    expect(screen.getByText(/Avoid opening the link or entering credentials/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Do not open this link, and do not enter a password or an OTP/),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Copy safe summary' })).toBeEnabled();
     expect(document.body.textContent).not.toContain('NotAllowedError');
     expect(writeText).toHaveBeenCalledTimes(1);
@@ -265,7 +266,7 @@ describe('NextSteps image', () => {
       reasonsLabel: 'Main reasons',
       reasons: ['Subdomain uses a sensitive-sounding word', 'Connection is not encrypted'],
       moreReasons: null,
-      action: expect.stringMatching(/^Avoid opening the link/) as string,
+      action: expect.stringMatching(/^Do not open this link/) as string,
       note: expect.stringMatching(/does not conclude that the link is safe or a scam/) as string,
       site: `Check a link yourself: ${window.location.host}`,
     });

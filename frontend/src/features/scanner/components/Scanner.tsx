@@ -69,6 +69,7 @@ export function Scanner() {
   const alertRef = useRef<HTMLDivElement>(null);
   const signsRef = useRef<HTMLDivElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
+  const batchRef = useRef<HTMLDivElement>(null);
   const activeScanRef = useRef<AbortController | null>(null);
 
   const serverFieldError = apiError?.fieldErrors?.url ?? null;
@@ -102,7 +103,9 @@ export function Scanner() {
 
   useEffect(() => {
     if (messageLinks.length > 0) {
-      messageLinksRef.current?.focus();
+      messageLinksRef.current?.focus({ preventScroll: true });
+      // Down to the button, which is the next thing to press.
+      batchRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [messageLinks]);
 
@@ -414,21 +417,24 @@ export function Scanner() {
         </div>
 
         <div hidden={scannerMode !== 'batch'}>
-          {messageLinks.length > 0 ? (
-            <p
-              ref={messageLinksRef}
-              tabIndex={-1}
-              className="surface-inset text-content-primary mb-5 p-4 text-sm leading-6"
-            >
-              {t('scanner.message.manyLinks', { count: messageLinks.length })}
-            </p>
-          ) : null}
+          <div ref={batchRef} className="scroll-mb-4">
+            {messageLinks.length > 0 ? (
+              <p
+                ref={messageLinksRef}
+                tabIndex={-1}
+                className="surface-inset text-content-primary mb-5 p-4 text-sm leading-6"
+              >
+                {t('scanner.message.manyLinks', { count: messageLinks.length })}
+              </p>
+            ) : null}
+            <BatchScanner
+              key={messageLinks.join('\n')}
+              initialInput={messageLinks.join('\n')}
+              onPendingChange={setIsBatchPending}
+            />
+          </div>
+          {/* Below the form, or a phone would show the signs but not the button that checks the links. */}
           {scannerMode === 'batch' ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
-          <BatchScanner
-            key={messageLinks.join('\n')}
-            initialInput={messageLinks.join('\n')}
-            onPendingChange={setIsBatchPending}
-          />
         </div>
       </div>
     </section>
