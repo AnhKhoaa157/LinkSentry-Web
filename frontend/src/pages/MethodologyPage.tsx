@@ -12,6 +12,7 @@ const signals = [
   ['methodology.signal.transport.title', 'methodology.signal.transport.body'],
   ['methodology.signal.host.title', 'methodology.signal.host.body'],
   ['methodology.signal.lexical.title', 'methodology.signal.lexical.body'],
+  ['methodology.signal.reported.title', 'methodology.signal.reported.body'],
 ] as const satisfies ReadonlyArray<readonly [TranslationKey, TranslationKey]>;
 
 /** The server's bands (`DefaultRiskScorer`), for reading only: no page works out a level from a score. */
@@ -67,7 +68,7 @@ export function MethodologyPage() {
 
         <ul className="grid gap-3 md:grid-cols-2">
           {signals.map(([titleKey, bodyKey]) => (
-            <li key={titleKey} className="surface-inset p-5">
+            <li key={titleKey} className="surface-inset p-5 md:last:odd:col-span-2">
               <h3 className="text-content-primary text-sm font-bold">{t(titleKey)}</h3>
               <p className="body-secondary mt-2 text-sm leading-6">{t(bodyKey)}</p>
             </li>

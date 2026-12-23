@@ -25,7 +25,7 @@ class RuleEngineEvaluationTest {
     @DisplayName("the engine is built from application.yml with every production rule, in configured order")
     void buildsTheProductionRuleSet() {
         assertThat(engine.ruleIds())
-                .hasSize(21)
+                .hasSize(22)
                 .startsWith("MISSING_HTTPS")
                 .contains("BRAND_DOMAIN_MISMATCH", "BRAND_IMPERSONATION_APK")
                 .endsWith("IMPERSONATION_WITH_LURE");

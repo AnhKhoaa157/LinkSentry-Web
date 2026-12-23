@@ -563,6 +563,7 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.suspiciousKeywords': 'Tên miền có từ ngữ nhạy cảm',
   'history.rule.freeHostingPage': 'Trang nằm trên dịch vụ tạo web miễn phí',
   'history.rule.brandOnFreeHosting': 'Trang web miễn phí mang tên một thương hiệu',
+  'history.rule.reportedHost': 'Có trong danh sách web bị báo cáo lừa đảo',
   'history.rule.chatOrFormLink': 'Cuộc trò chuyện hoặc biểu mẫu mà ai cũng tạo được',
   'history.rule.randomLookingDomain': 'Tên miền trông như được tạo ngẫu nhiên',
   'history.rule.suspiciousRedirectTarget': 'Trong link có một địa chỉ khác đáng ngờ',
@@ -662,6 +663,9 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.signal.lexical.title': 'Từ ngữ và hình dạng của link',
   'methodology.signal.lexical.body':
     'Xem link có từ mời gọi như đăng nhập, xác minh, trúng thưởng, hoàn tiền; đuôi tên miền hay bị lạm dụng; tên như gõ ngẫu nhiên; trang web miễn phí; link rút gọn; link mở chat hoặc biểu mẫu; và các cách che giấu địa chỉ.',
+  'methodology.signal.reported.title': 'Danh sách web bị báo cáo',
+  'methodology.signal.reported.body':
+    'Xem địa chỉ có trong Phishing.Database không, một danh sách công khai gần 400.000 web bị báo cáo giả mạo. Máy chủ tải danh sách về mỗi ngày rồi tự tra, nên link của bạn không được gửi cho ai. Phần lớn web lừa đảo mới chưa có trong danh sách, nên không thấy tên ở đó không nói lên điều gì.',
   'methodology.levelsHeading': 'Điểm nói lên điều gì?',
   'methodology.limitTitle': 'Những điều LinkSentry không biết',
   'methodology.limit.1': 'Điểm thấp không chứng minh link an toàn.',

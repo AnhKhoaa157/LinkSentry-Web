@@ -17,7 +17,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Component | Status | Notes |
 | --- | --- | --- |
 | Static URL analysis | Implemented | Text-only; no fetch, DNS lookup, or redirect following |
-| Explainable rule engine | Implemented | 20 rules; each finding includes its points and explanation |
+| Explainable rule engine | Implemented | 22 rules; each finding includes its points and explanation |
 | IDNA/Unicode normalization | Implemented | ICU4J UTS #46 with Unicode/UTS #46 data `17.0.0` |
 | Device licensing | Implemented | No end-user account; licenses are granted by an administrator |
 | M6 persistent trial quota | Implemented in the current code | At most 5 scans per 24 hours for each unlicensed device |
@@ -26,6 +26,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus right-click items for a link or a selected text |
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
 | Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed before text reaches DeepSeek |
+| Public list of reported sites | Implemented | Phishing.Database, downloaded daily and looked up on the server; no link is sent to it |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |
 | One-tap paste | Implemented | On touch screens; the clipboard is read only on that tap, and only the links found in it are sent |
@@ -173,8 +174,9 @@ The security and architecture decisions are recorded in ADRs 0001–0010, which 
 
 ```text
 backend/src/main/java/com/lyanhkhoa/linksentry/
-├── analysis/       normalization, domain objects, 20 rules, scoring
+├── analysis/       normalization, domain objects, 22 rules, scoring
 ├── scan/           POST/GET scan use case and HTTP DTOs
+├── reported/       public list of reported phishing hosts, in memory
 ├── history/        safe snapshot, owner filtering, retention
 ├── license/        device bootstrap, license, assignment, credential
 ├── admin/          administrator browser login/session
@@ -379,10 +381,19 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
 | `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
 | `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
+| `REPORTED_HOST` | The host, or its registrable domain, is on the public [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database) list | HIGH | 40 | Looked up in a copy in memory; see [Reported hosts](#reported-hosts) |
 | `SUSPICIOUS_REDIRECT_TARGET` | A query parameter holds an address that matches a host rule the link itself does not, or hides its host behind `@` | MEDIUM, or HIGH when that address imitates a brand or government name | 20, or 45 | Read as text, never opened, and never repeated in the finding |
 | `IMPERSONATION_WITH_LURE` | An imitated brand or government name together with a sign-in, verification, payment, or prize word | MEDIUM, or HIGH on an often-abused TLD, free host, or random-looking domain | 20, or 45 | Words are read in the host and path only once an impersonation rule matches |
 
 The rule list and configuration are assembled in `common.config.AnalysisConfig`. Current thresholds and lists can be changed through `backend/src/main/resources/application.yml` instead of being hidden inside domain-class `if` statements.
+
+#### Reported hosts
+
+`reported/ReportedHosts.java` downloads the active domains of [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database) (about 393,000 hosts, 11 MB) once the server has started and once a day after that. It keeps them as sorted 64-bit fingerprints, about 3 MB of memory. Submitted links are only looked up there: the source of the list learns nothing about them.
+
+- When the download fails, is cut short, or gives fewer than 50,000 hosts, the last good list stays in use. A scan never waits for it, so just after a start the rule can still be silent.
+- The list also names well-known sites by mistake. Official domains of the brand registry, `gov.vn`, platforms where anyone can publish, and the exceptions under `linksentry.rules.reported-host` in `application.yml` are left alone. Compared with the million most visited names (Cisco Umbrella, December 2026), these exceptions brought the matches from 3,143 down to 164, none of them among the first thousand; most of the rest are tracking hosts and throwaway names.
+- `REPORTED_HOSTS_ENABLED=false` turns it off. Tests never download it.
 
 ### 5.2 Deliberately bounded brand detection
 
@@ -695,7 +706,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.14.0"
+    "engineVersion": "0.15.0"
   }
 }
 ```
@@ -998,7 +1009,8 @@ Example files:
 | `SPRING_PROFILES_ACTIVE` | `local` (`prod` in the Docker image) | `local` adds Swagger UI and debug logging; deployments use `prod` |
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
-| `ENGINE_VERSION` | `0.14.0` | Version returned in every scan |
+| `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
+| `ENGINE_VERSION` | `0.15.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
@@ -1116,7 +1128,8 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 
 ## 14. Accepted limitations
 
-- Static analysis cannot see page content, reputation, redirect destinations, cloaking, or domain takeover.
+- Static analysis cannot see page content, redirect destinations, cloaking, or domain takeover.
+- The list of reported hosts misses most new scam sites and names some sites by mistake. No such public list was found for Vietnamese phone numbers, so a number is only explained by its digits.
 - The brand registry is not live and does not cover every brand.
 - Valid Punycode does not mean phishing.
 - Brand lookalike detection covers only the four bounded techniques above; multi-character typos, or a name fused with a word that is not on the list may not be detected.
@@ -1139,5 +1152,7 @@ The frontend lockfile is committed and CI uses `npm ci`. Major dependency upgrad
 The design notes (security boundary, architecture, API contract, implementation guide, and ADRs 0001–0010) are kept in a local `docs/` folder that is not published with this repository.
 
 ## License
+
+The list of reported hosts comes from Phishing.Database, Copyright (c) 2018-2025 Mitchell Krog, Nissar Chababy and contributors, under the [MIT licence](https://github.com/Phishing-Database/Phishing.Database/blob/master/LICENSE). It is downloaded at run time and is not part of this repository.
 
 [MIT](LICENSE). LinkSentry is a static-analysis and risk-explanation project, not a replacement for a phishing-protection service or professional security review.

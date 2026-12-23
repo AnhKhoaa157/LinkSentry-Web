@@ -25,6 +25,7 @@ import com.lyanhkhoa.linksentry.analysis.rules.MissingHttpsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.RandomLookingDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.ReportedHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousRedirectTargetRule;
@@ -282,6 +283,7 @@ final class AnalyzerFixture {
                 brandOnFreeHosting,
                 new ChatOrFormLinkRule(CHAT_OR_FORM),
                 randomDomain,
+                new ReportedHostRule("reported.example"::equals, List.of("gov.vn"), FREE_HOSTS),
                 new SuspiciousRedirectTargetRule(
                         new DefaultUrlNormalizer(),
                         impersonation,

@@ -32,6 +32,7 @@ public record RulesProperties(
         @NotNull @Valid OftenAbusedTld oftenAbusedTld,
         @NotNull @Valid FreeHosting freeHosting,
         @NotNull @Valid ChatOrForm chatOrForm,
+        @NotNull @Valid ReportedHost reportedHost,
         @NotNull @Valid ImpersonationLures impersonationLures) {
 
     /** @param maxLength longest submitted URL tolerated without a finding, in characters */
@@ -68,6 +69,15 @@ public record RulesProperties(
 
     /** @param addresses services where anyone can open a chat, group or form; see {@code ChatOrFormLinkRule} */
     public record ChatOrForm(@NotEmpty List<@NotEmpty String> addresses) {}
+
+    /**
+     * What the public list of reported hosts names by mistake; see {@code ReportedHostRule}.
+     *
+     * @param organisations domains left alone with everything under them
+     * @param sharedHosts   hosts of many people's pages or files, left alone themselves
+     */
+    public record ReportedHost(
+            @NotEmpty List<@NotEmpty String> organisations, @NotEmpty List<@NotEmpty String> sharedHosts) {}
 
     /**
      * @param words      words or hyphenated phrases that ask for something sensitive

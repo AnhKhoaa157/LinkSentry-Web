@@ -7,8 +7,12 @@ import com.lyanhkhoa.linksentry.analysis.domain.RiskLevel;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.UrlAnalyzer;
 import com.lyanhkhoa.linksentry.analysis.rules.BrandRegistry;
+import com.lyanhkhoa.linksentry.reported.ReportedHosts;
+import com.lyanhkhoa.linksentry.reported.ReportedHostsProperties;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -74,7 +78,9 @@ public final class RuleEngineEvaluation {
 
         AnalysisConfig config = new AnalysisConfig();
         BrandRegistry brandRegistry = config.brandRegistry(brandProperties);
-        List<AnalysisRule> rules = config.analysisRules(rulesProperties, brandRegistry, config.urlNormalizer());
+        // Without the downloaded list, so that this measures the rules alone and gives the same numbers every day.
+        ReportedHosts noList = new ReportedHosts(new ReportedHostsProperties(false, URI.create("https://list.example/"), 1));
+        List<AnalysisRule> rules = config.analysisRules(rulesProperties, brandRegistry, config.urlNormalizer(), noList);
         UrlAnalyzer analyzer = config.urlAnalyzer(config.urlNormalizer(), rules, config.riskScorer());
         return new ProductionEngine(analyzer, rules.stream().map(AnalysisRule::id).toList());
     }

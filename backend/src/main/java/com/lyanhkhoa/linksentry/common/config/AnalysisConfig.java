@@ -26,11 +26,13 @@ import com.lyanhkhoa.linksentry.analysis.rules.MissingHttpsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.RandomLookingDomainRule;
+import com.lyanhkhoa.linksentry.analysis.rules.ReportedHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousRedirectTargetRule;
 import com.lyanhkhoa.linksentry.analysis.scoring.DefaultRiskScorer;
 import com.lyanhkhoa.linksentry.analysis.scoring.RiskScorer;
+import com.lyanhkhoa.linksentry.reported.ReportedHosts;
 import java.util.List;
 import java.util.stream.Stream;
 import org.springframework.context.annotation.Bean;
@@ -88,7 +90,10 @@ class AnalysisConfig {
      */
     @Bean
     List<AnalysisRule> analysisRules(
-            RulesProperties rulesProperties, BrandRegistry brandRegistry, UrlNormalizer urlNormalizer) {
+            RulesProperties rulesProperties,
+            BrandRegistry brandRegistry,
+            UrlNormalizer urlNormalizer,
+            ReportedHosts reportedHosts) {
         RulesProperties.FreeHosting freeHosting = rulesProperties.freeHosting();
         List<String> lures = rulesProperties.impersonationLures().words();
         AnalysisRule ipLiteral = new IpLiteralHostRule();
@@ -133,6 +138,13 @@ class AnalysisConfig {
                 brandOnFreeHosting,
                 new ChatOrFormLinkRule(rulesProperties.chatOrForm().addresses()),
                 randomDomain,
+                new ReportedHostRule(
+                        reportedHosts,
+                        Stream.concat(
+                                        trustedSignInDomains(rulesProperties, brandRegistry).stream(),
+                                        rulesProperties.reportedHost().organisations().stream())
+                                .toList(),
+                        platforms(rulesProperties)),
                 new SuspiciousRedirectTargetRule(
                         urlNormalizer,
                         impersonation,
@@ -143,6 +155,19 @@ class AnalysisConfig {
                         lures,
                         brandRegistry,
                         fusedNames));
+    }
+
+    /** Hosts that hold pages, short links or chats of many people. */
+    private static List<String> platforms(RulesProperties rulesProperties) {
+        return Stream.of(
+                        rulesProperties.freeHosting().domains().stream(),
+                        rulesProperties.freeHosting().pathHosts().stream(),
+                        rulesProperties.reportedHost().sharedHosts().stream(),
+                        rulesProperties.knownUrlShorteners().domains().stream(),
+                        rulesProperties.chatOrForm().addresses().stream()
+                                .map(address -> address.replaceFirst("^\\.", "").replaceFirst("/.*", "")))
+                .flatMap(hosts -> hosts)
+                .toList();
     }
 
     /** A sign-in subdomain is ordinary on a brand's own domain too, e.g. {@code smartbanking.bidv.com.vn}. */

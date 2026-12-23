@@ -81,6 +81,8 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    // No test may download the list of reported hosts.
+    environment("REPORTED_HOSTS_ENABLED", "false")
     testLogging {
         events("passed", "skipped", "failed")
     }
