@@ -3,6 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { findLinks } from '@/features/scanner/findLinks';
 
 describe('findLinks', () => {
+  it('reads a list of bare domains, one per line, whatever their endings', () => {
+    expect(findLinks('khoa.de\nexample.io\r\nvcb.icu')).toEqual([
+      'https://khoa.de',
+      'https://example.io',
+      'https://vcb.icu',
+    ]);
+  });
+
   it('returns a text that is one full link exactly as it was pasted, but for a name before its host', () => {
     const link = 'https://login.example.com.evil.invalid/a,b).?next=https://other.invalid/';
 

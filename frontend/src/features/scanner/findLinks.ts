@@ -104,7 +104,8 @@ export function findWrittenLinks(text: string): string[] {
     return [trimmed];
   }
 
-  const isMessage = /\s/.test(trimmed);
+  // Lines without a space inside are a list, where each may be a bare domain with any ending.
+  const isMessage = /[^\S\r\n]/.test(trimmed);
   const found = readableText(trimmed)
     .split(/\s+/)
     .flatMap((run) => keepRealHosts(run, linksIn(run, isMessage)));

@@ -86,7 +86,6 @@ export const en = {
   'footer.description':
     'LinkSentry only reads the text of a link and never opens it. A low score does not mean that a link is safe.',
 
-  'home.eyebrow': 'Explainable link analysis',
   'app.title': 'LinkSentry: what looks wrong with this link?',
   'app.skipToContent': 'Skip to main content',
 
@@ -94,7 +93,6 @@ export const en = {
   'home.description':
     'Paste a link or a whole message to see what looks wrong, why, and what to do next. LinkSentry never opens the link.',
   'home.boundaryHeading': 'How does LinkSentry check a link?',
-  'home.boundaryIntro': 'It reads each part of the address closely, as you would before the click.',
   'home.boundary.1.title': 'It never opens the link',
   'home.boundary.1.body':
     'No page load, no domain lookup, no redirects. The sender cannot tell that you checked.',
@@ -246,8 +244,9 @@ export const en = {
 
   'scanner.formTitle': 'Check a link',
   'scanner.label': 'Link, message or phone number',
-  'scanner.hint': 'Paste a link, a whole message, or a phone number. Only a link is sent, to be scored.',
-  'scanner.placeholder': 'https://example.com/login',
+  'scanner.hint':
+    'One link or several, a whole message, or a phone number. Only links are sent, to be scored.',
+  'scanner.placeholder': 'Paste it here',
   'scanner.submit': 'Check',
   'scanner.unwrapped':
     'Facebook, Google or another site had wrapped this link. LinkSentry checks the real address inside it.',
@@ -326,7 +325,6 @@ export const en = {
   'scanner.shared.missing': 'Nothing came through from what you shared. Paste it below instead.',
   'scanner.analyzedLink': 'Checked link (private parts hidden)',
   'scanner.details': 'Details of the link',
-  'scanner.scoreLabel': 'Risk score',
   'scanner.scoreOutOf': '/100',
   'scanner.resultNote':
     'This score comes only from the text of the link. A low score does not mean that the link is safe.',
@@ -334,8 +332,8 @@ export const en = {
   'scanner.savedResultDescription': 'Only this license’s installations can view this saved result.',
   'scanner.trialResult': 'This one-off scan is not saved.',
   'scanner.trialResultLink': 'See the license types',
+  'scanner.moreFindings': 'See {count} more sign(s)',
   'scanner.findingsHeading': 'Findings',
-  'scanner.findingsCount': '{count} signal(s)',
   'scanner.mistake.link': 'Is this result wrong?',
   'scanner.mistake.note':
     'Report it on GitHub: you need an account, and everyone can read it. Only the score and the rule names are filled in, never the link.',
@@ -349,26 +347,16 @@ export const en = {
   'scanner.limitTitle': 'What this result cannot prove',
   'scanner.limitBody':
     'LinkSentry does not open the link, so it does not know what the page holds or where it leads.',
-  'scanner.modeLabel': 'Scan mode',
-  'scanner.mode.single': 'One link',
-  'scanner.mode.batch': 'Several links',
-  'scanner.batch.label': 'Links to check',
-  'scanner.batch.hint': 'One link per line, or a whole message. Up to {limit} links.',
-  'scanner.batch.placeholder': 'https://example.invalid/first\nhttps://example.invalid/second',
-  'scanner.batch.error.empty': 'Paste at least one link.',
-  'scanner.batch.error.tooMany': 'Enter no more than {limit} links at a time.',
-  'scanner.batch.start': 'Check them all',
+  'scanner.batch.label': 'Links in what you pasted',
+  'scanner.batch.limit': 'Up to {limit} links go in one check. The rest are ticked for you afterwards.',
+  'scanner.batch.start': 'Check {count} link(s)',
   'scanner.batch.starting': 'Checking links…',
-  'scanner.batch.resultsTitle': 'Results for each link',
-  'scanner.batch.row': 'Line {number}',
-  'scanner.batch.progress': 'Processed {completed} of {total} valid links.',
-  'scanner.batch.resultsSummary': 'Completed {completed} of {total} valid links.',
+  'scanner.batch.resultsSummary': 'Checked {completed} of {total} links.',
   'scanner.batch.reasons': 'See the signs ({count})',
   'scanner.batch.notSaved': 'These results are not saved.',
   'scanner.batch.stopped':
     'Batch processing stopped at a service limit or error. Completed results are still available.',
   'scanner.batch.status.invalid': 'Invalid',
-  'scanner.batch.status.queued': 'Waiting',
   'scanner.batch.status.scanning': 'Scanning',
   'scanner.batch.status.complete': 'Complete',
   'scanner.batch.status.failed': 'Failed',
@@ -380,7 +368,6 @@ export const en = {
   'scanner.batch.csv.findings': 'Findings',
   'scanner.batch.csv.analyzedAt': 'Analyzed at',
 
-  'domain.host': 'Which domain is behind this link?',
   'domain.owner':
     'The part in bold is the registered domain, which tells who really owns the link. Its owner can write anything in front of it.',
   'domain.readable': 'This name reads as:',

@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
-import { postScan } from '@/features/scanner/api/postScan';
-import { BatchScanner } from '@/features/scanner/components/BatchScanner';
+import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
@@ -16,12 +15,12 @@ import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns'
 import { findCostlyNumbers, readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
-import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
-import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
+import { useLinkScan } from '@/features/scanner/useLinkScan';
 import { useServerWakingSince } from '@/lib/api/serverWake';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import { useLocale } from '@/lib/i18n/useLocale';
+import { useReveal } from '@/lib/utils/useReveal';
 import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/pwa/sharedLaunch';
 
 const NOTICE_KEYS = {
@@ -43,10 +42,6 @@ const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
 const SERVER_FIELD_ERROR_ID = 'scanner-url-field-error';
 
-function displayMessage(t: ReturnType<typeof useLocale>['t'], error: NormalizedApiError): string {
-  return localizeApiError(t, error);
-}
-
 /** The made-up message that a page such as the list of common scams wants to have tried. */
 function sampleOf(state: unknown): string {
   const sample = (state as { sample?: unknown } | null)?.sample;
@@ -54,90 +49,55 @@ function sampleOf(state: unknown): string {
 }
 
 /**
- * The real scanner: a validated text form plus a server-owned result. It takes a
- * link, or a whole message to find the links in; only links are ever sent. A phone
- * number alone is explained on the spot. Text
- * shared into the installed app from the system share sheet is scanned at once.
+ * The real scanner: one box for whatever arrived, plus a server-owned result. It takes
+ * links, or a whole message to find them in; only links are ever sent, and with several
+ * the visitor picks which. A phone number alone is explained on the spot. Text shared into the installed app from the system share sheet is scanned at once.
  * A scan started while the server sleeps runs by itself once the server is up.
  */
 export function Scanner() {
-  const { isLicensed, ensureReady } = useLicense();
+  const { isLicensed } = useLicense();
   const isServerWaking = useServerWakingSince() !== null;
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
+  const { isPending, response, error, start, reset } = useLinkScan();
   const sample = sampleOf(useLocation().state);
-  const [url, setUrl] = useState(sample);
+  const [text, setText] = useState(sample);
   const [phone, setPhone] = useState<PhoneNumber | null>(null);
-  const [clientError, setClientError] = useState<string | null>(null);
-  const [isPending, setIsPending] = useState(false);
-  const [isBatchPending, setIsBatchPending] = useState(false);
-  const [scannerMode, setScannerMode] = useState<'single' | 'batch'>('single');
   const [messageLinks, setMessageLinks] = useState<readonly string[]>([]);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
-  const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
-  const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
+  const [messagePhones, setMessagePhones] = useState<readonly PhoneNumber[]>([]);
+  const [clientError, setClientError] = useState<string | null>(null);
   const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
     hasPendingSharedLaunch() ? 'receiving' : sample !== '' ? 'sample' : null,
   );
-  const [messagePhones, setMessagePhones] = useState<readonly PhoneNumber[]>([]);
   const qrReaderRef = useRef<QrReaderHandle>(null);
-  const urlInputRef = useRef<HTMLInputElement>(null);
-  const resultRef = useRef<HTMLDivElement>(null);
-  const alertRef = useRef<HTMLDivElement>(null);
-  const signsRef = useRef<HTMLDivElement>(null);
-  const phoneRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
-  const batchRef = useRef<HTMLDivElement>(null);
-  const activeScanRef = useRef<AbortController | null>(null);
 
-  const serverFieldError = apiError?.fieldErrors?.url ?? null;
+  const serverFieldError = error?.fieldErrors?.url ?? null;
+  const resultRef = useReveal<HTMLDivElement>(response);
+  const phoneRef = useReveal<HTMLDivElement>(phone);
+  // Without a link to score, the signs are the answer.
+  const signsRef = useReveal<HTMLDivElement>(notice === 'signsOnly' ? signs : null);
+  // A problem with the link itself goes to its field instead.
+  const alertRef = useReveal<HTMLDivElement>(serverFieldError === null ? error : null);
+  // Down to the button, which is the next thing to press.
+  const checklistRef = useReveal<HTMLDivElement>(messageLinks.length > 0 ? messageLinks : null);
 
   useEffect(() => {
     if (serverFieldError !== null) {
-      urlInputRef.current?.focus();
+      inputRef.current?.focus();
     }
   }, [serverFieldError]);
-
-  // Without a link to score, the signs are the answer, and on a phone they start below the fold.
-  useEffect(() => {
-    if (notice === 'signsOnly') {
-      signsRef.current?.scrollIntoView({ block: 'nearest' });
-    }
-  }, [notice, signs]);
-
-  useEffect(() => {
-    if (phone !== null) {
-      phoneRef.current?.scrollIntoView({ block: 'nearest' });
-    }
-  }, [phone]);
-
-  // On a phone the message starts at the bottom edge. A problem with the link itself goes to its field.
-  useEffect(() => {
-    if (apiError !== null && serverFieldError === null) {
-      alertRef.current?.scrollIntoView({ block: 'nearest' });
-    }
-  }, [apiError, serverFieldError]);
-
-  // On most screens the score starts below the fold.
-  useEffect(() => {
-    if (scanResponse !== null) {
-      resultRef.current?.scrollIntoView({ block: 'nearest' });
-    }
-  }, [scanResponse]);
 
   useEffect(() => {
     if (messageLinks.length > 0) {
       messageLinksRef.current?.focus({ preventScroll: true });
-      // Down to the button, which is the next thing to press.
-      batchRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [messageLinks]);
 
-  // A scan still waiting for the server must not use up quota once nobody can see its result.
-  useEffect(() => () => activeScanRef.current?.abort(), []);
-
   const submitText = useCallback(
-    (text: string) => {
-      const number = readPhoneNumber(text);
+    (submitted: string) => {
+      const number = readPhoneNumber(submitted);
       setPhone(number);
       if (number !== null) {
         setClientError(null);
@@ -145,15 +105,14 @@ export function Scanner() {
         return;
       }
 
-      const links = findLinks(text);
-      const foundSigns = messageSigns(text);
+      const links = findLinks(submitted);
+      const foundSigns = messageSigns(submitted);
+      const phones = findCostlyNumbers(submitted);
       setSigns(foundSigns);
-      const phones = findCostlyNumbers(text);
       setMessagePhones(phones);
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         setMessageLinks(links);
-        setScannerMode('batch');
         return;
       }
 
@@ -166,41 +125,21 @@ export function Scanner() {
       if (!parsed.success) {
         const issue = parsed.error.issues[0]?.message;
         setClientError(
-          links.length === 0 && text.trim() !== ''
+          links.length === 0 && submitted.trim() !== ''
             ? t('scanner.noLink')
             : localizeValidationMessage(t, issue),
         );
-        urlInputRef.current?.focus();
+        inputRef.current?.focus();
         return;
       }
 
-      const scan = new AbortController();
-      activeScanRef.current = scan;
-      setUrl(parsed.data.url);
-      const pasted = text.trim();
+      setText(parsed.data.url);
+      const pasted = submitted.trim();
       setNotice(/\s/.test(pasted) ? 'extracted' : unwrapLink(pasted) === pasted ? null : 'unwrapped');
       setClientError(null);
-      setIsPending(true);
-      setScanResponse(null);
-      setApiError(null);
-      void (async () => {
-        try {
-          await ensureReady();
-          const response = await postScan(parsed.data.url, { locale, signal: scan.signal });
-          if (scan.signal.aborted) {
-            return;
-          }
-          setScanResponse(response);
-        } catch (error: unknown) {
-          if (scan.signal.aborted) {
-            return;
-          }
-          setApiError(normalizeApiError(error));
-        }
-        setIsPending(false);
-      })();
+      void start(parsed.data.url);
     },
-    [ensureReady, locale, t],
+    [start, t],
   );
 
   // Choosing LinkSentry in the share sheet is the request to scan.
@@ -216,7 +155,7 @@ export function Scanner() {
       }
       if (result.kind === 'text') {
         setNotice(null);
-        setUrl(result.text);
+        setText(result.text);
         submitText(result.text);
       } else if (result.kind === 'image') {
         setNotice(null);
@@ -230,52 +169,56 @@ export function Scanner() {
     };
   }, [submitText]);
 
-  function cancelScan() {
-    activeScanRef.current?.abort();
-    setIsPending(false);
-  }
-
   function handleChange(value: string) {
-    cancelScan();
-    setUrl(value);
+    reset();
+    setText(value);
     setPhone(null);
+    setMessageLinks([]);
     setSigns([]);
     setMessagePhones([]);
     setClientError(null);
-    setScanResponse(null);
-    setApiError(null);
     setNotice(null);
   }
 
-  function handleRead(text: string, from: ReadFrom) {
+  function handleRead(read: string, from: ReadFrom) {
     if (from === 'words') {
-      setUrl(text);
-      submitText(text);
+      setText(read);
+      submitText(read);
       setNotice((current) => (current === 'signsOnly' ? current : 'imageText'));
       return;
     }
-    const content = qrContent(text);
+    const content = qrContent(read);
     if (content === 'link') {
-      setUrl(text);
-      submitText(text);
+      setText(read);
+      submitText(read);
       setNotice('qrLink');
     } else {
       setNotice(content === 'transfer' ? 'qrTransfer' : 'qrOther');
     }
   }
 
-  function handlePaste(text: string) {
-    handleChange(text);
-    submitText(text);
+  function handlePaste(pasted: string) {
+    handleChange(pasted);
+    submitText(pasted);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    // Enter also confirms a word in some ways of typing Vietnamese, and Shift+Enter starts a line.
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (window.matchMedia?.('(pointer: coarse)').matches) {
       // Closes the on-screen keyboard, which would cover the result.
-      urlInputRef.current?.blur();
+      inputRef.current?.blur();
     }
-    submitText(url);
+    if (!isPending) {
+      submitText(text);
+    }
   }
 
   const activeErrorId =
@@ -283,223 +226,162 @@ export function Scanner() {
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
   const helpLink = <Link to="/help">{t('help.link')}</Link>;
 
+  const signsPanel =
+    signs.length + messagePhones.length > 0 ? (
+      <>
+        <MessageSigns signs={signs} helpLink={helpLink} />
+        <MessagePhones phones={messagePhones} />
+      </>
+    ) : null;
+
   return (
-    <section className="scanner-panel surface-panel overflow-hidden" aria-labelledby="scanner-heading">
-      <div className="scanner-panel__header border-border-default border-b px-5 py-5 sm:px-7 sm:py-6">
-        <h2 id="scanner-heading" className="section-title text-content-primary">
-          {t('scanner.formTitle')}
-        </h2>
-        <p id={HINT_ID} className="body-secondary mt-2 max-w-2xl text-sm leading-6">
+    <section className="scanner-panel surface-panel p-4 sm:p-7" aria-labelledby="scanner-heading">
+      <h2 id="scanner-heading" className="sr-only">
+        {t('scanner.formTitle')}
+      </h2>
+      <form onSubmit={handleSubmit} noValidate>
+        <label htmlFor="scanner-url" className="ui-label sm:text-base">
+          {t('scanner.label')}
+        </label>
+        <textarea
+          id="scanner-url"
+          name="url"
+          ref={inputRef}
+          rows={2}
+          enterKeyHint="go"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={text}
+          onChange={(event) => handleChange(event.target.value)}
+          onKeyDown={handleKeyDown}
+          aria-describedby={describedBy}
+          aria-invalid={activeErrorId !== null}
+          placeholder={t('scanner.placeholder')}
+          className="ui-input scanner-input mt-2 px-4 py-3 text-base leading-6"
+        />
+        <p id={HINT_ID} className="body-muted mt-1.5 text-xs leading-5 sm:text-sm">
           {t('scanner.hint')}
         </p>
-      </div>
 
-      <div className="p-5 sm:p-7">
-        <div
-          role="group"
-          aria-label={t('scanner.modeLabel')}
-          className="surface-inset mb-6 inline-flex flex-wrap gap-1 p-1"
-        >
-          <button
-            type="button"
-            aria-pressed={scannerMode === 'single'}
-            disabled={isPending || isBatchPending}
-            onClick={() => setScannerMode('single')}
-            className={
-              scannerMode === 'single'
-                ? 'bg-accent-soft text-accent-strong rounded-full px-4 py-2 text-sm font-bold'
-                : 'text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm font-bold'
-            }
+        <div className="mt-3 flex flex-wrap gap-2.5 *:max-sm:flex-1">
+          <BusyButton
+            type="submit"
+            isBusy={isPending}
+            className="ui-button ui-button-primary min-h-12 px-8 text-base"
           >
-            {t('scanner.mode.single')}
-          </button>
-          <button
-            type="button"
-            aria-pressed={scannerMode === 'batch'}
-            disabled={isPending || isBatchPending}
-            onClick={() => setScannerMode('batch')}
-            className={
-              scannerMode === 'batch'
-                ? 'bg-accent-soft text-accent-strong rounded-full px-4 py-2 text-sm font-bold'
-                : 'text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm font-bold'
-            }
-          >
-            {t('scanner.mode.batch')}
-          </button>
+            {isPending ? t(isServerWaking ? 'server.waiting' : 'scanner.analyzing') : t('scanner.submit')}
+          </BusyButton>
+          <PasteButton
+            onPaste={handlePaste}
+            onFail={(reason) => setNotice(reason === 'empty' ? 'pasteEmpty' : 'pasteBlocked')}
+          />
         </div>
 
-        <div hidden={scannerMode !== 'single'}>
-          <form onSubmit={handleSubmit} noValidate>
-            <label htmlFor="scanner-url" className="ui-label">
-              {t('scanner.label')}
-            </label>
+        {clientError ? (
+          <p id={CLIENT_ERROR_ID} role="alert" className="text-danger mt-2 text-sm">
+            {clientError}
+          </p>
+        ) : null}
 
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-              <input
-                id="scanner-url"
-                name="url"
-                ref={urlInputRef}
-                type="text"
-                inputMode="url"
-                autoComplete="off"
-                spellCheck={false}
-                value={url}
-                onChange={(event) => handleChange(event.target.value)}
-                aria-describedby={describedBy}
-                aria-invalid={activeErrorId !== null}
-                placeholder={t('scanner.placeholder')}
-                className="ui-input min-w-0 flex-1 px-3.5 py-3 font-mono text-sm"
-              />
-              <BusyButton
-                type="submit"
-                isBusy={isPending}
-                className="ui-button ui-button-primary shrink-0 px-6"
-              >
-                {isPending ? t(isServerWaking ? 'server.waiting' : 'scanner.analyzing') : t('scanner.submit')}
-              </BusyButton>
-              <PasteButton
-                onPaste={handlePaste}
-                onFail={(reason) => setNotice(reason === 'empty' ? 'pasteEmpty' : 'pasteBlocked')}
-              />
-            </div>
+        {notice ? (
+          <p role="status" className="body-secondary mt-2 text-sm leading-6">
+            {t(NOTICE_KEYS[notice])}
+          </p>
+        ) : null}
 
-            {clientError ? (
-              <p id={CLIENT_ERROR_ID} role="alert" className="text-danger mt-2 text-sm">
-                {clientError}
-              </p>
-            ) : null}
+        {/* Reading a code starts over, so what was typed or shown before goes away. */}
+        <QrReader ref={qrReaderRef} onStart={() => handleChange('')} onRead={handleRead} />
 
-            {notice ? (
-              <p role="status" className="body-secondary mt-2 text-sm leading-6">
-                {t(NOTICE_KEYS[notice])}
-              </p>
-            ) : null}
+        {isPending && isServerWaking ? (
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <p role="status" className="text-content-primary text-sm font-bold">
+              {t('scanner.queued')}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                reset();
+                inputRef.current?.focus();
+              }}
+              className="ui-button ui-button-secondary"
+            >
+              {t('scanner.cancel')}
+            </button>
+          </div>
+        ) : null}
+      </form>
 
-            {/* Reading a code starts over, so what was typed or shown before goes away. */}
-            <QrReader ref={qrReaderRef} onStart={() => handleChange('')} onRead={handleRead} />
+      {phone !== null ? (
+        <div ref={phoneRef} role="status">
+          <PhoneResult phone={phone} />
+        </div>
+      ) : null}
 
-            {isPending && isServerWaking ? (
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <p role="status" className="text-content-primary text-sm font-bold">
-                  {t('scanner.queued')}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    cancelScan();
-                    urlInputRef.current?.focus();
-                  }}
-                  className="ui-button ui-button-secondary"
-                >
-                  {t('scanner.cancel')}
-                </button>
-              </div>
-            ) : null}
-          </form>
+      {messageLinks.length > 0 ? (
+        <div ref={checklistRef} className="border-border-default mt-6 scroll-mb-4 border-t pt-5">
+          <p
+            ref={messageLinksRef}
+            tabIndex={-1}
+            className="text-content-primary mb-4 text-sm leading-6 outline-none"
+          >
+            {t('scanner.message.manyLinks', { count: messageLinks.length })}
+          </p>
+          <LinkChecklist key={messageLinks.join('\n')} links={messageLinks} />
+        </div>
+      ) : null}
 
-          {phone !== null ? (
-            <div ref={phoneRef} role="status">
-              <PhoneResult phone={phone} />
-            </div>
+      {/* Below the list, or a phone would show the signs but not the button that checks the links. */}
+      {response === null ? <div ref={signsRef}>{signsPanel}</div> : null}
+
+      {error !== null ? (
+        <div ref={alertRef} role="alert" className="ui-alert mt-5 scroll-mb-24 p-4">
+          <p className="text-sm font-bold">{localizeApiError(t, error)}</p>
+          {serverFieldError !== null ? (
+            <p id={SERVER_FIELD_ERROR_ID} className="mt-1 text-sm opacity-90">
+              {localizeValidationMessage(t, serverFieldError)}
+            </p>
           ) : null}
-
-          {scannerMode === 'single' && !scanResponse ? (
-            <div ref={signsRef}>
-              <MessageSigns signs={signs} helpLink={helpLink} />
-              <MessagePhones phones={messagePhones} />
-            </div>
+          {error.code === 'ANONYMOUS_TRIAL_EXHAUSTED' ? (
+            <Link
+              to="/license"
+              className="text-accent-strong mt-3 inline-flex py-0.5 text-sm font-bold underline"
+            >
+              {t('scanner.trialResultLink')}
+            </Link>
           ) : null}
+        </div>
+      ) : null}
 
-          {apiError ? (
-            <div ref={alertRef} role="alert" className="ui-alert mt-5 scroll-mb-24 p-4">
-              <p className="text-sm font-bold">{displayMessage(t, apiError)}</p>
-              {serverFieldError ? (
-                <p id={SERVER_FIELD_ERROR_ID} className="mt-1 text-sm opacity-90">
-                  {localizeValidationMessage(t, serverFieldError)}
-                </p>
-              ) : null}
-              {apiError.code === 'ANONYMOUS_TRIAL_EXHAUSTED' ? (
+      {response !== null ? (
+        <div ref={resultRef} className="mt-6">
+          {/* The page scrolls to the score, so the signs stand below it to be seen. */}
+          <ScanResult data={response.data} signs={signsPanel} />
+
+          <p className="body-muted mt-4 text-xs leading-5">
+            {isLicensed && response.data.scanId ? (
+              <>
                 <Link
-                  to="/license"
-                  className="text-accent-strong mt-3 inline-flex py-0.5 text-sm font-bold underline"
+                  to={'/scans/' + encodeURIComponent(response.data.scanId)}
+                  className="text-accent-strong text-sm font-bold underline underline-offset-4"
                 >
+                  {t('scanner.savedResultLink')}
+                </Link>{' '}
+                {t('scanner.savedResultDescription')}
+              </>
+            ) : (
+              <>
+                {t('scanner.trialResult')}{' '}
+                <Link to="/license" className="text-accent-strong font-bold underline underline-offset-4">
                   {t('scanner.trialResultLink')}
                 </Link>
-              ) : null}
-            </div>
-          ) : null}
-
-          {scanResponse ? (
-            <div ref={resultRef} className="border-border-default mt-8 border-t">
-              {/* The page scrolls to the score, so the signs stand below it to be seen. */}
-              <ScanResult
-                data={scanResponse.data}
-                signs={
-                  signs.length + messagePhones.length > 0 ? (
-                    <>
-                      <MessageSigns signs={signs} helpLink={helpLink} />
-                      <MessagePhones phones={messagePhones} />
-                    </>
-                  ) : null
-                }
-              />
-
-              <div className="border-border-default mt-6 border-t pt-4">
-                {isLicensed && scanResponse.data.scanId ? (
-                  <>
-                    <Link
-                      to={'/scans/' + encodeURIComponent(scanResponse.data.scanId)}
-                      className="text-accent-strong text-sm font-bold underline underline-offset-4"
-                    >
-                      {t('scanner.savedResultLink')}
-                    </Link>
-                    <p className="body-muted mt-1 text-xs">{t('scanner.savedResultDescription')}</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="body-muted text-xs">{t('scanner.trialResult')}</p>
-                    <Link
-                      to="/license"
-                      className="text-accent-strong mt-1 inline-flex py-0.5 text-sm font-bold underline underline-offset-4"
-                    >
-                      {t('scanner.trialResultLink')}
-                    </Link>
-                  </>
-                )}
-                <p className="body-muted mt-3 text-xs">
-                  {t('scanner.engineVersion', { version: scanResponse.meta.engineVersion })}
-                </p>
-              </div>
-            </div>
-          ) : null}
+              </>
+            )}
+            {' · '}
+            {t('scanner.engineVersion', { version: response.meta.engineVersion })}
+          </p>
         </div>
-
-        <div hidden={scannerMode !== 'batch'}>
-          <div ref={batchRef} className="scroll-mb-4">
-            {messageLinks.length > 0 ? (
-              <p
-                ref={messageLinksRef}
-                tabIndex={-1}
-                className="surface-inset text-content-primary mb-5 p-4 text-sm leading-6"
-              >
-                {t('scanner.message.manyLinks', { count: messageLinks.length })}
-              </p>
-            ) : null}
-            <BatchScanner
-              key={messageLinks.join('\n')}
-              initialInput={messageLinks.join('\n')}
-              onPendingChange={setIsBatchPending}
-            />
-          </div>
-          {/* Below the form, or a phone would show the signs but not the button that checks the links. */}
-          {scannerMode === 'batch' ? (
-            <>
-              <MessageSigns signs={signs} helpLink={helpLink} />
-              <MessagePhones phones={messagePhones} />
-            </>
-          ) : null}
-        </div>
-      </div>
+      ) : null}
     </section>
   );
 }

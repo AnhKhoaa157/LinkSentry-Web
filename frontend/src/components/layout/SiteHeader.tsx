@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 
 import { Brand } from '@/components/layout/Brand';
+import { NavIcon, type IconName } from '@/components/layout/NavIcon';
 import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
@@ -9,19 +10,25 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { useLocale } from '@/lib/i18n/useLocale';
 import { cn } from '@/lib/utils/cn';
 
-/** Wordmark and primary navigation. */
+interface NavigationItem {
+  readonly to: string;
+  readonly label: string;
+  /** Only pages with an icon are in the menu of a phone. The footer has the rest. */
+  readonly icon?: IconName;
+}
+
+/** Wordmark and primary navigation, which a phone shows along the bottom of the screen. */
 export function SiteHeader() {
   const { t } = useLocale();
   const { isLicensed } = useLicense();
-  const navigation: readonly { to: string; label: string; isWideOnly?: boolean }[] = [
-    { to: '/', label: t('nav.home') },
-    ...(isLicensed ? [{ to: '/history', label: t('nav.history') }] : []),
-    { to: '/help', label: t('nav.help') },
-    // A phone has no room for every page. The footer has the rest, and the badge opens the licence.
-    { to: '/scams', label: t('nav.scams'), isWideOnly: isLicensed },
-    { to: '/quiz', label: t('nav.quiz') },
-    { to: '/methodology', label: t('nav.methodology'), isWideOnly: true },
-    { to: '/license', label: t('nav.license'), isWideOnly: true },
+  const navigation: readonly NavigationItem[] = [
+    { to: '/', label: t('nav.home'), icon: '/' },
+    ...(isLicensed ? [{ to: '/history', label: t('nav.history'), icon: '/history' } as const] : []),
+    { to: '/scams', label: t('nav.scams'), icon: '/scams' },
+    { to: '/help', label: t('nav.help'), icon: '/help' },
+    { to: '/quiz', label: t('nav.quiz'), icon: '/quiz' },
+    { to: '/methodology', label: t('nav.methodology') },
+    { to: '/license', label: t('nav.license') },
   ];
 
   return (
@@ -32,13 +39,7 @@ export function SiteHeader() {
         <nav aria-label={t('nav.main')} className="site-header__navigation">
           <ul className="site-navigation">
             {navigation.map((item) => (
-              <li
-                key={item.to}
-                className={cn(
-                  item.isWideOnly && 'site-navigation__wide',
-                  item.to === '/scams' && 'site-navigation__scams',
-                )}
-              >
+              <li key={item.to} className={item.icon ? undefined : 'site-navigation__wide'}>
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
@@ -51,6 +52,7 @@ export function SiteHeader() {
                     )
                   }
                 >
+                  {item.icon ? <NavIcon name={item.icon} /> : null}
                   {item.label}
                 </NavLink>
               </li>

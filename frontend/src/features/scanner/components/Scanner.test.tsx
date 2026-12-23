@@ -50,7 +50,8 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const HINT_TEXT = 'Paste a link, a whole message, or a phone number. Only a link is sent, to be scored.';
+const HINT_TEXT =
+  'One link or several, a whole message, or a phone number. Only links are sent, to be scored.';
 const NO_LINK_TEXT =
   'No link found. Paste a link such as https://example.com, a whole message that contains one, or a phone number.';
 
@@ -230,20 +231,16 @@ describe('Scanner', () => {
     expect(screen.queryByRole('button', { name: 'Paste and check' })).not.toBeInTheDocument();
   });
 
-  it('scans the link in a pasted screenshot, but leaves pasted text and the batch tab alone', async () => {
+  it('scans the link in a pasted screenshot, but leaves pasted text alone', async () => {
     vi.mocked(readQrFromImage).mockClear().mockResolvedValue(SHARED_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
-    const user = userEvent.setup();
     const paste = (text: string) =>
       fireEvent.paste(document.body, { clipboardData: { files: [qrImage()], getData: () => text } });
     renderWithProviders(<Scanner />);
 
     paste('Text that came with a picture of itself');
-    await user.click(screen.getByRole('button', { name: 'Several links' }));
-    paste('');
     expect(readQrFromImage).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'One link' }));
     paste('');
     expect(await screen.findByText('25')).toBeInTheDocument();
     expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
@@ -484,7 +481,9 @@ describe('Scanner', () => {
     await user.type(urlInput(), 'http://login.example.com.security-check.invalid/account');
     await user.click(analyzeButton());
 
-    const analysed = await screen.findByText('http://login.example.com.security-check.invalid/account');
+    const analysed = await screen.findByText('http://login.example.com.security-check.invalid/account', {
+      selector: 'p',
+    });
     expect(analysed.tagName).toBe('P');
     expect(analysed).not.toHaveAttribute('href');
     // Text and places to wrap only: nothing in the redacted value became live markup.
@@ -703,23 +702,19 @@ describe('Scanner', () => {
     expect(describedByText(urlInput())).toEqual([HINT_TEXT]);
   });
 
-  it('switches between single and batch scan modes without losing the single-scan form', async () => {
+  it('submits on Enter, but not while a word is being composed or for a new line', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();
 
     renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'https://example.com');
+    fireEvent.keyDown(urlInput(), { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(urlInput(), { key: 'Enter', shiftKey: true });
+    expect(postSpy).not.toHaveBeenCalled();
 
-    const singleMode = screen.getByRole('button', { name: 'One link' });
-    const batchMode = screen.getByRole('button', { name: 'Several links' });
-    expect(singleMode).toHaveAttribute('aria-pressed', 'true');
-    expect(batchMode).toHaveAttribute('aria-pressed', 'false');
-
-    await user.click(batchMode);
-    expect(screen.getByLabelText('Links to check')).toBeVisible();
-    expect(batchMode).toHaveAttribute('aria-pressed', 'true');
-
-    await user.click(singleMode);
-    expect(urlInput()).toBeVisible();
-    expect(singleMode).toHaveAttribute('aria-pressed', 'true');
+    await user.keyboard('{Enter}');
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(postSpy).toHaveBeenCalledOnce();
   });
 
   it('finds the link in a pasted message, sends nothing but the link, and says so', async () => {
@@ -738,7 +733,7 @@ describe('Scanner', () => {
     expect(screen.getByText(/only the link is sent; the rest never leaves your device/i)).toBeInTheDocument();
   });
 
-  it('never picks one of several links: it lists them all for a batch scan', async () => {
+  it('never picks one of several links: it lists them all to be ticked', async () => {
     const postSpy = vi.spyOn(apiClient, 'post');
     const user = userEvent.setup();
 
@@ -748,11 +743,12 @@ describe('Scanner', () => {
     await user.click(analyzeButton());
 
     expect(screen.getByText(/your message has 2 links/i)).toHaveFocus();
-    expect(screen.getByLabelText('Links to check')).toBeVisible();
-    expect(screen.getByLabelText('Links to check')).toHaveValue(
-      'https://vietcombank.com.vn\nhttps://vcb-xacthuc.top/a',
-    );
+    expect(screen.getByRole('checkbox', { name: 'https://vietcombank.com.vn' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'https://vcb-xacthuc.top/a' })).toBeChecked();
     expect(postSpy).not.toHaveBeenCalled();
+
+    await user.type(urlInput(), '!');
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   });
 
   it('brings an error, then the result, into view', async () => {

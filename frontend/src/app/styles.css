@@ -40,9 +40,9 @@
   --danger: #be123c;
   --space-page-x: clamp(1rem, 4vw, 2.75rem);
   --space-section: clamp(2.75rem, 6vw, 5rem);
-  --radius-panel: 1.125rem;
-  --shadow-panel: 0 18px 48px rgb(20 36 59 / 7%);
-  --shadow-panel-hover: 0 3px 0 rgb(20 36 59 / 3%), 0 24px 48px rgb(20 36 59 / 11%);
+  --radius-panel: 1.25rem;
+  --shadow-panel: 0 10px 32px rgb(20 36 59 / 5%);
+  --shadow-panel-hover: 0 12px 36px rgb(20 36 59 / 8%);
   --motion-fast: 160ms;
   --motion-standard: 220ms;
 }
@@ -163,13 +163,20 @@
     }
   }
 
+  /* The menu is at the bottom of the screen here. */
+  @media (max-width: 42.5em) {
+    html {
+      scroll-padding-block: 4.75rem 5rem;
+    }
+  }
+
   body {
     min-width: 320px;
     background-color: var(--surface-canvas);
     background-image: radial-gradient(
-      circle at 86% -8%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
-      transparent 34rem
+      ellipse 60rem 30rem at 50% -6rem,
+      color-mix(in srgb, var(--accent) 13%, transparent),
+      transparent
     );
     color: var(--content-primary);
     font-family: var(--font-sans);
@@ -219,7 +226,7 @@
     max-width: 78rem;
     margin-inline: auto;
     padding-inline: var(--space-page-x);
-    padding-block: clamp(2.5rem, 5vw, 4.75rem);
+    padding-block: clamp(1.5rem, 4.5vw, 4rem);
   }
 
   .site-header {
@@ -261,6 +268,11 @@
     align-items: center;
     justify-content: center;
     white-space: nowrap;
+  }
+
+  /* Only a phone has them, where the menu is a row of tabs. */
+  .site-navigation__icon {
+    display: none;
   }
 
   .site-header__controls {
@@ -313,8 +325,16 @@
     gap: clamp(2.25rem, 4.5vw, 3.75rem);
   }
 
+  .home-start {
+    display: grid;
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
   .home-hero {
-    align-items: center;
+    text-align: center;
   }
 
   .home-shortcut {
@@ -325,49 +345,44 @@
     border-color: var(--accent);
   }
 
-  .home-boundary-grid > li > .surface-panel {
-    transition:
-      transform var(--motion-standard) ease,
-      box-shadow var(--motion-standard) ease,
-      border-color var(--motion-standard) ease;
-  }
-
-  .home-boundary-grid > li > .surface-panel:hover {
-    transform: translateY(-3px) perspective(900px) rotateX(0.4deg);
-    border-color: color-mix(in srgb, var(--accent) 25%, var(--border-default));
-    box-shadow: var(--shadow-panel-hover);
-  }
-
   .scanner-panel {
-    box-shadow:
-      0 3px 0 color-mix(in srgb, var(--accent) 5%, var(--border-default)),
-      0 24px 64px rgb(20 36 59 / 9%);
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border-default));
+    border-radius: 1.5rem;
   }
 
-  .scanner-panel__header {
-    background: color-mix(in srgb, var(--surface-panel) 82%, var(--surface-inset));
-  }
-
-  .scanner-panel__score {
-    border-color: color-mix(in srgb, var(--accent) 18%, var(--border-default));
-    background: linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--accent-soft) 68%, var(--surface-panel)),
-      var(--surface-panel)
-    );
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, #ffffff 75%, transparent),
-      0 12px 28px color-mix(in srgb, var(--ink-100) 8%, transparent);
+  /* Grows with a long message, where the browser can. */
+  .scanner-input {
+    field-sizing: content;
+    min-height: 5rem;
+    max-height: 14rem;
+    resize: vertical;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
   }
 
   /* The score card takes the tone of the server's risk level. */
   .scan-result__score[data-risk] {
     border-color: color-mix(in srgb, var(--risk-tone) 45%, var(--border-default));
-    background: linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--risk-tone) 14%, var(--surface-panel)),
-      var(--surface-panel)
-    );
+    background: color-mix(in srgb, var(--risk-tone) 7%, var(--surface-panel));
+    overflow: hidden;
+  }
+
+  .scan-result__level {
+    color: var(--risk-tone);
+  }
+
+  .scan-result__bar {
+    display: block;
+    width: 100%;
+    height: 0.4rem;
+  }
+
+  .scan-result__track {
+    fill: color-mix(in srgb, var(--risk-tone) 18%, transparent);
+  }
+
+  .scan-result__fill {
+    fill: var(--risk-tone);
   }
 
   .scan-result__score[data-risk='LOW'] {
@@ -566,8 +581,8 @@
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 4.6vw, 3.8rem);
     font-weight: 750;
-    letter-spacing: -0.055em;
-    line-height: 1.02;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
   }
 
   .section-title {
@@ -650,7 +665,7 @@
     justify-content: center;
     gap: 0.5rem;
     border: 1px solid transparent;
-    border-radius: 0.7rem;
+    border-radius: 0.8rem;
     padding-inline: 1rem;
     font-size: 0.875rem;
     font-weight: 750;
@@ -679,9 +694,7 @@
   .ui-button-primary {
     color: #ffffff;
     background: var(--accent);
-    box-shadow:
-      0 3px 0 color-mix(in srgb, var(--accent-strong) 55%, transparent),
-      0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 24%, transparent);
   }
 
   .ui-button-primary:hover:not(:disabled) {
@@ -696,7 +709,6 @@
     border-color: var(--border-strong);
     color: var(--content-primary);
     background: var(--surface-raised);
-    box-shadow: 0 2px 0 color-mix(in srgb, var(--border-strong) 58%, transparent);
   }
 
   .ui-button-secondary:hover:not(:disabled) {
@@ -1240,15 +1252,29 @@
     gap: 0.6rem 0.75rem;
   }
 
+  /* A filter would tie the tabs to the header instead of the screen. */
+  .site-header {
+    background: var(--surface-panel);
+    backdrop-filter: none;
+  }
+
   .site-header__navigation {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin-inline: calc(var(--space-page-x) * -1);
-    padding-inline: var(--space-page-x);
+    position: fixed;
+    inset: auto 0 0;
+    border-top: 1px solid var(--border-default);
+    padding: 0.25rem 0.5rem max(0.25rem, env(safe-area-inset-bottom));
+    background: var(--surface-panel);
+    box-shadow: 0 -6px 24px rgb(20 36 59 / 6%);
   }
 
   .site-navigation {
-    justify-content: flex-start;
+    flex-wrap: nowrap;
+    justify-content: stretch;
+  }
+
+  .site-navigation > li {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .site-navigation__wide {
@@ -1256,9 +1282,42 @@
   }
 
   .site-navigation__link {
-    min-height: 2.35rem;
-    padding-inline: 0.6rem;
-    font-size: 0.78rem;
+    width: 100%;
+    min-height: 3.1rem;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-radius: 0.8rem;
+    padding: 0.3rem 0.1rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .site-navigation__icon {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Room for the tabs under the last line of the page, and under the chat button. */
+  .site-footer {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+
+  .chat-widget {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .chat-launcher[data-aside]:not(:focus-visible) {
+    transform: translateY(calc(100% + 6rem));
+  }
+
+  .chat-panel {
+    height: min(36rem, calc(100dvh - 13rem));
   }
 
   .site-header__controls {
@@ -1325,15 +1384,31 @@
     grid-row: auto;
   }
 
+  .site-header__navigation {
+    position: static;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .site-navigation {
+    flex-wrap: wrap;
+  }
+
+  .site-navigation > li {
+    flex: 1 0 auto;
+  }
+
+  .site-footer {
+    padding-bottom: 0;
+  }
+
+  .chat-widget {
+    bottom: 1rem;
+  }
+
   .site-header__controls {
     justify-content: flex-start;
-  }
-}
-
-/* Four pages do not fit on one line here. The home page and the footer lead to this one. */
-@media (max-width: 22em) {
-  .site-navigation__scams {
-    display: none;
   }
 }
 
@@ -1357,7 +1432,6 @@
     transition-duration: 0.01ms !important;
   }
 
-  .home-boundary-grid > li > .surface-panel:hover,
   .license-steps__card:hover,
   .ui-button:hover:not(:disabled) {
     transform: none;

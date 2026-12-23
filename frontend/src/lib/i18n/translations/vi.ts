@@ -80,7 +80,6 @@ export const vi: Record<TranslationKey, string> = {
   'footer.description':
     'LinkSentry chỉ đọc chữ trong link, không mở link. Điểm thấp không có nghĩa là link an toàn.',
 
-  'home.eyebrow': 'Kiểm tra link, có giải thích',
   'app.title': 'LinkSentry: link này có gì đáng ngờ?',
   'app.skipToContent': 'Tới nội dung chính',
 
@@ -88,7 +87,6 @@ export const vi: Record<TranslationKey, string> = {
   'home.description':
     'Dán link hoặc cả tin nhắn để xem có gì đáng ngờ, vì sao, và nên làm gì tiếp. LinkSentry không mở link.',
   'home.boundaryHeading': 'LinkSentry kiểm tra thế nào?',
-  'home.boundaryIntro': 'LinkSentry đọc kỹ từng phần của địa chỉ, như khi bạn tự xem link trước khi bấm.',
   'home.boundary.1.title': 'Không bao giờ mở link',
   'home.boundary.1.body':
     'Không tải trang, không tra tên miền, không đi theo chuyển hướng. Người gửi link không biết bạn đã kiểm tra.',
@@ -240,8 +238,9 @@ export const vi: Record<TranslationKey, string> = {
 
   'scanner.formTitle': 'Kiểm tra link',
   'scanner.label': 'Link, tin nhắn hoặc số điện thoại',
-  'scanner.hint': 'Dán một link, cả tin nhắn, hoặc một số điện thoại. Chỉ link được gửi đi để chấm điểm.',
-  'scanner.placeholder': 'https://example.com/dang-nhap',
+  'scanner.hint':
+    'Một hay nhiều link, cả tin nhắn, hoặc một số điện thoại. Chỉ link được gửi đi để chấm điểm.',
+  'scanner.placeholder': 'Dán vào đây',
   'scanner.submit': 'Kiểm tra',
   'scanner.unwrapped':
     'Link này do Facebook, Google hoặc một trang khác bọc lại. LinkSentry kiểm tra địa chỉ thật nằm bên trong.',
@@ -319,15 +318,14 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.shared.missing': 'Không nhận được nội dung bạn chia sẻ. Hãy dán vào ô bên dưới.',
   'scanner.analyzedLink': 'Link đã kiểm tra (đã ẩn thông tin riêng)',
   'scanner.details': 'Chi tiết của link',
-  'scanner.scoreLabel': 'Điểm rủi ro',
   'scanner.scoreOutOf': '/100',
   'scanner.resultNote': 'Điểm này chỉ dựa trên chữ trong link. Điểm thấp không có nghĩa là link an toàn.',
   'scanner.savedResultLink': 'Mở kết quả đã lưu',
   'scanner.savedResultDescription': 'Chỉ các thiết bị cùng giấy phép này mới xem được.',
   'scanner.trialResult': 'Lần kiểm tra này không được lưu.',
   'scanner.trialResultLink': 'Xem các loại giấy phép',
+  'scanner.moreFindings': 'Xem thêm {count} dấu hiệu',
   'scanner.findingsHeading': 'Dấu hiệu tìm thấy',
-  'scanner.findingsCount': '{count} dấu hiệu',
   'scanner.mistake.link': 'Kết quả này sai?',
   'scanner.mistake.note':
     'Báo trên GitHub: cần tài khoản, ai cũng đọc được. Chỉ điểm và tên quy tắc được điền sẵn, không có link.',
@@ -340,25 +338,16 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.analyzedAt': 'Kiểm tra lúc {date}',
   'scanner.limitTitle': 'Kết quả này không thể chứng minh điều gì',
   'scanner.limitBody': 'LinkSentry không mở link, nên không biết trang đó chứa gì hay chuyển tới đâu.',
-  'scanner.modeLabel': 'Cách kiểm tra',
-  'scanner.mode.single': 'Một link',
-  'scanner.mode.batch': 'Nhiều link',
-  'scanner.batch.label': 'Các link cần kiểm tra',
-  'scanner.batch.hint': 'Mỗi dòng một link, hoặc dán cả tin nhắn. Tối đa {limit} link.',
-  'scanner.batch.placeholder': 'https://example.invalid/thu-nhat\nhttps://example.invalid/thu-hai',
-  'scanner.batch.error.empty': 'Hãy dán ít nhất một link.',
-  'scanner.batch.error.tooMany': 'Mỗi lần chỉ được tối đa {limit} link.',
-  'scanner.batch.start': 'Kiểm tra tất cả',
+  'scanner.batch.label': 'Các link tìm thấy',
+  'scanner.batch.limit':
+    'Mỗi lần kiểm tra được tối đa {limit} link. Xong lượt này, các link còn lại sẽ được chọn sẵn.',
+  'scanner.batch.start': 'Kiểm tra {count} link',
   'scanner.batch.starting': 'Đang kiểm tra…',
-  'scanner.batch.resultsTitle': 'Kết quả của các link',
-  'scanner.batch.row': 'Dòng {number}',
-  'scanner.batch.progress': 'Đã xử lý {completed}/{total} link hợp lệ.',
-  'scanner.batch.resultsSummary': 'Đã hoàn tất {completed}/{total} link hợp lệ.',
+  'scanner.batch.resultsSummary': 'Đã kiểm tra {completed}/{total} link.',
   'scanner.batch.reasons': 'Xem {count} dấu hiệu',
   'scanner.batch.notSaved': 'Các kết quả này không được lưu.',
   'scanner.batch.stopped': 'Đã dừng vì hết lượt hoặc máy chủ báo lỗi. Các kết quả đã có vẫn được giữ lại.',
   'scanner.batch.status.invalid': 'Không hợp lệ',
-  'scanner.batch.status.queued': 'Đang chờ',
   'scanner.batch.status.scanning': 'Đang kiểm tra',
   'scanner.batch.status.complete': 'Hoàn tất',
   'scanner.batch.status.failed': 'Thất bại',
@@ -370,7 +359,6 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.batch.csv.findings': 'Số dấu hiệu',
   'scanner.batch.csv.analyzedAt': 'Thời gian kiểm tra',
 
-  'domain.host': 'Tên miền nào đứng sau link này?',
   'domain.owner':
     'Phần in đậm là tên miền đã đăng ký, cho biết chủ thật của link. Phần đứng trước nó thì chủ tên miền đặt gì cũng được.',
   'domain.readable': 'Tên này đọc ra là:',

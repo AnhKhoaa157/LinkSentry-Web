@@ -76,11 +76,11 @@ test('finds the links in a whole message and sends only them', async ({ page, ap
   await page.goto('/');
 
   await submit(page, `Vietcombank kính báo: xem ${OFFICIAL} rồi xác minh tại ${SUSPICIOUS} trước 17h.`);
-  await expect(page.getByRole('button', { name: 'Kiểm tra tất cả' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Kiểm tra 2 link' })).toBeInViewport({ ratio: 1 });
   await expect(page.getByText('Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.')).toBeVisible();
-  await page.getByRole('button', { name: 'Kiểm tra tất cả' }).click();
+  await page.getByRole('button', { name: 'Kiểm tra 2 link' }).click();
 
-  await expect(page.getByText(/Đã hoàn tất 2\/2/)).toBeVisible();
+  await expect(page.getByText('Đã kiểm tra 2/2 link.')).toBeVisible();
   expect(api.postsTo('/scans/batch')).toEqual([{ urls: [OFFICIAL, SUSPICIOUS] }]);
   await page.getByText('Xem 1 dấu hiệu').click();
   await expect(page.getByText('Tên thương hiệu nằm ngoài tên miền chính thức')).toBeVisible();
