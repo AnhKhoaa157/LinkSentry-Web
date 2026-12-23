@@ -144,6 +144,25 @@ export const QUESTIONS = [
     isReal: false,
   },
   { id: 'wallet', claim: 'Viettel Money', link: ['https://', 'viettelmoney.vn', '/'], isReal: true },
+  {
+    id: 'powerBill',
+    claim: 'EVN',
+    link: ['https://evn.com.vn.', 'tra-cuu-tien-dien-no.top', '/thanh-toan'],
+    isReal: false,
+  },
+  { id: 'police', claim: 'VNeID', link: ['https://', 'vneid.gov.vn', '/'], isReal: true },
+  {
+    id: 'cheapFlight',
+    claim: 'Vietjet',
+    link: ['https://', 'vietjetair-ve-re-dip-tet.shop', '/dat-cho'],
+    isReal: false,
+  },
+  {
+    id: 'flight',
+    claim: 'Bamboo Airways',
+    link: ['https://www.', 'bambooairways.com', '/'],
+    isReal: true,
+  },
 ] as const satisfies readonly Question[];
 
 export type QuizQuestion = (typeof QUESTIONS)[number];

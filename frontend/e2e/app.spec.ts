@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
 import encodeQR from 'qr';
 
 import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
@@ -155,13 +155,8 @@ test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
-test('reads the message in a screenshot on the device, and checks its link', async ({
-  page,
-  api,
-  context,
-}) => {
-  test.slow();
-  // A chat as a phone shows it, with the link broken over two lines.
+/** A chat as a phone shows it, with the link broken over two lines. */
+async function chatScreenshot(context: BrowserContext): Promise<Buffer> {
   const chat = await context.newPage();
   await chat.setViewportSize({ width: 390, height: 300 });
   await chat.setContent(
@@ -169,6 +164,16 @@ test('reads the message in a screenshot on the device, and checks its link', asy
   );
   const screenshot = await chat.screenshot();
   await chat.close();
+  return screenshot;
+}
+
+test('reads the message in a screenshot on the device, and checks its link', async ({
+  page,
+  api,
+  context,
+}) => {
+  test.slow();
+  const screenshot = await chatScreenshot(context);
   await page.goto('/');
 
   await page
@@ -180,6 +185,46 @@ test('reads the message in a screenshot on the device, and checks its link', asy
   await expect(page.getByText('Đây là chữ đọc được từ ảnh')).toBeVisible();
   await expect(page.getByText('Tin đòi mã OTP, mật khẩu hoặc số thẻ.')).toBeVisible();
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+});
+
+test('reads a screenshot shared from another app', async ({ page, api, context }) => {
+  test.slow();
+  const screenshot = await chatScreenshot(context);
+  await page.goto('/');
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+
+  await page.evaluate(
+    (bytes) => {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = '/share-target';
+      form.enctype = 'multipart/form-data';
+      const field = document.createElement('input');
+      field.type = 'file';
+      field.name = 'image';
+      const picked = new DataTransfer();
+      picked.items.add(new File([new Uint8Array(bytes)], 'chat.png', { type: 'image/png' }));
+      field.files = picked.files;
+      form.append(field);
+      document.body.append(form);
+      form.submit();
+    },
+    [...screenshot],
+  );
+
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible({ timeout: 30_000 });
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+});
+
+test('points out a foreign number inside a message', async ({ page, api }) => {
+  await page.goto('/');
+
+  await submit(page, 'Chuc mung ban trung thuong xe SH, goi ngay +855 12 345 678 de nhan qua');
+
+  await expect(page.getByText('Số điện thoại trong tin này')).toBeInViewport();
+  await expect(page.getByText('Đây là số nước ngoài (Campuchia).')).toBeVisible();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
 });
 
 test('explains a phone number without sending it', async ({ page, api }) => {

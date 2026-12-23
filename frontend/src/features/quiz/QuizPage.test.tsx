@@ -25,8 +25,8 @@ const button = (name: string) => screen.getByRole('button', { name });
 
 describe('quiz questions', () => {
   it('mixes real and fake links, each a link the scanner would read whole', () => {
-    expect(QUESTIONS).toHaveLength(30);
-    expect(new Set(QUESTIONS.map((question) => question.id)).size).toBe(30);
+    expect(QUESTIONS).toHaveLength(34);
+    expect(new Set(QUESTIONS.map((question) => question.id)).size).toBe(34);
     for (const question of QUESTIONS) {
       const link = question.link.join('');
       expect(findLinks(link)).toEqual([withoutNameBeforeHost(link)]);

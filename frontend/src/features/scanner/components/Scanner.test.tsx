@@ -386,7 +386,7 @@ describe('Scanner', () => {
     expect(postSpy).toHaveBeenCalledOnce();
     expect(postSpy).toHaveBeenCalledWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
     expect(urlInput()).toHaveValue(SHARED_URL);
-    expect(screen.queryByText('Receiving the link you shared…')).not.toBeInTheDocument();
+    expect(screen.queryByText('Receiving what you shared…')).not.toBeInTheDocument();
   });
 
   it('shows a notice while the shared link is on its way', () => {
@@ -395,10 +395,10 @@ describe('Scanner', () => {
 
     renderWithProviders(<Scanner />);
 
-    expect(screen.getByText('Receiving the link you shared…')).toBeInTheDocument();
+    expect(screen.getByText('Receiving what you shared…')).toBeInTheDocument();
   });
 
-  it('asks the user to paste the link when the share carried none, without calling the API', async () => {
+  it('asks the user to paste when the share was empty, without calling the API', async () => {
     vi.mocked(hasPendingSharedLaunch).mockReturnValue(true);
     vi.mocked(startSharedLaunch).mockReturnValue(Promise.resolve({ kind: 'missing' }));
     const postSpy = vi.spyOn(apiClient, 'post');
@@ -406,7 +406,7 @@ describe('Scanner', () => {
 
     renderWithProviders(<Scanner />);
 
-    const notice = 'No web link came through with what you shared. Paste the link below instead.';
+    const notice = 'Nothing came through from what you shared. Paste it below instead.';
     expect(await screen.findByText(notice)).toBeInTheDocument();
     expect(postSpy).not.toHaveBeenCalled();
 

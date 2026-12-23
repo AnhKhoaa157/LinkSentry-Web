@@ -1,4 +1,12 @@
-import { useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from 'react';
+import {
+  useEffect,
+  useEffectEvent,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type Ref,
+} from 'react';
 
 import {
   hasCamera,
@@ -21,7 +29,13 @@ const FAILURE_KEYS = {
 /** Whether the text was inside a QR code, or is what a picture without one shows. */
 export type ReadFrom = 'code' | 'words';
 
+export interface QrReaderHandle {
+  /** Reads a picture that came from elsewhere, such as one shared from another app. */
+  readonly readPicture: (image: Blob) => void;
+}
+
 interface Props {
+  readonly ref: Ref<QrReaderHandle>;
   readonly onStart: () => void;
   readonly onRead: (text: string, from: ReadFrom) => void;
 }
@@ -30,7 +44,7 @@ interface Props {
  * Reads a QR code with the camera, or a chosen or pasted picture: its QR code if it has one, or else
  * the words in it. Everything is read on the device.
  */
-export function QrReader({ onStart, onRead }: Props) {
+export function QrReader({ ref, onStart, onRead }: Props) {
   const { t } = useLocale();
   const [source, setSource] = useState<'camera' | 'image' | 'words' | null>(null);
   const [failure, setFailure] = useState<QrFailure | null>(null);
@@ -139,6 +153,10 @@ export function QrReader({ onStart, onRead }: Props) {
     event.preventDefault();
     read('image', (signal) => readImage(image, signal));
   });
+
+  useImperativeHandle(ref, () => ({
+    readPicture: (image) => read('image', (signal) => readImage(image, signal)),
+  }));
 
   // A screenshot can be pasted anywhere on the page.
   useEffect(() => {

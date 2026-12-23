@@ -54,8 +54,14 @@ describe('takeSharedLink', () => {
     expect(window.location.href).not.toContain('evil-domain');
   });
 
-  it('reports a missing link when what was shared holds none', async () => {
-    stubServiceWorker({ texts: ['Only words'] });
+  it('takes the words of a message without a link, which can have signs too', async () => {
+    stubServiceWorker({ texts: ['', 'Only words'] });
+
+    expect(await takeSharedLink()).toEqual({ kind: 'text', text: 'Only words' });
+  });
+
+  it('reports that nothing arrived when the share was empty', async () => {
+    stubServiceWorker({ texts: [''] });
 
     expect(await takeSharedLink()).toEqual({ kind: 'missing' });
     expect(window.location.search).toBe('');

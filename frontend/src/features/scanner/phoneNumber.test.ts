@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { readPhoneNumber } from '@/features/scanner/phoneNumber';
+import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 
 describe('readPhoneNumber', () => {
   it.each([
@@ -39,4 +39,32 @@ describe('readPhoneNumber', () => {
       expect(readPhoneNumber(text)).toBeNull();
     },
   );
+});
+
+describe('findCostlyNumbers', () => {
+  it.each([
+    ['Goi ngay +855 12 345 678 de nhan thuong', '+85512345678', 'foreign'],
+    ['Lien he (+44) 7911 123456.', '+447911123456', 'foreign'],
+    ['Call +1 202 555 0143 now', '+12025550143', 'foreign'],
+    ['Soan tin hoac goi 1900 1234, 8000d/phut', '19001234', 'paidHotline'],
+  ])('finds the number in "%s"', (message, number, kind) => {
+    expect(findCostlyNumbers(message)).toMatchObject([{ number, kind }]);
+  });
+
+  it.each([
+    'TK 0123456789 +12.500.000 VND luc 10:30',
+    'So du +1 200 000 d',
+    'PS: +85512345678 VND',
+    'Goi 0912 345 678 hoac +84 912 345 678',
+    'Ma don 19001234567890',
+    'Tong dai 1800 1234 mien phi',
+    'https://wa.me/+85512345678',
+    'Tang +123456789%',
+  ])('leaves "%s" alone', (message) => {
+    expect(findCostlyNumbers(message)).toEqual([]);
+  });
+
+  it('names a number once', () => {
+    expect(findCostlyNumbers('+855 12 345 678 / +85512345678')).toHaveLength(1);
+  });
 });

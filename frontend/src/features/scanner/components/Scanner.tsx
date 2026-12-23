@@ -6,13 +6,14 @@ import { useLicense } from '@/features/license/context/useLicense';
 import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
+import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
 import { PhoneResult } from '@/features/scanner/components/PhoneResult';
-import { QrReader, type ReadFrom } from '@/features/scanner/components/QrReader';
+import { QrReader, type QrReaderHandle, type ReadFrom } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
-import { readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
+import { findCostlyNumbers, readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
@@ -77,6 +78,8 @@ export function Scanner() {
   const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
     hasPendingSharedLaunch() ? 'receiving' : sample !== '' ? 'sample' : null,
   );
+  const [messagePhones, setMessagePhones] = useState<readonly PhoneNumber[]>([]);
+  const qrReaderRef = useRef<QrReaderHandle>(null);
   const urlInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
@@ -145,6 +148,8 @@ export function Scanner() {
       const links = findLinks(text);
       const foundSigns = messageSigns(text);
       setSigns(foundSigns);
+      const phones = findCostlyNumbers(text);
+      setMessagePhones(phones);
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         setMessageLinks(links);
@@ -152,7 +157,7 @@ export function Scanner() {
         return;
       }
 
-      if (links.length === 0 && foundSigns.length > 0) {
+      if (links.length === 0 && (foundSigns.length > 0 || phones.length > 0)) {
         setNotice('signsOnly');
         return;
       }
@@ -213,6 +218,9 @@ export function Scanner() {
         setNotice(null);
         setUrl(result.text);
         submitText(result.text);
+      } else if (result.kind === 'image') {
+        setNotice(null);
+        qrReaderRef.current?.readPicture(result.image);
       } else {
         setNotice(result.kind === 'missing' ? 'missing' : null);
       }
@@ -232,6 +240,7 @@ export function Scanner() {
     setUrl(value);
     setPhone(null);
     setSigns([]);
+    setMessagePhones([]);
     setClientError(null);
     setScanResponse(null);
     setApiError(null);
@@ -367,7 +376,7 @@ export function Scanner() {
             ) : null}
 
             {/* Reading a code starts over, so what was typed or shown before goes away. */}
-            <QrReader onStart={() => handleChange('')} onRead={handleRead} />
+            <QrReader ref={qrReaderRef} onStart={() => handleChange('')} onRead={handleRead} />
 
             {isPending && isServerWaking ? (
               <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -397,6 +406,7 @@ export function Scanner() {
           {scannerMode === 'single' && !scanResponse ? (
             <div ref={signsRef}>
               <MessageSigns signs={signs} helpLink={helpLink} />
+              <MessagePhones phones={messagePhones} />
             </div>
           ) : null}
 
@@ -424,7 +434,14 @@ export function Scanner() {
               {/* The page scrolls to the score, so the signs stand below it to be seen. */}
               <ScanResult
                 data={scanResponse.data}
-                signs={signs.length > 0 ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
+                signs={
+                  signs.length + messagePhones.length > 0 ? (
+                    <>
+                      <MessageSigns signs={signs} helpLink={helpLink} />
+                      <MessagePhones phones={messagePhones} />
+                    </>
+                  ) : null
+                }
               />
 
               <div className="border-border-default mt-6 border-t pt-4">
@@ -475,7 +492,12 @@ export function Scanner() {
             />
           </div>
           {/* Below the form, or a phone would show the signs but not the button that checks the links. */}
-          {scannerMode === 'batch' ? <MessageSigns signs={signs} helpLink={helpLink} /> : null}
+          {scannerMode === 'batch' ? (
+            <>
+              <MessageSigns signs={signs} helpLink={helpLink} />
+              <MessagePhones phones={messagePhones} />
+            </>
+          ) : null}
         </div>
       </div>
     </section>

@@ -251,4 +251,127 @@ export const SCAM_TYPES: readonly ScamType[] = [
       },
     },
   },
+  {
+    id: 'utility',
+    sample:
+      'Nhân viên điện lực thông báo: nhà anh chưa thanh toán tiền điện, sẽ bị cắt điện sau 2 giờ. Vui lòng kết bạn Zalo để được hướng dẫn cài ứng dụng thanh toán.',
+    copy: {
+      vi: {
+        title: 'Dọa cắt điện, cắt nước',
+        story:
+          'Người gọi tự nhận là nhân viên điện, nước hoặc nhà mạng, nói bạn nợ cước và sắp bị cắt, rồi bảo kết bạn Zalo hoặc cài ứng dụng để đóng tiền.',
+        signs: [
+          'Dọa cắt ngay trong vài giờ.',
+          'Bảo cài ứng dụng qua link gửi riêng.',
+          'Xin số tài khoản, ảnh căn cước hoặc mã OTP.',
+        ],
+        advice:
+          'Tự mở ứng dụng hoặc xem hóa đơn cũ để lấy số tổng đài rồi gọi hỏi. Đừng làm theo số vừa gọi.',
+      },
+      en: {
+        title: 'Threat to cut the power',
+        story:
+          'The caller claims to be from the power, water or phone company, says a bill is overdue, and has you add them on Zalo or install an app to pay.',
+        signs: [
+          'A threat to cut you off within hours.',
+          'An app to install from a private link.',
+          'A request for your bank account, ID card or OTP.',
+        ],
+        advice:
+          'Open the company app, or call the number on an old bill. Do not follow the number that called you.',
+      },
+    },
+  },
+  {
+    id: 'hospital',
+    sample:
+      'Con anh bị tai nạn ở trường, đang cấp cứu trong bệnh viện. Anh chuyển khoản gấp 20 triệu tiền viện phí để bác sĩ mổ ngay.',
+    copy: {
+      vi: {
+        title: 'Báo con đang cấp cứu',
+        story:
+          'Người gọi tự nhận là giáo viên hoặc bác sĩ, nói con bạn đang cấp cứu và cần chuyển tiền ngay thì mới mổ được.',
+        signs: [
+          'Gọi vào giờ học, khi bạn không ở cạnh con.',
+          'Giục chuyển tiền vào tài khoản cá nhân.',
+          'Không cho bạn cúp máy để hỏi lại.',
+        ],
+        advice:
+          'Cúp máy và gọi cho giáo viên của con. Bệnh viện vẫn cấp cứu trước, không đợi tiền chuyển khoản.',
+      },
+      en: {
+        title: 'Your child is in hospital',
+        story:
+          'The caller claims to be a teacher or a doctor and says your child needs surgery, but only once you have sent money.',
+        signs: [
+          'A call during school hours, when your child is not with you.',
+          'Pressure to pay into a personal account.',
+          'They do not let you hang up and check.',
+        ],
+        advice:
+          'Hang up and call the teacher you know. Hospitals treat emergencies first and do not wait for a transfer.',
+      },
+    },
+  },
+  {
+    id: 'ticket',
+    sample:
+      'Vé máy bay Tết giá rẻ, chỉ còn 3 suất. Anh chuyển khoản trước 50% giữ chỗ trong hôm nay, tối em gửi mã vé.',
+    copy: {
+      vi: {
+        title: 'Vé máy bay, phòng khách sạn giá rẻ',
+        story:
+          'Trang mạng xã hội đăng vé hoặc phòng rẻ hơn hẳn nơi khác, nhận tiền cọc rồi chặn bạn, hoặc gửi mã giữ chỗ chưa thanh toán.',
+        signs: [
+          'Giá rẻ bất thường vào dịp lễ, Tết.',
+          'Chỉ nhận chuyển khoản vào tài khoản cá nhân.',
+          'Giục đặt cọc vì sắp hết chỗ.',
+        ],
+        advice:
+          'Mua trên trang của hãng hoặc đại lý bạn tự tìm. Có mã vé thì nhập vào trang của hãng để kiểm tra.',
+      },
+      en: {
+        title: 'Cheap flights and hotel rooms',
+        story:
+          'A social media page offers tickets or rooms far below the usual price, takes a deposit and blocks you, or sends a booking code that was never paid for.',
+        signs: [
+          'Prices too low for a holiday season.',
+          'Only transfers to a personal account.',
+          'Pressure to pay a deposit before it sells out.',
+        ],
+        advice:
+          'Buy on the website of the airline or an agent you found yourself. Check a booking code on the airline website.',
+      },
+    },
+  },
+  {
+    id: 'romance',
+    sample:
+      'Anh gửi quà từ nước ngoài về tặng em, trong đó có nhiều tiền. Hải quan đang giữ, em đóng phí thông quan 15 triệu giúp anh nhé.',
+    copy: {
+      vi: {
+        title: 'Người yêu qua mạng',
+        story:
+          'Một người quen qua mạng, thường nói là lính, bác sĩ hoặc doanh nhân ở nước ngoài, tán tỉnh nhiều tuần rồi nhờ đóng phí nhận quà hoặc mượn tiền.',
+        signs: [
+          'Chưa từng gặp mặt, luôn có cớ để không gặp.',
+          'Quà bị hải quan giữ, phải đóng phí mới nhận.',
+          'Xin ảnh riêng tư, về sau dùng để dọa.',
+        ],
+        advice: 'Đừng gửi tiền hay ảnh riêng tư cho người chưa từng gặp. Hãy kể cho một người bạn tin tưởng.',
+      },
+      en: {
+        title: 'Online romance',
+        story:
+          'Someone you met online, often a soldier, doctor or businessman abroad, courts you for weeks and then needs a fee paid for a gift, or a loan.',
+        signs: [
+          'You have never met, and there is always a reason not to.',
+          'A gift held at customs until you pay a fee.',
+          'Requests for private pictures, used later to threaten you.',
+        ],
+        advice:
+          'Never send money or private pictures to someone you have not met. Tell a person you trust about it.',
+      },
+    },
+  },
 ];

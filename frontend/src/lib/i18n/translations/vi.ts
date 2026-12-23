@@ -64,6 +64,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.phone.unknown.what': 'Dãy số này không giống số điện thoại Việt Nam thông thường.',
   'scanner.phone.unknown.advice':
     'Có thể bạn gõ thiếu hoặc thừa số. Nếu nó đã gọi cho bạn đúng như vậy, đừng gọi lại.',
+  'scanner.phone.inMessage': 'Số điện thoại trong tin này',
   'scanner.phone.search': 'Tìm số này trên Google',
   'scanner.phone.note':
     'LinkSentry chỉ đọc dãy số, không biết ai đang dùng và không gửi số đi đâu. Nút trên mở Google với số này. Muốn báo số lừa đảo, hãy gọi 156.',
@@ -103,7 +104,7 @@ export const vi: Record<TranslationKey, string> = {
     'Mỗi lượt mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
   'home.installTitle': 'Khỏi cần sao chép link',
   'home.installDescription':
-    'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ rồi chọn LinkSentry là link được kiểm tra.',
+    'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ tin nhắn hoặc ảnh chụp màn hình rồi chọn LinkSentry.',
   'home.installButton': 'Cài LinkSentry',
   'help.eyebrow': 'Sau khi bấm',
   'help.title': 'Lỡ bấm rồi thì làm gì?',
@@ -173,6 +174,13 @@ export const vi: Record<TranslationKey, string> = {
   'quiz.toScanner': 'Quét một link',
   'quiz.note':
     'Các link giả ở đây do LinkSentry tự đặt ra. Địa chỉ thật vẫn có thể bị chép vào tin nhắn lừa đảo, nên khi tin nhắn hối thúc bạn, hãy tự mở ứng dụng hoặc tự gõ địa chỉ.',
+  'quiz.why.powerBill':
+    'Đầu link có evn.com.vn, nhưng tên miền thật ở cuối là tra-cuu-tien-dien-no.top. Ai cũng đặt được phần đứng trước.',
+  'quiz.why.police': 'Đuôi .gov.vn chỉ cấp cho cơ quan nhà nước Việt Nam, và đây đúng là trang của VNeID.',
+  'quiz.why.cheapFlight':
+    'Tên hãng bay nằm trong một tên miền dài có “ve-re-dip-tet”. Trang của Vietjet là vietjetair.com.',
+  'quiz.why.flight':
+    'bambooairways.com là trang của hãng. Tên miền .com vẫn có thể là trang thật của công ty Việt Nam.',
   'quiz.why.subdomain':
     '“vietcombank.com.vn.” đứng trước chỉ là tên miền phụ. Chủ của xac-minh-tai-khoan.top muốn đặt tên gì ở đó cũng được.',
   'quiz.why.www':
@@ -307,9 +315,8 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.qr.error.badImage': 'Không mở được ảnh này. Hãy thử ảnh khác, ví dụ ảnh chụp màn hình.',
   'scanner.qr.error.noCode':
     'Không đọc được mã QR hay chữ nào trong ảnh. Hãy chọn ảnh rõ hơn, ví dụ ảnh chụp màn hình.',
-  'scanner.shared.receiving': 'Đang nhận link bạn đã chia sẻ…',
-  'scanner.shared.missing':
-    'Không thấy link web nào trong nội dung bạn chia sẻ. Hãy dán link vào ô bên dưới.',
+  'scanner.shared.receiving': 'Đang nhận nội dung bạn đã chia sẻ…',
+  'scanner.shared.missing': 'Không nhận được nội dung bạn chia sẻ. Hãy dán vào ô bên dưới.',
   'scanner.analyzedLink': 'Link đã kiểm tra (đã ẩn thông tin riêng)',
   'scanner.details': 'Chi tiết của link',
   'scanner.scoreLabel': 'Điểm rủi ro',

@@ -70,6 +70,7 @@ export const en = {
   'scanner.phone.unknown.what': 'This does not look like a usual Vietnamese phone number.',
   'scanner.phone.unknown.advice':
     'A digit may be missing or extra. If it called you exactly like this, do not call back.',
+  'scanner.phone.inMessage': 'Phone numbers in this message',
   'scanner.phone.search': 'Search Google for this number',
   'scanner.phone.note':
     'LinkSentry only reads the digits. It does not know who uses the number and sends it nowhere. The button opens Google with it. To report a scam number in Vietnam, call 156.',
@@ -108,7 +109,7 @@ export const en = {
   'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
   'home.installTitle': 'No need to copy links',
   'home.installDescription':
-    'Install LinkSentry. When a strange message arrives, tap Share and choose LinkSentry to check its link.',
+    'Install LinkSentry. When a strange message arrives, share it or a screenshot of it and choose LinkSentry.',
   'home.installButton': 'Install LinkSentry',
   'help.eyebrow': 'After the click',
   'help.title': 'I clicked. What now?',
@@ -179,6 +180,13 @@ export const en = {
   'quiz.toScanner': 'Scan a link',
   'quiz.note':
     'The fake links are made up for this quiz. A genuine address can still be copied into a scam message, so when a message rushes you, open the app or type the address yourself.',
+  'quiz.why.powerBill':
+    'The link starts with evn.com.vn, but the real domain at the end is tra-cuu-tien-dien-no.top. Anyone can choose the part in front.',
+  'quiz.why.police': 'Only Vietnamese state bodies get a .gov.vn address, and this one is the site of VNeID.',
+  'quiz.why.cheapFlight':
+    'The airline name sits inside a long domain that also says “cheap tickets”. The site of Vietjet is vietjetair.com.',
+  'quiz.why.flight':
+    'bambooairways.com is the site of the airline. A .com domain can be the real one of a Vietnamese company.',
   'quiz.why.subdomain':
     '“vietcombank.com.vn.” in front is only a subdomain. Whoever owns xac-minh-tai-khoan.top can put any name there.',
   'quiz.why.www':
@@ -314,8 +322,8 @@ export const en = {
   'scanner.qr.error.badImage': 'This image could not be opened. Try another one, such as a screenshot.',
   'scanner.qr.error.noCode':
     'No QR code or words could be read in this picture. Choose a clearer one, such as a screenshot.',
-  'scanner.shared.receiving': 'Receiving the link you shared…',
-  'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
+  'scanner.shared.receiving': 'Receiving what you shared…',
+  'scanner.shared.missing': 'Nothing came through from what you shared. Paste it below instead.',
   'scanner.analyzedLink': 'Checked link (private parts hidden)',
   'scanner.details': 'Details of the link',
   'scanner.scoreLabel': 'Risk score',
