@@ -9,6 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class BrandLookalikeRuleTest {
@@ -83,6 +84,23 @@ class BrandLookalikeRuleTest {
 
         assertThat(shopee.analyze(urlFor("shoped.com", "shoped.com", List.of(), "/"))).isPresent();
         assertThat(shopee.analyze(urlFor("she-shoped-here.com", "she-shoped-here.com", List.of(), "/"))).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "ff.member.gaerna.vn, true",
+        "ff-login-garenaa.com, true",
+        "login2-garenna.com, true",
+        "my-garenna.com, false",
+        "guild.arena.net, false",
+        "login-arena.com, false",
+        "gardena.com, false",
+    })
+    @DisplayName("a mistyped name of six letters fires beside bait, and ordinary words beside it never do")
+    void mistypedNameBesideBait(String host, boolean fires) {
+        BrandLookalikeRule garena = ruleFor(new Brand("garena", "Garena", List.of("garena"), List.of("garena.vn")));
+
+        assertThat(garena.analyze(urlFor(host, host, List.of(), "/")).isPresent()).isEqualTo(fires);
     }
 
     @Test

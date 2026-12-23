@@ -115,7 +115,8 @@ class BrandDomainMismatchRuleTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"tcb-login.com", "vn-tcb-xacthuc.com", "tcb-xac-thuc.example.com", "tcb.top", "tcb-online.top"})
+    @ValueSource(strings = {"tcb-login.com", "vn-tcb-xacthuc.com", "tcb-xac-thuc.example.com", "tcb.top", "tcb-online.top",
+            "tcb88.top", "tcb24-login7.com"})
     @DisplayName("a short name counts beside a bait word in its own label or on an often-abused ending")
     void shortNameWithAnotherSignProducesFinding(String host) {
         var finding = rule.analyze(urlFor(host, host, List.of(), "/"));
@@ -125,7 +126,7 @@ class BrandDomainMismatchRuleTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"tcb.com", "www.tcb-bank.com.tw", "login.tcb.com", "tcbs-login.com"})
+    @ValueSource(strings = {"tcb.com", "www.tcb-bank.com.tw", "login.tcb.com", "tcbs-login.com", "tcb88.com"})
     @DisplayName("a short name on its own, or away from the bait word, produces no finding")
     void shortNameAloneProducesNoFinding(String host) {
         assertThat(rule.analyze(urlFor(host, host, List.of(), "/login"))).isEmpty();

@@ -29,7 +29,7 @@ import java.util.stream.Stream;
  *       substitution, or adjacent-character transposition away from a configured token of
  *       length 5 or more (e.g. {@code v1etcombank} or {@code vietcombnak} for {@code
  *       vietcombank}), or one of its hyphen-separated parts is one away from a token of
- *       length 8 or more. Tokens shorter than 5 characters are excluded from this signal: a
+ *       length 8 or more, or of length 6 beside a bait word. Tokens shorter than 5 characters are excluded from this signal: a
  *       single edit on a short token (e.g. {@code acb}) collides with too many unrelated
  *       words to be a reliable signal. A brand with {@link Brand#typoEdits()} of two also
  *       matches a label without hyphens two edits from a token of length 11 or more.
@@ -80,13 +80,20 @@ public final class BrandLookalikeRule implements AnalysisRule {
     /** A part of a label is often a word of its own, so a mistyped name in it must be longer. */
     private static final int MIN_TOKEN_LENGTH_FOR_TYPO_IN_PART = 8;
 
+    /** Unless a bait word stands in the same label: "ff-member-garenaa", but not "the-candle-shoppe". */
+    private static final int MIN_TOKEN_LENGTH_FOR_TYPO_BESIDE_BAIT = 6;
+
     private static final int MIN_TOKEN_LENGTH_FOR_TWO_EDITS = 11;
 
     /** Lower floor than the typo signal: the folded spelling must equal the token exactly. */
     private static final int MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING = 4;
 
-    /** Ordinary names one edit from a token: "OneID" names many sign-on pages, "SSID" a Wi-Fi network. */
-    private static final Set<String> ORDINARY_NAMES = Set.of("oneid", "ssid");
+    /**
+     * Ordinary names one edit from a token: "OneID" names many sign-on pages, "SSID" a Wi-Fi network.
+     * The others are words and names beside Garena, as in arena.net and gardena.com.
+     */
+    private static final Set<String> ORDINARY_NAMES = Set.of(
+            "oneid", "ssid", "arena", "gardena", "garna", "gerena", "grena", "earena", "larena", "karena", "marena");
 
     private static final String TITLE = "Hostname closely resembles a known brand";
 
@@ -204,16 +211,21 @@ public final class BrandLookalikeRule implements AnalysisRule {
      * Whether the label is a token with a few letters mistyped ({@code vietcombnak}), or holds a
      * long one between hyphens ({@code metemask-login}). Two edits count only without hyphens.
      */
-    private static boolean isMistyped(String label, Brand brand) {
+    private boolean isMistyped(String label, Brand brand) {
         if (brand.typoEdits() == 0 || ORDINARY_NAMES.contains(label)) {
             return false;
         }
+        int minLengthInPart = fusedNames.standsBesideBait(label)
+                ? MIN_TOKEN_LENGTH_FOR_TYPO_BESIDE_BAIT
+                : MIN_TOKEN_LENGTH_FOR_TYPO_IN_PART;
         return brand.tokens().stream().anyMatch(token -> {
             boolean mayDifferMore = token.length() >= MIN_TOKEN_LENGTH_FOR_TWO_EDITS && label.indexOf('-') < 0;
             int allowed = mayDifferMore ? brand.typoEdits() : 1;
             return token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS && isWithin(allowed, label, token)
-                    || token.length() >= MIN_TOKEN_LENGTH_FOR_TYPO_IN_PART
-                            && Arrays.stream(label.split("-")).anyMatch(part -> isWithin(1, part, token));
+                    || token.length() >= minLengthInPart
+                            && Arrays.stream(label.split("-"))
+                                    .filter(part -> !ORDINARY_NAMES.contains(part))
+                                    .anyMatch(part -> isWithin(1, part, token));
         });
     }
 

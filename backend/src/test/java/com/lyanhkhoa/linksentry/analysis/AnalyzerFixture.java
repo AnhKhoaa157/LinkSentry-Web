@@ -69,7 +69,8 @@ final class AnalyzerFixture {
     private static final List<String> FREE_HOSTS = List.of(
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,"
-                            + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space")
+                            + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space"
+                            + ",weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com")
                     .split(","));
     private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph", "storage.googleapis.com", "s3.amazonaws.com", "ipfs.io");
     private static final List<String> CHAT_OR_FORM = List.of(
@@ -80,13 +81,15 @@ final class AnalyzerFixture {
             ("login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,"
                     + "thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,"
                     + "doi-diem,diem-thuong,reward,rewards,priority,find-my,"
-                    + "activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam")
+                    + "activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam,"
+                    + "su-kien,vong-quay,kim-cuong,thanh-vien,member,membership,event,redeem,giveaway,diamond")
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "quoc-gia", "ngan-hang", "dich-vu", "cong-an", "dien-luc", "dau-tu", "tang-truong", "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
-            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet");
+            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet", "freefire", "lien-quan");
     private static final List<String> ABUSED_TLDS =
-            List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz", "lat", "bond", "xin", "win", "bid", "loan");
+            List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz", "lat", "bond", "xin", "win", "bid", "loan",
+                    "tk", "ml", "ga", "cf", "gq", "click", "support", "help", "bar", "casa", "monster");
 
     // Mirrors application.yml's linksentry.brands.entries defaults, in configured
     // order — order is significant for the multi-brand tie-break both brand rules
@@ -142,7 +145,7 @@ final class AnalyzerFixture {
             new Brand("evn", "EVN", List.of("evn", "evnspc"), List.of("evn.com.vn", "evnspc.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
             new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
-            new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn"), 0),
+            new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn", "garenanow.com", "freefiremobile.com"), 1),
             new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id")),
             new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of(), List.of("ghtk.vn", "giaohangtietkiem.vn"), 1, true),
             new Brand("hdbank", "HDBank", List.of("hdbank"), List.of("hdb"), List.of("hdbank.com.vn", "hdbank.vn"), 0),
