@@ -264,6 +264,17 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('explains another payment code that was pasted as text', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), '00020101021226280010shop.example.vn0110123456789');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText(/bank transfer or payment code/i)).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
   it('says when a QR code holds no link', async () => {
     vi.mocked(readQrFromImage).mockResolvedValue('WIFI:S:quancafe.vn;T:WPA;P:12345678;;');
     const postSpy = vi.spyOn(apiClient, 'post');

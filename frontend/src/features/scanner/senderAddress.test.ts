@@ -7,6 +7,9 @@ describe('readSender', () => {
     ['support@vcb-xacthuc.top', 'vcb-xacthuc.top'],
     ['  mailto:No.Reply+1@Mail.Example.COM. ', 'mail.example.com'],
     ['"Vietcombank" <no-reply@vcb.example>', 'vcb.example'],
+    ['Từ: Vietcombank <a@vcb.example>', 'vcb.example'],
+    ['From: a@vcb.example', 'vcb.example'],
+    ['mailto:a@vcb.example?subject=Xin%20chao', 'vcb.example'],
     ['Ngân hàng <a@viêtcombank.vn>', 'viêtcombank.vn'],
   ])('takes only the domain of %s', (text, domain) => {
     expect(readSender(text)).toEqual({ domain, isFreeMailbox: false });

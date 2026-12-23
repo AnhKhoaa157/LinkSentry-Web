@@ -28,6 +28,7 @@ export interface ScannerView {
   readonly messageLinks: readonly string[];
   readonly signs: readonly MessageSign[];
   readonly messagePhones: readonly PhoneNumber[];
+  /** The key of its text, which follows the language of the page. */
   readonly clientError: string | null;
   readonly notice: keyof typeof NOTICE_KEYS | null;
 }

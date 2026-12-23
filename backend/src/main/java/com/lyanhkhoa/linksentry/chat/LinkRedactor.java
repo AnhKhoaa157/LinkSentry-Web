@@ -12,10 +12,17 @@ final class LinkRedactor {
             "[a-z][a-z0-9+.-]{0,20}:/{1,2}\\S+"
                     + "|\\bwww\\.\\S+"
                     // An address: contains the part before "@" too.
-                    + "|[^\\s@]{1,64}@[a-z0-9.-]{1,255}"
+                    + "|[^\\s@]{1,64}@[\\p{L}\\p{M}\\p{N}.-]{1,255}"
+                    // A name with letters outside a-z, which can pass for them. Vietnamese text without a
+                    // space after a full stop looks alike, so this needs a common ending or a path.
+                    + "|(?<![\\p{L}\\p{M}\\p{N}-])[\\p{L}\\p{M}\\p{N}-]{1,63}(?:\\.[\\p{L}\\p{M}\\p{N}-]{1,63}){0,10}"
+                    + "\\.(?:(?:com|net|org|vn|info|biz|top|xyz|vip|club|online|site|shop|store|icu|cc|live|click"
+                    + "|link|life|world|pro|app|dev|asia|website|tech|win|loan|bond|monster|cyou|sbs|cfd|ru|cn)"
+                    + "(?![\\p{L}\\p{M}\\p{N}])(?:[/:?#]\\S*)?|\\p{L}{2,24}/\\S+)"
                     + "|\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b\\S*"
                     // A dotted ASCII name followed by a path or port, or ending in a two-to-24-letter label.
-                    + "|\\b[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63}){0,10}\\.[a-z]{2,24}\\b(?:[/:?#]\\S*)?",
+                    + "|(?<![\\p{L}\\p{M}\\p{N}-])[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63}){0,10}\\.[a-z]{2,24}"
+                    + "(?![\\p{L}\\p{M}\\p{N}])(?:[/:?#]\\S*)?",
             Pattern.CASE_INSENSITIVE);
 
     private LinkRedactor() {}
