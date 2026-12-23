@@ -41,7 +41,14 @@ function stubActiveTabWithPendingLink(
     signs = [],
     phones = [],
     ...links
-  }: { urls: string[]; expiresAt: number; signs?: string[]; phones?: string[] },
+  }: {
+    urls: string[];
+    expiresAt: number;
+    signs?: string[];
+    phones?: string[];
+    sender?: string;
+    code?: string;
+  },
 ) {
   const pending = { ...links, signs, phones };
   const query = vi.fn().mockResolvedValue([{ url }]);
@@ -441,6 +448,54 @@ describe('Popup', () => {
     expect(await screen.findByText('+85512345678')).toBeInTheDocument();
     expect(screen.getByText(/this is a foreign number \(cambodia\)/i)).toBeInTheDocument();
     expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('explains a selected address at a free mail service without sending it', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      sender: 'gmail.com',
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post');
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByRole('heading', { name: /^gmail\.com is a free mail/ })).toBeInTheDocument();
+    expect(screen.getByText(/no link to score/i)).toBeInTheDocument();
+    expect(screen.getByText('Selected text')).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('scores the domain of a selected address, and says so', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: ['https://vcb-xt.top'],
+      sender: 'vcb-xt.top',
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText(/^showing the result for the domain of/i)).toBeInTheDocument();
+    expect(postSpy.mock.calls[0]?.[1]).toEqual({ url: 'https://vcb-xt.top' });
+    expect(screen.getByText(/scores only the part after the @/i)).toBeInTheDocument();
+
+    // Scanning the tab puts the address away.
+    await user.click(scanButton());
+    expect(await screen.findByText('Current tab')).toBeInTheDocument();
+    expect(screen.queryByText(/scores only the part after the @/i)).not.toBeInTheDocument();
+  });
+
+  it('explains a payment code that it cannot read', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      code: '000201',
+      expiresAt: Date.now() + 30_000,
+    });
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText(/bank transfer or payment code/i)).toBeInTheDocument();
   });
 
   it('shows the signs of a selected text beside the result of its only link', async () => {

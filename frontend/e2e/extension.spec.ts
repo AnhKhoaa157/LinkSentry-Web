@@ -89,6 +89,34 @@ test('points out the scam signs in a selected text without a link, and sends non
   await expectAccessible(popup);
 });
 
+test('shows where a selected VietQR code sends the money, and sends none of it', async () => {
+  const popup = await checkSelection(
+    '00020101021238570010A00000072701270006970436011300110012345670208QRIBFTTA5303704540715000005802VN62180814Tien coc phong63041BC2',
+  );
+
+  await expect(popup.getByText('0011001234567', { exact: true })).toBeVisible();
+  await expect(popup.getByText('Vietcombank', { exact: true })).toBeVisible();
+  expect(JSON.stringify(api.posts)).not.toContain('0011001234567');
+  await expectAccessible(popup);
+});
+
+test('scores only the domain of a selected e-mail address', async () => {
+  const popup = await checkSelection(`Vietcombank <lan.nguyen@${new URL(SUSPICIOUS).hostname}>`);
+
+  await expect(popup.locator('.popup-tab-status')).toContainText('Đang hiển thị kết quả cho tên miền');
+  expect(api.postsTo('/scans')).toEqual([{ url: `https://${new URL(SUSPICIOUS).hostname}` }]);
+  expect(JSON.stringify(api.posts)).not.toContain('lan.nguyen');
+  await expectAccessible(popup);
+});
+
+test('explains a selected address at a free mail service', async () => {
+  const popup = await checkSelection('lan.nguyen@gmail.com');
+
+  await expect(popup.getByRole('heading', { name: /^gmail\.com là/ })).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([]);
+  await expectAccessible(popup);
+});
+
 test('says when a selected text holds no link', async () => {
   const popup = await checkSelection('Chiều nay họp lúc 3 giờ');
 

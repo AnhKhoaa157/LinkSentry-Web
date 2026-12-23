@@ -3,7 +3,7 @@
  *
  * Right-clicking an http(s) link offers "Check this link"; right-clicking a
  * selected text offers to check it. Choosing one parks the links, and the scam
- * signs and phone numbers found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
+ * signs, phone numbers, sender's domain or payment code found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
  * popup, which scans the links. A link that a site such as Facebook wrapped is
  * parked as the address inside it (see `unwrapLink.ts`).
  * When the browser will not open the popup programmatically, a badge on the
@@ -19,6 +19,9 @@ import { findLinks } from '@/features/scanner/findLinks';
 import { linkSigns, messageSigns } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
+import { qrContent } from '@/features/scanner/qr/qrText';
+import { readTransfer } from '@/features/scanner/qr/transferCode';
+import { readSender } from '@/features/scanner/senderAddress';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
@@ -81,12 +84,27 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
+const NOTHING = { urls: [], signs: [], phones: [], sender: null, code: null };
+
 /** What a click asks to check, or null when it is not one of ours. */
 function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
   if (info.menuItemId === CHECK_SELECTION_MENU_ID) {
     const text = info.selectionText ?? '';
     const alone = readPhoneNumber(text);
+    if (alone === null && qrContent(text) === 'transfer') {
+      const code = text.trim();
+      return { ...NOTHING, code: readTransfer(code) === null ? code.slice(0, 6) : code };
+    }
+    const sender = readSender(text);
+    if (sender !== null) {
+      return {
+        ...NOTHING,
+        urls: sender.isFreeMailbox ? [] : [`https://${sender.domain}`],
+        sender: sender.domain,
+      };
+    }
     return {
+      ...NOTHING,
       urls: alone === null ? findLinks(text) : [],
       signs: messageSigns(text),
       phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
@@ -94,9 +112,9 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
   }
   return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl)
     ? {
+        ...NOTHING,
         urls: [withoutNameBeforeHost(unwrapLink(info.linkUrl))],
         signs: linkSigns([info.linkUrl]),
-        phones: [],
       }
     : null;
 }

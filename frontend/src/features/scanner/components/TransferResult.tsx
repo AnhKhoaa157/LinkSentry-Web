@@ -3,8 +3,14 @@ import type { ReactNode } from 'react';
 import type { Transfer } from '@/features/scanner/qr/transferCode';
 import { useLocale } from '@/lib/i18n/useLocale';
 
+interface Props {
+  readonly transfer: Transfer;
+  /** The level that follows the title above it on the page. */
+  readonly titleAs?: 'h2' | 'h3';
+}
+
 /** Where a VietQR code sends the money, and what to compare. Never a verdict on who gets it. */
-export function TransferResult({ transfer }: { readonly transfer: Transfer }) {
+export function TransferResult({ transfer, titleAs: Title = 'h3' }: Props) {
   const { locale, t } = useLocale();
   const { bank, account, amount, note, isCard } = transfer;
   const money = new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
@@ -14,9 +20,9 @@ export function TransferResult({ transfer }: { readonly transfer: Transfer }) {
 
   return (
     <section aria-labelledby="transfer-heading" className="surface-inset mt-5 p-4 sm:p-5">
-      <h3 id="transfer-heading" className="text-content-primary text-base font-bold">
+      <Title id="transfer-heading" className="text-content-primary text-base font-bold">
         {t('scanner.transfer.title')}
-      </h3>
+      </Title>
       <dl className="mt-3 space-y-2.5">
         <Row name={t('scanner.transfer.bank')}>{bank}</Row>
         <Row name={t(isCard ? 'scanner.transfer.card' : 'scanner.transfer.account')}>

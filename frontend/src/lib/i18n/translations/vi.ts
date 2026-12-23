@@ -878,6 +878,11 @@ export const vi: Record<TranslationKey, string> = {
 
   'contextMenu.checkLink': 'Kiểm tra link này bằng LinkSentry',
   'contextMenu.checkSelection': 'Kiểm tra đoạn đã chọn bằng LinkSentry',
+  'popup.eyebrow.sender': 'Email đã chọn',
+  'popup.status.senderScanning': 'Đang kiểm tra tên miền của email bạn đã chọn…',
+  'popup.status.senderResult': 'Đang hiển thị kết quả cho tên miền của email bạn đã chọn.',
+  'popup.status.selectionExplained':
+    'Đoạn bạn đã chọn không có link để chấm điểm. Xem giải thích ở bên dưới.',
   'popup.eyebrow.selection': 'Đoạn chữ đã chọn',
   'popup.status.selectionScanning': 'Đang kiểm tra các link trong đoạn bạn đã chọn…',
   'popup.status.selectionResult': 'Đang hiển thị các link trong đoạn bạn đã chọn.',
