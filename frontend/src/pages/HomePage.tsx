@@ -42,6 +42,11 @@ export function HomePage() {
             {t('home.helpLink')}
           </Link>
         </Card>
+        <Card title={t('home.scamsTitle')} description={t('home.scamsDescription')}>
+          <Link to="/scams" className="ui-button ui-button-secondary">
+            {t('home.scamsLink')}
+          </Link>
+        </Card>
         <Card title={t('home.quizTitle')} description={t('home.quizDescription')}>
           <Link to="/quiz" className="ui-button ui-button-secondary">
             {t('home.quizLink')}

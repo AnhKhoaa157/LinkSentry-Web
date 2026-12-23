@@ -56,6 +56,22 @@ describe('Vercel deployment config', () => {
     expect(headerValue('Content-Security-Policy')).not.toMatch(/unsafe-inline|unsafe-eval/);
   });
 
+  it('lets only the worker that reads words in a picture run WebAssembly', () => {
+    const loosened = vercelConfig.headers?.filter((entry) => JSON.stringify(entry).includes('unsafe'));
+
+    expect(loosened).toEqual([
+      {
+        source: '/assets/worker.min-(.*)',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'",
+          },
+        ],
+      },
+    ]);
+  });
+
   it('lets the app call the deployed API origin that the extension is also built against', () => {
     const apiOrigin = /^VITE_API_BASE_URL=(\S+)$/m.exec(readText('.env.extension'))?.[1];
 

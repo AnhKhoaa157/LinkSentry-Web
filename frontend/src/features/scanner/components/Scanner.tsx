@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
@@ -7,10 +7,12 @@ import { postScan } from '@/features/scanner/api/postScan';
 import { BatchScanner } from '@/features/scanner/components/BatchScanner';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
-import { QrReader } from '@/features/scanner/components/QrReader';
+import { PhoneResult } from '@/features/scanner/components/PhoneResult';
+import { QrReader, type ReadFrom } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
+import { readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
@@ -27,6 +29,8 @@ const NOTICE_KEYS = {
   unwrapped: 'scanner.unwrapped',
   extracted: 'scanner.message.oneLink',
   signsOnly: 'scanner.message.noLink',
+  sample: 'scanner.sample',
+  imageText: 'scanner.image.text',
   qrLink: 'scanner.qr.link',
   qrTransfer: 'scanner.qr.transfer',
   qrOther: 'scanner.qr.other',
@@ -42,9 +46,16 @@ function displayMessage(t: ReturnType<typeof useLocale>['t'], error: NormalizedA
   return localizeApiError(t, error);
 }
 
+/** The made-up message that a page such as the list of common scams wants to have tried. */
+function sampleOf(state: unknown): string {
+  const sample = (state as { sample?: unknown } | null)?.sample;
+  return typeof sample === 'string' ? sample : '';
+}
+
 /**
  * The real scanner: a validated text form plus a server-owned result. It takes a
- * link, or a whole message to find the links in; only links are ever sent. Text
+ * link, or a whole message to find the links in; only links are ever sent. A phone
+ * number alone is explained on the spot. Text
  * shared into the installed app from the system share sheet is scanned at once.
  * A scan started while the server sleeps runs by itself once the server is up.
  */
@@ -52,7 +63,9 @@ export function Scanner() {
   const { isLicensed, ensureReady } = useLicense();
   const isServerWaking = useServerWakingSince() !== null;
   const { locale, t } = useLocale();
-  const [url, setUrl] = useState('');
+  const sample = sampleOf(useLocation().state);
+  const [url, setUrl] = useState(sample);
+  const [phone, setPhone] = useState<PhoneNumber | null>(null);
   const [clientError, setClientError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
   const [isBatchPending, setIsBatchPending] = useState(false);
@@ -62,12 +75,13 @@ export function Scanner() {
   const [scanResponse, setScanResponse] = useState<ScanResponse | null>(null);
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
   const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
-    hasPendingSharedLaunch() ? 'receiving' : null,
+    hasPendingSharedLaunch() ? 'receiving' : sample !== '' ? 'sample' : null,
   );
   const urlInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const signsRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
   const batchRef = useRef<HTMLDivElement>(null);
   const activeScanRef = useRef<AbortController | null>(null);
@@ -86,6 +100,12 @@ export function Scanner() {
       signsRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [notice, signs]);
+
+  useEffect(() => {
+    if (phone !== null) {
+      phoneRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [phone]);
 
   // On a phone the message starts at the bottom edge. A problem with the link itself goes to its field.
   useEffect(() => {
@@ -114,6 +134,14 @@ export function Scanner() {
 
   const submitText = useCallback(
     (text: string) => {
+      const number = readPhoneNumber(text);
+      setPhone(number);
+      if (number !== null) {
+        setClientError(null);
+        setNotice(null);
+        return;
+      }
+
       const links = findLinks(text);
       const foundSigns = messageSigns(text);
       setSigns(foundSigns);
@@ -202,6 +230,7 @@ export function Scanner() {
   function handleChange(value: string) {
     cancelScan();
     setUrl(value);
+    setPhone(null);
     setSigns([]);
     setClientError(null);
     setScanResponse(null);
@@ -209,7 +238,13 @@ export function Scanner() {
     setNotice(null);
   }
 
-  function handleQrText(text: string) {
+  function handleRead(text: string, from: ReadFrom) {
+    if (from === 'words') {
+      setUrl(text);
+      submitText(text);
+      setNotice((current) => (current === 'signsOnly' ? current : 'imageText'));
+      return;
+    }
     const content = qrContent(text);
     if (content === 'link') {
       setUrl(text);
@@ -332,7 +367,7 @@ export function Scanner() {
             ) : null}
 
             {/* Reading a code starts over, so what was typed or shown before goes away. */}
-            <QrReader onStart={() => handleChange('')} onRead={handleQrText} />
+            <QrReader onStart={() => handleChange('')} onRead={handleRead} />
 
             {isPending && isServerWaking ? (
               <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -352,6 +387,12 @@ export function Scanner() {
               </div>
             ) : null}
           </form>
+
+          {phone !== null ? (
+            <div ref={phoneRef} role="status">
+              <PhoneResult phone={phone} />
+            </div>
+          ) : null}
 
           {scannerMode === 'single' && !scanResponse ? (
             <div ref={signsRef}>

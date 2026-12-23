@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -40,7 +40,10 @@ export function AppLayout() {
           <SiteHeader />
 
           <main id="main-content" className="page-main flex-1">
-            <Outlet />
+            {/* Holds the place of a page that is loading, or the footer would jump. */}
+            <Suspense fallback={<div className="min-h-dvh" />}>
+              <Outlet />
+            </Suspense>
           </main>
 
           <SiteFooter />

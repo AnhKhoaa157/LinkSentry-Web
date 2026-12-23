@@ -175,9 +175,12 @@ linksentry:
     window: ${ANONYMOUS_TRIAL_WINDOW:24h}
   chat:
     # Optional help chatbot (POST /api/v1/chat), off by default. Uses the DeepSeek
-    # key and model below. daily-limit caps paid calls per UTC day, all visitors.
+    # key and model below. daily-limit caps paid calls per UTC day, all visitors;
+    # daily-limit-per-address caps the share of one network address. Phones on one
+    # mobile network can share an address, so it is well above one visitor's five.
     enabled: ${CHAT_ENABLED:false}
     daily-limit: ${CHAT_DAILY_LIMIT:200}
+    daily-limit-per-address: ${CHAT_DAILY_LIMIT_PER_ADDRESS:40}
   ai-explanation:
     # Optional, disabled-by-default AI explanation for a licensed device's own
     # retained scan (POST /api/v1/scans/{scanId}/explanation). AI is advisory

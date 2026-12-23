@@ -4,6 +4,7 @@ import { Brand } from '@/components/layout/Brand';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 const pages = [
+  ['/scams', 'nav.scams'],
   ['/methodology', 'nav.methodology'],
   ['/license', 'nav.license'],
   ['/admin', 'nav.admin'],
