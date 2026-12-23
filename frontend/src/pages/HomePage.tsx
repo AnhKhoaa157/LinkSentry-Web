@@ -85,7 +85,7 @@ export function HomePage() {
 
         <Link
           to="/methodology"
-          className="text-accent-strong inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4"
+          className="text-accent-strong inline-flex items-center gap-2 py-0.5 text-sm font-bold underline underline-offset-4"
         >
           {t('home.methodologyLink')}
           <span aria-hidden="true">→</span>

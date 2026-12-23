@@ -421,7 +421,7 @@ export function Scanner() {
               {apiError.code === 'ANONYMOUS_TRIAL_EXHAUSTED' ? (
                 <Link
                   to="/license"
-                  className="text-accent-strong mt-3 inline-flex text-sm font-bold underline"
+                  className="text-accent-strong mt-3 inline-flex py-0.5 text-sm font-bold underline"
                 >
                   {t('scanner.trialResultLink')}
                 </Link>
@@ -460,7 +460,7 @@ export function Scanner() {
                     <p className="body-muted text-xs">{t('scanner.trialResult')}</p>
                     <Link
                       to="/license"
-                      className="text-accent-strong mt-1 inline-flex text-sm font-bold underline underline-offset-4"
+                      className="text-accent-strong mt-1 inline-flex py-0.5 text-sm font-bold underline underline-offset-4"
                     >
                       {t('scanner.trialResultLink')}
                     </Link>

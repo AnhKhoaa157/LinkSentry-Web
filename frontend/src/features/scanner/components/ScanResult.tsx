@@ -84,7 +84,7 @@ export function ScanResult({ data, signs }: Props) {
       {data.riskLevel === 'LOW' || signs ? null : (
         <Link
           to="/help"
-          className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4"
+          className="text-accent-strong inline-flex py-0.5 text-sm font-bold underline underline-offset-4"
         >
           {t('help.link')}
         </Link>

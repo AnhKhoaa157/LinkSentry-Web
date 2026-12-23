@@ -156,11 +156,11 @@ test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
 });
 
 /** A chat as a phone shows it, with the link broken over two lines. */
-async function chatScreenshot(context: BrowserContext): Promise<Buffer> {
+async function chatScreenshot(context: BrowserContext, bubble = 'background:#fff'): Promise<Buffer> {
   const chat = await context.newPage();
   await chat.setViewportSize({ width: 390, height: 300 });
   await chat.setContent(
-    `<body style="margin:0;background:#dfe6ee;font:16px/1.4 sans-serif"><p style="margin:16px 60px 0 48px;padding:12px;background:#fff">Vietcombank: tài khoản bị khóa. Vui lòng truy cập ${SUSPICIOUS} và nhập mã OTP.</p></body>`,
+    `<meta name="viewport" content="width=device-width"><body style="margin:0;background:#dfe6ee;font:16px/1.4 sans-serif"><p style="margin:16px 60px 0 48px;padding:12px;${bubble}">Vietcombank: tài khoản bị khóa. Vui lòng truy cập ${SUSPICIOUS} và nhập mã OTP.</p></body>`,
   );
   const screenshot = await chat.screenshot();
   await chat.close();
@@ -189,7 +189,8 @@ test('reads the message in a screenshot on the device, and checks its link', asy
 
 test('reads a screenshot shared from another app', async ({ page, api, context }) => {
   test.slow();
-  const screenshot = await chatScreenshot(context);
+  // White on a colour, as in Messenger.
+  const screenshot = await chatScreenshot(context, 'color:#fff;background:linear-gradient(#a033ff,#0084ff)');
   await page.goto('/');
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 
