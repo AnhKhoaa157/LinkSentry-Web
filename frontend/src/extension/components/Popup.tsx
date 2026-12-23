@@ -11,10 +11,13 @@ import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCa
 import { useLicense } from '@/features/license/context/useLicense';
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
+import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
+import { TransferResult } from '@/features/scanner/components/TransferResult';
 import type { MessageSign } from '@/features/scanner/messageSigns';
 import { readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
+import { readTransfer } from '@/features/scanner/qr/transferCode';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { buildOfficialWebAppUrl, env } from '@/lib/config/env';
@@ -30,11 +33,12 @@ const TITLE_ID = 'popup-title';
 type TabPhase = 'checking' | 'ready' | 'unsupported';
 
 /** What the shown result belongs to: the active tab, or what was chosen from the right-click menu. */
-type ScanSource = 'tab' | 'link' | 'selection';
+type ScanSource = 'tab' | 'link' | 'sender' | 'selection';
 
 /** Status lines for a right-click choice, while it is scanned and once it is done. */
 const CHOICE_STATUS = {
   link: { pending: 'popup.status.linkScanning', done: 'popup.status.linkResult' },
+  sender: { pending: 'popup.status.senderScanning', done: 'popup.status.senderResult' },
   selection: { pending: 'popup.status.selectionScanning', done: 'popup.status.selectionResult' },
 } as const;
 
@@ -71,6 +75,8 @@ export function Popup() {
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
   const [phones, setPhones] = useState<readonly PhoneNumber[]>([]);
+  const [sender, setSender] = useState<string | null>(null);
+  const [paymentCode, setPaymentCode] = useState<string | null>(null);
   const selectionLinksRef = useRef<readonly string[]>([]);
 
   /**
@@ -114,6 +120,8 @@ export function Popup() {
       const [first, ...others] = pending.urls;
       setSigns(pending.signs);
       setPhones(pending.phones.map(readPhoneNumber).filter((phone) => phone !== null));
+      setSender(pending.sender);
+      setPaymentCode(pending.code);
       if (first === undefined) {
         setIsSelectionEmpty(true);
       } else if (others.length > 0) {
@@ -122,7 +130,7 @@ export function Popup() {
         setScanSource('selection');
       } else {
         const requestLocale = (await localeStorage.get()) ?? getBrowserLocale();
-        await submitScan(async () => first, requestLocale, 'link');
+        await submitScan(async () => first, requestLocale, pending.sender === null ? 'link' : 'sender');
       }
     });
   }, [submitScan]);
@@ -162,8 +170,11 @@ export function Popup() {
   }, [tabPhase]);
 
   const hasSigns = signs.length + phones.length > 0;
+  const isExplained = isSelectionEmpty && (sender !== null || paymentCode !== null);
+  const transfer = paymentCode === null ? null : readTransfer(paymentCode);
   const hasOutcome =
-    !isPending && (scanResponse !== null || apiError !== null || scanSource === 'selection' || hasSigns);
+    !isPending &&
+    (scanResponse !== null || apiError !== null || scanSource === 'selection' || hasSigns || isExplained);
   useEffect(() => {
     if (hasOutcome) {
       scanButtonRef.current?.focus({ preventScroll: true });
@@ -177,6 +188,8 @@ export function Popup() {
 
     setSigns([]);
     setPhones([]);
+    setSender(null);
+    setPaymentCode(null);
     await submitScan(
       async () => {
         const lookup = await getActiveTabUrl();
@@ -200,11 +213,17 @@ export function Popup() {
 
   const canScan = tabPhase === 'ready' && !isPending;
   const choice =
-    scanSource === 'selection' || (scanSource === 'link' && (isPending || scanResponse !== null))
+    scanSource === 'selection' || (scanSource !== 'tab' && (isPending || scanResponse !== null))
       ? scanSource
       : null;
   const statusMessage = isSelectionEmpty
-    ? t(hasSigns ? 'popup.status.selectionSigns' : 'popup.status.selectionEmpty')
+    ? t(
+        isExplained
+          ? 'popup.status.selectionExplained'
+          : hasSigns
+            ? 'popup.status.selectionSigns'
+            : 'popup.status.selectionEmpty',
+      )
     : choice !== null
       ? t(CHOICE_STATUS[choice][isPending ? 'pending' : 'done'])
       : statusText(t, tabPhase);
@@ -218,7 +237,13 @@ export function Popup() {
           </span>
           <div className="popup-brand-copy">
             <p className="popup-eyebrow">
-              {t(choice === null ? 'popup.eyebrow' : `popup.eyebrow.${choice}`)}
+              {t(
+                isSelectionEmpty
+                  ? 'popup.eyebrow.selection'
+                  : choice === null
+                    ? 'popup.eyebrow'
+                    : `popup.eyebrow.${choice}`,
+              )}
             </p>
             <h1 id={TITLE_ID}>{t('popup.title')}</h1>
           </div>
@@ -234,7 +259,15 @@ export function Popup() {
           aria-live="polite"
           className="popup-tab-status"
           data-phase={
-            isSelectionEmpty ? 'unsupported' : choice !== null ? (isPending ? 'checking' : 'ready') : tabPhase
+            isExplained
+              ? 'ready'
+              : isSelectionEmpty
+                ? 'unsupported'
+                : choice !== null
+                  ? isPending
+                    ? 'checking'
+                    : 'ready'
+                  : tabPhase
           }
         >
           <span aria-hidden="true" className="popup-status-dot" />
@@ -290,6 +323,18 @@ export function Popup() {
         ) : null}
 
         <MessagePhones phones={phones} />
+
+        {transfer !== null ? (
+          <TransferResult transfer={transfer} titleAs="h2" />
+        ) : paymentCode !== null ? (
+          <p className="surface-inset mt-5 p-4 text-sm leading-6">{t('scanner.qr.transfer')}</p>
+        ) : null}
+
+        {sender === null ? null : isSelectionEmpty ? (
+          <FreeMailboxResult domain={sender} titleAs="h2" />
+        ) : (
+          <p className="body-secondary my-4 text-sm leading-6">{t('scanner.sender.scanned')}</p>
+        )}
 
         {scanSource === 'selection' && !isLicenseLoading ? (
           <SelectionScan

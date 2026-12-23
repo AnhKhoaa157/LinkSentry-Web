@@ -156,6 +156,8 @@ describe('extension service worker', () => {
         urls: ['https://vcb-rewards.com', 'https://vietcombank.com.vn/ho-tro'],
         signs: ['threat'],
         phones: [],
+        sender: null,
+        code: null,
         expiresAt: expect.any(Number) as number,
       }),
     );
@@ -199,6 +201,33 @@ describe('extension service worker', () => {
     await vi.waitFor(() =>
       expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [], phones }),
     );
+  });
+
+  const TRANSFER =
+    '00020101021238570010A00000072701270006970436011300110012345670208QRIBFTTA5303704540715000005802VN62180814Tien coc phong63041BC2';
+
+  it.each([
+    [
+      'Tu: Vietcombank <lan.nguyen@vcb-xt.top>',
+      { urls: ['https://vcb-xt.top'], sender: 'vcb-xt.top', code: null },
+    ],
+    [
+      'mailto:lan.nguyen@vcb-xt.top?subject=x',
+      { urls: ['https://vcb-xt.top'], sender: 'vcb-xt.top', code: null },
+    ],
+    ['lan.nguyen@gmail.com', { urls: [], sender: 'gmail.com', code: null }],
+    [` ${TRANSFER} `, { urls: [], sender: null, code: TRANSFER }],
+    ['00020101021226280010shop.example.vn 1900 1234', { urls: [], sender: null, code: '000201' }],
+  ])('parks what is needed of "%s"', async (text, parked) => {
+    const { listeners, session } = stubChrome();
+    await loadWorker();
+
+    clickSelection(listeners, text);
+
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ ...parked, signs: [], phones: [] }),
+    );
+    expect(JSON.stringify([...session])).not.toContain('lan.nguyen');
   });
 
   it('falls back to a toolbar badge when the popup cannot open by itself', async () => {

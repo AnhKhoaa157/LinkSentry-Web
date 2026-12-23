@@ -897,6 +897,10 @@ export const en = {
 
   'contextMenu.checkLink': 'Check this link with LinkSentry',
   'contextMenu.checkSelection': 'Check the selected text with LinkSentry',
+  'popup.eyebrow.sender': 'Selected e-mail address',
+  'popup.status.senderScanning': 'Checking the domain of the e-mail address you selected…',
+  'popup.status.senderResult': 'Showing the result for the domain of the e-mail address you selected.',
+  'popup.status.selectionExplained': 'The text you selected has no link to score. See the explanation below.',
   'popup.eyebrow.selection': 'Selected text',
   'popup.status.selectionScanning': 'Scanning the links in the text you selected…',
   'popup.status.selectionResult': 'Showing the links in the text you selected.',
