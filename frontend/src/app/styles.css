@@ -403,7 +403,7 @@
     pointer-events: auto;
   }
 
-  .chat-widget {
+  .chat-launcher {
     display: inline-flex;
     width: 3.5rem;
     height: 3.5rem;

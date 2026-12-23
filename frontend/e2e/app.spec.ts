@@ -312,6 +312,13 @@ test('shows on the screen why a scan was refused, and leads on', async ({ page, 
 test('answers in the chatbot, and keeps links out of it', async ({ page, api }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Mở khung chat trợ giúp' }).click();
+  // Text in a collapsed panel still counts as visible, so its size is checked too.
+  const panel = await page.locator('.chat-panel').boundingBox();
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+  expect(panel?.height).toBeGreaterThan(400);
+  expect(panel?.x).toBeGreaterThanOrEqual(0);
+  expect((panel?.x ?? 0) + (panel?.width ?? 0)).toBeLessThanOrEqual(width);
+  expect((panel?.y ?? 0) + (panel?.height ?? 0)).toBeLessThanOrEqual(height);
   const question = page.getByLabel('Câu hỏi của bạn');
 
   await question.fill(`${SUSPICIOUS} có sao không?`);
