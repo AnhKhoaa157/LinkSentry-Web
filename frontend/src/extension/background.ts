@@ -3,7 +3,7 @@
  *
  * Right-clicking an http(s) link offers "Check this link"; right-clicking a
  * selected text offers to check it. Choosing one parks the links, and the scam
- * signs found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
+ * signs and phone numbers found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
  * popup, which scans the links. A link that a site such as Facebook wrapped is
  * parked as the address inside it (see `unwrapLink.ts`).
  * When the browser will not open the popup programmatically, a badge on the
@@ -18,6 +18,7 @@ import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension
 import { findLinks } from '@/features/scanner/findLinks';
 import { linkSigns, messageSigns } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
+import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { getBrowserLocale, isLocale, type Locale } from '@/lib/i18n/locale';
 import { LOCALE_STORAGE_KEY } from '@/lib/i18n/localeStorage';
@@ -84,10 +85,19 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
 function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
   if (info.menuItemId === CHECK_SELECTION_MENU_ID) {
     const text = info.selectionText ?? '';
-    return { urls: findLinks(text), signs: messageSigns(text) };
+    const alone = readPhoneNumber(text);
+    return {
+      urls: alone === null ? findLinks(text) : [],
+      signs: messageSigns(text),
+      phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
+    };
   }
   return info.menuItemId === CHECK_LINK_MENU_ID && isScannableLink(info.linkUrl)
-    ? { urls: [withoutNameBeforeHost(unwrapLink(info.linkUrl))], signs: linkSigns([info.linkUrl]) }
+    ? {
+        urls: [withoutNameBeforeHost(unwrapLink(info.linkUrl))],
+        signs: linkSigns([info.linkUrl]),
+        phones: [],
+      }
     : null;
 }
 

@@ -140,7 +140,9 @@ describe('ScanResult', () => {
     expect(container.querySelector('script')).toBeNull();
     expect(container.querySelector('iframe')).toBeNull();
     // A result links to this site's help page and to the report form, never to the target.
-    const links = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href')?.split('?')[0]);
+    const links = [...container.querySelectorAll('a')].map(
+      (link) => link.getAttribute('href')?.split('?')[0],
+    );
     expect(links).toEqual(['/help', 'https://github.com/AnhKhoaa157/LinkSentry-Web/issues/new']);
 
     // The next-steps card must keep using buttons — never an anchor that could carry the target.

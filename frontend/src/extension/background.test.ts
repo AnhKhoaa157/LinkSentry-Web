@@ -155,6 +155,7 @@ describe('extension service worker', () => {
       expect(session.get('linksentry.pendingLinkScan')).toEqual({
         urls: ['https://vcb-rewards.com', 'https://vietcombank.com.vn/ho-tro'],
         signs: ['threat'],
+        phones: [],
         expiresAt: expect.any(Number) as number,
       }),
     );
@@ -183,6 +184,20 @@ describe('extension service worker', () => {
         urls: [],
         signs: ['pay', 'hide', 'official'],
       }),
+    );
+  });
+
+  it.each([
+    ['0912 345 678', ['0912345678']],
+    ['Goi ngay +855 12 345 678 hoac 0912 345 678', ['+85512345678']],
+  ])('parks the numbers worth a word in "%s"', async (text, phones) => {
+    const { listeners, session } = stubChrome();
+    await loadWorker();
+
+    clickSelection(listeners, text);
+
+    await vi.waitFor(() =>
+      expect(session.get('linksentry.pendingLinkScan')).toMatchObject({ urls: [], phones }),
     );
   });
 
