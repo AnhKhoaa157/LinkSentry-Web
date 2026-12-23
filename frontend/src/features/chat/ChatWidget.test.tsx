@@ -136,15 +136,21 @@ describe('containsLink', () => {
     'www.a.example',
     'evil-domain.xyz/login',
     '10.0.0.1',
+    'evil.com.apk',
+    'file.apk.evil.example',
+    'setup.exe/a',
     'аpple.com',
     'viêtcombank.vn/otp',
     'а.top/x',
   ])('detects %s', (text) => expect(containsLink(`see ${text} now`)).toBe(true));
 
-  it.each(['Điểm 70/100 nghĩa là gì?', 'Is version 0.1.0 ok... thanks.', 'Rất tốt.không sao'])(
-    'ignores %s',
-    (text) => expect(containsLink(text)).toBe(false),
-  );
+  it.each([
+    'Điểm 70/100 nghĩa là gì?',
+    'Is version 0.1.0 ok... thanks.',
+    'Rất tốt.không sao',
+    'Ở TP.HCM, tải cap-nhat.apk?',
+    'VNeID-2.0.apk là gì',
+  ])('ignores %s', (text) => expect(containsLink(text)).toBe(false));
 });
 
 describe('privatePart', () => {
