@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { BusyButton } from '@/components/ui/BusyButton';
-import { containsLink } from '@/features/chat/containsLink';
+import { privatePart } from '@/features/chat/containsLink';
 import { postChat, type ChatResult, type ChatTurn } from '@/features/chat/postChat';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import { normalizeApiError } from '@/lib/api/errors';
@@ -100,8 +100,10 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
     }
     setDraft('');
 
-    if (containsLink(question)) {
-      setEntries([...entries, entry('USER', question, true), entry('ASSISTANT', t('chat.linkNotice'), true)]);
+    const kept = privatePart(question);
+    if (kept !== null) {
+      const notice = t(kept === 'email' ? 'chat.emailNotice' : 'chat.linkNotice');
+      setEntries([...entries, entry('USER', question, true), entry('ASSISTANT', notice, true)]);
       return;
     }
 

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useChat } from '@/features/chat/ChatContext';
 import { ChatProvider } from '@/features/chat/ChatProvider';
-import { containsLink } from '@/features/chat/containsLink';
+import { containsLink, privatePart } from '@/features/chat/containsLink';
 import { postChat } from '@/features/chat/postChat';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
@@ -76,6 +76,15 @@ describe('ChatWidget', () => {
     expect(JSON.stringify(vi.mocked(postChat).mock.calls[0])).not.toContain('evil.example');
   });
 
+  it('keeps an e-mail address to itself and says where to check it', () => {
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('I got mail from help@bank.example, is it real?');
+    expect(postChat).not.toHaveBeenCalled();
+    expect(screen.getByText(/holds an e-mail address/i)).toBeInTheDocument();
+    expect(screen.queryByText(/do not take links/i)).toBeNull();
+  });
+
   it('attaches a scan result and can detach it', async () => {
     renderChat();
     fireEvent.click(screen.getByRole('button', { name: 'ask' }));
@@ -130,4 +139,16 @@ describe('containsLink', () => {
     'ignores %s',
     (text) => expect(containsLink(text)).toBe(false),
   );
+});
+
+describe('privatePart', () => {
+  it.each([
+    ['Thư từ hotro@gmail.com xưng là ngân hàng?', 'email'],
+    ['Có phải của a.b+c@viêtcombank.com.vn?', 'email'],
+    ['<no-reply@bank.example>: thật không', 'email'],
+    ['a@bank.example gửi link evil.example/login', 'link'],
+    ['bank.example@evil.example/login', 'link'],
+    ['https://bank.example@evil.example', 'link'],
+    ['Phần sau @ là gì?', null],
+  ])('finds in %j: %s', (text, part) => expect(privatePart(text)).toBe(part));
 });

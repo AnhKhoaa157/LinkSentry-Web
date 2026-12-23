@@ -692,6 +692,8 @@ export const vi: Record<TranslationKey, string> = {
   'chat.privacy': 'AI có thể trả lời sai. Tin nhắn được gửi tới DeepSeek, đừng nhập thông tin cá nhân.',
   'chat.linkNotice':
     'Mình không nhận link ở đây nên tin nhắn này chưa được gửi đi. Hãy dán vào ô kiểm tra ở trang chủ, rồi chọn “Hỏi trợ lý” ở phần kết quả.',
+  'chat.emailNotice':
+    'Tin nhắn có địa chỉ email nên mình chưa gửi đi, để không lộ email của ai. Muốn kiểm tra người gửi, hãy dán riêng địa chỉ đó vào ô kiểm tra ở trang chủ. Muốn hỏi tiếp ở đây, hãy bỏ địa chỉ ra khỏi câu hỏi.',
   'chat.limitReached':
     'Bạn đã dùng hết câu hỏi hôm nay. Bạn vẫn xem được các câu hỏi thường gặp, và giấy phép giúp tăng hạn mức.',
   'chat.askAboutResult': 'Hỏi trợ lý',
