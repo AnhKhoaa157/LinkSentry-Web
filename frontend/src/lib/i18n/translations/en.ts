@@ -269,12 +269,12 @@ export const en = {
     'No QR code was found in this image. Choose one where the whole code is visible and sharp. LinkSentry cannot read text in images: if it shows a link, type that link into the box.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
-  'scanner.analyzedLink': 'Submitted value (redacted display)',
+  'scanner.analyzedLink': 'Checked link (private parts hidden)',
   'scanner.details': 'Details of the link',
-  'scanner.scoreLabel': 'Lexical risk score',
+  'scanner.scoreLabel': 'Risk score',
   'scanner.scoreOutOf': '/100',
   'scanner.resultNote':
-    'This score reflects detected lexical signals only. A low score is not confirmation that a destination is safe.',
+    'This score comes only from the text of the link. A low score does not mean that the link is safe.',
   'scanner.savedResultLink': 'Open your private result',
   'scanner.savedResultDescription': 'Only this license’s installations can view this saved result.',
   'scanner.trialResult': 'This one-off scan is not saved.',
@@ -285,7 +285,7 @@ export const en = {
   'scanner.analyzedAt': 'Analyzed {date}',
   'scanner.limitTitle': 'What this result cannot prove',
   'scanner.limitBody':
-    'Static analysis cannot inspect a destination, its reputation, its content, or where it redirects. No detected signal is not the same as a safe link.',
+    'LinkSentry does not open the link, so it does not know what the page holds or where it leads.',
   'scanner.modeLabel': 'Scan mode',
   'scanner.mode.single': 'One link',
   'scanner.mode.batch': 'Several links',
@@ -333,7 +333,7 @@ export const en = {
   'domain.no': 'No',
   'domain.unknown': 'No registered domain could be determined for this host.',
 
-  'findings.empty': 'No signals were detected by the current rules. This does not mean the link is safe.',
+  'findings.empty': 'The current rules found no sign. This does not mean the link is safe.',
   'findings.evidence': 'Evidence',
   'findings.points': '+{points} points',
   'severity.INFO': 'Info',
@@ -348,13 +348,13 @@ export const en = {
 
   'nextSteps.heading': 'Recommended next steps',
   'nextSteps.action.low':
-    'No strong lexical risk signals were detected. Still verify the sender and use official channels before entering information.',
+    'No clear sign was found. Still look at who sent the link, and open the official app or site yourself before entering information.',
   'nextSteps.action.moderate':
-    'Review the registered domain carefully. If the link arrived unexpectedly, open the official website yourself instead of using the link.',
+    'Look closely at the registered domain. If you did not expect the link, open the official site yourself instead of using it.',
   'nextSteps.action.high':
-    'Avoid opening the link or entering credentials. Verify the request through the organization’s official app, website, or support channel.',
+    'Do not open this link, and do not enter a password or an OTP. Ask the organization through its official app, website or phone number.',
   'nextSteps.action.critical':
-    'Do not open, sign in to, download from, or forward the link. Report it to your organization’s security or IT team.',
+    'Do not open, sign in to, download from, or forward this link. If it names a bank or an agency, tell them through their official channel.',
   'nextSteps.copyButton': 'Copy safe summary',
   'nextSteps.copySuccess': 'Summary copied.',
   'nextSteps.copyFailure': 'Could not copy the summary. Your browser blocked clipboard access.',
@@ -376,7 +376,7 @@ export const en = {
   'nextSteps.summary.findingsHeading': 'Findings:',
   'nextSteps.summary.recommendedAction': 'Recommended action: {action}',
   'nextSteps.summary.safetyNote':
-    'Note: Lexical analysis inspects only the text of a link. It cannot prove that a destination is safe.',
+    'Note: LinkSentry only reads the text of a link. It cannot prove that a link is safe.',
 
   'resultImage.domain': 'The registered domain of this link',
   'resultImage.reasons': 'Main reasons',
@@ -388,14 +388,13 @@ export const en = {
   'explain.button.idle': 'Explain this result',
   'explain.button.loading': 'Generating explanation…',
   'explain.tryAgain': 'Try again',
-  'explain.riskBadgeLabel': '{level} LEXICAL RISK',
+  'explain.riskBadgeLabel': '{level} RISK',
   'explain.detectedHeading': 'What LinkSentry detected',
-  'explain.noSignals':
-    'No lexical signals were detected by the current rules. This does not mean the link is safe.',
+  'explain.noSignals': 'The current rules found no sign. This does not mean the link is safe.',
   'explain.aiContextLabel': 'AI context (advisory)',
   'explain.whatToDoHeading': 'What to do',
   'explain.disclaimer':
-    'This context is based on lexical signals only. LinkSentry never visits the link, so it is advisory, not a verdict.',
+    'This is based only on the text of the link. LinkSentry never opens it, so this is advice, not a verdict.',
 
   'server.starting':
     'The server is starting again, which usually takes about a minute. Keep this page open and it will continue by itself.',
@@ -404,7 +403,7 @@ export const en = {
   'server.waiting': 'Waiting for the server…',
 
   'errors.network': 'Could not reach the LinkSentry server. Check your connection and try again.',
-  'errors.invalidUrl': 'The submitted value is not a supported HTTP or HTTPS URL.',
+  'errors.invalidUrl': 'This is not a web link (http or https).',
   'errors.rateLimited': 'Too many scan requests. Wait a moment before trying again.',
   'errors.licenseScanLimit':
     'This license has used all of its scans for the last 24 hours. Try again later or ask your administrator.',
@@ -460,7 +459,7 @@ export const en = {
   'history.eyebrow': 'Private to your license',
   'history.title': 'Scan history',
   'history.description':
-    'Review retained scans from installations on this license. Every submitted value remains inert text, and details open only inside LinkSentry.',
+    'Saved scans of every device that shares this license. Links are shown as plain text and cannot be clicked.',
   'history.licenseCheckingTitle': 'Checking history access',
   'history.licenseCheckingBody':
     'LinkSentry is checking this installation before requesting any private history.',
@@ -470,13 +469,13 @@ export const en = {
   'history.licenseRequiredBody':
     'Private scan history is available only while this installation has an active license.',
   'history.loading': 'Loading your scan history…',
-  'history.emptyTitle': 'No retained scans yet',
+  'history.emptyTitle': 'Nothing saved yet',
   'history.emptyBody':
     'Licensed scans will appear here during the retention period. Trial scans are never saved.',
-  'history.resultsTitle': 'Retained scans',
-  'history.retention': 'Results are retained for up to {days} days.',
+  'history.resultsTitle': 'Saved scans',
+  'history.retention': 'Results are kept for up to {days} days.',
   'history.backendOwned': 'Scores and risk levels come from the analysis service.',
-  'history.tableCaption': 'Private retained scan summaries',
+  'history.tableCaption': 'Private summary of the saved scans',
   'history.column.target': 'Analyzed value',
   'history.column.domain': 'Registered domain',
   'history.column.risk': 'Risk level',
@@ -492,7 +491,7 @@ export const en = {
   'history.viewDetailsAria': 'View details for {value}',
   'history.loadMore': 'Load more',
   'history.loadingMore': 'Loading more…',
-  'history.finalPage': 'You have reached the end of the retained history.',
+  'history.finalPage': 'You have reached the end of the saved history.',
   'history.nextPageErrorTitle': 'Could not load the next page',
   'history.nextPageErrorBody': 'The scans already shown are still available. Try loading more again.',
   'history.errorTitle': 'Could not load scan history',
@@ -502,7 +501,7 @@ export const en = {
   'history.accessErrorTitle': 'History access changed',
   'history.accessErrorBody': 'Check this installation’s current license status before trying again.',
 
-  'history.filters.legend': 'Filter retained scans',
+  'history.filters.legend': 'Filter saved scans',
   'history.filters.riskLabel': 'Risk level',
   'history.filters.riskAll': 'All risk levels',
   'history.filters.ruleLabel': 'Detected rule',
@@ -533,9 +532,8 @@ export const en = {
   'history.rule.impersonationWithLure': 'Imitated name combined with a sensitive request',
   'history.insights.eyebrow': 'Private personal insights',
   'history.insights.title': 'Your scan insights',
-  'history.insights.description':
-    'A backend-owned summary of retained scans under this license. It contains counts only, never submitted values or evidence.',
-  'history.insights.windowLabel': 'Time window',
+  'history.insights.description': 'Only numbers, counted from the saved scans of this license.',
+  'history.insights.windowLabel': 'Period',
   'history.insights.window7': 'Last 7 days',
   'history.insights.window30': 'Last 30 days',
   'history.insights.loading': 'Loading personal insightsâ€¦',
@@ -544,32 +542,32 @@ export const en = {
   'history.insights.refreshErrorTitle': 'Could not refresh personal insights',
   'history.insights.refreshErrorBody':
     'The last validated insight data remains visible. Try again to refresh it.',
-  'history.insights.noDataTitle': 'Not enough retained data yet',
+  'history.insights.noDataTitle': 'Not enough saved scans yet',
   'history.insights.noDataBody':
-    'Insights will appear after this license has retained at least one scan in the selected time window.',
+    'Numbers appear once this license has at least one saved scan in the chosen period.',
   'history.insights.summaryHeading': 'Insight summary',
-  'history.insights.totalLabel': 'Scans in window',
+  'history.insights.totalLabel': 'In this period',
   'history.insights.last7Label': 'Scans in last 7 days',
   'history.insights.previous7Label': 'Scans in previous 7 days',
-  'history.insights.retentionLabel': 'Retention window',
+  'history.insights.retentionLabel': 'Kept for',
   'history.insights.daysValue': '{days} days',
   'history.insights.riskHeading': 'Risk distribution',
-  'history.insights.riskDescription': 'Every retained scan in the selected window is counted exactly once.',
-  'history.insights.riskCount': '{count} scans ({percent}%)',
+  'history.insights.riskDescription': 'Each saved scan counts once.',
+  'history.insights.riskCount': '{count} ({percent}%)',
   'history.insights.topHeading': 'Top detected rules',
-  'history.insights.topDescription': 'The most frequent backend rule signals in the selected window.',
+  'history.insights.topDescription': 'Counted in the chosen period.',
   'history.insights.findingCount.one': '{count} scan',
   'history.insights.findingCount.many': '{count} scans',
-  'history.insights.noFindings': 'No findings were detected in this time window.',
+  'history.insights.noFindings': 'No signs in this period.',
   'history.insights.unknownRule': 'Another detected rule',
 
   'methodology.eyebrow': 'How the rules work',
   'methodology.title': 'Methodology',
   'methodology.intro':
-    'The backend scores URL text with deterministic rules. Each finding carries an explicit contribution and explanation.',
+    'The server reads the text of a link and compares it with fixed rules. Each sign it finds has its own points and explanation. AI never sets the score.',
   'methodology.exampleHeading': 'Find the registered domain',
   'methodology.exampleIntro':
-    'A familiar brand can be hidden in subdomains. The registered boundary is what matters:',
+    'A familiar name can stand at the front to mislead. Look for the part that is really registered:',
   'methodology.exampleBody':
     'The registered domain here is evil-domain.xyz. Everything to its left is a subdomain controlled by whoever owns that registered domain.',
   'methodology.exampleSuffix':
@@ -607,9 +605,9 @@ export const en = {
     'You have used all of today’s questions. The common questions still work, and a license raises the limit.',
   'chat.askAboutResult': 'Ask the assistant',
   'chat.unavailable': 'The assistant is not available right now. The common questions still work.',
-  'methodology.signalsHeading': 'Signals used today',
+  'methodology.signalsHeading': 'Signs it looks for',
   'methodology.signalsIntro':
-    'These are the deterministic signals the analyzer evaluates. Each fired finding explains its contribution.',
+    'Each group has one or more rules. A sign that matches adds points, up to 100 in total.',
   'methodology.signal.registered.title': 'Registered domain',
   'methodology.signal.registered.body':
     'Separates the domain that can be registered from subdomains that anyone controlling it can create.',
@@ -622,13 +620,14 @@ export const en = {
   'methodology.signal.transport.title': 'Transport',
   'methodology.signal.transport.body': 'Checks whether the address uses HTTPS.',
   'methodology.signal.host.title': 'Host form',
-  'methodology.signal.host.body': 'Checks for IP literals, private or special-use addresses, and Punycode.',
-  'methodology.signal.lexical.title': 'Lexical patterns',
+  'methodology.signal.host.body':
+    'Checks whether the link uses an IP address, an internal address, or letters of another alphabet that look like ordinary ones.',
+  'methodology.signal.lexical.title': 'Words and shape of the link',
   'methodology.signal.lexical.body':
     'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, random-looking names, free website hosts, suspicious addresses embedded in the link, obfuscation, unusual length, and known shorteners.',
   'methodology.levelsHeading': 'What does a score mean?',
   'methodology.limitTitle': 'What this cannot tell you',
-  'methodology.limit.1': 'A low score is not evidence that a link is safe.',
+  'methodology.limit.1': 'A low score does not prove that a link is safe.',
   'methodology.limit.2': 'A high score is not proof of malice.',
   'methodology.limit.3':
     'Nothing about the destination is checked — not its content, reputation, or redirects.',
@@ -817,7 +816,7 @@ export const en = {
     'The official LinkSentry Web address is not configured, so this action is unavailable.',
   'popup.result.label': 'Analysis result',
   'popup.result.domain': 'Domain:',
-  'popup.result.findingsHeading': 'Signals detected',
+  'popup.result.findingsHeading': 'Signs found',
 } as const;
 
 export type TranslationKey = keyof typeof en;

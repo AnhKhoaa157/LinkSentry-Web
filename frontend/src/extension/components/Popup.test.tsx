@@ -614,7 +614,7 @@ describe('Popup', () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
       axiosErrorWithResponse(400, {
         code: 'INVALID_URL',
-        message: 'The submitted value is not a supported HTTP or HTTPS URL.',
+        message: 'This is not a web link (http or https).',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
         traceId: 'trace-1',
       }),
@@ -625,9 +625,7 @@ describe('Popup', () => {
     await waitFor(() => expect(scanButton()).toBeEnabled());
     await user.click(scanButton());
 
-    expect(
-      await screen.findByText('The submitted value is not a supported HTTP or HTTPS URL.'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('This is not a web link (http or https).')).toBeInTheDocument();
     expect(screen.queryByText(/trace-1/)).not.toBeInTheDocument();
   });
 

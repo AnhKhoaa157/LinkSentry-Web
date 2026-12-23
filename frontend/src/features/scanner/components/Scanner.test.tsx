@@ -498,7 +498,7 @@ describe('Scanner', () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
       axiosErrorWithResponse(400, {
         code: 'INVALID_URL',
-        message: 'The submitted value is not a supported HTTP or HTTPS URL.',
+        message: 'This is not a web link (http or https).',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
         traceId: 'trace-1',
       }),
@@ -509,9 +509,7 @@ describe('Scanner', () => {
     await user.type(urlInput(), 'https://example.com');
     await user.click(analyzeButton());
 
-    expect(
-      await screen.findByText('The submitted value is not a supported HTTP or HTTPS URL.'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('This is not a web link (http or https).')).toBeInTheDocument();
     expect(screen.getByText('Enter a valid HTTP or HTTPS URL.')).toBeInTheDocument();
 
     // A server-reported `url` error is a field error: same ARIA and focus
