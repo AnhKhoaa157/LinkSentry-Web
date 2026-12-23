@@ -45,6 +45,7 @@ describe('application shell', () => {
     for (const [name, path] of [
       ['Scanner', '/'],
       ['Help', '/help'],
+      ['Real sites', '/official'],
       ['Scams', '/scams'],
       ['Quiz', '/quiz'],
       ['Methodology', '/methodology'],

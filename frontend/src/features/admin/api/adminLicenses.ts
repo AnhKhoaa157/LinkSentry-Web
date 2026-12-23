@@ -16,8 +16,8 @@ import {
 
 import type { LicenseTier } from '@/features/license/tiers';
 
-export const ADMIN_LICENSES_ENDPOINT = '/api/v1/admin/licenses';
-export const ADMIN_DEVICES_ENDPOINT = '/api/v1/admin/devices';
+const ADMIN_LICENSES_ENDPOINT = '/api/v1/admin/licenses';
+const ADMIN_DEVICES_ENDPOINT = '/api/v1/admin/devices';
 
 /** Fetches and validates the administrator's license summaries. */
 export async function listAdminLicenses(signal?: AbortSignal): Promise<LicenseSummary[]> {

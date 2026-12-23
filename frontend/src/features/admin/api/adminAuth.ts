@@ -20,7 +20,7 @@ export type AdminIdentity = z.infer<typeof adminIdentitySchema>;
 export type AdminAuthResponse = z.infer<typeof adminAuthResponseSchema>;
 export type AdminSessionResponse = z.infer<typeof adminSessionResponseSchema>;
 
-export const ADMIN_AUTH_ENDPOINT = '/api/v1/admin-auth';
+const ADMIN_AUTH_ENDPOINT = '/api/v1/admin-auth';
 
 export async function adminLogin(username: string, password: string): Promise<AdminAuthResponse> {
   const response = await adminApiClient.post<unknown>(`${ADMIN_AUTH_ENDPOINT}/login`, { username, password });

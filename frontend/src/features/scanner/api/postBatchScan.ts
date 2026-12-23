@@ -5,7 +5,7 @@ import {
   type BatchScanResponse,
 } from '@/features/scanner/schemas/batchScanResponse';
 
-export const BATCH_SCAN_ENDPOINT = '/api/v1/scans/batch';
+const BATCH_SCAN_ENDPOINT = '/api/v1/scans/batch';
 
 /** Submits a bounded list for server-owned, per-item static URL analysis. */
 export async function postBatchScan(

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { getHealth } from '@/features/health/api/getHealth';
 
-export const healthQueryKey = ['health'] as const;
+const healthQueryKey = ['health'] as const;
 
 /**
  * Polls the API health endpoint.

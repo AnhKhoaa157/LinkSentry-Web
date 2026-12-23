@@ -6,7 +6,7 @@ import {
   type DeviceStatusResponse,
 } from '@/features/license/schemas/deviceResponse';
 
-export const DEVICES_ENDPOINT = '/api/v1/devices';
+const DEVICES_ENDPOINT = '/api/v1/devices';
 
 /**
  * Creates one new independent device installation. The credential in the response is the only

@@ -17,5 +17,3 @@ export const scanRequestSchema = z.object({
     // No browser opens it, so it must not cost one of the free scans.
     .refine((value) => URL.canParse(value), 'validation.url.server'),
 });
-
-export type ScanRequest = z.infer<typeof scanRequestSchema>;

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/(help|quiz|scams)",
+      "source": "/(help|official|quiz|scams)",
       "destination": "/$1.html"
     },
     {

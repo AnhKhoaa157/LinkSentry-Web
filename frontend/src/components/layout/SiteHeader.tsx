@@ -24,11 +24,12 @@ export function SiteHeader() {
   const navigation: readonly NavigationItem[] = [
     { to: '/', label: t('nav.home'), icon: '/' },
     ...(isLicensed ? [{ to: '/history', label: t('nav.history'), icon: '/history' } as const] : []),
+    { to: '/official', label: t('nav.official'), icon: '/official' },
     { to: '/scams', label: t('nav.scams'), icon: '/scams' },
     { to: '/help', label: t('nav.help'), icon: '/help' },
-    { to: '/quiz', label: t('nav.quiz'), icon: '/quiz' },
+    // Five tabs are the most that a small phone has room for.
+    { to: '/quiz', label: t('nav.quiz'), ...(isLicensed ? {} : { icon: '/quiz' }) },
     { to: '/methodology', label: t('nav.methodology') },
-    { to: '/license', label: t('nav.license') },
   ];
 
   return (

@@ -6,7 +6,7 @@ const HOME = {
     'Dán link hoặc cả tin nhắn để xem có gì đáng ngờ và vì sao. LinkSentry chỉ đọc chữ, không mở link.',
 };
 
-/** Pages people share on their own, with what a chat app should show for them. */
+/** Pages people share on their own, with what a chat app should show for them. Some use the picture of the home page. */
 const PAGES = {
   help: {
     image: 'share-help.jpg',
@@ -16,7 +16,11 @@ const PAGES = {
   scams: {
     title: 'Các kiểu lừa hay gặp',
     description: 'Giả công an, giả ngân hàng, việc nhẹ lương cao… Dấu hiệu nhận ra và việc nên làm.',
-    // It has no picture of its own.
+    image: 'share-home.jpg',
+  },
+  official: {
+    title: 'Tên miền chính thức',
+    description: 'Trang thật của ngân hàng, cơ quan nhà nước, sàn mua sắm và mạng xã hội hay bị giả.',
     image: 'share-home.jpg',
   },
   quiz: {

@@ -12,14 +12,14 @@ import { riskLevelSchema, severitySchema } from '@/features/scanner/schemas/scan
  * same enums and shape as a scan's own findings, minus `ruleId` and `evidence`.
  * Only `summary` and `recommendedActions` originate from the AI provider.
  */
-export const explanationKeyFindingSchema = z.object({
+const explanationKeyFindingSchema = z.object({
   title: z.string(),
   explanation: z.string(),
   severity: severitySchema,
   points: z.number().int().nonnegative(),
 });
 
-export const explanationDataSchema = z.object({
+const explanationDataSchema = z.object({
   riskLevel: riskLevelSchema,
   keyFindings: z.array(explanationKeyFindingSchema),
   summary: z.string(),
@@ -31,5 +31,3 @@ export const explanationResponseSchema = z.object({
 });
 
 export type ExplanationResponse = z.infer<typeof explanationResponseSchema>;
-export type ExplanationData = z.infer<typeof explanationDataSchema>;
-export type ExplanationKeyFinding = z.infer<typeof explanationKeyFindingSchema>;

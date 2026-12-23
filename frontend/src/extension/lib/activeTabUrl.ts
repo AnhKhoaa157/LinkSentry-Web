@@ -1,6 +1,6 @@
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 
-export type UnsupportedReason = 'no-tab' | 'no-url' | 'unsupported-scheme' | 'malformed';
+type UnsupportedReason = 'no-tab' | 'no-url' | 'unsupported-scheme' | 'malformed';
 
 export type ActiveTabLookup =
   | { readonly scannable: true; readonly url: string }

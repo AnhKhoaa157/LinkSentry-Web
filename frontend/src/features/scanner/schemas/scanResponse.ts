@@ -11,7 +11,7 @@ export const severitySchema = z.enum(['INFO', 'LOW', 'MEDIUM', 'HIGH']);
 
 export const riskLevelSchema = z.enum(['LOW', 'MODERATE', 'HIGH', 'CRITICAL']);
 
-export const findingSchema = z.object({
+const findingSchema = z.object({
   ruleId: z.string(),
   severity: severitySchema,
   points: z.number().int().nonnegative(),
@@ -20,7 +20,7 @@ export const findingSchema = z.object({
   evidence: z.string().nullable().optional(),
 });
 
-export const normalizedUrlSchema = z.object({
+const normalizedUrlSchema = z.object({
   scheme: z.string(),
   host: z.string(),
   asciiHost: z.string(),

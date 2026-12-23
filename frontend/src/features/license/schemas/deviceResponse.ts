@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { licenseTierSchema } from '@/features/license/tiers';
 
-export const deviceStateSchema = z.enum(['PENDING', 'LICENSED', 'EXPIRED', 'REVOKED']);
+const deviceStateSchema = z.enum(['PENDING', 'LICENSED', 'EXPIRED', 'REVOKED']);
 export type DeviceState = z.infer<typeof deviceStateSchema>;
 
 export const deviceBootstrapResponseSchema = z.object({

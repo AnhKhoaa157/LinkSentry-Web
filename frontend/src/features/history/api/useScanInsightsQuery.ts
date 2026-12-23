@@ -6,7 +6,7 @@ import {
   type ScanInsightsWindowDays,
 } from '@/features/history/schemas/scanHistoryResponse';
 
-export const scanInsightsQueryKey = ['scan-insights'] as const;
+const scanInsightsQueryKey = ['scan-insights'] as const;
 
 /** Loads private personal insights only while the licensed history subtree is mounted. */
 export function useScanInsightsQuery(windowDays: ScanInsightsWindowDays = DEFAULT_SCAN_INSIGHTS_WINDOW_DAYS) {

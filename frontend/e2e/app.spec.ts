@@ -386,6 +386,7 @@ test('gives chat apps a title and a picture for each page people share', async (
     ['/', 'LinkSentry: link này có gì đáng ngờ?'],
     ['/help.html', 'Lỡ bấm rồi thì làm gì?'],
     ['/scams.html', 'Các kiểu lừa hay gặp'],
+    ['/official.html', 'Tên miền chính thức'],
     ['/quiz.html', 'Link thật hay giả?'],
   ] as const) {
     const html = await (await request.get(path)).text();
@@ -407,12 +408,49 @@ test('tells search engines which pages to list', async ({ page, request }) => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
     ([, path]) => path ?? '',
   );
-  expect(paths).toHaveLength(6);
+  expect(paths).toHaveLength(7);
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByText('Không tìm thấy trang')).toHaveCount(0);
   }
+});
+
+test('finds the official domain of a name, in the menu and from the scanner', async ({ page, api }) => {
+  await page.goto('/');
+  await submit(page, 'trang web của VNeID');
+  await expect(page.getByText('vneid.gov.vn', { exact: true })).toBeVisible();
+  await expectAccessible(page);
+
+  await page
+    .getByRole('navigation', { name: 'Điều hướng chính' })
+    .getByRole('link', { name: 'Trang thật' })
+    .click();
+  await expect(page.getByRole('heading', { name: 'Tên miền chính thức', level: 1 })).toBeVisible();
+  await page.getByText('Ngân hàng', { exact: true }).click();
+  await expect(page.getByText('techcombank.com.vn', { exact: true })).toBeVisible();
+  await expectAccessible(page);
+
+  await page.getByLabel('Tìm theo tên').fill('bao hiem');
+  await expect(page.getByText('baohiemxahoi.gov.vn', { exact: true })).toBeVisible();
+  await expect(page.getByText('techcombank.com.vn', { exact: true })).toBeHidden();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
+test('remembers the domain and score of a check on this device, until it is cleared', async ({ page }) => {
+  await page.goto('/');
+  await submit(page, SUSPICIOUS);
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible();
+  await page.reload();
+
+  await page.getByText('Đã kiểm tra trên máy này (1)').click();
+  await expect(page.getByText('70/100')).toBeVisible();
+  await expectAccessible(page);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('dang-nhap');
+
+  await page.getByRole('button', { name: 'Xoá danh sách' }).click();
+  await expect(page.getByText(/Đã kiểm tra trên máy này/)).toHaveCount(0);
 });
 
 test('explains the answers of the quiz', async ({ page, api }) => {

@@ -9,7 +9,7 @@ import type { TranslationKey } from '@/lib/i18n/translations';
  * Every object is strict so additive or breaking contract drift is surfaced at
  * the network boundary instead of being silently ignored by the history UI.
  */
-export const scanHistoryItemSchema = z
+const scanHistoryItemSchema = z
   .object({
     scanId: z.string().uuid(),
     displayValue: z.string().min(1),
@@ -105,7 +105,7 @@ export const DEFAULT_SCAN_HISTORY_FILTERS = {
 
 export const scanInsightsWindowDaysSchema = z.union([z.literal(7), z.literal(30)]);
 
-export const scanInsightsTopFindingSchema = z
+const scanInsightsTopFindingSchema = z
   .object({
     ruleId: historyRuleIdSchema,
     title: z.string().trim().min(1).max(255),
