@@ -20,6 +20,55 @@ export const vi: Record<TranslationKey, string> = {
   'nav.home': 'Kiểm tra link',
   'nav.history': 'Lịch sử',
   'nav.help': 'Trợ giúp',
+  'page.loadError': 'Không tải được trang này. Có thể mạng vừa mất, hoặc web vừa có bản mới. Hãy tải lại.',
+  'page.reload': 'Tải lại trang',
+  'scams.eyebrow': 'Biết trước để khỏi mắc',
+  'scams.title': 'Các kiểu lừa hay gặp',
+  'scams.intro':
+    'Mỗi kiểu có cách nhận ra, việc nên làm và một tin mẫu để thử. Tin mẫu do LinkSentry tự viết, không phải tin của ai.',
+  'scams.choose': 'Chọn kiểu lừa',
+  'scams.signs': 'Dấu hiệu nhận ra',
+  'scams.advice': 'Nên làm:',
+  'scams.sample': 'Tin mẫu',
+  'scams.try': 'Đưa vào ô kiểm tra',
+  'scams.tryNamed': 'Đưa vào ô kiểm tra: {title}',
+  'home.scamsTitle': 'Các kiểu lừa hay gặp',
+  'home.scamsDescription':
+    'Giả công an, giả ngân hàng, việc nhẹ lương cao… Mỗi kiểu có dấu hiệu nhận ra và tin mẫu.',
+  'home.scamsLink': 'Xem các kiểu lừa',
+  'nav.scams': 'Các kiểu lừa',
+  'scanner.sample':
+    'Đây là tin mẫu. Bấm Kiểm tra để xem LinkSentry chỉ ra điều gì. Tin có link sẽ dùng một lượt quét.',
+  'scanner.image.text':
+    'Đây là chữ đọc được từ ảnh, có thể sai vài ký tự. Hãy so lại tên miền với ảnh. Ảnh không rời thiết bị của bạn.',
+  'scanner.image.reading': 'Ảnh không có mã QR, đang đọc chữ trong ảnh… Lần đầu cần tải vài MB.',
+  'scanner.phone.foreignFrom': 'Đây là số nước ngoài ({country}).',
+  'scanner.phone.foreign.what': 'Đây là số nước ngoài.',
+  'scanner.phone.foreign.advice':
+    'Nếu bạn không quen ai ở đó, đừng nghe và đừng gọi lại: gọi lại có thể tốn cước cao.',
+  'scanner.phone.mobile.what': 'Đây là số di động Việt Nam.',
+  'scanner.phone.mobile.advice':
+    'Ai cũng có thể có một số như vậy. Công an, ngân hàng không yêu cầu chuyển tiền hay đọc mã OTP qua điện thoại.',
+  'scanner.phone.landline.what': 'Đây là số cố định Việt Nam.',
+  'scanner.phone.landline.advice':
+    'Số cố định không chứng tỏ đó là cơ quan thật, vì có thể thuê qua Internet. Hãy tự tìm số chính thức rồi gọi lại.',
+  'scanner.phone.paidHotline.what': 'Đây là tổng đài 1900, gọi tới sẽ mất phí.',
+  'scanner.phone.paidHotline.advice':
+    'Xem giá cước trước khi gọi. Chỉ gọi khi số này có trên trang chính thức của hãng.',
+  'scanner.phone.freeHotline.what': 'Đây là tổng đài 1800, gọi tới không mất phí.',
+  'scanner.phone.freeHotline.advice':
+    'Số này dùng để bạn gọi đến. Nếu nó gọi cho bạn và hỏi mã OTP hay mật khẩu, hãy cúp máy rồi tự gọi lại.',
+  'scanner.phone.emergency.what': 'Đây là số khẩn cấp hoặc hỗ trợ của Việt Nam.',
+  'scanner.phone.emergency.advice':
+    '113 công an, 114 cứu hỏa, 115 cấp cứu, 112 tìm kiếm cứu nạn, 111 bảo vệ trẻ em. Các số này để bạn gọi đến, không gọi để đòi tiền.',
+  'scanner.phone.report.what': 'Đây là đầu số nhận phản ánh cuộc gọi, tin nhắn rác và lừa đảo.',
+  'scanner.phone.report.advice': 'Bạn có thể báo số lừa đảo qua đây.',
+  'scanner.phone.unknown.what': 'Dãy số này không giống số điện thoại Việt Nam thông thường.',
+  'scanner.phone.unknown.advice':
+    'Có thể bạn gõ thiếu hoặc thừa số. Nếu nó đã gọi cho bạn đúng như vậy, đừng gọi lại.',
+  'scanner.phone.search': 'Tìm số này trên Google',
+  'scanner.phone.note':
+    'LinkSentry chỉ đọc dãy số, không biết ai đang dùng và không gửi số đi đâu. Nút trên mở Google với số này. Muốn báo số lừa đảo, hãy gọi 156.',
   'nav.quiz': 'Trò chơi',
   'nav.methodology': 'Cách chấm điểm',
   'nav.license': 'Giấy phép',
@@ -186,8 +235,8 @@ export const vi: Record<TranslationKey, string> = {
     'Tên ngân hàng nằm ngay trong tên miền đã đăng ký, nhưng điều đó không chứng minh gì: ai cũng đăng ký được một tên mới có chữ “vietinbank”. Tên miền của ngân hàng là vietinbank.vn.',
 
   'scanner.formTitle': 'Kiểm tra link',
-  'scanner.label': 'Link hoặc tin nhắn',
-  'scanner.hint': 'Dán một link, hoặc cả tin nhắn có link. Chỉ link được gửi đi để chấm điểm.',
+  'scanner.label': 'Link, tin nhắn hoặc số điện thoại',
+  'scanner.hint': 'Dán một link, cả tin nhắn, hoặc một số điện thoại. Chỉ link được gửi đi để chấm điểm.',
   'scanner.placeholder': 'https://example.com/dang-nhap',
   'scanner.submit': 'Kiểm tra',
   'scanner.unwrapped':
@@ -201,7 +250,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.queued': 'Link sẽ được kiểm tra ngay khi máy chủ sẵn sàng.',
   'scanner.cancel': 'Hủy',
   'scanner.noLink':
-    'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, hoặc cả tin nhắn có chứa link.',
+    'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, cả tin nhắn có link, hoặc một số điện thoại.',
   'scanner.message.noLink': 'Tin này không có link để chấm điểm, nhưng có vài điểm cần xem kỹ ở bên dưới.',
   'scanner.message.oneLink':
     'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',
@@ -240,20 +289,20 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.signs.moveChat.advice': 'Người lạ ở đó rất khó xác minh.',
   'scanner.signs.hurry.what': 'Tin hối bạn làm ngay.',
   'scanner.signs.hurry.advice': 'Cứ dừng lại vài phút để kiểm tra.',
-  'scanner.qr.label': 'Có mã QR?',
+  'scanner.qr.label': 'Có ảnh hoặc mã QR?',
   'scanner.qr.camera': 'Dùng camera',
   'scanner.qr.stopCamera': 'Tắt camera',
   'scanner.qr.image': 'Chọn ảnh',
   'scanner.qr.paste': 'hoặc dán ảnh chụp màn hình (Ctrl+V)',
   'scanner.qr.videoLabel': 'Hình từ camera',
   'scanner.qr.aim': 'Đưa camera vào mã QR. Hình được đọc ngay trên thiết bị của bạn, không gửi đi đâu.',
-  'scanner.qr.reading': 'Đang đọc mã QR…',
+  'scanner.qr.reading': 'Đang đọc ảnh…',
   'scanner.qr.link':
     'Đây là link đọc được từ mã QR. Chỉ link được gửi đi, còn hình không rời thiết bị của bạn.',
   'scanner.qr.transfer':
     'Đây là mã chuyển khoản hoặc thanh toán (như VietQR), không phải link, nên LinkSentry không chấm điểm. Trước khi chuyển tiền, hãy kiểm tra tên người nhận trong ứng dụng ngân hàng.',
   'scanner.qr.other': 'Mã QR này không chứa link web nên không có gì để kiểm tra.',
-  'scanner.qr.error.load': 'Không tải được phần đọc mã QR. Hãy kiểm tra mạng rồi thử lại.',
+  'scanner.qr.error.load': 'Không tải được phần đọc ảnh. Hãy kiểm tra mạng rồi thử lại.',
   'scanner.qr.error.denied':
     'Trình duyệt chưa được phép dùng camera. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn ảnh có mã.',
   'scanner.qr.error.noCamera': 'Không tìm thấy camera trên thiết bị này. Hãy chọn ảnh có mã.',
@@ -261,7 +310,7 @@ export const vi: Record<TranslationKey, string> = {
     'Không dùng được camera. Có thể ứng dụng khác đang dùng nó. Hãy thử lại, hoặc chọn ảnh có mã.',
   'scanner.qr.error.badImage': 'Không mở được ảnh này. Hãy thử ảnh khác, ví dụ ảnh chụp màn hình.',
   'scanner.qr.error.noCode':
-    'Không tìm thấy mã QR trong ảnh. Hãy chọn ảnh thấy rõ toàn bộ mã. LinkSentry chưa đọc được chữ trong ảnh: nếu ảnh có link, hãy gõ link đó vào ô.',
+    'Không đọc được mã QR hay chữ nào trong ảnh. Hãy chọn ảnh rõ hơn, ví dụ ảnh chụp màn hình.',
   'scanner.shared.receiving': 'Đang nhận link bạn đã chia sẻ…',
   'scanner.shared.missing':
     'Không thấy link web nào trong nội dung bạn chia sẻ. Hãy dán link vào ô bên dưới.',

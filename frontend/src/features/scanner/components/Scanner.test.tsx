@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Scanner } from '@/features/scanner/components/Scanner';
 import { bootstrapDevice, getDeviceStatus } from '@/features/license/api/device';
+import { readText } from '@/features/scanner/ocr/readText';
 import { hasCamera, QrError, readQrFromCamera, readQrFromImage } from '@/features/scanner/qr/readQr';
 import type { DeviceBootstrapResponse } from '@/features/license/schemas/deviceResponse';
 import { apiClient } from '@/lib/api/client';
@@ -25,6 +26,8 @@ vi.mock('@/lib/api/serverWake', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/api/serverWake')>()),
   useServerWakingSince: vi.fn(),
 }));
+
+vi.mock('@/features/scanner/ocr/readText', () => ({ readText: vi.fn() }));
 
 // jsdom has neither a camera nor a canvas; reading itself is covered in readQr.test.ts.
 vi.mock('@/features/scanner/qr/readQr', async (importOriginal) => ({
@@ -47,11 +50,11 @@ function axiosErrorWithResponse(status: number, data: unknown) {
   });
 }
 
-const HINT_TEXT = 'Paste a link, or a whole message that contains one. Only the link is sent to be scored.';
+const HINT_TEXT = 'Paste a link, a whole message, or a phone number. Only a link is sent, to be scored.';
 const NO_LINK_TEXT =
-  'No link found. Paste a link such as https://example.com, or a whole message that contains one.';
+  'No link found. Paste a link such as https://example.com, a whole message that contains one, or a phone number.';
 
-const urlInput = () => screen.getByLabelText('Link or message');
+const urlInput = () => screen.getByLabelText('Link, message or phone number');
 const qrImageInput = () => screen.getByLabelText('Choose an image', { selector: 'input' });
 const qrImage = () => new File(['pixels'], 'qr.png', { type: 'image/png' });
 const analyzeButton = () => screen.getByRole('button', { name: 'Check' });
@@ -276,13 +279,44 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
-  it('says why an image could not be read, until the next try', async () => {
+  it('checks the words of a picture without a QR code', async () => {
     vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
+    vi.mocked(readText).mockResolvedValueOnce(`Vietcombank thông báo, vào ${SHARED_URL} ngay 09:41`);
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();
 
     renderWithProviders(<Scanner />);
     await user.upload(qrImageInput(), qrImage());
-    expect(await screen.findByRole('alert')).toHaveTextContent(/no QR code was found/i);
+
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(screen.getByText(/read from the picture and may have a few wrong characters/i)).toBeVisible();
+    expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
+  });
+
+  it('explains a phone number on the spot, without sending it', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.type(urlInput(), '+855 12 345 678');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText('This is a foreign number (Cambodia).')).toBeVisible();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
+
+    await user.type(urlInput(), '9');
+    expect(screen.queryByText('This is a foreign number (Cambodia).')).not.toBeInTheDocument();
+  });
+
+  it('says why an image could not be read, until the next try', async () => {
+    vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
+    vi.mocked(readText).mockResolvedValueOnce('');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.upload(qrImageInput(), qrImage());
+    expect(await screen.findByRole('alert')).toHaveTextContent(/no QR code or words could be read/i);
 
     vi.mocked(readQrFromImage).mockResolvedValue('Ban so 12');
     await user.upload(qrImageInput(), qrImage());

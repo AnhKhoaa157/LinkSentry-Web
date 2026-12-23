@@ -34,7 +34,7 @@ class ChatServiceTest {
             new Brand("momo", "MoMo", List.of("momo"), List.of("momo.vn")),
             new Brand("vneid", "VNeID", List.of("vneid"), List.of("gov.vn"))));
 
-    private static final ChatCaller FREE = new ChatCaller("device:1", 5, false);
+    private static final ChatCaller FREE = new ChatCaller("device:1", "address:1", 5, false);
 
     private final AtomicReference<String> sentBody = new AtomicReference<>();
     private volatile int status = 200;
@@ -105,13 +105,30 @@ class ChatServiceTest {
     @DisplayName("each caller has its own limit, and the free cap does not hold back a license")
     void callerLimits() {
         ChatService service = service(true, 1);
-        ChatCaller license = new ChatCaller("license:1", 2, true);
+        ChatCaller license = new ChatCaller("license:1", "address:1", 2, true);
         service.reply(question(), ResponseLocale.ENGLISH, FREE);
         service.reply(question(), ResponseLocale.ENGLISH, license);
         service.reply(question(), ResponseLocale.ENGLISH, license);
 
         assertThatThrownBy(() -> service.reply(question(), ResponseLocale.ENGLISH, license))
                 .isInstanceOf(ChatLimitException.class);
+    }
+
+    @Test
+    @DisplayName("many devices behind one address cannot use up the free questions of everyone")
+    void addressLimit() {
+        ChatService service = service(true, 5, 2);
+        for (String device : List.of("device:1", "device:2")) {
+            service.reply(question(), ResponseLocale.ENGLISH, new ChatCaller(device, "address:1", 5, false));
+        }
+
+        assertThatThrownBy(() -> service.reply(
+                        question(), ResponseLocale.ENGLISH, new ChatCaller("device:3", "address:1", 5, false)))
+                .isInstanceOf(ChatLimitException.class);
+        assertThat(service.reply(question(), ResponseLocale.ENGLISH, new ChatCaller("license:1", "address:1", 5, true)))
+                .isEqualTo("Hello");
+        assertThat(service.reply(question(), ResponseLocale.ENGLISH, new ChatCaller("device:4", "address:2", 5, false)))
+                .isEqualTo("Hello");
     }
 
     @Test
@@ -128,8 +145,8 @@ class ChatServiceTest {
     @DisplayName("an unanswered question is given back to a visitor, but not to the free cap or a license")
     void givesBackUnansweredQuestion() {
         ChatService service = service(true, 3);
-        ChatCaller oneQuestion = new ChatCaller("device:2", 1, false);
-        ChatCaller license = new ChatCaller("license:1", 1, true);
+        ChatCaller oneQuestion = new ChatCaller("device:2", "address:1", 1, false);
+        ChatCaller license = new ChatCaller("license:1", "address:1", 1, true);
         status = 500;
         for (ChatCaller caller : List.of(oneQuestion, oneQuestion, license)) {
             assertThatThrownBy(() -> service.reply(question(), ResponseLocale.ENGLISH, caller))
@@ -150,7 +167,7 @@ class ChatServiceTest {
     void requiresKey() {
         var noKey = new AiExplanationProperties(false, new AiExplanationProperties.DeepSeek("", ""));
 
-        assertThatThrownBy(() -> new DeepSeekChatClient(new ChatProperties(true, 5), noKey, BRANDS))
+        assertThatThrownBy(() -> new DeepSeekChatClient(new ChatProperties(true, 5, 5), noKey, BRANDS))
                 .isInstanceOf(IllegalStateException.class);
     }
 
@@ -160,7 +177,11 @@ class ChatServiceTest {
     }
 
     private ChatService service(boolean enabled, int dailyLimit) {
-        var properties = new ChatProperties(enabled, dailyLimit);
+        return service(enabled, dailyLimit, dailyLimit);
+    }
+
+    private ChatService service(boolean enabled, int dailyLimit, int dailyLimitPerAddress) {
+        var properties = new ChatProperties(enabled, dailyLimit, dailyLimitPerAddress);
         URI endpoint = URI.create("http://localhost:" + server.getAddress().getPort() + "/");
         return new ChatService(
                 properties,

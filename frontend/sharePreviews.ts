@@ -9,10 +9,18 @@ const HOME = {
 /** Pages people share on their own, with what a chat app should show for them. */
 const PAGES = {
   help: {
+    image: 'share-help.jpg',
     title: 'Lỡ bấm rồi thì làm gì?',
     description: 'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
   },
+  scams: {
+    title: 'Các kiểu lừa hay gặp',
+    description: 'Giả công an, giả ngân hàng, việc nhẹ lương cao… Dấu hiệu nhận ra và việc nên làm.',
+    // It has no picture of its own.
+    image: 'share-home.jpg',
+  },
   quiz: {
+    image: 'share-quiz.jpg',
     title: 'Link thật hay giả?',
     description: 'Mười link, hai phút. Bạn phân biệt được bao nhiêu?',
   },
@@ -40,12 +48,12 @@ export function sharePreviews(): Plugin {
       if (index?.type !== 'asset') {
         throw new Error('index.html is missing from the build');
       }
-      for (const [page, { title, description }] of Object.entries(PAGES)) {
+      for (const [page, { title, description, image }] of Object.entries(PAGES)) {
         let html = String(index.source);
         html = replaceAll(html, HOME.title, title);
         html = replaceAll(html, HOME.description, description);
         html = replaceAll(html, 'vercel.app/"', `vercel.app/${page}"`);
-        html = replaceAll(html, 'share-home.jpg', `share-${page}.jpg`);
+        html = replaceAll(html, 'share-home.jpg', image);
         this.emitFile({ type: 'asset', fileName: `${page}.html`, source: html });
       }
     },

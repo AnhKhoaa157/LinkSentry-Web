@@ -75,7 +75,12 @@ public class DeepSeekChatClient {
               a link as text only. It never opens it, resolves DNS, or follows redirects.
             - The Scanner also reads a QR code, with the camera or from an image, on the
               visitor's device. A bank transfer code such as VietQR is not a link and is
-              not scanned.
+              not scanned. From an image without a code, such as a screenshot of a chat, it reads
+              the words, also on the device. It may misread a letter, so the visitor should
+              compare the domain with the picture.
+            - The Scanner also takes a phone number alone. It only tells what the digits give
+              away, such as a foreign country, a paid 1900 hotline or a landline, and it does not
+              know who uses the number or whether it was reported.
             - The Scanner points out usual scam signs in a pasted message, such as asking for an
               OTP or for money, even without a link. That text also stays on the device, and
               the signs add no points.
@@ -104,6 +109,8 @@ public class DeepSeekChatClient {
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
               do after opening a link, typing a password, sending money or installing an unknown
               app. It opens from the home page and from a risky result.
+            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how eight usual
+              scams work, what gives them away, and has a sample message for each.
             - The game "Link thật hay giả?" (in English "Real link or fake link?") on the home
               page shows ten links to tell apart.
             - Rules: %s

@@ -50,13 +50,14 @@ public class ChatController {
 
     /** A license is counted as a whole, a free installation by device, anything else by address. */
     private ChatCaller caller(Authentication authentication, HttpServletRequest request) {
+        String address = "address:" + addressResolver.resolve(request);
         if (authentication != null && authentication.getPrincipal() instanceof LicensedDeviceContext device) {
-            return new ChatCaller("license:" + device.licenseId(), device.tier().dailyChats(), true);
+            return new ChatCaller("license:" + device.licenseId(), address, device.tier().dailyChats(), true);
         }
         String key = DeviceCredentialHeader.read(request)
                 .flatMap(devices::resolveDeviceId)
                 .map(deviceId -> "device:" + deviceId)
-                .orElseGet(() -> "address:" + addressResolver.resolve(request));
-        return new ChatCaller(key, LicenseTier.FREE_DAILY_CHATS, false);
+                .orElse(address);
+        return new ChatCaller(key, address, LicenseTier.FREE_DAILY_CHATS, false);
     }
 }

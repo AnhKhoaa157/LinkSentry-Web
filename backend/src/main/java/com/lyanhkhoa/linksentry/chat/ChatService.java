@@ -20,6 +20,7 @@ public class ChatService {
     // In memory, like the rate-limit buckets: the service runs as one instance.
     private LocalDate countedDay;
     private int freeCallsToday;
+    private final Map<String, Integer> freeCallsByAddress = new HashMap<>();
     private final Map<String, Integer> callsByCaller = new HashMap<>();
 
     public ChatService(ChatProperties properties, DeepSeekChatClient client, Clock clock) {
@@ -46,7 +47,7 @@ public class ChatService {
 
     /**
      * An unanswered question does not use up one of a visitor's few. It still counts towards the free
-     * cap, which limits the cost. A license has no such cap, so there it counts.
+     * caps, which limit the cost. A license has no such cap, so there it counts.
      */
     private synchronized void giveBackDailyCall(ChatCaller caller) {
         if (!caller.licensed()) {
@@ -59,6 +60,7 @@ public class ChatService {
         if (!today.equals(countedDay)) {
             countedDay = today;
             freeCallsToday = 0;
+            freeCallsByAddress.clear();
             callsByCaller.clear();
         }
         int used = callsByCaller.getOrDefault(caller.key(), 0);
@@ -69,6 +71,10 @@ public class ChatService {
             if (freeCallsToday >= properties.dailyLimit()) {
                 throw new ChatUnavailableException();
             }
+            if (freeCallsByAddress.getOrDefault(caller.address(), 0) >= properties.dailyLimitPerAddress()) {
+                throw new ChatLimitException();
+            }
+            freeCallsByAddress.merge(caller.address(), 1, Integer::sum);
             freeCallsToday++;
         }
         callsByCaller.put(caller.key(), used + 1);

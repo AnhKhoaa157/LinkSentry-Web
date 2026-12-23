@@ -24,6 +24,57 @@ export const en = {
   'nav.home': 'Scanner',
   'nav.history': 'History',
   'nav.help': 'Help',
+  'page.loadError':
+    'This page could not be loaded. The network may be down, or a new version just went live. Please reload.',
+  'page.reload': 'Reload the page',
+  'scams.eyebrow': 'Know them first',
+  'scams.title': 'Common scams',
+  'scams.intro':
+    'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
+  'scams.choose': 'Choose a scam',
+  'scams.signs': 'What gives it away',
+  'scams.advice': 'What to do:',
+  'scams.sample': 'Sample message (in Vietnamese)',
+  'scams.try': 'Put it in the scanner',
+  'scams.tryNamed': 'Put it in the scanner: {title}',
+  'home.scamsTitle': 'Common scams',
+  'home.scamsDescription':
+    'Fake police, fake banks, easy jobs… Each with what gives it away and a sample message.',
+  'home.scamsLink': 'See common scams',
+  'nav.scams': 'Common scams',
+  'scanner.sample':
+    'This is a sample message. Press Check to see what LinkSentry points out. One with a link uses up a scan.',
+  'scanner.image.text':
+    'This text was read from the picture and may have a few wrong characters. Compare the domain with the picture. The picture never leaves your device.',
+  'scanner.image.reading':
+    'No QR code, so reading the words in the picture… The first time needs a download of a few MB.',
+  'scanner.phone.foreignFrom': 'This is a foreign number ({country}).',
+  'scanner.phone.foreign.what': 'This is a foreign number.',
+  'scanner.phone.foreign.advice':
+    'If you know nobody there, do not answer or call back: calling back can be expensive.',
+  'scanner.phone.mobile.what': 'This is a Vietnamese mobile number.',
+  'scanner.phone.mobile.advice':
+    'Anyone can have one. The police and banks do not ask for transfers or OTPs over the phone.',
+  'scanner.phone.landline.what': 'This is a Vietnamese landline number.',
+  'scanner.phone.landline.advice':
+    'A landline does not prove a real office, because one can be rented online. Find the official number yourself and call that.',
+  'scanner.phone.paidHotline.what': 'This is a 1900 hotline, which costs money to call.',
+  'scanner.phone.paidHotline.advice':
+    'Look up the price first. Call only if the number is on the company’s official website.',
+  'scanner.phone.freeHotline.what': 'This is a 1800 hotline, which is free to call.',
+  'scanner.phone.freeHotline.advice':
+    'It is for you to call. If it calls you and asks for an OTP or a password, hang up and call back yourself.',
+  'scanner.phone.emergency.what': 'This is a Vietnamese emergency or support number.',
+  'scanner.phone.emergency.advice':
+    '113 police, 114 fire, 115 ambulance, 112 rescue, 111 child protection. They are for you to call; they never call to ask for money.',
+  'scanner.phone.report.what': 'This number takes reports of spam and scam calls and messages.',
+  'scanner.phone.report.advice': 'You can report a scam number here.',
+  'scanner.phone.unknown.what': 'This does not look like a usual Vietnamese phone number.',
+  'scanner.phone.unknown.advice':
+    'A digit may be missing or extra. If it called you exactly like this, do not call back.',
+  'scanner.phone.search': 'Search Google for this number',
+  'scanner.phone.note':
+    'LinkSentry only reads the digits. It does not know who uses the number and sends it nowhere. The button opens Google with it. To report a scam number in Vietnam, call 156.',
   'nav.quiz': 'Quiz',
   'nav.methodology': 'Methodology',
   'nav.license': 'License',
@@ -190,8 +241,8 @@ export const en = {
     'Here the bank’s name is part of the registered domain, yet that proves nothing: anyone can register a new name with “vietinbank” in it. The bank’s own domain is vietinbank.vn.',
 
   'scanner.formTitle': 'Check a link',
-  'scanner.label': 'Link or message',
-  'scanner.hint': 'Paste a link, or a whole message that contains one. Only the link is sent to be scored.',
+  'scanner.label': 'Link, message or phone number',
+  'scanner.hint': 'Paste a link, a whole message, or a phone number. Only a link is sent, to be scored.',
   'scanner.placeholder': 'https://example.com/login',
   'scanner.submit': 'Check',
   'scanner.unwrapped':
@@ -205,7 +256,7 @@ export const en = {
   'scanner.queued': 'Your link will be scanned as soon as the server is ready.',
   'scanner.cancel': 'Cancel',
   'scanner.noLink':
-    'No link found. Paste a link such as https://example.com, or a whole message that contains one.',
+    'No link found. Paste a link such as https://example.com, a whole message that contains one, or a phone number.',
   'scanner.message.noLink':
     'This message has no link to score, but some things in it need a closer look below.',
   'scanner.message.oneLink':
@@ -245,20 +296,20 @@ export const en = {
   'scanner.signs.moveChat.advice': 'A stranger there is very hard to verify.',
   'scanner.signs.hurry.what': 'It rushes you.',
   'scanner.signs.hurry.advice': 'Stop for a few minutes and check first.',
-  'scanner.qr.label': 'Have a QR code?',
+  'scanner.qr.label': 'Have a picture or a QR code?',
   'scanner.qr.camera': 'Use the camera',
   'scanner.qr.stopCamera': 'Turn off the camera',
   'scanner.qr.image': 'Choose an image',
   'scanner.qr.paste': 'or paste a screenshot (Ctrl+V)',
   'scanner.qr.videoLabel': 'Camera view',
   'scanner.qr.aim': 'Point the camera at the QR code. The picture is read on your device and never sent.',
-  'scanner.qr.reading': 'Reading the QR code…',
+  'scanner.qr.reading': 'Reading the picture…',
   'scanner.qr.link':
     'This link was read from the QR code. Only the link is sent; the picture never leaves your device.',
   'scanner.qr.transfer':
     'This is a bank transfer or payment code (such as VietQR), not a link, so LinkSentry does not scan it. Before you pay, check the recipient name in your banking app.',
   'scanner.qr.other': 'This QR code holds no web link, so there is nothing to scan.',
-  'scanner.qr.error.load': 'The QR reader could not be loaded. Check your connection and try again.',
+  'scanner.qr.error.load': 'The picture reader could not be loaded. Check your connection and try again.',
   'scanner.qr.error.denied':
     'The browser was not allowed to use the camera. Allow it in the browser settings, or choose an image of the code.',
   'scanner.qr.error.noCamera': 'No camera was found on this device. Choose an image of the code instead.',
@@ -266,7 +317,7 @@ export const en = {
     'The camera could not be used. Another app may be using it. Try again, or choose an image of the code.',
   'scanner.qr.error.badImage': 'This image could not be opened. Try another one, such as a screenshot.',
   'scanner.qr.error.noCode':
-    'No QR code was found in this image. Choose one where the whole code is visible and sharp. LinkSentry cannot read text in images: if it shows a link, type that link into the box.',
+    'No QR code or words could be read in this picture. Choose a clearer one, such as a screenshot.',
   'scanner.shared.receiving': 'Receiving the link you shared…',
   'scanner.shared.missing': 'No web link came through with what you shared. Paste the link below instead.',
   'scanner.analyzedLink': 'Checked link (private parts hidden)',

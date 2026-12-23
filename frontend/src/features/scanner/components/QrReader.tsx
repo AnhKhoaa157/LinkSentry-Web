@@ -18,10 +18,21 @@ const FAILURE_KEYS = {
   noCode: 'scanner.qr.error.noCode',
 } as const satisfies Record<QrFailure, string>;
 
-/** Reads a QR code with the camera or from a chosen or pasted image, and hands over the text inside it. */
-export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (text: string) => void }) {
+/** Whether the text was inside a QR code, or is what a picture without one shows. */
+export type ReadFrom = 'code' | 'words';
+
+interface Props {
+  readonly onStart: () => void;
+  readonly onRead: (text: string, from: ReadFrom) => void;
+}
+
+/**
+ * Reads a QR code with the camera, or a chosen or pasted picture: its QR code if it has one, or else
+ * the words in it. Everything is read on the device.
+ */
+export function QrReader({ onStart, onRead }: Props) {
   const { t } = useLocale();
-  const [source, setSource] = useState<'camera' | 'image' | null>(null);
+  const [source, setSource] = useState<'camera' | 'image' | 'words' | null>(null);
   const [failure, setFailure] = useState<QrFailure | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -42,7 +53,10 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
     };
   }, []);
 
-  function read(from: 'camera' | 'image', run: (signal: AbortSignal) => Promise<string | null>) {
+  function read(
+    from: 'camera' | 'image',
+    run: (signal: AbortSignal) => Promise<readonly [text: string, from: ReadFrom] | null>,
+  ) {
     readRef.current?.abort();
     const current = new AbortController();
     readRef.current = current;
@@ -52,9 +66,9 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
     setSource(from);
     void run(current.signal)
       .then(
-        (text) => {
-          if (text !== null && !current.signal.aborted) {
-            onRead(text);
+        (found) => {
+          if (found !== null && !current.signal.aborted) {
+            onRead(...found);
           }
         },
         (error: unknown) => {
@@ -76,9 +90,33 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
       readRef.current?.abort();
       return;
     }
-    read('camera', async (signal) =>
-      videoRef.current === null ? null : readQrFromCamera(videoRef.current, signal),
-    );
+    read('camera', async (signal) => {
+      const text = videoRef.current === null ? null : await readQrFromCamera(videoRef.current, signal);
+      return text === null ? null : [text, 'code'];
+    });
+  }
+
+  async function readImage(file: Blob, signal: AbortSignal): Promise<readonly [string, ReadFrom] | null> {
+    try {
+      return [await readQrFromImage(file), 'code'];
+    } catch (error: unknown) {
+      if (!(error instanceof QrError) || error.failure !== 'noCode') {
+        throw error;
+      }
+    }
+    if (signal.aborted) {
+      return null;
+    }
+    setSource('words');
+    const text = await import('@/features/scanner/ocr/readText')
+      .then(({ readText }) => readText(file))
+      .catch(() => {
+        throw new QrError('load');
+      });
+    if (text === '') {
+      throw new QrError('noCode');
+    }
+    return [text, 'words'];
   }
 
   function handleFile(event: ChangeEvent<HTMLInputElement>) {
@@ -86,7 +124,7 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
     // Lets the same picture be chosen again.
     event.target.value = '';
     if (file !== undefined) {
-      read('image', () => readQrFromImage(file));
+      read('image', (signal) => readImage(file, signal));
     }
   }
 
@@ -99,7 +137,7 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
       return;
     }
     event.preventDefault();
-    read('image', () => readQrFromImage(image));
+    read('image', (signal) => readImage(image, signal));
   });
 
   // A screenshot can be pasted anywhere on the page.
@@ -148,7 +186,13 @@ export function QrReader({ onStart, onRead }: { onStart: () => void; onRead: (te
       </div>
 
       <p role="status" className="body-secondary text-sm leading-6 not-empty:mt-2">
-        {source === 'camera' ? t('scanner.qr.aim') : source === 'image' ? t('scanner.qr.reading') : null}
+        {source === 'camera'
+          ? t('scanner.qr.aim')
+          : source === 'image'
+            ? t('scanner.qr.reading')
+            : source === 'words'
+              ? t('scanner.image.reading')
+              : null}
       </p>
       {failure !== null ? (
         <p role="alert" className="text-danger mt-2 text-sm leading-6">

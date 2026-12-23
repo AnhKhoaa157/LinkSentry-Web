@@ -61,17 +61,19 @@ describe('application shell', () => {
     }
   });
 
-  it('renders the methodology page on its route', () => {
+  it('renders the methodology page on its route', async () => {
     renderWithProviders(<AppRoutes />, { route: '/methodology' });
 
-    expect(screen.getByRole('heading', { name: /methodology/i, level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /methodology/i, level: 1 })).toBeInTheDocument();
   });
 
-  it('renders the private history page inside the public shell', () => {
+  it('renders the private history page inside the public shell', async () => {
     renderWithProviders(<AppRoutes />, { route: '/history' });
 
-    expect(screen.getByRole('heading', { name: /scan history/i, level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /checking history access/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /scan history/i, level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /history access|required to view history/i }),
+    ).toBeInTheDocument();
   });
 
   it('renders the not-found page for an unknown route', () => {
@@ -87,7 +89,9 @@ describe('application shell', () => {
 
     await user.click(screen.getByRole('link', { name: 'See what to do' }));
 
-    expect(screen.getByRole('heading', { name: 'I clicked. What now?', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'I clicked. What now?', level: 1 }),
+    ).toBeInTheDocument();
     const paid = screen.getByRole('region', { name: 'I sent money' });
     expect(within(paid).getAllByRole('listitem')[1]).toHaveTextContent(/call your bank now/i);
     expect(screen.getByRole('link', { name: 'I sent money' })).toHaveAttribute('href', '#paid');
@@ -100,7 +104,9 @@ describe('application shell', () => {
 
     await user.click(screen.getByRole('link', { name: 'Play the quiz' }));
 
-    expect(screen.getByRole('heading', { name: 'Real link or fake link?', level: 1 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Real link or fake link?', level: 1 }),
+    ).toBeInTheDocument();
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 

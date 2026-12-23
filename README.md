@@ -32,6 +32,9 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Readable foreign letters | Implemented | An `xn--` domain is also shown as it reads, with the letters outside a–z marked |
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
+| Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
+| Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; nothing is looked up or sent |
+| Common scams | Implemented | Eight usual scams at `/scams`, each with a sample message to try |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 30, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
@@ -287,7 +290,7 @@ days, which are environment variables. `frontend/src/features/license/tiers.ts`
 repeats them for display. Licenses created before types existed became Team.
 Over the limit, the API returns `429 LICENSE_SCAN_LIMIT_REACHED`,
 `429 CHAT_LIMIT_REACHED`, or `400 BATCH_LIMIT_EXCEEDED`.
-A Free question that the chatbot could not answer is not counted for that device.
+A Free question that the chatbot could not answer is not counted for that device. One network address can ask at most 40 Free questions a day (`CHAT_DAILY_LIMIT_PER_ADDRESS`), whatever the number of devices.
 
 ### Flow D - Analyze one URL
 
@@ -750,7 +753,7 @@ Main routes:
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
 - `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
-- `/help` and `/quiz` have their own title and picture when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
+- `/help`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 30. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
@@ -782,7 +785,8 @@ Facebook, Google and other sites replace the links on their pages with one of th
 Below the link field, **Use the camera** and **Choose an image** read a QR code. A screenshot can also be pasted anywhere on the page. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
 
 - A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
-- The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript because the CSP blocks WebAssembly. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
+- The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
+- A picture without a code is read for its words by [`tesseract.js`](https://github.com/naptha/tesseract.js), see `src/features/scanner/ocr/readText.ts`. Its files are served from this site and downloaded only then. It needs WebAssembly, which `vercel.json` allows for its worker file alone; the pages themselves still may not use it.
 - The camera turns off as soon as a code is read, on request, and when the page is hidden or left. `Permissions-Policy` allows the camera only for the site itself (`camera=(self)`).
 
 #### Sending a result as an image

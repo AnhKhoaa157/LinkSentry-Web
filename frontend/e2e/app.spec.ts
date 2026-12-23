@@ -4,7 +4,7 @@ import encodeQR from 'qr';
 import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
 
 async function submit(page: Page, text: string) {
-  await page.getByLabel('Link hoặc tin nhắn', { exact: true }).fill(text);
+  await page.getByLabel('Link, tin nhắn hoặc số điện thoại', { exact: true }).fill(text);
   await page.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
 }
 
@@ -62,6 +62,7 @@ test('keeps the chat button off the footer links of a short page', async ({ page
 test('keeps the chat button out of the text while a phone scrolls down', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 700 });
   await page.goto('/methodology');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const launcher = page.getByRole('button', { name: 'Mở khung chat trợ giúp' });
   await expect(launcher).toBeInViewport();
 
@@ -154,6 +155,57 @@ test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
+test('reads the message in a screenshot on the device, and checks its link', async ({
+  page,
+  api,
+  context,
+}) => {
+  test.slow();
+  // A chat as a phone shows it, with the link broken over two lines.
+  const chat = await context.newPage();
+  await chat.setViewportSize({ width: 390, height: 300 });
+  await chat.setContent(
+    `<body style="margin:0;background:#dfe6ee;font:16px/1.4 sans-serif"><p style="margin:16px 60px 0 48px;padding:12px;background:#fff">Vietcombank: tài khoản bị khóa. Vui lòng truy cập ${SUSPICIOUS} và nhập mã OTP.</p></body>`,
+  );
+  const screenshot = await chat.screenshot();
+  await chat.close();
+  await page.goto('/');
+
+  await page
+    .getByLabel('Chọn ảnh', { exact: true })
+    .and(page.locator('input'))
+    .setInputFiles({ name: 'chat.png', mimeType: 'image/png', buffer: screenshot });
+
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Đây là chữ đọc được từ ảnh')).toBeVisible();
+  await expect(page.getByText('Tin đòi mã OTP, mật khẩu hoặc số thẻ.')).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+});
+
+test('explains a phone number without sending it', async ({ page, api }) => {
+  await page.goto('/');
+
+  await submit(page, '+855 12 345 678');
+
+  await expect(page.getByText('Đây là số nước ngoài (Campuchia).')).toBeInViewport();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
+test('lets a sample of a common scam be tried', async ({ page, api }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Xem các kiểu lừa' }).click();
+  await expect(page.getByRole('heading', { name: 'Các kiểu lừa hay gặp', level: 1 })).toBeVisible();
+  await expectAccessible(page);
+
+  await page.getByRole('link', { name: 'Đưa vào ô kiểm tra: Giả người thân mượn tiền' }).click();
+  await expect(page.getByText('Đây là tin mẫu.')).toBeVisible();
+  await page.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
+
+  await expect(page.getByText('Tin nói là người quen đổi số hoặc gặp chuyện gấp.')).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
 test('shows which letters of a fake name are unusual', async ({ page }) => {
   await page.goto('/');
 
@@ -237,7 +289,7 @@ test('scans a link shared from another app without putting it in the address', a
 
 test('leaves the keyboard focus on the button that was pressed', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Link hoặc tin nhắn', { exact: true }).fill(SUSPICIOUS);
+  await page.getByLabel('Link, tin nhắn hoặc số điện thoại', { exact: true }).fill(SUSPICIOUS);
   const button = page.getByRole('button', { name: 'Kiểm tra', exact: true });
 
   await button.press('Enter');
@@ -262,6 +314,7 @@ test('gives chat apps a title and a picture for each page people share', async (
   for (const [path, title] of [
     ['/', 'LinkSentry: link này có gì đáng ngờ?'],
     ['/help.html', 'Lỡ bấm rồi thì làm gì?'],
+    ['/scams.html', 'Các kiểu lừa hay gặp'],
     ['/quiz.html', 'Link thật hay giả?'],
   ] as const) {
     const html = await (await request.get(path)).text();
@@ -283,7 +336,7 @@ test('tells search engines which pages to list', async ({ page, request }) => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
     ([, path]) => path ?? '',
   );
-  expect(paths).toHaveLength(4);
+  expect(paths).toHaveLength(5);
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
