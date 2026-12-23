@@ -7,10 +7,11 @@ const STORAGE_KEY = 'linksentry.recent';
 const LIMIT = 10;
 
 const recentCheckSchema = z.object({
+  /** With the subdomains: on a site such as sites.google.com the pages belong to strangers. */
   domain: z.string().max(253),
   score: z.number(),
   riskLevel: riskLevelSchema,
-  checkedAt: z.string(),
+  checkedAt: z.iso.datetime({ offset: true }),
 });
 
 /** What this device remembers of a check: never the link, which may hold a name or a password. */
@@ -58,11 +59,14 @@ export function rememberChecks(results: readonly ScanData[]) {
   const added = results
     .filter(({ scanId }) => scanId === null)
     .map(({ normalized, score, riskLevel, analyzedAt }) => ({
-      domain: normalized.registrableDomain ?? normalized.asciiHost,
+      domain: normalized.asciiHost,
       score,
       riskLevel,
       checkedAt: analyzedAt,
-    }));
+    }))
+    // Of two links to one site, the worse one.
+    .sort((one, other) => other.score - one.score)
+    .filter(({ domain }, index, all) => all.findIndex((check) => check.domain === domain) === index);
   if (added.length === 0) {
     return;
   }

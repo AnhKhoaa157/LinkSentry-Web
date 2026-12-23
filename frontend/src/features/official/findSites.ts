@@ -18,6 +18,9 @@ const INDEX = OFFICIAL_SITES.map((site) => ({
 /** The sites with a name that holds what was typed. */
 export function searchSites(query: string): readonly OfficialSite[] {
   const wanted = plain(query);
+  if (wanted === '') {
+    return [];
+  }
   return INDEX.filter(({ names }) => names.some((name) => name.includes(wanted))).map(({ site }) => site);
 }
 

@@ -75,14 +75,19 @@ public class DeepSeekChatClient {
               on the home page. Only the links leave the visitor's device. LinkSentry reads
               a link as text only. It never opens it, resolves DNS, or follows redirects.
             - The Scanner also reads a QR code, with the camera or from an image, on the
-              visitor's device. A bank transfer code such as VietQR is not a link and is
-              not scanned. From an image without a code, such as a screenshot of a chat, it reads
+              visitor's device. A bank transfer code such as VietQR is not scored: the
+              page shows its bank, account number, amount and message, read on the device, to be
+              compared with the banking app. It does not know who owns the account. From an image without a code, such as a screenshot of a chat, it reads
               the words, also on the device. It may misread a letter, so the visitor should
               compare the domain with the picture.
             - The Scanner also takes a phone number alone. It only tells what the digits give
               away, such as a foreign country, a paid 1900 hotline or a landline, and it does not
               know who uses the number or whether it was reported. In a message it points out
               foreign numbers and paid 1900 hotlines.
+            - The Scanner also takes the e-mail address a message came from. Only the part after
+              the @ is sent and scored; for a free service such as gmail.com it explains that
+              banks and authorities do not write from there. A sender can be faked, so the
+              right domain does not prove that a mail is genuine.
             - The Scanner points out usual scam signs in a pasted message, such as asking for an
               OTP or for money, even without a link. That text also stays on the device, and
               the signs add no points.
@@ -99,8 +104,8 @@ public class DeepSeekChatClient {
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
               domain as a level or depth. "Hostname" means the whole name, not only a
               subdomain: call it "tên máy chủ".
-            - The Scanner has one box for everything: one link, several, a whole message or a phone
-              number. With several links it lists them to be ticked, and the results can be saved as CSV.
+            - The Scanner has one box for everything: one link, several, a whole message, a phone
+              number or a sender's e-mail address. With several links it lists them to be ticked, and the results can be saved as CSV.
             - After a quiet spell the server needs about a minute to start. The page waits
               and then continues by itself.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links

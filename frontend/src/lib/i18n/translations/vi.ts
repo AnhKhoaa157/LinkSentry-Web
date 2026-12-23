@@ -101,7 +101,7 @@ export const vi: Record<TranslationKey, string> = {
   'official.hint': 'Bạn đang tìm trang chính thức? Hãy tự gõ tên miền này:',
   'official.all': 'Xem tất cả tên miền chính thức',
   'recent.heading': 'Đã kiểm tra trên máy này ({count})',
-  'recent.note': 'Chỉ lưu tên miền, điểm và ngày, và chỉ trên máy này.',
+  'recent.note': 'Chỉ lưu tên miền, không lưu cả link, cùng điểm và ngày, và chỉ trên máy này.',
   'recent.clear': 'Xoá danh sách',
   'nav.methodology': 'Cách chấm điểm',
   'nav.license': 'Giấy phép',
@@ -273,7 +273,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.formTitle': 'Kiểm tra link',
   'scanner.label': 'Link, tin nhắn hoặc số điện thoại',
   'scanner.hint':
-    'Một hay nhiều link, cả tin nhắn, hoặc một số điện thoại. Chỉ link được gửi đi để chấm điểm.',
+    'Một hay nhiều link, cả tin nhắn, số điện thoại, hoặc email người gửi. Chỉ link và tên miền được gửi đi.',
   'scanner.placeholder': 'Dán vào đây',
   'scanner.submit': 'Kiểm tra',
   'scanner.unwrapped':
@@ -287,7 +287,28 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.queued': 'Link sẽ được kiểm tra ngay khi máy chủ sẵn sàng.',
   'scanner.cancel': 'Hủy',
   'scanner.noLink':
-    'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, cả tin nhắn có link, hoặc một số điện thoại.',
+    'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, cả tin nhắn có link, một số điện thoại, hoặc địa chỉ email.',
+  'scanner.sender.scanned':
+    'Đây là địa chỉ email, nên LinkSentry chỉ gửi và chấm điểm phần sau @. Kẻ gian giả được cả địa chỉ người gửi, nên tên miền đúng chưa có nghĩa là thư thật.',
+  'scanner.sender.free.what': '{domain} là dịch vụ thư miễn phí, ai cũng tự lập được địa chỉ.',
+  'scanner.sender.free.advice':
+    'Nếu người gửi xưng là ngân hàng, cơ quan nhà nước hoặc công ty lớn thì rất đáng ngờ: họ dùng tên miền riêng. Đừng bấm link hay trả lời, hãy gọi số trên trang chính thức.',
+  'scanner.sender.free.note':
+    'Đọc ngay trên máy bạn, không gửi đi đâu. LinkSentry không biết ai dùng địa chỉ này.',
+  'scanner.transfer.title': 'Mã này chuyển tiền tới',
+  'scanner.transfer.bank': 'Ngân hàng, ví',
+  'scanner.transfer.account': 'Số tài khoản',
+  'scanner.transfer.card': 'Số thẻ',
+  'scanner.transfer.amount': 'Số tiền',
+  'scanner.transfer.anyAmount': 'Bạn tự nhập',
+  'scanner.transfer.note': 'Nội dung',
+  'scanner.transfer.compare':
+    'So số tài khoản và tên người nhận trong ứng dụng ngân hàng với người bạn định trả. Khác thì dừng lại.',
+  'scanner.transfer.receive':
+    'Nhận tiền thì không cần quét mã. Ai bảo quét để “nhận tiền” hay “hoàn tiền” là đáng ngờ.',
+  'scanner.transfer.sticker': 'Ở cửa hàng, mã có thể bị dán đè. Hãy hỏi lại tên người nhận trước khi trả.',
+  'scanner.transfer.private':
+    'Mã được đọc ngay trên máy bạn, không gửi đi đâu. LinkSentry không biết chủ tài khoản là ai.',
   'scanner.message.noLink': 'Tin này không có link để chấm điểm, nhưng có vài điểm cần xem kỹ ở bên dưới.',
   'scanner.message.oneLink':
     'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',

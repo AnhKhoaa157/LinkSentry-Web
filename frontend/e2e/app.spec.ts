@@ -453,6 +453,54 @@ test('remembers the domain and score of a check on this device, until it is clea
   await expect(page.getByText(/Đã kiểm tra trên máy này/)).toHaveCount(0);
 });
 
+test('still shows a result after a look at the help, without another scan', async ({ page, api }) => {
+  await page.goto('/');
+  await submit(page, SUSPICIOUS);
+  await page.getByRole('link', { name: 'Đã lỡ bấm hoặc nhập thông tin?' }).click();
+  await expect(page.getByRole('heading', { name: 'Lỡ bấm rồi thì làm gì?' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: '70/100' })).toBeVisible();
+  expect(api.postsTo('/scans')).toHaveLength(1);
+});
+
+test('still shows a checked list after a look at another page', async ({ page }) => {
+  const menu = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  await page.goto('/');
+  await submit(page, `Xem ${OFFICIAL} và ${SUSPICIOUS} nhé`);
+  await page.getByRole('button', { name: 'Kiểm tra 2 link' }).click();
+  await expect(page.getByText('Đã kiểm tra 2/2 link.')).toBeVisible();
+  await menu.getByRole('link', { name: 'Trò chơi' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Link thật hay giả?' })).toBeVisible();
+  await menu.getByRole('link', { name: 'Kiểm tra' }).click();
+  await expect(page.getByText('Đã kiểm tra 2/2 link.')).toBeVisible();
+});
+
+test('shows where a transfer code sends the money, and sends nothing itself', async ({ page, api }) => {
+  await page.goto('/');
+  await submit(
+    page,
+    '00020101021238570010A00000072701270006970436011300110012345670208QRIBFTTA5303704540715000005802VN62180814Tien coc phong63041BC2',
+  );
+  await expect(page.getByRole('heading', { name: 'Mã này chuyển tiền tới' })).toBeInViewport();
+  await expect(page.getByText('0011001234567', { exact: true })).toBeVisible();
+  await expect(page.getByText(/^1\.500\.000/)).toBeVisible();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
+test('scores the domain of a sender, and explains a free mailbox', async ({ page, api }) => {
+  await page.goto('/');
+  await submit(page, 'Vietcombank <hotro@gmail.com>');
+  await expect(page.getByRole('heading', { name: /^gmail\.com là dịch vụ thư miễn phí/ })).toBeVisible();
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
+
+  await submit(page, 'nguyen.van.a@vcb-xacthuc.top');
+  await expect(page.getByText(/chỉ gửi và chấm điểm phần sau @/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([{ url: 'https://vcb-xacthuc.top' }]);
+});
+
 test('explains the answers of the quiz', async ({ page, api }) => {
   await page.goto('/');
   await page.getByRole('main').getByRole('link', { name: 'Link thật hay giả?' }).click();

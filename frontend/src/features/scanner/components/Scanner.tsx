@@ -2,6 +2,7 @@ import {
   lazy,
   Suspense,
   useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -12,6 +13,7 @@ import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
+import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
@@ -19,11 +21,16 @@ import { PasteButton } from '@/features/scanner/components/PasteButton';
 import { PhoneResult } from '@/features/scanner/components/PhoneResult';
 import { QrReader, type QrReaderHandle, type ReadFrom } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
+import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
-import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
-import { findCostlyNumbers, readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
+import { messageSigns } from '@/features/scanner/messageSigns';
+import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
+import { readTransfer } from '@/features/scanner/qr/transferCode';
+import { ScanMemoryContext } from '@/features/scanner/scanMemory';
+import { EMPTY_VIEW, NOTICE_KEYS, type ScannerView } from '@/features/scanner/scannerView';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
+import { readSender } from '@/features/scanner/senderAddress';
 import { unwrapLink } from '@/features/scanner/unwrapLink';
 import { useLinkScan } from '@/features/scanner/useLinkScan';
 import { useServerWakingSince } from '@/lib/api/serverWake';
@@ -41,21 +48,6 @@ const OfficialHint = lazy(() =>
   ),
 );
 
-const NOTICE_KEYS = {
-  receiving: 'scanner.shared.receiving',
-  missing: 'scanner.shared.missing',
-  unwrapped: 'scanner.unwrapped',
-  extracted: 'scanner.message.oneLink',
-  signsOnly: 'scanner.message.noLink',
-  sample: 'scanner.sample',
-  imageText: 'scanner.image.text',
-  qrLink: 'scanner.qr.link',
-  qrTransfer: 'scanner.qr.transfer',
-  qrOther: 'scanner.qr.other',
-  pasteEmpty: 'scanner.paste.empty',
-  pasteBlocked: 'scanner.paste.blocked',
-} as const;
-
 const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
 const SERVER_FIELD_ERROR_ID = 'scanner-url-field-error';
@@ -69,37 +61,45 @@ function sampleOf(state: unknown): string {
 /**
  * The real scanner: one box for whatever arrived, plus a server-owned result. It takes
  * links, or a whole message to find them in; only links are ever sent, and with several
- * the visitor picks which. A phone number alone is explained on the spot. Text shared into the installed app from the system share sheet is scanned at once.
+ * the visitor picks which. A phone number, a transfer code or a free mailbox is explained on the
+ * spot. Text shared into the installed app from the system share sheet is scanned at once.
  * A scan started while the server sleeps runs by itself once the server is up.
  */
 export function Scanner() {
   const { isLicensed } = useLicense();
   const isServerWaking = useServerWakingSince() !== null;
   const { t } = useLocale();
-  const { isPending, response, error, start, reset } = useLinkScan();
-  const sample = sampleOf(useLocation().state);
-  const [text, setText] = useState(sample);
-  const [phone, setPhone] = useState<PhoneNumber | null>(null);
-  const [messageLinks, setMessageLinks] = useState<readonly string[]>([]);
-  const [signs, setSigns] = useState<readonly MessageSign[]>([]);
-  const [messagePhones, setMessagePhones] = useState<readonly PhoneNumber[]>([]);
-  const [clientError, setClientError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<keyof typeof NOTICE_KEYS | null>(() =>
-    hasPendingSharedLaunch() ? 'receiving' : sample !== '' ? 'sample' : null,
-  );
+  const memory = useContext(ScanMemoryContext);
+  const { key: visit, state: visitState } = useLocation();
+  // Something new to try or to scan replaces what was kept, but not on the way back to it.
+  const [kept] = useState(() => {
+    const last = memory?.kept() ?? null;
+    const isNew = hasPendingSharedLaunch() || (sampleOf(visitState) !== '' && last?.visit !== visit);
+    return isNew ? null : last;
+  });
+  const { isPending, response, error, start, reset } = useLinkScan(kept?.response);
+  const [view, setView] = useState<ScannerView>(() => {
+    const text = sampleOf(visitState);
+    const notice = hasPendingSharedLaunch() ? 'receiving' : text !== '' ? 'sample' : null;
+    return kept?.view ?? { ...EMPTY_VIEW, text, notice };
+  });
+  const { text, phone, transfer, freeMailbox, messageLinks, signs, messagePhones, clientError, notice } =
+    view;
   const qrReaderRef = useRef<QrReaderHandle>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
 
   const serverFieldError = error?.fieldErrors?.url ?? null;
   const resultRef = useReveal<HTMLDivElement>(response);
-  const phoneRef = useReveal<HTMLDivElement>(phone);
+  const explainedRef = useReveal<HTMLDivElement>(phone ?? transfer ?? freeMailbox);
   // Without a link to score, the signs are the answer.
   const signsRef = useReveal<HTMLDivElement>(notice === 'signsOnly' ? signs : null);
   // A problem with the link itself goes to its field instead.
   const alertRef = useReveal<HTMLDivElement>(serverFieldError === null ? error : null);
   // Down to the button, which is the next thing to press.
   const checklistRef = useReveal<HTMLDivElement>(messageLinks.length > 0 ? messageLinks : null);
+
+  useEffect(() => memory?.keep({ visit, view, response }), [memory, visit, view, response]);
 
   useEffect(() => {
     if (serverFieldError !== null) {
@@ -113,48 +113,68 @@ export function Scanner() {
     }
   }, [messageLinks]);
 
+  const showNotice = useCallback(
+    (next: ScannerView['notice']) => setView((current) => ({ ...current, notice: next })),
+    [],
+  );
+
   const submitText = useCallback(
     (submitted: string) => {
+      const show = (found: Partial<ScannerView>) =>
+        setView((current) => ({ ...EMPTY_VIEW, text: current.text, ...found }));
+
       const number = readPhoneNumber(submitted);
-      setPhone(number);
-      if (number !== null) {
-        setClientError(null);
-        setNotice(null);
+      const code = readTransfer(submitted);
+      if (number !== null || code !== null) {
+        show({ phone: number, transfer: code });
         return;
       }
 
       const links = findLinks(submitted);
-      const foundSigns = messageSigns(submitted);
-      const phones = findCostlyNumbers(submitted);
-      setSigns(foundSigns);
-      setMessagePhones(phones);
+      const sender = links.length === 0 ? readSender(submitted) : null;
+      if (sender?.isFreeMailbox) {
+        show({ freeMailbox: sender.domain });
+        return;
+      }
+      const url = sender === null ? (links[0] ?? '') : `https://${sender.domain}`;
+
+      const inMessage = { signs: messageSigns(submitted), messagePhones: findCostlyNumbers(submitted) };
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
-        setMessageLinks(links);
+        show({ ...inMessage, messageLinks: links });
         return;
       }
 
-      if (links.length === 0 && (foundSigns.length > 0 || phones.length > 0)) {
-        setNotice('signsOnly');
+      if (url === '' && inMessage.signs.length + inMessage.messagePhones.length > 0) {
+        show({ ...inMessage, notice: 'signsOnly' });
         return;
       }
 
-      const parsed = scanRequestSchema.safeParse({ url: links[0] ?? '' });
+      const parsed = scanRequestSchema.safeParse({ url });
       if (!parsed.success) {
         const issue = parsed.error.issues[0]?.message;
-        setClientError(
-          links.length === 0 && submitted.trim() !== ''
-            ? t('scanner.noLink')
-            : localizeValidationMessage(t, issue),
-        );
+        show({
+          ...inMessage,
+          clientError:
+            url === '' && submitted.trim() !== '' ? t('scanner.noLink') : localizeValidationMessage(t, issue),
+        });
         inputRef.current?.focus();
         return;
       }
 
-      setText(parsed.data.url);
       const pasted = submitted.trim();
-      setNotice(/\s/.test(pasted) ? 'extracted' : unwrapLink(pasted) === pasted ? null : 'unwrapped');
-      setClientError(null);
+      show({
+        ...inMessage,
+        text: parsed.data.url,
+        notice:
+          sender !== null
+            ? 'sender'
+            : /\s/.test(pasted)
+              ? 'extracted'
+              : unwrapLink(pasted) === pasted
+                ? null
+                : 'unwrapped',
+      });
       void start(parsed.data.url);
     },
     [start, t],
@@ -172,46 +192,42 @@ export function Scanner() {
         return;
       }
       if (result.kind === 'text') {
-        setNotice(null);
-        setText(result.text);
+        setView({ ...EMPTY_VIEW, text: result.text });
         submitText(result.text);
       } else if (result.kind === 'image') {
-        setNotice(null);
+        showNotice(null);
         qrReaderRef.current?.readPicture(result.image);
       } else {
-        setNotice(result.kind === 'missing' ? 'missing' : null);
+        showNotice(result.kind === 'missing' ? 'missing' : null);
       }
     });
     return () => {
       active = false;
     };
-  }, [submitText]);
+  }, [showNotice, submitText]);
 
   function handleChange(value: string) {
     reset();
-    setText(value);
-    setPhone(null);
-    setMessageLinks([]);
-    setSigns([]);
-    setMessagePhones([]);
-    setClientError(null);
-    setNotice(null);
+    setView({ ...EMPTY_VIEW, text: value });
   }
 
   function handleRead(read: string, from: ReadFrom) {
     if (from === 'words') {
-      setText(read);
-      submitText(read);
-      setNotice((current) => (current === 'signsOnly' ? current : 'imageText'));
+      handlePaste(read);
+      setView((current) => (current.notice === 'signsOnly' ? current : { ...current, notice: 'imageText' }));
       return;
     }
     const content = qrContent(read);
     if (content === 'link') {
-      setText(read);
-      submitText(read);
-      setNotice('qrLink');
+      handlePaste(read);
+      showNotice('qrLink');
+      return;
+    }
+    const code = readTransfer(read);
+    if (code !== null) {
+      setView({ ...EMPTY_VIEW, transfer: code });
     } else {
-      setNotice(content === 'transfer' ? 'qrTransfer' : 'qrOther');
+      showNotice(content === 'transfer' ? 'qrTransfer' : 'qrOther');
     }
   }
 
@@ -292,7 +308,7 @@ export function Scanner() {
           </BusyButton>
           <PasteButton
             onPaste={handlePaste}
-            onFail={(reason) => setNotice(reason === 'empty' ? 'pasteEmpty' : 'pasteBlocked')}
+            onFail={(reason) => showNotice(reason === 'empty' ? 'pasteEmpty' : 'pasteBlocked')}
           />
         </div>
 
@@ -336,9 +352,11 @@ export function Scanner() {
         </Suspense>
       ) : null}
 
-      {phone !== null ? (
-        <div ref={phoneRef} role="status">
-          <PhoneResult phone={phone} />
+      {phone !== null || transfer !== null || freeMailbox !== null ? (
+        <div ref={explainedRef} role="status" className="scroll-mb-24">
+          {phone !== null ? <PhoneResult phone={phone} /> : null}
+          {transfer !== null ? <TransferResult transfer={transfer} /> : null}
+          {freeMailbox !== null ? <FreeMailboxResult domain={freeMailbox} /> : null}
         </div>
       ) : null}
 

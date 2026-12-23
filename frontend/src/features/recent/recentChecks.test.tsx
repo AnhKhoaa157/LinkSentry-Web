@@ -47,7 +47,16 @@ describe('RecentChecks', () => {
     expect(rows[0]).toContain('new.invalid');
     expect(rows[1]).toContain('5/100');
     expect(rows.filter((row) => row.includes('site-3.invalid'))).toHaveLength(1);
-    expect(localStorage.getItem('linksentry.recent')).not.toMatch(/login|private|secret/);
+    expect(localStorage.getItem('linksentry.recent')).not.toMatch(/private|secret/);
+  });
+
+  it('keeps the worse of two links to one site, under its full name', () => {
+    renderWithProviders(<RecentChecks />);
+    act(() => rememberChecks([check('google.com', 10), check('google.com', 60), check('google.com', 30)]));
+
+    const rows = screen.getAllByRole('listitem', { hidden: true }).map((row) => row.textContent);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatch(/login\.google\.com.*60\/100/);
   });
 
   it('leaves out what the history of a license holds', () => {

@@ -1,10 +1,11 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ChatProvider } from '@/features/chat/ChatProvider';
 import { LicenseProvider } from '@/features/license/context/LicenseProvider';
+import { createScanMemory, ScanMemoryContext } from '@/features/scanner/scanMemory';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /**
@@ -17,6 +18,7 @@ export function AppLayout() {
   const { t } = useLocale();
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
+  const [scanMemory] = useState(createScanMemory);
 
   // A link opens the next page at its top; the browser itself restores the place on Back.
   useEffect(() => {
@@ -42,7 +44,9 @@ export function AppLayout() {
           <main id="main-content" className="page-main flex-1">
             {/* Holds the place of a page that is loading, or the footer would jump. */}
             <Suspense fallback={<div className="min-h-dvh" />}>
-              <Outlet />
+              <ScanMemoryContext value={scanMemory}>
+                <Outlet />
+              </ScanMemoryContext>
             </Suspense>
           </main>
 

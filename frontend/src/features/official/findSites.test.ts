@@ -29,6 +29,10 @@ describe('OFFICIAL_SITES', () => {
 });
 
 describe('searchSites', () => {
+  it('finds nothing without a letter or digit to look for', () => {
+    expect(searchSites('!!!')).toEqual([]);
+  });
+
   it('finds a name by a part of it, without accents or spaces', () => {
     expect(ids(searchSites('Bao hiem xa'))).toEqual(['bhxh']);
     expect(ids(searchSites('sài gòn'))).toEqual(['saigonbank']);
