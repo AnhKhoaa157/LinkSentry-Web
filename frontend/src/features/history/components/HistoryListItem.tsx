@@ -61,7 +61,7 @@ export function HistoryListItem({ item, locale, t }: HistoryListItemProps) {
         <span className="history-cell-label">{t('history.column.action')}</span>
         <Link
           to={`/scans/${item.scanId}`}
-          className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4"
+          className="text-accent-strong inline-flex py-0.5 text-sm font-bold underline underline-offset-4"
           aria-label={t('history.viewDetailsAria', { value: detailLabelValue })}
         >
           {t('history.viewDetails')}

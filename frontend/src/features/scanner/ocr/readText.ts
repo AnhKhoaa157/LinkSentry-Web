@@ -7,10 +7,18 @@ import { createWorker, OEM } from 'tesseract.js';
 import coreUrl from 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js?url';
 import workerUrl from 'tesseract.js/dist/worker.min.js?url';
 
+import { flattenBackground } from '@/features/scanner/ocr/flattenBackground';
 import { joinWrappedLinks } from '@/features/scanner/ocr/joinWrappedLinks';
 
 /** Below this the reader is guessing, as it does with a photo that holds no text. */
 const MIN_CONFIDENCE = 50;
+
+/**
+ * The reader skips white letters on a coloured bubble and is sure of what little it did read, so a
+ * result this short is read again with the background flattened. Only then: in other screenshots
+ * that way of reading made more mistakes.
+ */
+const SHORT_TEXT = 80;
 
 /** Longest side of the picture when it is read. iOS gives back an empty canvas for much larger ones. */
 const LONGEST_SIDE = 4000;
@@ -33,12 +41,28 @@ export async function readText(file: Blob): Promise<string> {
     cacheMethod: 'none',
   });
   try {
-    const result = await worker.recognize(picture);
-    return result.data.confidence < MIN_CONFIDENCE ? '' : joinWrappedLinks(result.data.text);
+    const first = (await worker.recognize(picture)).data;
+    const text = first.confidence < MIN_CONFIDENCE ? '' : joinWrappedLinks(first.text);
+    // A photo without words gives a long text of guesses, and is not worth a second try.
+    if (first.text.length >= SHORT_TEXT) return text;
+
+    flatten(picture);
+    const second = (await worker.recognize(picture)).data;
+    return second.confidence >= MIN_CONFIDENCE && second.text.length > first.text.length
+      ? joinWrappedLinks(second.text)
+      : text;
   } finally {
     // It holds a lot of memory for a phone.
     await worker.terminate();
   }
+}
+
+function flatten(picture: HTMLCanvasElement): void {
+  const context = picture.getContext('2d');
+  if (context === null) return;
+  const image = context.getImageData(0, 0, picture.width, picture.height);
+  flattenBackground(image.data, picture.width, picture.height);
+  context.putImageData(image, 0, 0);
 }
 
 async function draw(file: Blob): Promise<HTMLCanvasElement> {

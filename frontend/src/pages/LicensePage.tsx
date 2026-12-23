@@ -39,7 +39,10 @@ export function LicensePage() {
 
       <TierComparison />
 
-      <Link to="/" className="text-accent-strong inline-flex text-sm font-bold underline underline-offset-4">
+      <Link
+        to="/"
+        className="text-accent-strong inline-flex py-0.5 text-sm font-bold underline underline-offset-4"
+      >
         {t('license.back')}
       </Link>
     </div>

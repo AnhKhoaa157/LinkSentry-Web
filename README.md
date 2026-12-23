@@ -799,7 +799,7 @@ Below the link field, **Use the camera** and **Choose an image** read a QR code.
 
 - A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
 - The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
-- A picture without a code is read for its words by [`tesseract.js`](https://github.com/naptha/tesseract.js), see `src/features/scanner/ocr/readText.ts`. Its files are served from this site and downloaded only then. It needs WebAssembly, which `vercel.json` allows for its worker file alone; the pages themselves still may not use it.
+- A picture without a code is read for its words by [`tesseract.js`](https://github.com/naptha/tesseract.js), see `src/features/scanner/ocr/readText.ts`. Its files are served from this site and downloaded only then. It needs WebAssembly, which `vercel.json` allows for its worker file alone; the pages themselves still may not use it. It skips white letters on a coloured bubble, so when it finds hardly any text the background is flattened (`flattenBackground.ts`) and the picture read once more.
 - The camera turns off as soon as a code is read, on request, and when the page is hidden or left. `Permissions-Policy` allows the camera only for the site itself (`camera=(self)`).
 
 #### Sending a result as an image
