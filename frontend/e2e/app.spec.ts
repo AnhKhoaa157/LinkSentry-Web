@@ -194,10 +194,12 @@ test('explains a phone number without sending it', async ({ page, api }) => {
 
 test('lets a sample of a common scam be tried', async ({ page, api }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Xem các kiểu lừa' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Các kiểu lừa hay gặp' }).click();
   await expect(page.getByRole('heading', { name: 'Các kiểu lừa hay gặp', level: 1 })).toBeVisible();
   await expectAccessible(page);
 
+  await page.getByRole('heading', { name: 'Giả người thân mượn tiền' }).click();
+  await expectAccessible(page);
   await page.getByRole('link', { name: 'Đưa vào ô kiểm tra: Giả người thân mượn tiền' }).click();
   await expect(page.getByText('Đây là tin mẫu.')).toBeVisible();
   await page.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
@@ -346,7 +348,7 @@ test('tells search engines which pages to list', async ({ page, request }) => {
 
 test('explains the answers of the quiz', async ({ page, api }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Chơi thử' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Link thật hay giả?' }).click();
   await expectAccessible(page);
 
   await page.getByRole('button', { name: 'Giả', exact: true }).click();

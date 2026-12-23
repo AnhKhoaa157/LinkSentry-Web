@@ -17,8 +17,9 @@ export function SiteHeader() {
     { to: '/', label: t('nav.home') },
     ...(isLicensed ? [{ to: '/history', label: t('nav.history') }] : []),
     { to: '/help', label: t('nav.help') },
+    // A phone has no room for every page. The footer has the rest, and the badge opens the licence.
+    { to: '/scams', label: t('nav.scams'), isWideOnly: isLicensed },
     { to: '/quiz', label: t('nav.quiz') },
-    // A phone has no room for these two. The footer has them, and the badge opens the licence.
     { to: '/methodology', label: t('nav.methodology'), isWideOnly: true },
     { to: '/license', label: t('nav.license'), isWideOnly: true },
   ];
@@ -31,7 +32,13 @@ export function SiteHeader() {
         <nav aria-label={t('nav.main')} className="site-header__navigation">
           <ul className="site-navigation">
             {navigation.map((item) => (
-              <li key={item.to} className={cn(item.isWideOnly && 'site-navigation__wide')}>
+              <li
+                key={item.to}
+                className={cn(
+                  item.isWideOnly && 'site-navigation__wide',
+                  item.to === '/scams' && 'site-navigation__scams',
+                )}
+              >
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}

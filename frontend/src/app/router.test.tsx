@@ -45,6 +45,7 @@ describe('application shell', () => {
     for (const [name, path] of [
       ['Scanner', '/'],
       ['Help', '/help'],
+      ['Scams', '/scams'],
       ['Quiz', '/quiz'],
       ['Methodology', '/methodology'],
     ] as const) {
@@ -87,7 +88,7 @@ describe('application shell', () => {
     const user = userEvent.setup();
     renderWithProviders(<AppRoutes />, { route: '/' });
 
-    await user.click(screen.getByRole('link', { name: 'See what to do' }));
+    await user.click(screen.getByRole('link', { name: /already clicked/i }));
 
     expect(
       await screen.findByRole('heading', { name: 'I clicked. What now?', level: 1 }),
@@ -102,7 +103,7 @@ describe('application shell', () => {
     renderWithProviders(<AppRoutes />, { route: '/' });
     expect(window.scrollTo).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('link', { name: 'Play the quiz' }));
+    await user.click(screen.getByRole('link', { name: /real link or fake/i }));
 
     expect(
       await screen.findByRole('heading', { name: 'Real link or fake link?', level: 1 }),
@@ -115,7 +116,7 @@ describe('application shell', () => {
     renderWithProviders(<AppRoutes />, { route: '/' });
     expect(document.title).toBe('LinkSentry: what looks wrong with this link?');
 
-    await user.click(screen.getByRole('link', { name: 'Play the quiz' }));
+    await user.click(screen.getByRole('link', { name: /real link or fake/i }));
 
     expect(document.title).toBe('Real link or fake link? · LinkSentry');
   });

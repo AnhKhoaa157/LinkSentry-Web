@@ -26,7 +26,6 @@ export const vi: Record<TranslationKey, string> = {
   'scams.title': 'Các kiểu lừa hay gặp',
   'scams.intro':
     'Mỗi kiểu có cách nhận ra, việc nên làm và một tin mẫu để thử. Tin mẫu do LinkSentry tự viết, không phải tin của ai.',
-  'scams.choose': 'Chọn kiểu lừa',
   'scams.signs': 'Dấu hiệu nhận ra',
   'scams.advice': 'Nên làm:',
   'scams.sample': 'Tin mẫu',
@@ -35,8 +34,7 @@ export const vi: Record<TranslationKey, string> = {
   'home.scamsTitle': 'Các kiểu lừa hay gặp',
   'home.scamsDescription':
     'Giả công an, giả ngân hàng, việc nhẹ lương cao… Mỗi kiểu có dấu hiệu nhận ra và tin mẫu.',
-  'home.scamsLink': 'Xem các kiểu lừa',
-  'nav.scams': 'Các kiểu lừa',
+  'nav.scams': 'Kiểu lừa',
   'scanner.sample':
     'Đây là tin mẫu. Bấm Kiểm tra để xem LinkSentry chỉ ra điều gì. Tin có link sẽ dùng một lượt quét.',
   'scanner.image.text':
@@ -103,7 +101,6 @@ export const vi: Record<TranslationKey, string> = {
   'home.quizTitle': 'Link thật hay giả?',
   'home.quizDescription':
     'Mỗi lượt mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
-  'home.quizLink': 'Chơi thử',
   'home.installTitle': 'Khỏi cần sao chép link',
   'home.installDescription':
     'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ rồi chọn LinkSentry là link được kiểm tra.',
@@ -154,7 +151,6 @@ export const vi: Record<TranslationKey, string> = {
   'home.helpTitle': 'Lỡ bấm rồi?',
   'home.helpDescription':
     'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
-  'home.helpLink': 'Xem cách xử lý',
   'quiz.eyebrow': 'Trò chơi',
   'quiz.title': 'Link thật hay giả?',
   'quiz.intro':
