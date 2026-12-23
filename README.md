@@ -378,8 +378,8 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
 | `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name), or `govvn` inside a name, but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
 | `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip`, or the path starts with a `.vn` ending, such as `techcombank.cfd/com.vn` | HIGH | 30 | It only looks like a `.vn` address. The first shape was not found among a million popular hosts |
-| `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`, `lat`, `bond`, `xin`, `win`, `bid`, `loan`; alone it stays in the LOW band |
-| `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or through a free tunnel such as `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
+| `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`, `lat`, `bond`, `xin`, `win`, `bid`, `loan`, `tk`, `ml`, `ga`, `cf`, `gq`, `click`, `support`, `help`, `bar`, `casa`, `monster`; alone it stays in the LOW band |
+| `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or behind a free name or tunnel such as `ddns.net` or `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
 | `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
 | `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
@@ -422,7 +422,7 @@ The current registry is manually curated local data containing:
 | EVN | `evn.com.vn`, `evnspc.vn` |
 | Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
 | Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
-| Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn` |
+| Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn`, `garenanow.com`, `freefiremobile.com` |
 | Lazada | `lazada.vn`, `lazada.com`, `lazada.sg`, `lazada.co.th`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.id` |
 | Giao Hàng Tiết Kiệm | `ghtk.vn`, `giaohangtietkiem.vn` |
 | HDBank | `hdbank.com.vn`, `hdbank.vn` |
@@ -515,7 +515,7 @@ The current registry is manually curated local data containing:
 
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
-`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
+`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
 
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
@@ -531,7 +531,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
 
-1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), Garena (arena), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp, Kraken, Google, Amazon and KuCoin, whose names others share, and for the short names VCBNeo, Mcredit, TCBS and VETC.
+1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`, and a token of six or seven beside a bait word, as in `ff-member-garenaa.com`. Ordinary words near a name, such as `arena` near Garena, are left alone. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp, Kraken, Google, Amazon and KuCoin, whose names others share, and for the short names VCBNeo, Mcredit, TCBS and VETC.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
 4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
@@ -708,7 +708,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.15.0"
+    "engineVersion": "0.16.0"
   }
 }
 ```
@@ -1012,7 +1012,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.15.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.16.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

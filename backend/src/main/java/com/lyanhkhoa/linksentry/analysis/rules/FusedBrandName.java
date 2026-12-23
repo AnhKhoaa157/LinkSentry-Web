@@ -104,6 +104,11 @@ public final class FusedBrandName {
         return anyRest(url, brand, this::isBait);
     }
 
+    /** Whether one hyphen-separated part of the label is a bait word, with or without digits. */
+    boolean standsBesideBait(String label) {
+        return Arrays.stream(label.split("-")).map(FusedBrandName::withoutDigits).anyMatch(baitWords::contains);
+    }
+
     private boolean isBait(String token, String rest) {
         String word = withoutDigits(rest);
         return baitWords.stream().anyMatch(bait -> word.equals(bait)

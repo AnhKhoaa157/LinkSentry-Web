@@ -101,6 +101,11 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         return Optional.empty();
     }
 
+    /** Scam pages are numbered: "freefire211136633". */
+    private static String withoutLastDigits(String part) {
+        return part.replaceFirst("[0-9]+$", "");
+    }
+
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
         if (brand.tokens().stream().anyMatch(host.hostTokens()::contains) || fusedNames.isIn(url, brand)) {
@@ -108,7 +113,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         }
         return host.labels().stream()
                 .map(DomainFeatures.Label::value)
-                .filter(label -> Arrays.stream(label.split("-")).anyMatch(brand.shortNames()::contains))
+                .filter(label -> Arrays.stream(label.split("-")).map(BrandDomainMismatchRule::withoutLastDigits)
+                        .anyMatch(brand.shortNames()::contains))
                 .anyMatch(label -> lures.appearIn(label) || abusedTld.analyze(url).isPresent());
     }
 }
