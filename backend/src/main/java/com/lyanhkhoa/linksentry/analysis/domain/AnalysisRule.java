@@ -12,7 +12,8 @@ import java.util.Optional;
  *
  * <ul>
  *   <li><strong>Pure.</strong> No network access, no file access, no clock, no
- *       randomness. Same input, same output, forever.
+ *       randomness. Same input, same output, forever. {@code ReportedHostRule} is the
+ *       one exception: it looks a host up in a list in memory that is renewed daily.
  *   <li><strong>Stateless.</strong> A single instance is shared across concurrent
  *       requests, so it must hold no mutable state.
  *   <li><strong>Self-contained.</strong> A rule reports what it observed and never

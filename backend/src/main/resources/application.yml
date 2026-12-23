@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.14.0}
+    version: ${ENGINE_VERSION:0.15.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -173,6 +173,13 @@ linksentry:
     enabled: ${ANONYMOUS_TRIAL_ENABLED:true}
     max-scans: ${ANONYMOUS_TRIAL_MAX_SCANS:5}
     window: ${ANONYMOUS_TRIAL_WINDOW:24h}
+  reported-hosts:
+    # A public list of hosts reported for phishing (Phishing.Database, MIT licence),
+    # downloaded at start-up and once a day. Links are looked up in memory and never
+    # sent to it. A download with fewer than min-hosts is not used.
+    enabled: ${REPORTED_HOSTS_ENABLED:true}
+    url: ${REPORTED_HOSTS_URL:https://phish.co.za/latest/phishing-domains-ACTIVE.txt}
+    min-hosts: 50000
   chat:
     # Optional help chatbot (POST /api/v1/chat), off by default. Uses the DeepSeek
     # key and model below. daily-limit caps paid calls per UTC day, all visitors;
@@ -223,6 +230,12 @@ linksentry:
       # A hostname, a hostname with the start of a path, or a dot and a domain that gives
       # each user a subdomain.
       addresses: t.me,.t.me,telegram.me,zalo.me,m.me,wa.me,chat.whatsapp.com,discord.gg,discord.com/invite,signal.me,signal.group,docs.google.com/forms,forms.gle,forms.office.com,forms.cloud.microsoft,form.jotform.com,.typeform.com,tally.so/r
+    # What the public list of reported hosts names by mistake, found by comparing it with
+    # the most visited sites. Everything under an organisation is left alone; a shared
+    # host is left alone itself, while a page host under it can still be reported.
+    reported-host:
+      organisations: amazon.ie,ampproject.org,apkpure.com,asurion.com,banrisul.com.br,barcelona.cat,dhlecommerce.nl,docusign.com.akadns.net,genspark.ai,getpocket.com,gravatar.com,iol.ie,kpfu.ru,mercadolibre.cl,mercadolibre.com.ar,mercadolibre.com.mx,mercadolibre.com.uy,mimecast.com,mufg.com,name.com,nflxvideo.net,powerbigov.us,primevideo.com,unstoppabledomains.com,windows-ppe.net,yandex.ru
+      shared-hosts: 123formbuilder.com,abload.de,app.acuityscheduling.com,app.clickfunnels.com,app.convertkit.com,app.getresponse.com,arweave.net,bio.link,blinq.me,blog.naver.com,boards.greenhouse.io,canarytokens.com,cdn.jotfor.ms,cdn.shoplightspeed.com,eu2.contabostorage.com,feeds.feedburner.com,ffm.to,files.cdn.thinkific.com,filesusr.com,firebasestorage.googleapis.com,forms.aweber.com,forms.zohopublic.com,geocities.ws,go.onelink.me,hoo.be,ik.imagekit.io,imagizer.imageshack.com,images2.imgbox.com,linklist.bio,lp.constantcontactpages.com,lynk.id,miricanvas.com,msha.ke,nxcli.io,objectstorage.ap-singapore-1.oraclecloud.com,objectstorage.eu-frankfurt-1.oraclecloud.com,objectstorage.uk-london-1.oraclecloud.com,objectstorage.us-ashburn-1.oraclecloud.com,objectstorage.us-phoenix-1.oraclecloud.com,online.fliphtml5.com,opinionstage.com,pastebin.com,plesk.page,s3.us-south.cloud-object-storage.appdomain.cloud,unbouncepages.com
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.

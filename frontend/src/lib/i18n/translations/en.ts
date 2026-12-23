@@ -577,6 +577,7 @@ export const en = {
   'history.rule.suspiciousKeywords': 'Sensitive-looking hostname words',
   'history.rule.freeHostingPage': 'Page on a free website host',
   'history.rule.brandOnFreeHosting': 'Free website page names a known brand',
+  'history.rule.reportedHost': 'On a public list of reported phishing sites',
   'history.rule.chatOrFormLink': 'Chat or form that anyone can create',
   'history.rule.randomLookingDomain': 'Domain name looks randomly generated',
   'history.rule.suspiciousRedirectTarget': 'Link carries another address with warning signs',
@@ -676,12 +677,15 @@ export const en = {
   'methodology.signal.lexical.title': 'Words and shape of the link',
   'methodology.signal.lexical.body':
     'Checks the hostname for sign-in, verification, prize, or refund words, often-abused domain endings, random-looking names, free website hosts, suspicious addresses embedded in the link, obfuscation, unusual length, and known shorteners.',
+  'methodology.signal.reported.title': 'List of reported sites',
+  'methodology.signal.reported.body':
+    'Checks whether the address is on Phishing.Database, a public list of almost 400,000 sites reported for phishing. The server downloads the list every day and looks the address up itself, so your link is sent to nobody. Most new scam sites are not on the list yet, so not being there says nothing.',
   'methodology.levelsHeading': 'What does a score mean?',
   'methodology.limitTitle': 'What this cannot tell you',
   'methodology.limit.1': 'A low score does not prove that a link is safe.',
   'methodology.limit.2': 'A high score is not proof of malice.',
   'methodology.limit.3':
-    'Nothing about the destination is checked — not its content, reputation, or redirects.',
+    'LinkSentry does not open the link, so it cannot know what the page holds or where it leads.',
 
   'license.pageEyebrow': 'This installation',
   'license.pageTitle': 'License and activation',

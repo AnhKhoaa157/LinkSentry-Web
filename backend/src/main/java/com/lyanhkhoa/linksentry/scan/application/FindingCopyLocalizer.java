@@ -37,6 +37,7 @@ public final class FindingCopyLocalizer {
             Map.entry("BRAND_ON_FREE_HOSTING", "Free website page names a known brand"),
             Map.entry("CHAT_OR_FORM_LINK", "Chat or form that anyone can create"),
             Map.entry("RANDOM_LOOKING_DOMAIN", "Domain name looks randomly generated"),
+            Map.entry("REPORTED_HOST", "On a public list of reported phishing sites"),
             Map.entry("SUSPICIOUS_REDIRECT_TARGET", "Link carries another address with warning signs"),
             Map.entry("IMPERSONATION_WITH_LURE", "Imitated name combined with a sensitive request"),
             Map.entry("SUSPICIOUS_KEYWORDS", "Address uses a sensitive-sounding word"));
@@ -127,6 +128,11 @@ public final class FindingCopyLocalizer {
                     new FindingCopy(
                             "Cuộc trò chuyện hoặc biểu mẫu mà ai cũng tạo được",
                             "Link này mở một cuộc trò chuyện, nhóm chat hoặc biểu mẫu trên một dịch vụ mà ai cũng có thể tạo với tên và ảnh tuỳ ý. Tên miền là của dịch vụ, nên không cho biết ai đứng sau link. Đừng đưa mật khẩu, mã OTP hoặc thông tin thẻ ở đó. Nhiều người bình thường cũng dùng link như vậy, nên nếu đứng một mình thì đây chỉ là dấu hiệu yếu.")),
+            Map.entry(
+                    "REPORTED_HOST",
+                    new FindingCopy(
+                            "Có trong danh sách web bị báo cáo lừa đảo",
+                            "Địa chỉ này có trong Phishing.Database, một danh sách công khai do tình nguyện viên lập về các web bị báo cáo giả mạo. Danh sách có thể nhầm hoặc cũ: có web từng bị chiếm rồi đã được dọn sạch. Đừng nhập gì ở đó, hãy liên hệ nơi cần tìm qua kênh chính thức.")),
             Map.entry(
                     "RANDOM_LOOKING_DOMAIN",
                     new FindingCopy(
