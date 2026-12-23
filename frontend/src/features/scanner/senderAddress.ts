@@ -1,6 +1,9 @@
-/** The address alone, or with the name that mail apps show: "Vietcombank" <no-reply@example.com>. */
+/**
+ * The address alone, or as mail apps show and copy it: From: "Vietcombank" <no-reply@example.com>.
+ * A link to write to it may go on with a subject.
+ */
 const SENDER =
-  /^(?:mailto:)?(?:[^<>@]{0,100}<)?\s*[^\s@<>"/\\:;,()]{1,64}@((?:[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]{0,61}[\p{L}\p{M}\p{N}])?\.){1,10}[\p{L}\p{M}\p{N}-]{2,59})\s*>?[\s.,;]*$/iu;
+  /^(?:mailto:|(?:from|sender|từ|người gửi)\s*:)?(?:[^<>@]{0,100}<)?\s*[^\s@<>"/\\:;,()]{1,64}@((?:[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}-]{0,61}[\p{L}\p{M}\p{N}])?\.){1,10}[\p{L}\p{M}\p{N}-]{2,59})\s*(?:\?\S*)?>?[\s.,;]*$/iu;
 
 /** Anyone can open a mailbox here within minutes. */
 const FREE_MAILBOXES =

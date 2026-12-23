@@ -1,3 +1,5 @@
+import { findWrittenLinks } from '@/features/scanner/findLinks';
+
 /**
  * Spots a pasted link so it can be answered locally and never sent to the AI.
  * The backend redacts links again; this only saves the visitor a round trip.
@@ -10,8 +12,9 @@ const LINK =
 const EMAIL =
   /[^\s@<>"(),;:/\\]{1,64}@(?:[\p{L}\p{M}\p{N}-]{1,63}\.){1,10}\p{L}{2,24}(?!\.?[\p{L}\p{M}\p{N}/@-]|[:?#]\S)/giu;
 
+/** Letters of other alphabets can pass for a-z in the name of a site, or be an accent too many. */
 export function containsLink(text: string): boolean {
-  return LINK.test(text);
+  return LINK.test(text) || findWrittenLinks(text).length > 0;
 }
 
 /** What must stay out of the chat. With both, the link matters more. */

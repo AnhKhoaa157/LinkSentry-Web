@@ -130,7 +130,13 @@ export function Scanner() {
         return;
       }
 
-      const links = findLinks(submitted);
+      if (qrContent(submitted) === 'transfer') {
+        show({ notice: 'qrTransfer' });
+        return;
+      }
+
+      const isMailLink = /^\s*mailto:/i.test(submitted);
+      const links = isMailLink ? [] : findLinks(submitted);
       const sender = links.length === 0 ? readSender(submitted) : null;
       if (sender?.isFreeMailbox) {
         show({ freeMailbox: sender.domain });
@@ -156,7 +162,7 @@ export function Scanner() {
         show({
           ...inMessage,
           clientError:
-            url === '' && submitted.trim() !== '' ? t('scanner.noLink') : localizeValidationMessage(t, issue),
+            url === '' && submitted.trim() !== '' ? 'scanner.noLink' : (issue ?? 'validation.generic'),
         });
         inputRef.current?.focus();
         return;
@@ -177,7 +183,7 @@ export function Scanner() {
       });
       void start(parsed.data.url);
     },
-    [start, t],
+    [start],
   );
 
   // Choosing LinkSentry in the share sheet is the request to scan.
@@ -314,7 +320,7 @@ export function Scanner() {
 
         {clientError ? (
           <p id={CLIENT_ERROR_ID} role="alert" className="text-danger mt-2 text-sm">
-            {clientError}
+            {localizeValidationMessage(t, clientError)}
           </p>
         ) : null}
 

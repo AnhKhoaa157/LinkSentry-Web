@@ -17,6 +17,10 @@ class LinkRedactorTest {
                 "evil-domain.xyz/secret?x=1",
                 "http://user:secret@evil.example/",
                 "secret@evil.example",
+                "аpple.com",
+                "secret@viêtcombank.com.vn",
+                "viêtcombank.com.vn/otp?token=secret",
+                "đăng-nhập.аpple.рф/secret",
                 "192.168.1.1:8080/secret"
             })
     void removesLinks(String link) {
@@ -24,7 +28,7 @@ class LinkRedactorTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"Điểm 70/100 nghĩa là gì? Tôi nên làm gì...", "What is version 0.1.0? Is http bad."})
+    @ValueSource(strings = {"Điểm 70/100 nghĩa là gì? Tôi nên làm gì...", "What is version 0.1.0? Is http bad.", "Tôi đã đọc.Cảm ơn bạn", "Rất tốt.Không sao, đúng/sai đều được."})
     void keepsOrdinaryText(String text) {
         assertThat(LinkRedactor.redact(text)).isEqualTo(text);
     }

@@ -130,10 +130,16 @@ describe('ChatWidget', () => {
 });
 
 describe('containsLink', () => {
-  it.each(['https://a.example', 'hxxp://a.example', 'www.a.example', 'evil-domain.xyz/login', '10.0.0.1'])(
-    'detects %s',
-    (text) => expect(containsLink(`see ${text} now`)).toBe(true),
-  );
+  it.each([
+    'https://a.example',
+    'hxxp://a.example',
+    'www.a.example',
+    'evil-domain.xyz/login',
+    '10.0.0.1',
+    'аpple.com',
+    'viêtcombank.vn/otp',
+    'а.top/x',
+  ])('detects %s', (text) => expect(containsLink(`see ${text} now`)).toBe(true));
 
   it.each(['Điểm 70/100 nghĩa là gì?', 'Is version 0.1.0 ok... thanks.', 'Rất tốt.không sao'])(
     'ignores %s',
