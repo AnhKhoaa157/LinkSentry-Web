@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useLicense } from '@/features/license/context/useLicense';
+import { rememberChecks } from '@/features/recent/recentChecks';
 import { postScan } from '@/features/scanner/api/postScan';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
@@ -32,7 +33,9 @@ export function useLinkScan() {
       let result: ScanState;
       try {
         await ensureReady();
-        result = { ...IDLE, response: await postScan(url, { locale, signal }) };
+        const response = await postScan(url, { locale, signal });
+        rememberChecks([response.data]);
+        result = { ...IDLE, response };
       } catch (error: unknown) {
         result = { ...IDLE, error: normalizeApiError(error) };
       }

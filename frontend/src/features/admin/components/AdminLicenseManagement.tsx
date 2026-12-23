@@ -12,6 +12,10 @@ import {
   revokeAdminDevice,
   revokeAdminLicense,
 } from '@/features/admin/api/adminLicenses';
+import { DeviceDetail } from '@/features/admin/components/DeviceDetail';
+import { LicenseDetail } from '@/features/admin/components/LicenseDetail';
+import { TierSelect } from '@/features/admin/components/TierSelect';
+import { formatExpiry } from '@/features/admin/formatDate';
 import {
   adminLicensesQueryKey,
   useAdminDeviceQuery,
@@ -22,16 +26,13 @@ import {
   createLicenseRequestSchema,
   extendLicenseRequestSchema,
   grantDeviceRequestSchema,
-  type DeviceLookupResponse,
   type LicenseResponse,
 } from '@/features/admin/schemas/adminLicense';
-import { TIER_LIMITS, TIER_NAMES, licenseTierSchema, type LicenseTier } from '@/features/license/tiers';
+import { TIER_LIMITS, TIER_NAMES, type LicenseTier } from '@/features/license/tiers';
 import { normalizeApiError } from '@/lib/api/errors';
 import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages';
 import type { Translate } from '@/lib/i18n/LocaleContext';
-import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
-import { cn } from '@/lib/utils/cn';
 
 interface Feedback {
   readonly kind: 'success' | 'error';
@@ -462,271 +463,11 @@ export function AdminLicenseManagement() {
   );
 }
 
-interface LicenseDetailProps {
-  readonly license: LicenseResponse;
-  readonly grantCode: string;
-  readonly setGrantCode: (value: string) => void;
-  readonly grantFormError: string | null;
-  readonly extendExpiryDate: string;
-  readonly setExtendExpiryDate: (value: string) => void;
-  readonly extendNoExpiry: boolean;
-  readonly setExtendNoExpiry: (value: boolean) => void;
-  readonly extendFormError: string | null;
-  readonly onGrant: (event: FormEvent<HTMLFormElement>) => void;
-  readonly onExtend: (event: FormEvent<HTMLFormElement>) => void;
-  readonly onChangeTier: (tier: LicenseTier) => void;
-  readonly isTierPending: boolean;
-  readonly onRevoke: () => void;
-  readonly isGrantPending: boolean;
-  readonly isExtendPending: boolean;
-  readonly isRevokePending: boolean;
-}
-
 function AdminStatCard({ label, value }: { readonly label: string; readonly value: number }) {
   return (
     <div className="surface-panel admin-stat-card p-4">
       <p className="body-muted text-xs font-bold tracking-wide uppercase">{label}</p>
       <p className="text-content-primary mt-2 text-2xl font-bold tabular-nums">{value}</p>
-    </div>
-  );
-}
-
-function TierSelect({
-  id,
-  value,
-  onChange,
-  disabled = false,
-  className,
-}: {
-  readonly id: string;
-  readonly value: LicenseTier;
-  readonly onChange: (tier: LicenseTier) => void;
-  readonly disabled?: boolean;
-  readonly className?: string;
-}) {
-  const { t } = useLocale();
-
-  return (
-    <label className={cn('ui-label block', className)} htmlFor={id}>
-      {t('admin.management.tier')}
-      <select
-        id={id}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(licenseTierSchema.parse(event.target.value))}
-        className="ui-input mt-2 px-3 py-2.5 font-normal"
-      >
-        {licenseTierSchema.options.map((tier) => (
-          <option key={tier} value={tier}>
-            {TIER_NAMES[tier]}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
-
-function LicenseDetail({
-  license,
-  grantCode,
-  setGrantCode,
-  grantFormError,
-  extendExpiryDate,
-  setExtendExpiryDate,
-  extendNoExpiry,
-  setExtendNoExpiry,
-  extendFormError,
-  onGrant,
-  onExtend,
-  onChangeTier,
-  isTierPending,
-  onRevoke,
-  isGrantPending,
-  isExtendPending,
-  isRevokePending,
-}: LicenseDetailProps) {
-  const { locale, t } = useLocale();
-
-  return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-content-primary text-lg font-bold">{license.label}</h3>
-          <p className="body-secondary mt-1 text-sm">
-            {t('admin.management.created')} {formatDate(license.createdAt, locale)} ·{' '}
-            {formatExpiry(license.expiresAt, locale, t)}
-          </p>
-        </div>
-        <Badge tone={license.revoked ? 'high' : 'accent'}>
-          {license.revoked ? t('admin.management.revoked') : t('admin.management.active')}
-        </Badge>
-      </div>
-
-      <section aria-labelledby="attached-devices-heading">
-        <h4 id="attached-devices-heading" className="text-content-primary text-sm font-bold">
-          {t('admin.management.attachedDevices')}
-        </h4>
-        {license.devices.length === 0 ? (
-          <p className="body-secondary mt-2 text-sm">{t('admin.management.noDevices')}</p>
-        ) : (
-          <ul className="mt-2 space-y-2">
-            {license.devices.map((device) => (
-              <li key={device.deviceId} className="surface-inset p-3 text-sm">
-                <span className="text-content-primary font-mono font-bold">{device.activationCode}</span>
-                <span className="body-secondary ml-2">
-                  {device.clientLabel ?? t('admin.management.unlabelledDevice')}
-                </span>
-                <span className="body-muted mt-1 block text-xs">
-                  {t('admin.management.granted', { date: formatDate(device.grantedAt, locale) })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <TierSelect
-        id="license-tier"
-        value={license.tier}
-        onChange={onChangeTier}
-        disabled={isTierPending || license.revoked}
-      />
-
-      <form onSubmit={onGrant} noValidate className="surface-inset space-y-3 p-4">
-        <h4 className="text-content-primary text-sm font-bold">{t('admin.management.grantTitle')}</h4>
-        <label className="ui-label" htmlFor="grant-device-code">
-          {t('admin.management.pastedCode')}
-          <input
-            id="grant-device-code"
-            value={grantCode}
-            onChange={(event) => setGrantCode(event.target.value)}
-            maxLength={32}
-            required
-            className="ui-input mt-2 px-3 py-2.5 font-mono font-normal"
-          />
-        </label>
-        {grantFormError ? (
-          <p role="alert" className="text-danger text-sm">
-            {grantFormError}
-          </p>
-        ) : null}
-        <BusyButton
-          type="submit"
-          isBusy={isGrantPending}
-          disabled={license.revoked}
-          className="ui-button ui-button-primary"
-        >
-          {isGrantPending ? t('admin.management.granting') : t('admin.management.grant')}
-        </BusyButton>
-      </form>
-
-      <form onSubmit={onExtend} noValidate className="surface-inset space-y-3 p-4">
-        <h4 className="text-content-primary text-sm font-bold">{t('admin.management.changeExpiry')}</h4>
-        <label className="ui-label" htmlFor="extend-license-expiry">
-          {t('admin.management.newExpiry')}
-          <input
-            id="extend-license-expiry"
-            type="date"
-            value={extendExpiryDate}
-            disabled={extendNoExpiry}
-            onChange={(event) => setExtendExpiryDate(event.target.value)}
-            className="ui-input mt-2 px-3 py-2.5 font-normal"
-          />
-        </label>
-        <label className="body-secondary flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={extendNoExpiry}
-            onChange={(event) => setExtendNoExpiry(event.target.checked)}
-          />
-          {t('admin.management.noExpiryOption')}
-        </label>
-        {extendFormError ? (
-          <p role="alert" className="text-danger text-sm">
-            {extendFormError}
-          </p>
-        ) : null}
-        <BusyButton type="submit" isBusy={isExtendPending} className="ui-button ui-button-secondary">
-          {isExtendPending ? t('admin.management.saving') : t('admin.management.saveExpiry')}
-        </BusyButton>
-      </form>
-
-      <BusyButton
-        type="button"
-        onClick={onRevoke}
-        isBusy={isRevokePending}
-        disabled={license.revoked}
-        className="ui-button border-rose-700/60 bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
-      >
-        {isRevokePending
-          ? t('admin.management.revoking')
-          : license.revoked
-            ? t('admin.management.licenseRevoked')
-            : t('admin.management.revokeLicense')}
-      </BusyButton>
-    </div>
-  );
-}
-
-function DeviceDetail({
-  device,
-  onRevoke,
-  isRevoking,
-}: {
-  readonly device: DeviceLookupResponse;
-  readonly onRevoke: () => void;
-  readonly isRevoking: boolean;
-}) {
-  const { locale, t } = useLocale();
-  const stateKey: Record<DeviceLookupResponse['state'], TranslationKey> = {
-    PENDING: 'admin.management.deviceState.pending',
-    LICENSED: 'admin.management.deviceState.licensed',
-    EXPIRED: 'admin.management.deviceState.expired',
-    REVOKED: 'admin.management.deviceState.revoked',
-  };
-
-  return (
-    <div className="surface-inset mt-4 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-content-primary font-bold">{device.activationCode}</h3>
-          <p className="body-secondary mt-1 text-sm">
-            {device.clientLabel ?? t('admin.management.unlabelledDevice')}
-          </p>
-        </div>
-        <Badge tone={device.state === 'LICENSED' ? 'accent' : device.state === 'PENDING' ? 'muted' : 'high'}>
-          {t(stateKey[device.state])}
-        </Badge>
-      </div>
-      <dl className="body-secondary mt-4 grid gap-3 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="body-muted text-xs font-bold tracking-wide uppercase">
-            {t('admin.management.created')}
-          </dt>
-          <dd className="text-content-primary mt-1">{formatDate(device.createdAt, locale)}</dd>
-        </div>
-        <div>
-          <dt className="body-muted text-xs font-bold tracking-wide uppercase">
-            {t('admin.management.license')}
-          </dt>
-          <dd className="text-content-primary mt-1">
-            {device.licenseId ?? t('admin.management.notAssigned')}
-          </dd>
-        </div>
-      </dl>
-      <BusyButton
-        type="button"
-        onClick={onRevoke}
-        isBusy={isRevoking}
-        disabled={device.licenseId === null}
-        className="ui-button mt-4 border-rose-700/60 bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
-      >
-        {isRevoking
-          ? t('admin.management.revoking')
-          : device.licenseId === null
-            ? t('admin.management.noAssignment')
-            : t('admin.management.revokeDevice')}
-      </BusyButton>
     </div>
   );
 }
@@ -747,23 +488,6 @@ function toDateInputValue(value: string | null): string {
   }
   const pad = (part: number, length: number) => String(part).padStart(length, '0');
   return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1, 2)}-${pad(date.getDate(), 2)}`;
-}
-
-function formatExpiry(value: string | null, locale: 'en' | 'vi', t: Translate): string {
-  return value === null
-    ? t('common.noExpiry')
-    : t('admin.management.expires', { date: formatDate(value, locale) });
-}
-
-function formatDate(value: string, locale: 'en' | 'vi'): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return locale === 'vi' ? 'Không có ngày' : 'Date unavailable';
-  }
-  return new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date);
 }
 
 function safeErrorMessage(error: unknown, t: Translate): string {

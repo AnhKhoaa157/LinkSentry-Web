@@ -6,7 +6,7 @@ import {
 } from '@/features/explanation/schemas/explanationResponse';
 
 /** Never logs or renders `scanId` as a URL — it is an opaque path segment only. */
-export function explanationEndpoint(scanId: string): string {
+function explanationEndpoint(scanId: string): string {
   return `/api/v1/scans/${encodeURIComponent(scanId)}/explanation`;
 }
 

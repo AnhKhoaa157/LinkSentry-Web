@@ -27,7 +27,7 @@ export interface NormalizedApiError {
 const NETWORK_MESSAGE = 'Could not reach the LinkSentry server. Check your connection and try again.';
 const UNEXPECTED_MESSAGE = 'Something went wrong. Please try again.';
 
-export function isNormalizedApiError(error: unknown): error is NormalizedApiError {
+function isNormalizedApiError(error: unknown): error is NormalizedApiError {
   return (
     typeof error === 'object' &&
     error !== null &&

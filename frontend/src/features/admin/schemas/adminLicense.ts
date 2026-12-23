@@ -52,7 +52,7 @@ export const licenseResponseSchema = z.object({
   devices: z.array(deviceSummarySchema),
 });
 
-export const deviceStateSchema = z.enum(['PENDING', 'LICENSED', 'EXPIRED', 'REVOKED']);
+const deviceStateSchema = z.enum(['PENDING', 'LICENSED', 'EXPIRED', 'REVOKED']);
 
 export const deviceLookupResponseSchema = z.object({
   deviceId: z.string().min(1),

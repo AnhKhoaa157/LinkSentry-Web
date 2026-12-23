@@ -117,6 +117,11 @@ public class DeepSeekChatClient {
               app. It opens from the home page and from a risky result.
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how twelve usual
               scams work, what gives them away, and has a sample message for each.
+            - The page "Tên miền chính thức" (in English "Official domains", in the menu "Trang thật")
+              lists the real domains of the brands below, to copy or type. Typing only a brand name
+              into the Scanner shows its domain too.
+            - Without a license, the home page remembers the last ten domains checked and their
+              scores, only on that device; a button there clears them.
             - The game "Link thật hay giả?" (in English "Real link or fake link?") on the home
               page shows ten links to tell apart.
             - Rules: %s

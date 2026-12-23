@@ -12,7 +12,7 @@ import type { Locale } from '@/lib/i18n/locale';
 export const EXPLANATION_CACHE_TTL_MS = 10 * 60 * 1000;
 
 /** Root key covering every cached explanation, across every scan and locale. */
-export const EXPLANATION_QUERY_ROOT_KEY = ['explanation'] as const;
+const EXPLANATION_QUERY_ROOT_KEY = ['explanation'] as const;
 
 export function explanationQueryKey(scanId: string, locale: Locale) {
   return [...EXPLANATION_QUERY_ROOT_KEY, scanId, locale] as const;

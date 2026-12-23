@@ -17,4 +17,3 @@ export const batchScanResponseSchema = z.object({
 });
 
 export type BatchScanResponse = z.infer<typeof batchScanResponseSchema>;
-export type BatchScanItem = z.infer<typeof batchScanItemSchema>;

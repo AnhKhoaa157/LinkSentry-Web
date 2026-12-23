@@ -5,6 +5,7 @@ import { BusyButton } from '@/components/ui/BusyButton';
 import { LinkText } from '@/components/ui/LinkText';
 import { useLicense } from '@/features/license/context/useLicense';
 import { TIER_LIMITS } from '@/features/license/tiers';
+import { rememberChecks } from '@/features/recent/recentChecks';
 import { postBatchScan } from '@/features/scanner/api/postBatchScan';
 import { buildBatchScanCsv, shouldStopBatchAfter } from '@/features/scanner/batchScan';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
@@ -110,6 +111,7 @@ export function LinkChecklist({ links }: Props) {
               : { status: 'skipped' },
         ]),
       );
+      rememberChecks(items.flatMap((item) => (item.status === 'COMPLETE' ? [item.result] : [])));
       setIsStopped(
         items.some(
           (item) =>

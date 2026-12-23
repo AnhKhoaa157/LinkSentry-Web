@@ -7,7 +7,7 @@ import {
   type ScanHistoryFilters,
 } from '@/features/history/schemas/scanHistoryResponse';
 
-export const scanHistoryQueryKey = ['scan-history'] as const;
+const scanHistoryQueryKey = ['scan-history'] as const;
 
 /** Loads private history using the backend's opaque cursor without interpreting it. */
 export function useScanHistoryQuery(filters: ScanHistoryFilters = DEFAULT_SCAN_HISTORY_FILTERS) {

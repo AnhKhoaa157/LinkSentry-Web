@@ -1,10 +1,10 @@
-export const THEMES = ['light', 'dark'] as const;
+const THEMES = ['light', 'dark'] as const;
 
 export type Theme = (typeof THEMES)[number];
 
 const STORAGE_KEY = 'linksentry.theme';
 
-export function isTheme(value: unknown): value is Theme {
+function isTheme(value: unknown): value is Theme {
   return typeof value === 'string' && THEMES.some((theme) => theme === value);
 }
 

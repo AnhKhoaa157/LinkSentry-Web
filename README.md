@@ -36,6 +36,8 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
 | Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
+| Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains, searchable in the browser; typing only a name into the scanner shows its domain |
+| Recent checks | Implemented | Without a license, the last ten domains and scores stay on the device, never the link; one button clears them |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
@@ -766,12 +768,15 @@ Main routes:
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
 - `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
-- `/help`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
+- `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
+- `/help`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 30. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
 - `/scans/{scanId}` - private retained scan.
 - `/admin/login` and `/admin` - administrator console separate from the public app.
+
+On phones the menu is a row of tabs at the bottom of the screen; the footer leads to the other pages.
 
 The frontend uses React, TypeScript, and Vite. It has a shared Axios client, TanStack Query for server state, and Zod for request/response validation. The frontend does not calculate scores, risk levels, or findings; the backend is the source of truth.
 

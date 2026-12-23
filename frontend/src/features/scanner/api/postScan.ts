@@ -2,7 +2,7 @@ import { apiClient } from '@/lib/api/client';
 import { scanResponseSchema, type ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { localeRequestConfig, type LocaleRequestOptions } from '@/lib/api/localeRequestConfig';
 
-export const SCAN_ENDPOINT = '/api/v1/scans';
+const SCAN_ENDPOINT = '/api/v1/scans';
 
 /**
  * Submits a URL for analysis and validates the response.

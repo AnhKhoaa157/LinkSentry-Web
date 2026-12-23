@@ -512,6 +512,22 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('shows the official domain when only a name is typed, without calling the API', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'ngân hàng Vietcombank');
+    await user.click(analyzeButton());
+
+    expect(await screen.findByRole('button', { name: 'Copy vietcombank.com.vn' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See all official domains' })).toHaveAttribute(
+      'href',
+      '/official',
+    );
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
   it('focuses and marks the URL input invalid when client validation fails', async () => {
     vi.spyOn(apiClient, 'post');
     const user = userEvent.setup();

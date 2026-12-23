@@ -5,7 +5,7 @@
 
 import { findWrittenLinks } from '@/features/scanner/findLinks';
 
-export type PhoneKind =
+type PhoneKind =
   'mobile' | 'landline' | 'paidHotline' | 'freeHotline' | 'emergency' | 'report' | 'foreign' | 'unknown';
 
 export interface PhoneNumber {

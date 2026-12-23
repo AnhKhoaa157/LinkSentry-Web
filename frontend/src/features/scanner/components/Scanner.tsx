@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
@@ -22,6 +31,15 @@ import { localizeApiError, localizeValidationMessage } from '@/lib/i18n/messages
 import { useLocale } from '@/lib/i18n/useLocale';
 import { useReveal } from '@/lib/utils/useReveal';
 import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/pwa/sharedLaunch';
+
+/** Loaded when a name without a link is typed; most visits never need the list. */
+const OfficialHint = lazy(() =>
+  import('@/features/official/OfficialHint').then(
+    ({ OfficialHint }) => ({ default: OfficialHint }),
+    // Without a connection the message above has to do.
+    () => ({ default: () => null }),
+  ),
+);
 
 const NOTICE_KEYS = {
   receiving: 'scanner.shared.receiving',
@@ -311,6 +329,12 @@ export function Scanner() {
           </div>
         ) : null}
       </form>
+
+      {clientError !== null && text.trim() !== '' && text.length < 80 ? (
+        <Suspense>
+          <OfficialHint text={text} />
+        </Suspense>
+      ) : null}
 
       {phone !== null ? (
         <div ref={phoneRef} role="status">
