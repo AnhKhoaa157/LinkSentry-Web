@@ -74,6 +74,10 @@ export function ScamsPage() {
         <Link to="/help" className="text-accent-strong font-bold underline underline-offset-4">
           {t('help.link')}
         </Link>
+        <br />
+        <Link to="/tips" className="text-accent-strong font-bold underline underline-offset-4">
+          {t('tips.link')}
+        </Link>
       </p>
     </div>
   );

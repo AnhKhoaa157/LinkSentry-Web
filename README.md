@@ -36,6 +36,8 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
 | Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
+| Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
+| Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |

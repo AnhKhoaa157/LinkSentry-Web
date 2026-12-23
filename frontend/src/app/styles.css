@@ -400,7 +400,7 @@ html.dark {
     pointer-events: auto;
   }
 
-  .chat-launcher {
+  .chat-widget {
     display: inline-flex;
     width: 3.5rem;
     height: 3.5rem;
@@ -1358,5 +1358,37 @@ html.dark {
   .license-steps__card:hover,
   .ui-button:hover:not(:disabled) {
     transform: none;
+  }
+}
+
+/* The tips page fits one sheet of A4. The theme may be dark, and paper is not. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .chat-widget {
+    display: none;
+  }
+
+  html,
+  body {
+    background: white;
+  }
+
+  .page-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .tips-sheet {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: black;
   }
 }

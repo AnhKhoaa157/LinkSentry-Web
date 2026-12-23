@@ -13,6 +13,7 @@ const AdminApp = lazyPage(async () => (await import('@/features/admin/AdminApp')
 const HistoryPage = lazyPage(async () => (await import('@/features/history/pages/HistoryPage')).HistoryPage);
 const QuizPage = lazyPage(async () => (await import('@/features/quiz/QuizPage')).QuizPage);
 const ScamsPage = lazyPage(async () => (await import('@/features/scams/ScamsPage')).ScamsPage);
+const TipsPage = lazyPage(async () => (await import('@/features/tips/TipsPage')).TipsPage);
 const HelpPage = lazyPage(async () => (await import('@/pages/HelpPage')).HelpPage);
 const LicensePage = lazyPage(async () => (await import('@/pages/LicensePage')).LicensePage);
 const MethodologyPage = lazyPage(async () => (await import('@/pages/MethodologyPage')).MethodologyPage);
@@ -28,6 +29,7 @@ const PAGE_TITLES: Readonly<Record<string, TranslationKey>> = {
   quiz: 'quiz.title',
   scams: 'scams.title',
   scans: 'scanPage.title',
+  tips: 'tips.title',
 };
 
 /**
@@ -61,6 +63,7 @@ export function AppRoutes() {
         <Route path="methodology" element={<MethodologyPage />} />
         <Route path="help" element={<HelpPage />} />
         <Route path="scams" element={<ScamsPage />} />
+        <Route path="tips" element={<TipsPage />} />
         <Route path="quiz" element={<QuizPage />} />
         <Route path="license" element={<LicensePage />} />
         <Route path="scans/:scanId" element={<ScanPage />} />

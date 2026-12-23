@@ -328,6 +328,14 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.trialResultLink': 'Xem các loại giấy phép',
   'scanner.findingsHeading': 'Dấu hiệu tìm thấy',
   'scanner.findingsCount': '{count} dấu hiệu',
+  'scanner.mistake.link': 'Kết quả này sai?',
+  'scanner.mistake.note':
+    'Báo trên GitHub: cần tài khoản, ai cũng đọc được. Chỉ điểm và tên quy tắc được điền sẵn, không có link.',
+  'tips.intro':
+    'Một trang chữ to để in ra, đặt cạnh điện thoại cho ông bà, cha mẹ. Phần cuối có chỗ ghi số của ngân hàng và người nhà.',
+  'tips.print': 'In trang này',
+  'tips.title': 'Sáu điều nhớ khi có người lạ gọi hoặc nhắn tin',
+  'tips.link': 'In một trang chữ to cho người lớn tuổi',
   'scanner.engineVersion': 'Bộ quy tắc {version}',
   'scanner.analyzedAt': 'Kiểm tra lúc {date}',
   'scanner.limitTitle': 'Kết quả này không thể chứng minh điều gì',

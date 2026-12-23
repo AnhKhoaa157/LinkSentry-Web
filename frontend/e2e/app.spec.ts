@@ -227,6 +227,22 @@ test('points out a foreign number inside a message', async ({ page, api }) => {
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+test('prints the tips on one page, without the site around them', async ({ page }) => {
+  await page.goto('/scams');
+  await page.getByRole('link', { name: 'In một trang chữ to cho người lớn tuổi' }).click();
+  await expect(page.getByRole('heading', { name: /^Sáu điều nhớ/ })).toBeVisible();
+  await expectAccessible(page);
+
+  const pageCount = async () =>
+    (await page.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type \/Page\b/g)?.length;
+  expect(await pageCount()).toBe(1);
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  expect(await pageCount()).toBe(1);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('banner')).toBeHidden();
+  await expect(page.getByRole('contentinfo')).toBeHidden();
+});
+
 test('explains a phone number without sending it', async ({ page, api }) => {
   await page.goto('/');
 
@@ -383,7 +399,7 @@ test('tells search engines which pages to list', async ({ page, request }) => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
     ([, path]) => path ?? '',
   );
-  expect(paths).toHaveLength(5);
+  expect(paths).toHaveLength(6);
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

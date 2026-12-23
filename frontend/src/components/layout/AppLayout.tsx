@@ -28,7 +28,7 @@ export function AppLayout() {
   return (
     <LicenseProvider clientLabel="web">
       <ChatProvider>
-        <div className="flex min-h-dvh flex-col">
+        <div className="flex min-h-dvh flex-col print:block print:min-h-0">
           {/* First tab stop, so keyboard users can bypass the navigation. */}
           <a
             href="#main-content"
