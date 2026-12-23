@@ -18,10 +18,14 @@ final class LinkRedactor {
                     + "|(?<![\\p{L}\\p{M}\\p{N}-])[\\p{L}\\p{M}\\p{N}-]{1,63}(?:\\.[\\p{L}\\p{M}\\p{N}-]{1,63}){0,10}"
                     + "\\.(?:(?:com|net|org|vn|info|biz|top|xyz|vip|club|online|site|shop|store|icu|cc|live|click"
                     + "|link|life|world|pro|app|dev|asia|website|tech|win|loan|bond|monster|cyou|sbs|cfd|ru|cn)"
-                    + "(?![\\p{L}\\p{M}\\p{N}])(?:[/:?#]\\S*)?|\\p{L}{2,24}/\\S+)"
+                    + "(?![\\p{L}\\p{M}\\p{N}])(?:\\.[\\p{L}\\p{M}\\p{N}-]{1,63}){0,10}(?:[/:?#]\\S*)?|\\p{L}{2,24}/\\S+)"
                     + "|\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b\\S*"
                     // A dotted ASCII name followed by a path or port, or ending in a two-to-24-letter label.
-                    + "|(?<![\\p{L}\\p{M}\\p{N}-])[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63}){0,10}\\.[a-z]{2,24}"
+                    // No site ends in ".hcm" or the file endings: "TP.HCM" and "cap-nhat.apk" are no links.
+                    + "|(?<![\\p{L}\\p{M}\\p{N}-])(?![a-z0-9-]{1,63}(?:\\.\\d{1,9}){0,5}\\."
+                    + "(?:hcm|pdf|docx?|xlsx?|jpe?g|png|apk|exe|rar|txt|html|js)"
+                    + "(?![\\p{L}\\p{M}\\p{N}/]|[.:?#-][\\p{L}\\p{N}]))"
+                    + "[a-z0-9-]{1,63}(?:\\.[a-z0-9-]{1,63}){0,10}\\.[a-z]{2,24}"
                     + "(?![\\p{L}\\p{M}\\p{N}])(?:[/:?#]\\S*)?",
             Pattern.CASE_INSENSITIVE);
 

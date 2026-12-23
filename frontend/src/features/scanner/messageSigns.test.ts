@@ -193,4 +193,8 @@ describe('messageSigns', () => {
     messageSigns('ma otp tung clip '.repeat(20_000));
     expect(performance.now() - start).toBeLessThan(2_000);
   });
+
+  it('does not take the mailbox in a mailto link for a trick', () => {
+    expect(messageSigns('Hay viet thu cho mailto:lan@example.com?subject=a de hoi them')).toEqual([]);
+  });
 });

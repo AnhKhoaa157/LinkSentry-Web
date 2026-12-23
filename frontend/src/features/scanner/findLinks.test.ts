@@ -193,6 +193,8 @@ describe('findLinks', () => {
     expect(findLinks('khoa.de')).toEqual(['https://khoa.de']);
     expect(findLinks('not-a-url')).toEqual([]);
     expect(findLinks('name@example.com')).toEqual([]);
+    expect(findLinks('Viet cho mailto:name@example.com?subject=a nhe')).toEqual([]);
+    expect(findLinks('https://mailto:a@evil.top/x')).toEqual(['https://evil.top/x']);
   });
 
   it('stays fast on long text without spaces', () => {

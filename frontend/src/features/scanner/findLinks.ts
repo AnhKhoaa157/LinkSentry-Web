@@ -135,7 +135,8 @@ function linksIn(run: string, isMessage: boolean): FoundLink[] {
       continue;
     }
     const path = rest.replace(TRAILING_PUNCTUATION, '');
-    const isEmail = user !== '' && path === '';
+    // A link to write to an address may go on with a subject.
+    const isEmail = user !== '' && (path === '' || (scheme === '' && /^mailto:/i.test(user)));
     const isOtherText = isMessage
       ? !looksLikeDomain(name, ending, path !== '')
       : path === '' && FILE_ENDINGS.has(ending.toLowerCase());
