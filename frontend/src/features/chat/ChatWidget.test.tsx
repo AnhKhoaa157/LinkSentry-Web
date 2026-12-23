@@ -99,6 +99,25 @@ describe('ChatWidget', () => {
 
     expect(await screen.findByText(/assistant is not available/i)).toBeInTheDocument();
   });
+
+  it('offers the common questions again when the assistant cannot answer', async () => {
+    vi.mocked(postChat).mockRejectedValueOnce({
+      message: 'raw',
+      code: 'CHAT_LIMIT_REACHED',
+      fieldErrors: undefined,
+      isNetworkError: false,
+    });
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('One');
+    expect(screen.queryByRole('button', { name: 'What does the score mean?' })).toBeNull();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'What does the score mean?' }));
+
+    expect(screen.getByText('One')).toBeInTheDocument();
+    expect(screen.getByText(/adds points, up to 100/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'What does the score mean?' })).toBeInTheDocument();
+  });
 });
 
 describe('containsLink', () => {

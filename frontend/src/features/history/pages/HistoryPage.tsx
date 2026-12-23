@@ -19,6 +19,7 @@ import { useLocale } from '@/lib/i18n/useLocale';
 export function HistoryPage() {
   const { isLicensed, isLoading, state } = useLicense();
   const { t } = useLocale();
+  const access = isLoading ? 'Checking' : state === null ? 'Unknown' : 'Required';
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8">
@@ -34,15 +35,9 @@ export function HistoryPage() {
         <section className="max-w-2xl space-y-4" aria-labelledby="history-license-heading">
           <div>
             <h2 id="history-license-heading" className="section-title text-content-primary">
-              {isLoading || state === null
-                ? t('history.licenseCheckingTitle')
-                : t('history.licenseRequiredTitle')}
+              {t(`history.license${access}Title`)}
             </h2>
-            <p className="body-secondary mt-2 text-sm leading-6">
-              {isLoading || state === null
-                ? t('history.licenseCheckingBody')
-                : t('history.licenseRequiredBody')}
-            </p>
+            <p className="body-secondary mt-2 text-sm leading-6">{t(`history.license${access}Body`)}</p>
           </div>
           <LicenseStatusCard />
         </section>

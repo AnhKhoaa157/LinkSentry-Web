@@ -25,10 +25,14 @@ export function LicenseBadge() {
   const { state, isLoading } = useLicense();
   const { t } = useLocale();
 
-  if (isLoading || state === null) {
+  if (isLoading) {
     return (
       <span className="text-content-muted hidden px-3 py-2 text-sm sm:inline">{t('common.checking')}</span>
     );
+  }
+  // The server failed. The License page says so and offers to check again.
+  if (state === null) {
+    return null;
   }
 
   return (

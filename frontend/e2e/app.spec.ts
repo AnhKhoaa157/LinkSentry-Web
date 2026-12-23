@@ -48,6 +48,17 @@ test('fits the smallest phones, with the score clear of the menu', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('keeps the chat button off the footer links of a short page', async ({ page }) => {
+  for (const width of [320, 412, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/no-such-page');
+    const button = await page.getByRole('button', { name: 'Mở khung chat trợ giúp' }).boundingBox();
+    const link = await page.getByRole('contentinfo').getByRole('link', { name: 'Quản trị' }).boundingBox();
+    const isClear = link!.x + link!.width <= button!.x || link!.y + link!.height <= button!.y;
+    expect(isClear, `at ${width} px`).toBe(true);
+  }
+});
+
 test('keeps the chat button out of the text while a phone scrolls down', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 700 });
   await page.goto('/methodology');
@@ -82,7 +93,11 @@ test('points out the signs of a message without a link, and sends nothing', asyn
     'Mẹ ơi con đổi số mới, mẹ chuyển khoản gấp cho con 5 triệu, đừng nói với ai trong nhà nhé',
   );
 
-  await expect(page.getByText('Tin nói là người quen đổi số hoặc gặp chuyện gấp.')).toBeVisible();
+  await expect(page.getByText('Tin nói là người quen đổi số hoặc gặp chuyện gấp.')).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.getByText('Tin này không có link để chấm điểm')).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByText('Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.')).toBeVisible();
   await expectAccessible(page);
   expect(api.postsTo('/scans')).toEqual([]);
@@ -163,6 +178,18 @@ test('waits for a sleeping server, then scans by itself', async ({ page, api }) 
   api.isAsleep = false;
   await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible({ timeout: 15_000 });
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+});
+
+test('shows on the screen why a scan was refused, and leads on', async ({ page, api }) => {
+  api.isOutOfScans = true;
+  await page.goto('/');
+  await submit(page, SUSPICIOUS);
+
+  const alert = page.getByRole('alert');
+  await expect(alert).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Mở khung chat trợ giúp' })).toBeVisible();
+  await alert.getByRole('link').click();
+  await expect(page).toHaveURL('/license');
 });
 
 test('answers in the chatbot, and keeps links out of it', async ({ page, api }) => {
