@@ -5,6 +5,7 @@ import { useChat } from '@/features/chat/ChatContext';
 import { DomainBreakdown } from '@/features/scanner/components/DomainBreakdown';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { NextSteps } from '@/features/scanner/components/NextSteps';
+import { ReportMistake } from '@/features/scanner/components/ReportMistake';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -108,6 +109,7 @@ export function ScanResult({ data, signs }: Props) {
       </div>
 
       <p className="body-muted text-xs leading-5">{t('scanner.limitBody')}</p>
+      <ReportMistake data={data} />
     </section>
   );
 }

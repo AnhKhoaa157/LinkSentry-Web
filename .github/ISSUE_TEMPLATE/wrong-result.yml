@@ -1,0 +1,37 @@
+name: Kết quả sai / Wrong result
+description: LinkSentry cho điểm quá cao hoặc quá thấp. / A score that is too high or too low.
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ai cũng đọc được trang này.** Đừng dán cả link: link có thể chứa thông tin riêng của bạn. Chỉ ghi tên miền, và viết `[.]` thay dấu chấm nếu đó là trang lừa đảo.
+
+        **Everyone can read this page.** Do not paste the whole link: it can hold private details. Name only the domain, and write `[.]` for the dot if the site is a scam.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Sai thế nào? / What is wrong?
+      options:
+        - Điểm quá cao, đây là trang thật / Too high, the site is genuine
+        - Điểm quá thấp, đây là trang lừa đảo / Too low, the site is a scam
+        - Chuyện khác / Something else
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Tên miền / Domain
+      placeholder: vi-du[.]com
+    validations:
+      required: true
+  - type: input
+    id: result
+    attributes:
+      label: Kết quả LinkSentry đưa ra / Result from LinkSentry
+      description: Điền sẵn khi mở từ trang kết quả. / Filled in when opened from a result.
+  - type: textarea
+    id: why
+    attributes:
+      label: Vì sao bạn nghĩ vậy? / Why do you think so?
+      description: Ví dụ trang nào công bố đây là địa chỉ thật. / For example, where the owner names this address.

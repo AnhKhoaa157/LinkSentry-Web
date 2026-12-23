@@ -336,6 +336,14 @@ export const en = {
   'scanner.trialResultLink': 'See the license types',
   'scanner.findingsHeading': 'Findings',
   'scanner.findingsCount': '{count} signal(s)',
+  'scanner.mistake.link': 'Is this result wrong?',
+  'scanner.mistake.note':
+    'Report it on GitHub: you need an account, and everyone can read it. Only the score and the rule names are filled in, never the link.',
+  'tips.intro':
+    'One page in large print to keep next to the phone of your parents or grandparents. At the end is room for the numbers of their bank and family.',
+  'tips.print': 'Print this page',
+  'tips.title': 'Six things to remember when a stranger calls or writes',
+  'tips.link': 'Print one page in large text for older people',
   'scanner.engineVersion': 'Rule set {version}',
   'scanner.analyzedAt': 'Analyzed {date}',
   'scanner.limitTitle': 'What this result cannot prove',

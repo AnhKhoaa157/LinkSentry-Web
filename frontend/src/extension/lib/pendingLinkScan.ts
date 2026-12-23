@@ -3,8 +3,8 @@
  *
  * The service worker cannot show a result, so it parks the links the user chose
  * in `chrome.storage.session` and opens the popup, which takes them exactly
- * once. Of a selected text only its links and the names of the scam signs in it are
- * parked, never the text itself. Session storage stays in memory: it is never
+ * once. Of a selected text only its links, the names of the scam signs in it and the phone
+ * numbers worth a word are parked, never the text itself. Session storage stays in memory: it is never
  * written to disk, it is cleared when the browser closes, and only the extension's
  * own pages and service worker can read it. The entry also expires after a minute, so a link
  * the user never got to is not scanned later by surprise.
@@ -28,6 +28,8 @@ interface PendingLinks {
   readonly urls: readonly string[];
   /** What else stood out in the selected text, see `messageSigns.ts`. */
   readonly signs: readonly MessageSign[];
+  /** The selected number, or the foreign and paid ones in a selected text. */
+  readonly phones: readonly string[];
 }
 
 interface StoredPendingLinks extends PendingLinks {
@@ -49,12 +51,13 @@ export function isScannableLink(value: unknown): value is string {
 
 /** Parks the links for the popup, leaving out what cannot be scanned. */
 export async function parkPendingLinks(
-  { urls, signs }: PendingLinks,
+  { urls, signs, phones }: PendingLinks,
   now: number = Date.now(),
 ): Promise<void> {
   const entry: StoredPendingLinks = {
     urls: urls.filter(isScannableLink).slice(0, MAX_LINKS),
     signs,
+    phones,
     expiresAt: now + PENDING_LINK_TTL_MS,
   };
   await chrome.storage.session.set({ [PENDING_LINK_KEY]: entry });
@@ -86,12 +89,19 @@ export async function takePendingLinks(now: number = Date.now()): Promise<Pendin
   if (typeof stored !== 'object' || stored === null) {
     return null;
   }
-  const { urls, signs, expiresAt } = stored as Partial<Record<keyof StoredPendingLinks, unknown>>;
-  if (typeof expiresAt !== 'number' || expiresAt < now || !Array.isArray(urls) || !Array.isArray(signs)) {
+  const { urls, signs, phones, expiresAt } = stored as Partial<Record<keyof StoredPendingLinks, unknown>>;
+  if (typeof expiresAt !== 'number' || expiresAt < now) {
+    return null;
+  }
+  if (!Array.isArray(urls) || !Array.isArray(signs) || !Array.isArray(phones)) {
     return null;
   }
   return urls.every(isScannableLink)
-    ? { urls, signs: MESSAGE_SIGNS.filter((sign) => signs.includes(sign)) }
+    ? {
+        urls,
+        signs: MESSAGE_SIGNS.filter((sign) => signs.includes(sign)),
+        phones: phones.filter((phone) => typeof phone === 'string'),
+      }
     : null;
 }
 

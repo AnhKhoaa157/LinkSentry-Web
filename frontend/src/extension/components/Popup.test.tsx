@@ -37,9 +37,13 @@ function stubActiveTab(url: string | undefined) {
 /** Like stubActiveTab, plus a link parked by the "Check this link" context-menu item. */
 function stubActiveTabWithPendingLink(
   url: string,
-  { signs = [], ...links }: { urls: string[]; expiresAt: number; signs?: string[] },
+  {
+    signs = [],
+    phones = [],
+    ...links
+  }: { urls: string[]; expiresAt: number; signs?: string[]; phones?: string[] },
 ) {
-  const pending = { ...links, signs };
+  const pending = { ...links, signs, phones };
   const query = vi.fn().mockResolvedValue([{ url }]);
   const create = vi.fn().mockResolvedValue({});
   const session = {
@@ -422,6 +426,21 @@ describe('Popup', () => {
     await user.click(scanButton());
     expect(await screen.findByText('Subdomain uses a sensitive-sounding word')).toBeInTheDocument();
     expect(screen.queryByText('Look closely at this')).not.toBeInTheDocument();
+  });
+
+  it('explains a selected phone number without sending it', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      phones: ['+85512345678'],
+      expiresAt: Date.now() + 30_000,
+    });
+    const postSpy = vi.spyOn(apiClient, 'post');
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText('+85512345678')).toBeInTheDocument();
+    expect(screen.getByText(/this is a foreign number \(cambodia\)/i)).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
   });
 
   it('shows the signs of a selected text beside the result of its only link', async () => {

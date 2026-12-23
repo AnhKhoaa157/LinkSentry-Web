@@ -54,6 +54,16 @@ const brandImpersonationApkFinding: ScanData['findings'][number] = {
 };
 
 describe('ScanResult', () => {
+  it('fills a report of a wrong result in with the score and the rules, never the link', () => {
+    renderWithProviders(<ScanResult data={baseData} />);
+
+    const address = new URL(
+      screen.getByRole<HTMLAnchorElement>('link', { name: 'Is this result wrong?' }).href,
+    );
+    expect(address.searchParams.get('result')).toBe('70/100: SUSPICIOUS_KEYWORDS, EXCESSIVE_SUBDOMAINS');
+    expect(address.href).not.toContain('security-check');
+  });
+
   it('renders the score, domain boundary, risk label, and every finding', () => {
     renderWithProviders(<ScanResult data={baseData} />);
 
@@ -129,9 +139,11 @@ describe('ScanResult', () => {
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('script')).toBeNull();
     expect(container.querySelector('iframe')).toBeNull();
-    // The only link of a result leads to this site's own help page, never to the target.
-    const links = [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
-    expect(links).toEqual(['/help']);
+    // A result links to this site's help page and to the report form, never to the target.
+    const links = [...container.querySelectorAll('a')].map(
+      (link) => link.getAttribute('href')?.split('?')[0],
+    );
+    expect(links).toEqual(['/help', 'https://github.com/AnhKhoaa157/LinkSentry-Web/issues/new']);
 
     // The next-steps card must keep using buttons — never an anchor that could carry the target.
     const copyButton = screen.getByRole('button', { name: 'Copy safe summary' });

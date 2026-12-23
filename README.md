@@ -36,6 +36,8 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
 | Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
+| Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
+| Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
@@ -851,7 +853,7 @@ The extension inspects the active tab only after the popup opens and reads the r
 Two right-click items (localized) hand links to the popup:
 
 - **Check this link with LinkSentry** on any `http`/`https` link. On Facebook, Google and similar pages it checks the address the link leads to.
-- **Check the selected text with LinkSentry** on a selected text, such as a message. The service worker reads it with the web app's `findLinks.ts` and `messageSigns.ts` and keeps only the links and the names of the scam signs, such as `secret` for a message that asks for an OTP, so the text itself is never stored or sent. The popup explains those signs, with or without a link in the text. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
+- **Check the selected text with LinkSentry** on a selected text, such as a message. The service worker reads it with the web app's `findLinks.ts` and `messageSigns.ts` and keeps only the links and the names of the scam signs, such as `secret` for a message that asks for an OTP, so the text itself is never stored or sent. The popup explains those signs, with or without a link in the text. A selected phone number is explained too; of the numbers inside a message it keeps only foreign ones and paid hotlines. Several links go to the batch endpoint, up to the limit of the license type (3 without a license), and the popup lists each registered domain with its score, the riskiest one open. A link hidden under other words is not part of the selected text; the first item checks it.
 
 The service worker parks the links in `chrome.storage.session` (memory only, readable only by the extension, expires after 60 seconds) and opens the popup, which takes them exactly once and scans them. If the browser does not let the popup open by itself, a `1` badge on the toolbar icon asks the user to click it. Like the tab URL, a link never enters React state and is never rendered or logged.
 

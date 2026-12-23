@@ -11,8 +11,10 @@ import { LicenseStatusCard } from '@/features/license/components/LicenseStatusCa
 import { useLicense } from '@/features/license/context/useLicense';
 import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
+import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import type { MessageSign } from '@/features/scanner/messageSigns';
+import { readPhoneNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
 import { buildOfficialWebAppUrl, env } from '@/lib/config/env';
@@ -68,6 +70,7 @@ export function Popup() {
   const [webAppConfigError, setWebAppConfigError] = useState(false);
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
+  const [phones, setPhones] = useState<readonly PhoneNumber[]>([]);
   const selectionLinksRef = useRef<readonly string[]>([]);
 
   /**
@@ -110,6 +113,7 @@ export function Popup() {
       }
       const [first, ...others] = pending.urls;
       setSigns(pending.signs);
+      setPhones(pending.phones.map(readPhoneNumber).filter((phone) => phone !== null));
       if (first === undefined) {
         setIsSelectionEmpty(true);
       } else if (others.length > 0) {
@@ -157,9 +161,9 @@ export function Popup() {
     }
   }, [tabPhase]);
 
+  const hasSigns = signs.length + phones.length > 0;
   const hasOutcome =
-    !isPending &&
-    (scanResponse !== null || apiError !== null || scanSource === 'selection' || signs.length > 0);
+    !isPending && (scanResponse !== null || apiError !== null || scanSource === 'selection' || hasSigns);
   useEffect(() => {
     if (hasOutcome) {
       scanButtonRef.current?.focus({ preventScroll: true });
@@ -172,6 +176,7 @@ export function Popup() {
     }
 
     setSigns([]);
+    setPhones([]);
     await submitScan(
       async () => {
         const lookup = await getActiveTabUrl();
@@ -199,7 +204,7 @@ export function Popup() {
       ? scanSource
       : null;
   const statusMessage = isSelectionEmpty
-    ? t(signs.length > 0 ? 'popup.status.selectionSigns' : 'popup.status.selectionEmpty')
+    ? t(hasSigns ? 'popup.status.selectionSigns' : 'popup.status.selectionEmpty')
     : choice !== null
       ? t(CHOICE_STATUS[choice][isPending ? 'pending' : 'done'])
       : statusText(t, tabPhase);
@@ -283,6 +288,8 @@ export function Popup() {
             }
           />
         ) : null}
+
+        <MessagePhones phones={phones} />
 
         {scanSource === 'selection' && !isLicenseLoading ? (
           <SelectionScan
