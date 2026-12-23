@@ -14,6 +14,12 @@ const boundaryKeys = [
   ['home.boundary.3.title', 'home.boundary.3.body'],
 ] as const satisfies ReadonlyArray<readonly [TranslationKey, TranslationKey]>;
 
+const shortcuts = [
+  ['/help', 'home.helpTitle', 'home.helpDescription'],
+  ['/scams', 'home.scamsTitle', 'home.scamsDescription'],
+  ['/quiz', 'home.quizTitle', 'home.quizDescription'],
+] as const satisfies ReadonlyArray<readonly [string, TranslationKey, TranslationKey]>;
+
 /** Landing page: the scanner first, then help, the quiz, how it works and whether the server answers. */
 export function HomePage() {
   const { t } = useLocale();
@@ -36,22 +42,24 @@ export function HomePage() {
 
       <Scanner />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card title={t('home.helpTitle')} description={t('home.helpDescription')}>
-          <Link to="/help" className="ui-button ui-button-secondary">
-            {t('home.helpLink')}
-          </Link>
-        </Card>
-        <Card title={t('home.scamsTitle')} description={t('home.scamsDescription')}>
-          <Link to="/scams" className="ui-button ui-button-secondary">
-            {t('home.scamsLink')}
-          </Link>
-        </Card>
-        <Card title={t('home.quizTitle')} description={t('home.quizDescription')}>
-          <Link to="/quiz" className="ui-button ui-button-secondary">
-            {t('home.quizLink')}
-          </Link>
-        </Card>
+      <div className="grid gap-3 md:grid-cols-3 md:gap-4">
+        {shortcuts.map(([path, titleKey, bodyKey]) => (
+          <section key={path} className="surface-panel home-shortcut relative p-4 sm:p-6">
+            <h2 className="text-content-primary text-base font-bold tracking-tight">
+              {/* The link covers the whole card. */}
+              <Link
+                to={path}
+                className="flex items-center justify-between gap-3 after:absolute after:inset-0"
+              >
+                {t(titleKey)}
+                <span aria-hidden="true" className="text-accent-strong">
+                  →
+                </span>
+              </Link>
+            </h2>
+            <p className="body-secondary mt-1 text-sm leading-6">{t(bodyKey)}</p>
+          </section>
+        ))}
         <InstallCard />
       </div>
 

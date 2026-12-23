@@ -31,7 +31,6 @@ export const en = {
   'scams.title': 'Common scams',
   'scams.intro':
     'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
-  'scams.choose': 'Choose a scam',
   'scams.signs': 'What gives it away',
   'scams.advice': 'What to do:',
   'scams.sample': 'Sample message (in Vietnamese)',
@@ -40,8 +39,7 @@ export const en = {
   'home.scamsTitle': 'Common scams',
   'home.scamsDescription':
     'Fake police, fake banks, easy jobs… Each with what gives it away and a sample message.',
-  'home.scamsLink': 'See common scams',
-  'nav.scams': 'Common scams',
+  'nav.scams': 'Scams',
   'scanner.sample':
     'This is a sample message. Press Check to see what LinkSentry points out. One with a link uses up a scan.',
   'scanner.image.text':
@@ -108,7 +106,6 @@ export const en = {
   'home.methodologyLink': 'See how the score works',
   'home.quizTitle': 'Real link or fake link?',
   'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
-  'home.quizLink': 'Play the quiz',
   'home.installTitle': 'No need to copy links',
   'home.installDescription':
     'Install LinkSentry. When a strange message arrives, tap Share and choose LinkSentry to check its link.',
@@ -160,7 +157,6 @@ export const en = {
   'home.helpTitle': 'Already clicked?',
   'home.helpDescription':
     'What to do at once after opening a link, typing a password, sending money or installing an unknown app.',
-  'home.helpLink': 'See what to do',
   'quiz.eyebrow': 'Quiz',
   'quiz.title': 'Real link or fake link?',
   'quiz.intro':

@@ -314,6 +314,14 @@ html.dark {
     align-items: center;
   }
 
+  .home-shortcut {
+    transition: border-color var(--motion-standard) ease;
+  }
+
+  .home-shortcut:hover {
+    border-color: var(--accent);
+  }
+
   .home-boundary-grid > li > .surface-panel {
     transition:
       transform var(--motion-standard) ease,
@@ -1246,7 +1254,7 @@ html.dark {
 
   .site-navigation__link {
     min-height: 2.35rem;
-    padding-inline: 0.75rem;
+    padding-inline: 0.6rem;
     font-size: 0.78rem;
   }
 
@@ -1316,6 +1324,13 @@ html.dark {
 
   .site-header__controls {
     justify-content: flex-start;
+  }
+}
+
+/* Four pages do not fit on one line here. The home page and the footer lead to this one. */
+@media (max-width: 22em) {
+  .site-navigation__scams {
+    display: none;
   }
 }
 

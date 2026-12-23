@@ -15,57 +15,60 @@ export function ScamsPage() {
         <p className="body-secondary text-base leading-7">{t('scams.intro')}</p>
       </header>
 
-      <nav aria-label={t('scams.choose')}>
-        <ul className="flex flex-wrap gap-2">
-          {SCAM_TYPES.map(({ id, copy }) => (
-            <li key={id}>
-              <a href={`#${id}`} className="ui-button ui-button-secondary">
-                {copy[locale].title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {SCAM_TYPES.map(({ id, sample, copy }) => {
-        const { title, story, signs, advice } = copy[locale];
-        return (
-          <section
-            key={id}
-            id={id}
-            aria-labelledby={`${id}-heading`}
-            className="surface-panel scroll-mt-36 space-y-4 p-5 sm:p-6"
-          >
-            <h2 id={`${id}-heading`} className="section-title text-content-primary">
-              {title}
-            </h2>
-            <p className="body-secondary text-base leading-7">{story}</p>
-            <h3 className="text-content-primary text-sm font-bold">{t('scams.signs')}</h3>
-            <ul className="body-secondary list-disc space-y-1 pl-5 text-base leading-7">
-              {signs.map((sign) => (
-                <li key={sign}>{sign}</li>
-              ))}
-            </ul>
-            <p className="text-content-primary text-base leading-7">
-              <strong>{t('scams.advice')}</strong> {advice}
-            </p>
-            <figure className="surface-inset p-4">
-              <figcaption className="text-content-primary text-sm font-bold">{t('scams.sample')}</figcaption>
-              <blockquote lang="vi" className="body-secondary mt-2 text-sm leading-6 wrap-anywhere">
-                {sample}
-              </blockquote>
-              <Link
-                to="/"
-                state={{ sample }}
-                aria-label={t('scams.tryNamed', { title })}
-                className="ui-button ui-button-secondary mt-4"
-              >
-                {t('scams.try')}
-              </Link>
-            </figure>
-          </section>
-        );
-      })}
+      <div className="space-y-3">
+        {SCAM_TYPES.map(({ id, sample, copy }) => {
+          const { title, story, signs, advice } = copy[locale];
+          return (
+            <details key={id} className="surface-panel group">
+              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-content-primary text-lg font-bold tracking-tight">{title}</h2>
+                  <p className="body-secondary mt-1 text-base leading-7">{story}</p>
+                </div>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="text-accent-strong mt-1 size-5 flex-none transition-transform group-open:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </summary>
+              <div className="space-y-4 px-5 pb-5 sm:px-6 sm:pb-6">
+                <h3 className="text-content-primary text-sm font-bold">{t('scams.signs')}</h3>
+                <ul className="body-secondary list-disc space-y-1 pl-5 text-base leading-7">
+                  {signs.map((sign) => (
+                    <li key={sign}>{sign}</li>
+                  ))}
+                </ul>
+                <p className="text-content-primary text-base leading-7">
+                  <strong>{t('scams.advice')}</strong> {advice}
+                </p>
+                <figure className="surface-inset p-4">
+                  <figcaption className="text-content-primary text-sm font-bold">
+                    {t('scams.sample')}
+                  </figcaption>
+                  <blockquote lang="vi" className="body-secondary mt-2 text-sm leading-6 wrap-anywhere">
+                    {sample}
+                  </blockquote>
+                  <Link
+                    to="/"
+                    state={{ sample }}
+                    aria-label={t('scams.tryNamed', { title })}
+                    className="ui-button ui-button-secondary mt-4"
+                  >
+                    {t('scams.try')}
+                  </Link>
+                </figure>
+              </div>
+            </details>
+          );
+        })}
+      </div>
 
       <p className="body-secondary text-base leading-7">
         <Link to="/help" className="text-accent-strong font-bold underline underline-offset-4">
