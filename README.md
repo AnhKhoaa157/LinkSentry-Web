@@ -33,11 +33,13 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Readable foreign letters | Implemented | An `xn--` domain is also shown as it reads, with the letters outside a–z marked |
 | QR code reader | Implemented | Camera or an image; the code is read in the browser, and only a link found in it is sent |
 | Result as an image | Implemented | Drawn in the browser to warn family in a chat app; holds the domain, score, level and main reasons, never the link |
+| Transfer codes (VietQR) | Implemented | Shows the bank, account, amount and message of a code before money is sent; read in the browser, nothing is sent or scored |
+| Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
 | Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
 | Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains, searchable in the browser; typing only a name into the scanner shows its domain |
-| Recent checks | Implemented | Without a license, the last ten domains and scores stay on the device, never the link; one button clears them |
+| Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
 | Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
@@ -798,11 +800,20 @@ Facebook, Google and other sites replace the links on their pages with one of th
 - It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
+#### Checking who sent an e-mail
+
+An e-mail address alone, or as mail apps show it (`Vietcombank <no-reply@example.com>`), is read by `src/features/scanner/senderAddress.ts`. Only the domain after the `@` is sent and scored; the part before it names a person and stays in the browser. Free mail services are not scored but explained. The page also says that a sender can be faked, so the right domain proves nothing.
+
+#### Going to another page and back
+
+`src/features/scanner/scanMemory.ts` keeps the last result in memory while the visitor reads another page, so coming back costs no second scan. A reload clears it.
+
 #### Scanning a QR code
 
 Below the link field, **Use the camera** and **Choose an image** read a QR code. A screenshot can also be pasted anywhere on the page. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
 
-- A link in the code is scanned at once, like a shared one. A transfer or payment code such as VietQR, which starts with `000201`, is not a link: the page says so and scans nothing. The same goes for Wi-Fi, contact and other codes.
+- A link in the code is scanned at once, like a shared one. Wi-Fi, contact and other codes are not: the page says so and scans nothing.
+- A VietQR transfer code is read by `qr/transferCode.ts`: bank, account or card number, amount and message, with what to compare in the banking app. A code with a wrong checksum is not shown, because one wrong digit is another account. Other payment codes, which also start with `000201`, are only named.
 - The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
 - A picture without a code is read for its words by [`tesseract.js`](https://github.com/naptha/tesseract.js), see `src/features/scanner/ocr/readText.ts`. Its files are served from this site and downloaded only then. It needs WebAssembly, which `vercel.json` allows for its worker file alone; the pages themselves still may not use it. It skips white letters on a coloured bubble, so when it finds hardly any text the background is flattened (`flattenBackground.ts`) and the picture read once more.
 - The camera turns off as soon as a code is read, on request, and when the page is hidden or left. `Permissions-Policy` allows the camera only for the site itself (`camera=(self)`).

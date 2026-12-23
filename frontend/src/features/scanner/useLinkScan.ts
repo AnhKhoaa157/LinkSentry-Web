@@ -16,10 +16,10 @@ interface ScanState {
 const IDLE: ScanState = { isPending: false, response: null, error: null };
 
 /** The scan of one link: a newer one, or leaving the page, calls it off. */
-export function useLinkScan() {
+export function useLinkScan(initial: ScanResponse | null = null) {
   const { ensureReady } = useLicense();
   const { locale } = useLocale();
-  const [state, setState] = useState(IDLE);
+  const [state, setState] = useState<ScanState>({ ...IDLE, response: initial });
   const activeRef = useRef<AbortController | null>(null);
 
   // A scan still waiting for the server must not use up quota once nobody can see its result.

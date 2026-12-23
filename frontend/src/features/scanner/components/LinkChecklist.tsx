@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
@@ -11,6 +11,7 @@ import { buildBatchScanCsv, shouldStopBatchAfter } from '@/features/scanner/batc
 import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
+import { ScanMemoryContext } from '@/features/scanner/scanMemory';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { fromApiError, normalizeApiError, type NormalizedApiError } from '@/lib/api/errors';
@@ -39,11 +40,20 @@ function problemOf(link: string): string | null {
  * backend takes a limited number at a time; what is left over is ticked for the next round.
  */
 export function LinkChecklist({ links }: Props) {
+  const memory = useContext(ScanMemoryContext);
   const { accessTier, ensureReady } = useLicense();
   const isServerWaking = useServerWakingSince() !== null;
   const limit = TIER_LIMITS[accessTier ?? 'FREE'].batch;
   const { locale, t } = useLocale();
-  const [outcomes, setOutcomes] = useState<ReadonlyMap<string, Outcome>>(new Map());
+  const [outcomes, setOutcomes] = useState<ReadonlyMap<string, Outcome>>(
+    () =>
+      new Map(
+        links.flatMap((link) => {
+          const result = memory?.checked(link);
+          return result === undefined ? [] : [[link, { status: 'complete', result }]];
+        }),
+      ),
+  );
   /** Null until the visitor changes a tick, and again after each round. */
   const [picked, setPicked] = useState<readonly string[] | null>(null);
   const [isPending, setIsPending] = useState(false);
@@ -111,7 +121,9 @@ export function LinkChecklist({ links }: Props) {
               : { status: 'skipped' },
         ]),
       );
-      rememberChecks(items.flatMap((item) => (item.status === 'COMPLETE' ? [item.result] : [])));
+      const done = items.flatMap((item) => (item.status === 'COMPLETE' ? [item] : []));
+      rememberChecks(done.map(({ result }) => result));
+      done.forEach(({ index, result }) => memory?.keepChecked(urls[index] ?? '', result));
       setIsStopped(
         items.some(
           (item) =>

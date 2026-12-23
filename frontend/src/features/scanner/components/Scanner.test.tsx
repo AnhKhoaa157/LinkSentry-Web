@@ -51,9 +51,9 @@ function axiosErrorWithResponse(status: number, data: unknown) {
 }
 
 const HINT_TEXT =
-  'One link or several, a whole message, or a phone number. Only links are sent, to be scored.';
+  'One link or several, a whole message, a phone number, or the address an e-mail came from. Only links and domains are sent.';
 const NO_LINK_TEXT =
-  'No link found. Paste a link such as https://example.com, a whole message that contains one, or a phone number.';
+  'No link found. Paste a link such as https://example.com, a whole message that contains one, a phone number, or an e-mail address.';
 
 const urlInput = () => screen.getByLabelText('Link, message or phone number');
 const qrImageInput = () => screen.getByLabelText('Choose an image', { selector: 'input' });

@@ -107,7 +107,8 @@ export const en = {
   'official.hint': 'Looking for the official site? Type this domain yourself:',
   'official.all': 'See all official domains',
   'recent.heading': 'Checked on this device ({count})',
-  'recent.note': 'Only the domain, score and date are kept, and only on this device.',
+  'recent.note':
+    'Only the domain, never the whole link, the score and the date are kept, and only on this device.',
   'recent.clear': 'Clear the list',
   'nav.methodology': 'Methodology',
   'nav.license': 'License',
@@ -279,7 +280,7 @@ export const en = {
   'scanner.formTitle': 'Check a link',
   'scanner.label': 'Link, message or phone number',
   'scanner.hint':
-    'One link or several, a whole message, or a phone number. Only links are sent, to be scored.',
+    'One link or several, a whole message, a phone number, or the address an e-mail came from. Only links and domains are sent.',
   'scanner.placeholder': 'Paste it here',
   'scanner.submit': 'Check',
   'scanner.unwrapped':
@@ -293,7 +294,29 @@ export const en = {
   'scanner.queued': 'Your link will be scanned as soon as the server is ready.',
   'scanner.cancel': 'Cancel',
   'scanner.noLink':
-    'No link found. Paste a link such as https://example.com, a whole message that contains one, or a phone number.',
+    'No link found. Paste a link such as https://example.com, a whole message that contains one, a phone number, or an e-mail address.',
+  'scanner.sender.scanned':
+    'This is an e-mail address, so LinkSentry sends and scores only the part after the @. Senders can be faked too, so the right domain does not prove that the mail is genuine.',
+  'scanner.sender.free.what': '{domain} is a free mail service, where anyone can open an address.',
+  'scanner.sender.free.advice':
+    'If the sender claims to be a bank, an authority or a large company, be very suspicious: they use a domain of their own. Do not tap links or reply; call the number on the official site.',
+  'scanner.sender.free.note':
+    'Read on your device and never sent. LinkSentry cannot tell who uses this address.',
+  'scanner.transfer.title': 'This code sends money to',
+  'scanner.transfer.bank': 'Bank or wallet',
+  'scanner.transfer.account': 'Account number',
+  'scanner.transfer.card': 'Card number',
+  'scanner.transfer.amount': 'Amount',
+  'scanner.transfer.anyAmount': 'You type it',
+  'scanner.transfer.note': 'Message',
+  'scanner.transfer.compare':
+    'In your banking app, compare the account number and the recipient’s name with the person you mean to pay. Stop if they differ.',
+  'scanner.transfer.receive':
+    'You never scan a code to receive money. Be suspicious of anyone who says you must, for a payment or a refund.',
+  'scanner.transfer.sticker':
+    'In a shop, a code may be a sticker over the real one. Ask for the recipient’s name before you pay.',
+  'scanner.transfer.private':
+    'The code is read on your device and never sent. LinkSentry cannot tell who owns the account.',
   'scanner.message.noLink':
     'This message has no link to score, but some things in it need a closer look below.',
   'scanner.message.oneLink':
