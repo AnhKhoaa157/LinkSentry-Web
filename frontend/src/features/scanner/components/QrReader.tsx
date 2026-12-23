@@ -48,7 +48,6 @@ export function QrReader({ ref, onStart, onRead }: Props) {
   const { t } = useLocale();
   const [source, setSource] = useState<'camera' | 'image' | 'words' | null>(null);
   const [failure, setFailure] = useState<QrFailure | null>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const readRef = useRef<AbortController | null>(null);
@@ -147,7 +146,7 @@ export function QrReader({ ref, onStart, onRead }: Props) {
     const image = [...(data?.files ?? [])].find((file) => file.type.startsWith('image/'));
     // Text copied from a document can bring a picture of itself along; the text is what was meant.
     const hasText = (data?.getData('text/plain') ?? '') !== '';
-    if (image === undefined || hasText || rootRef.current?.closest('[hidden]') !== null) {
+    if (image === undefined || hasText) {
       return;
     }
     event.preventDefault();
@@ -166,7 +165,7 @@ export function QrReader({ ref, onStart, onRead }: Props) {
   }, []);
 
   return (
-    <div ref={rootRef} className="mt-4">
+    <div className="mt-4">
       <div role="group" aria-label={t('scanner.qr.label')} className="flex flex-wrap items-center gap-2">
         <p className="text-content-primary mr-1 text-sm font-bold max-sm:w-full">{t('scanner.qr.label')}</p>
         {hasCamera() ? (

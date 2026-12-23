@@ -151,6 +151,22 @@ describe('ScanResult', () => {
     expect(copyButton).not.toHaveAttribute('href');
   });
 
+  it('shows the signs that weigh most, and folds the rest away', () => {
+    const findings = [5, 10, 40, 20, 15].map((points) => ({
+      ...brandImpersonationApkFinding,
+      ruleId: `RULE_${points}`,
+      title: `Sign of ${points}`,
+      points,
+    }));
+    renderWithProviders(<ScanResult data={{ ...baseData, findings }} />);
+
+    const folded = (points: number) => screen.getByText(`Sign of ${points}`).closest('details');
+    expect([40, 20, 15].map(folded)).toEqual([null, null, null]);
+    expect(folded(10)).not.toHaveAttribute('open');
+    expect(folded(5)).toBe(folded(10));
+    expect(screen.getByText('See 2 more sign(s)')).toBeVisible();
+  });
+
   it('places the recommended next steps before the findings', () => {
     renderWithProviders(<ScanResult data={baseData} />);
 

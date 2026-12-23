@@ -784,7 +784,7 @@ Facebook, Google and other sites replace the links on their pages with one of th
 - A domain without `https://`, common in scam messages, counts as a link and is read as `https`. In a message it needs a well-known ending or another sign of a link, so that `bi khoa.De mo khoa` is not mistaken for one.
 - A host is never cut short, so a deceptive host such as `vietcombank.com.vn.evil.top` cannot turn into the genuine one it starts with. If a browser would read another host in the text around a link, that host is the one checked.
 - A name before `@`, as in `vietcombank.com.vn@evil.top`, only makes a link look like another site, and it may hold a password. `nameBeforeHost.ts` leaves it out in the browser, the page points it out, and only the real address `evil.top` is sent. The API itself refuses links that carry such a name.
-- One link is filled in and scanned. Several links all go to the batch form, because a scam message can put a genuine link before the fake one.
+- One link is filled in and scanned. With several links, the page lists them all to be ticked, because a scam message can put a genuine link before the fake one. Each round takes as many as the license allows and ticks the rest for the next one.
 
 `messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, or claiming to be a relative with a new number. This also works for a message without a link.
 

@@ -99,8 +99,8 @@ public class DeepSeekChatClient {
               "tên miền đã đăng ký" and "tên miền phụ"; never describe the registered
               domain as a level or depth. "Hostname" means the whole name, not only a
               subdomain: call it "tên máy chủ".
-            - The Scanner's "Nhiều link" mode (in English "Several links") takes one link per line, or
-              a whole message, and can export CSV.
+            - The Scanner has one box for everything: one link, several, a whole message or a phone
+              number. With several links it lists them to be ticked, and the results can be saved as CSV.
             - After a quiet spell the server needs about a minute to start. The page waits
               and then continues by itself.
             - There are three license types. Free (no license): 5 scans per 24 hours, 3 links
