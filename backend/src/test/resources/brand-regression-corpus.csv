@@ -463,3 +463,19 @@ vcbf-apex|official-apex|https://vcbf.com/|false||0|LOW||
 vcbf-subdomain|official-subdomain|https://www.vcbf.com/|false||0|LOW||
 vcbf-exact-mismatch|exact-mismatch|https://vcbf.evil-vcbf.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VCBF;vcbf.com
 vcbf-path-query-fragment|path-query-fragment-noop|https://example.com/vcbf-info?ref=vcbf#vcbfsection|false||0|LOW||
+dsvn-apex|official-apex|https://dsvn.vn/|false||0|LOW||
+dsvn-subdomain|official-subdomain|https://www.dsvn.vn/|false||0|LOW||
+dsvn-exact-mismatch|exact-mismatch|https://dsvn.evil-dsvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Đường sắt Việt Nam;dsvn.vn
+dsvn-path-query-fragment|path-query-fragment-noop|https://example.com/dsvn-info?ref=dsvn#dsvnsection|false||0|LOW||
+bachhoaxanh-apex|official-apex|https://bachhoaxanh.com/|false||0|LOW||
+bachhoaxanh-subdomain|official-subdomain|https://www.bachhoaxanh.com/|false||0|LOW||
+bachhoaxanh-exact-mismatch|exact-mismatch|https://bachhoaxanh.evil-bachhoaxanh.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Bách Hóa Xanh;bachhoaxanh.com
+bachhoaxanh-path-query-fragment|path-query-fragment-noop|https://example.com/bachhoaxanh-info?ref=bachhoaxanh#bachhoaxanhsection|false||0|LOW||
+petrolimex-apex|official-apex|https://petrolimex.com.vn/|false||0|LOW||
+petrolimex-subdomain|official-subdomain|https://www.petrolimex.com.vn/|false||0|LOW||
+petrolimex-exact-mismatch|exact-mismatch|https://petrolimex.evil-petrolimex.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Petrolimex;petrolimex.com.vn
+petrolimex-path-query-fragment|path-query-fragment-noop|https://example.com/petrolimex-info?ref=petrolimex#petrolimexsection|false||0|LOW||
+vingroup-apex|official-apex|https://vingroup.net/|false||0|LOW||
+vingroup-subdomain|official-subdomain|https://www.vingroup.net/|false||0|LOW||
+vingroup-exact-mismatch|exact-mismatch|https://vingroup.evil-vingroup.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vingroup;vingroup.net
+vingroup-path-query-fragment|path-query-fragment-noop|https://example.com/vingroup-info?ref=vingroup#vingroupsection|false||0|LOW||

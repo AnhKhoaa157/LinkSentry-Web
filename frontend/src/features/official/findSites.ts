@@ -55,6 +55,7 @@ const ACCENTED: Readonly<Record<string, string>> = {
   dienluc: 'điện lực',
   tiendien: 'tiền điện',
   buudien: 'bưu điện',
+  vetau: 'vé tàu',
 };
 
 /** The organisations that a message names, for someone who wants to ask them. Links are left out. */

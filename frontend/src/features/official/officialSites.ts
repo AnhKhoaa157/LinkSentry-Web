@@ -262,6 +262,16 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
   },
   { id: 'ghn', name: 'Giao Hàng Nhanh', group: 'shop', domains: ['ghn.vn'], words: 'giaohangnhanh' },
   {
+    id: 'dsvn',
+    name: 'Đường sắt Việt Nam',
+    group: 'shop',
+    domains: ['dsvn.vn'],
+    words: 'vetau',
+  },
+  { id: 'bachhoaxanh', name: 'Bách Hóa Xanh', group: 'shop', domains: ['bachhoaxanh.com'], words: '' },
+  { id: 'petrolimex', name: 'Petrolimex', group: 'shop', domains: ['petrolimex.com.vn'], words: '' },
+  { id: 'vingroup', name: 'Vingroup', group: 'shop', domains: ['vingroup.net'], words: '' },
+  {
     id: 'vietnamairlines',
     name: 'Vietnam Airlines',
     group: 'shop',

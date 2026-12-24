@@ -252,7 +252,11 @@ final class AnalyzerFixture {
             new Brand("microsoft", "Microsoft", List.of("microsoft", "microsoftonline", "office365"), List.of("outlook", "hotmail"), List.of("microsoft.com", "microsoft.*", "*.microsoft", "microsoft.net", "microsoftonline.com", "microsoftonline.*", "office.com", "office365.com", "office365.us", "office365.*", "live.com", "outlook.com", "outlook.*", "office.net", "hotmail.com", "microsoft365.com", "microsoft.github.io"), 1),
             new Brand("amazon", "Amazon", List.of("amazonvn", "amazonvietnam"), List.of("amazon"), List.of("amazon.com", "amazon.*", "*.amazon", "amazon.jobs", "amazon.dev", "amazon.work", "aboutamazon.com", "amazon-corp.com"), 0),
             new Brand("walletconnect", "WalletConnect", List.of("walletconnect"), List.of(), List.of("walletconnect.com", "walletconnect.network", "walletconnect.org"), 1, true),
-            new Brand("kucoin", "KuCoin", List.of("kucoin"), List.of(), List.of("kucoin.com"), 0, true));
+            new Brand("kucoin", "KuCoin", List.of("kucoin"), List.of(), List.of("kucoin.com"), 0, true),
+            new Brand("dsvn", "Đường sắt Việt Nam", List.of("dsvn", "duongsatvietnam"), List.of(), List.of("dsvn.vn"), 0),
+            new Brand("bachhoaxanh", "Bách Hóa Xanh", List.of("bachhoaxanh"), List.of(), List.of("bachhoaxanh.com"), 0),
+            new Brand("petrolimex", "Petrolimex", List.of("petrolimex"), List.of(), List.of("petrolimex.com.vn"), 0),
+            new Brand("vingroup", "Vingroup", List.of("vingroup"), List.of(), List.of("vingroup.net"), 0));
 
     private AnalyzerFixture() {
     }

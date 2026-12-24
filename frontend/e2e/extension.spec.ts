@@ -89,6 +89,14 @@ test('points out the scam signs in a selected text without a link, and sends non
   await expectAccessible(popup);
 });
 
+test('leads from a selected text to the story it is about, and sends none of it', async () => {
+  const popup = await checkSelection('Còn 5 vé tàu Tết đi Vinh giảm 50%, chuyển khoản giữ chỗ ngay kẻo hết');
+
+  await expect(popup.getByRole('button', { name: /^Đọc về kiểu lừa này/ })).toBeVisible();
+  await expect(popup.getByText('dsvn.vn', { exact: true }).first()).toBeVisible();
+  expect(JSON.stringify(api.posts)).not.toContain('Vinh');
+});
+
 test('gives the hotline of the bank that a selected text names, and sends none of it', async () => {
   const popup = await checkSelection(
     'Agribank đây, thẻ sắp hết hạn, bác đọc mã OTP vừa gửi cho cháu gia hạn nhé.',

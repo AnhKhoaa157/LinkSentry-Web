@@ -26,7 +26,7 @@ import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { helpPath } from '@/features/help/helpPart';
-import { relatedScam } from '@/features/scams/relatedScam';
+import { relatedScams } from '@/features/scams/relatedScam';
 import { isMessage, readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { readQrAction } from '@/features/scanner/qr/qrAction';
@@ -310,8 +310,9 @@ export function Scanner() {
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
   const helpLink = <Link to={helpPath(signs)}>{t('help.link')}</Link>;
   const payLink = <Link to="/pay">{t('pay.link')}</Link>;
+  const stories = relatedScams(signs, quotes, message);
   const storyLink = (sign: MessageSign, name: string) => {
-    const story = relatedScam(sign, quotes[sign]);
+    const story = stories[sign];
     return story === undefined ? null : (
       <Link
         to={{ pathname: '/scams', hash: story }}

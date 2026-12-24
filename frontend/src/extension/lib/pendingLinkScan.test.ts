@@ -29,7 +29,7 @@ function stubChrome(initial: Record<string, unknown> = {}) {
   return { store, action };
 }
 
-const NONE = { sites: [], sender: null, code: null, isMessage: false };
+const NONE = { stories: {}, sites: [], sender: null, code: null, isMessage: false };
 
 describe('pending link hand-off', () => {
   afterEach(() => {
@@ -127,6 +127,7 @@ describe('pending link hand-off', () => {
       {
         urls: [],
         signs: [],
+        stories: {},
         sites: ['bidv'],
         phones: [],
         sender: 'gmail.com',
@@ -156,12 +157,24 @@ describe('pending link hand-off', () => {
     expect(await takePendingLinks(1_000)).toMatchObject(NONE);
   });
 
-  it('hands over only the signs it knows', async () => {
+  it('hands over only the signs and stories it knows', async () => {
     stubChrome({
-      [PENDING_LINK_KEY]: { urls: [], signs: ['<b>hello</b>', 7, 'pay'], phones: [7], expiresAt: 5_000 },
+      [PENDING_LINK_KEY]: {
+        urls: [],
+        signs: ['<b>hello</b>', 7, 'pay', 'hurry'],
+        stories: { pay: 'ticket', hurry: '<b>', login: 'bank' },
+        phones: [7],
+        expiresAt: 5_000,
+      },
     });
 
-    expect(await takePendingLinks(1_000)).toEqual({ urls: [], signs: ['pay'], phones: [], ...NONE });
+    expect(await takePendingLinks(1_000)).toEqual({
+      ...NONE,
+      urls: [],
+      signs: ['pay', 'hurry'],
+      stories: { pay: 'ticket' },
+      phones: [],
+    });
   });
 
   it('returns null when session storage is unavailable', async () => {

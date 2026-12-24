@@ -1,4 +1,4 @@
-import type { MessageSign, SignQuote } from '@/features/scanner/messageSigns';
+import type { MessageSign, SignQuote, SignQuotes } from '@/features/scanner/messageSigns';
 
 /**
  * The story on the scams page that a sign belongs to, for the few signs that point to one story
@@ -25,11 +25,79 @@ export const RELATED_BY_WORDS = [
   ['blackmail', /(?:không|khong) (?:trả|tra)(?!\p{L})/iu, 'debt'],
 ] as const satisfies ReadonlyArray<readonly [MessageSign, RegExp, string]>;
 
-export type RelatedScamId =
-  (typeof RELATED_SCAM)[keyof typeof RELATED_SCAM] | (typeof RELATED_BY_WORDS)[number][2];
+/**
+ * For a message whose signs point to no story, as when it only asks for money: what it is about.
+ * Read without accents and in this order, the most telling words first.
+ */
+export const RELATED_BY_TOPIC = [
+  [
+    'recovery',
+    /(?:lay lai|thu hoi) (?:[a-z]+ ){0,4}(?:tien|von)|tien (?:bi lua|treo)|truy vet|recover (?:[a-z]+ ){0,3}(?:money|funds)/,
+  ],
+  [
+    'account',
+    /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
+  ],
+  [
+    'benefit',
+    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem xa hoi|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
+  ],
+  [
+    'loan',
+    /khoan vay|(?:cho|ho so|duyet|goi) vay|(?:cho|duoc) (?:[a-z]+ )?vay (?:lien|ngay)|vay (?:nhanh|online|tin chap|tien mat)|chung minh thu nhap|giai ngan|no xau|\bloan\b/,
+  ],
+  ['malware', /\bvirus\b|ma doc|dieu khien tu xa/],
+  ['romance', /quan doi my|\bly hon\b|\bco don\b/],
+  [
+    'debt',
+    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
+  ],
+  [
+    'hospital',
+    /cap cuu|(?<!(?:nhan|sinh|van|hoc) )vien phi|nhap vien|chuyen vien|(?:bi|gap) tai nan|(?:dang|phai|can) mo (?:gap|ruot|ngay)|surgery|car (?:crash|accident)/,
+  ],
+  [
+    'job',
+    /cong tac vien|\bctv\b|nhiem vu|viec (?:nhe|lam|online)|(?:nhan|tim|xin|gui) viec|chot don|don ao|mau nhi|\btuyen (?:nhan|nguoi|dung|gap|\d)|trung tuyen|danh gia|dong phuc|test game|giam khao|\bjob\b|work from home|part time/,
+  ],
+  [
+    'ticket',
+    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|flight|hotel/,
+  ],
+  [
+    'invest',
+    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
+  ],
+  [
+    'delivery',
+    /shipper|phi ship|buu (?:kien|pham)|(?:kien|don) hang|hoi vien|thong quan|hai quan giu|parcel|package|redelivery/,
+  ],
+  ['sim', /\bsim\b|thue bao|nha mang|cat lien lac|goi cuoc/],
+  ['utility', /(?:tien|cat|hoa don) (?:dien|nuoc)(?! (?:thoai|ngoai))|dien luc|cap nuoc/],
+  [
+    'police',
+    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|vneid|rua tien|ma tuy|police|arrest|tax office/,
+  ],
+  ['vote', /binh chon|\bvote\b/],
+  [
+    'relative',
+    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\bsep\b|giam doc|\b(?:mom|mum|dad)\b/,
+  ],
+  [
+    'bank',
+    /ngan hang (?!(?:de|cho) )|the tin dung|sinh trac|(?:tai khoan|\bthe) (?:cua (?:[a-z]+ ){1,2})?(?:vua |da )?bi (?:khoa|tru|han che)|bank account|credit card/,
+  ],
+  ['shop', /thanh ly|giam gia|\bsale\b|gia (?:re|si|xuong|soc)|xa (?:kho|hang)|mua \d+ tang|hang xach tay/],
+] as const satisfies ReadonlyArray<readonly [string, RegExp]>;
 
-/** The extension knows the sign but not the words, which stay on the page they were selected in. */
-export function relatedScam(sign: MessageSign, quote?: SignQuote): RelatedScamId | undefined {
+export type RelatedScamId =
+  | (typeof RELATED_SCAM)[keyof typeof RELATED_SCAM]
+  | (typeof RELATED_BY_WORDS)[number][2]
+  | (typeof RELATED_BY_TOPIC)[number][0];
+
+export type RelatedScams = Partial<Record<MessageSign, RelatedScamId>>;
+
+function relatedScam(sign: MessageSign, quote?: SignQuote): RelatedScamId | undefined {
   if (quote !== undefined) {
     // "cháu là cán bộ | điện lực": the office often stands right after what gave it away.
     const said = `${quote.words} ${quote.after.split(' ').slice(0, 3).join(' ')}`.normalize('NFC');
@@ -39,4 +107,47 @@ export function relatedScam(sign: MessageSign, quote?: SignQuote): RelatedScamId
     }
   }
   return (RELATED_SCAM as Partial<Record<MessageSign, RelatedScamId>>)[sign];
+}
+
+const STORIES: ReadonlySet<unknown> = new Set([
+  ...Object.values(RELATED_SCAM),
+  ...RELATED_BY_WORDS.map(([, , story]) => story),
+  ...RELATED_BY_TOPIC.map(([story]) => story),
+]);
+
+/** Keeps the entries that name a story, of a value read back from storage. */
+export function readStories(stored: unknown, signs: readonly MessageSign[]): RelatedScams {
+  const entries = typeof stored === 'object' && stored !== null ? Object.entries(stored) : [];
+  return Object.fromEntries(
+    entries.filter(([sign, story]) => signs.some((name) => name === sign) && STORIES.has(story)),
+  );
+}
+
+/** The story behind each sign of a message. When no sign has one, the first gets the story its words tell. */
+export function relatedScams(
+  signs: readonly MessageSign[],
+  quotes: SignQuotes,
+  message: string,
+): RelatedScams {
+  const stories: RelatedScams = {};
+  for (const sign of signs) {
+    const story = relatedScam(sign, quotes[sign]);
+    if (story !== undefined) {
+      stories[sign] = story;
+    }
+  }
+  const [first] = signs;
+  if (first !== undefined && Object.keys(stories).length === 0) {
+    const words = message
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .replaceAll('đ', 'd')
+      .replace(/[^a-z\d]+/g, ' ');
+    const topic = RELATED_BY_TOPIC.find(([, about]) => about.test(words));
+    if (topic !== undefined) {
+      stories[first] = topic[0];
+    }
+  }
+  return stories;
 }
