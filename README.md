@@ -36,7 +36,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Transfer codes (VietQR) | Implemented | Shows the bank, account, amount and message of a code before money is sent; read in the browser, nothing is sent or scored |
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
-| Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
+| Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
 | Common scams | Implemented | Twenty-two usual scams at `/scams`, with a search box, each with a sample message to try and a link to send |
 | Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains and, for 31 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |

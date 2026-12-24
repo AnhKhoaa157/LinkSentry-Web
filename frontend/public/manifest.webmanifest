@@ -16,6 +16,12 @@
   ],
   "shortcuts": [
     {
+      "name": "Có người lạ đang gọi?",
+      "short_name": "Người lạ gọi?",
+      "url": "/call",
+      "icons": [{ "src": "/brand/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "Lỡ bấm rồi thì làm gì?",
       "short_name": "Lỡ bấm rồi?",
       "url": "/help",

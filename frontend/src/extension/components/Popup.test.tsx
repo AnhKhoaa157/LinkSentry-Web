@@ -461,6 +461,19 @@ describe('Popup', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('does not call a selected card number a phone number', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      phones: ['4111111111111111'],
+      expiresAt: Date.now() + 30_000,
+    });
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText('The digits you selected')).toBeInTheDocument();
+    expect(screen.queryByText('Phone numbers in this message')).not.toBeInTheDocument();
+  });
+
   it('explains a selected address at a free mail service without sending it', async () => {
     stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
       urls: [],

@@ -5,8 +5,20 @@
 
 import { findWrittenLinks } from '@/features/scanner/findLinks';
 
+/** Digits people paste into the same box that nobody can call, and that should not be passed on. */
+const PRIVATE_KINDS = ['card', 'account', 'code'] as const;
+
+type PrivateKind = (typeof PRIVATE_KINDS)[number];
 type PhoneKind =
-  'mobile' | 'landline' | 'paidHotline' | 'freeHotline' | 'emergency' | 'report' | 'foreign' | 'unknown';
+  | 'mobile'
+  | 'landline'
+  | 'paidHotline'
+  | 'freeHotline'
+  | 'emergency'
+  | 'report'
+  | 'foreign'
+  | 'unknown'
+  | PrivateKind;
 
 export interface PhoneNumber {
   readonly kind: PhoneKind;
@@ -36,8 +48,10 @@ const REGION_BY_CODE = new Map(REGIONS.split(' ').map((entry) => entry.split(':'
 
 /** Only a number, written the ways people write one: "+84 912 345 678", "(024) 3825-1234". */
 const NUMBER_ONLY = /^\+?[\d\s.()-]{3,24}$/;
-/** Digits written as an IP address or a date are something else. */
-const OTHER_NUMBERS = /^(?:\d{1,3}(?:\.\d{1,3}){3}|\d{1,2}[.-]\d{1,2}[.-]\d{2,4})$/;
+/** Digits written as an IP address, a date or an amount are something else. */
+const OTHER_NUMBERS = /^(?:\d{1,3}(?:\.\d{1,3}){3}|\d{1,2}[.-]\d{1,2}[.-]\d{2,4}|[1-9]\d{0,2}(?:\.\d{3})+)$/;
+/** Many Vietcombank accounts, which would pass for a call abroad that starts with 00. */
+const ACCOUNT_LIKE_ABROAD = /^0\d{2}100\d{7}$/;
 
 /** What a copied number may come with. "Gọi 0912345678" is a message rather than a number. */
 const LABEL =
@@ -57,7 +71,11 @@ export function readPhoneNumber(text: string): PhoneNumber | null {
     return null;
   }
   const digits = trimmed.replace(/\D/g, '');
-  const international = trimmed.startsWith('+') ? digits : /^00[1-9]/.test(digits) ? digits.slice(2) : null;
+  const international = trimmed.startsWith('+')
+    ? digits
+    : /^00[1-9]/.test(digits) && !ACCOUNT_LIKE_ABROAD.test(digits)
+      ? digits.slice(2)
+      : null;
   if (international !== null && !international.startsWith('84')) {
     return international.length < 7 || international.length > 15
       ? null
@@ -123,7 +141,31 @@ function vietnameseKind(number: string): PhoneKind {
   if (/^0(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)\d{7}$/.test(number)) {
     return 'mobile';
   }
-  return /^02\d{9}$/.test(number) ? 'landline' : 'unknown';
+  if (/^02\d{9}$/.test(number)) {
+    return 'landline';
+  }
+  if (/^\d{6}$/.test(number)) {
+    return 'code';
+  }
+  if (/^[2-9]\d{15}(?:\d{3})?$/.test(number) && (number.startsWith('9704') || hasCardChecksum(number))) {
+    return 'card';
+  }
+  // Ten or eleven digits from zero on are a phone number with a mistake in it.
+  return /^(?:[1-9]\d{8,18}|0\d{11,18})$/.test(number) ? 'account' : 'unknown';
+}
+
+/** The digits of a card add up to a multiple of ten when every second one is doubled (Luhn). */
+function hasCardChecksum(number: string): boolean {
+  const sum = [...number].reverse().reduce((total, digit, index) => {
+    const value = Number(digit) * (index % 2 === 1 ? 2 : 1);
+    return total + (value > 9 ? value - 9 : value);
+  }, 0);
+  return sum % 10 === 0;
+}
+
+/** Whether {@link phone} is no phone number but digits to keep to oneself, so no place to search for them. */
+export function isPrivateNumber(phone: PhoneNumber): phone is PhoneNumber & { kind: PrivateKind } {
+  return (PRIVATE_KINDS as readonly string[]).includes(phone.kind);
 }
 
 function regionOf(international: string): string | undefined {
