@@ -217,9 +217,32 @@ describe('newer tricks', () => {
     ['Đơn hàng giao thất bại, vui lòng thanh toán phí giao lại để nhận hàng', 'pay'],
     ['Chia sẻ màn hình điện thoại để nhân viên hướng dẫn bạn huỷ gói trừ tiền', 'app'],
     ['Please share your phone screen so our agent can fix your account', 'app'],
+    ['Chị còn khoản tiền chưa nhận, chị đọc giúp em 6 số vừa gửi về máy', 'secret'],
+    ['Zalo của bạn bị báo cáo, không kháng nghị sẽ mất tài khoản', 'threat'],
+    ['Tao kẹt quá, cho tao vay 2 triệu, chuyển số tk này nha', 'pay'],
+    ['Anh gửi hết tiền vào tài khoản an toàn của Viện kiểm sát', 'pay'],
+    ['Đánh giá khách sạn trên Google Maps, nhận 50k mỗi lượt', 'easyMoney'],
+    ['Mua sàn tiền ảo mới, x5 tài khoản sau một tháng', 'easyMoney'],
+    ['Em có clip của anh, muốn em xoá thì 15 củ', 'blackmail'],
+    ['Trang của bạn vi phạm tiêu chuẩn cộng đồng, xác minh để không bị xoá', 'threat'],
+    ['Bên em rút tiền mặt từ thẻ, chị chụp hai mặt thẻ gửi em', 'secret'],
+    ['Đơn hàng nước ngoài bị giữ tại kho, thanh toán 30k để thông quan', 'pay'],
+    ['Kèo thơm hôm nay, vào nhóm kín, thua thầy đền', 'easyMoney'],
+    ['Bạn đã được duyệt hạn mức thẻ tín dụng 100 triệu', 'easyMoney'],
+    ['Cần tuyển mẹ bỉm đóng gói hàng tại nhà, trả công theo ngày', 'easyMoney'],
   ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
 
-  it('leaves a work meeting alone', () => {
-    expect(messageSigns('Lát họp em chia sẻ màn hình để cả nhóm cùng xem báo cáo nhé')).toEqual([]);
-  });
+  it.each([
+    'Lát họp em chia sẻ màn hình để cả nhóm cùng xem báo cáo nhé',
+    'Con đọc giúp mẹ số nhà trên phong bì với, mẹ không mang kính',
+    'Nhà trường gửi 6 đề, các em đọc bài số 3 trước nhé',
+    'Bật bảo mật hai lớp để giữ tài khoản an toàn anh nhé',
+    'Gửi xe ở đây 5k mỗi lượt, nhớ mang tiền lẻ',
+    'Mai em làm việc tại nhà nhé, sếp cho phép rồi',
+    'Shipper nhận hàng tại nhà bạn trong khung giờ sáng nha',
+    'Ngân hàng đã duyệt hạn mức cho công ty mình rồi sếp ơi',
+    'Trận tối nay đội mình chắc thắng, qua nhà mình xem nhé',
+    'Chụp cho mẹ hai mặt áo để mẹ xem vải thế nào',
+    'Muốn xoá ảnh cũ thì vào cài đặt máy nhé mẹ',
+  ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
