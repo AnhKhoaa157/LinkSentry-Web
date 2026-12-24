@@ -9,6 +9,8 @@ interface Props {
   readonly quotes?: SignQuotes;
   /** Leads to the help page: a route on the website, a new tab from the extension. */
   readonly helpLink: ReactNode;
+  /** Leads to the questions before a payment, shown when the message asks for money. */
+  readonly payLink: ReactNode;
   /** A way to read about the scam a sign belongs to. Only the website has that page. */
   readonly storyLink?: (sign: MessageSign, name: string) => ReactNode;
 }
@@ -17,7 +19,7 @@ interface Props {
  * What stands out in a pasted message besides its links. It says nothing when there is nothing to
  * say: "no signs" would read as proof that the message is genuine.
  */
-export function MessageSigns({ signs, quotes = {}, helpLink, storyLink }: Props) {
+export function MessageSigns({ signs, quotes = {}, helpLink, payLink, storyLink }: Props) {
   const { t } = useLocale();
 
   return (
@@ -32,13 +34,16 @@ export function MessageSigns({ signs, quotes = {}, helpLink, storyLink }: Props)
                 {t(`scanner.signs.${sign}.advice`)} {storyLink?.(sign, t(`scanner.signs.${sign}.what`))}
                 {quotes[sign] === undefined ? null : (
                   <q className="body-muted mt-0.5 block text-xs leading-5 wrap-anywhere italic">
-                    {quotes[sign]}
+                    {quotes[sign].before}{' '}
+                    <strong className="text-content-primary">{quotes[sign].words}</strong>{' '}
+                    {quotes[sign].after}
                   </q>
                 )}
               </li>
             ))}
           </ul>
-          <div className="text-accent-strong mt-3 text-sm font-bold *:text-left *:underline *:underline-offset-4">
+          <div className="text-accent-strong mt-3 flex flex-col items-start gap-2 text-sm font-bold *:text-left *:underline *:underline-offset-4">
+            {signs.includes('pay') ? payLink : null}
             {helpLink}
           </div>
           <p className="body-muted mt-3 text-xs leading-5">{t('scanner.signs.note')}</p>

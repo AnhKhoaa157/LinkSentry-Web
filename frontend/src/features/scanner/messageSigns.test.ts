@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { messageSigns, readMessage } from '@/features/scanner/messageSigns';
+import { messageSigns, readMessage, type SignQuote } from '@/features/scanner/messageSigns';
 
 describe('messageSigns', () => {
   it.each([
@@ -329,16 +329,34 @@ describe('tricks seen at the end of 2026', () => {
 });
 
 describe('readMessage', () => {
+  const asText = (quote?: SignQuote) =>
+    quote === undefined ? '' : `${quote.before} ${quote.words} ${quote.after}`.trim();
+
   it('quotes what each sign was seen in, as it was written', () => {
     const { signs, quotes } = readMessage(
       'Vietcombank: Tài khoản của quý khách bị tạm khoá. Truy cập vcb-xacthuc.top để xác minh, nhập mã O.T.P',
     );
     expect(signs).toEqual(['secret', 'login', 'threat']);
-    expect(quotes).toEqual({
+    expect(Object.fromEntries(Object.entries(quotes).map(([sign, quote]) => [sign, asText(quote)]))).toEqual({
       secret: 'nhập mã O.T.P',
       login: 'Truy cập (link) để xác minh',
       threat: 'Tài khoản của quý khách bị tạm khoá',
     });
+  });
+
+  it('sets the words of each sign apart from the rest of the sentence', () => {
+    const sentence = 'Anh kết bạn zalo nhân viên và chuyển 30k phí giao lại để nhận hàng';
+    const { quotes } = readMessage(sentence);
+    expect(quotes.pay?.words).toMatch(/^chuyển 30k/);
+    expect(quotes.moveChat?.words).toMatch(/^kết bạn zalo/i);
+    for (const quote of Object.values(quotes)) {
+      expect(asText(quote)).toBe(sentence);
+    }
+  });
+
+  it('finds words whose letters were written apart', () => {
+    const { quotes } = readMessage('Bạn vui lòng đọc giúp mình mã o t p vừa gửi tới máy nhé');
+    expect(quotes.secret?.words).toMatch(/o t p$/);
   });
 
   it('cuts a long sentence around the words that matter', () => {
@@ -346,8 +364,9 @@ describe('readMessage', () => {
     const { quotes } = readMessage(
       `${filler} ${filler} nhớ chuyển khoản gấp cho con nhé ${filler} ${filler}`,
     );
-    expect(quotes.pay).toMatch(/^… .*chuyển khoản gấp cho con.* …$/);
-    expect(quotes.pay?.split(' ').length).toBeLessThanOrEqual(20);
+    const pay = asText(quotes.pay);
+    expect(pay).toMatch(/^… .*chuyển khoản gấp cho con.* …$/);
+    expect(pay.split(' ').length).toBeLessThanOrEqual(20);
   });
 
   it('quotes nothing for a sign of the link itself', () => {

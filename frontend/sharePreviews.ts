@@ -13,6 +13,11 @@ const PAGES = {
     title: 'Lỡ bấm rồi thì làm gì?',
     description: 'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
   },
+  pay: {
+    title: 'Sắp chuyển tiền?',
+    description: 'Tám câu tự hỏi trong một phút trước khi bấm chuyển, và việc nên làm với từng câu.',
+    image: 'share-home.jpg',
+  },
   scams: {
     title: 'Các kiểu lừa hay gặp',
     description: 'Giả công an, giả ngân hàng, việc nhẹ lương cao… Dấu hiệu nhận ra và việc nên làm.',

@@ -224,8 +224,14 @@ export function messageSigns(text: string): MessageSign[] {
   return readMessage(text).signs;
 }
 
-/** The part of the message that each sign was seen in, as it was written. */
-export type SignQuotes = Partial<Record<MessageSign, string>>;
+/** A part of the message as it was written, in three: the words a sign was seen in, and what stands around them. */
+export interface SignQuote {
+  readonly before: string;
+  readonly words: string;
+  readonly after: string;
+}
+
+export type SignQuotes = Partial<Record<MessageSign, SignQuote>>;
 
 /** The signs in {@link text} with what they were seen in, to show next to them on this device only. */
 export function readMessage(text: string): { signs: MessageSign[]; quotes: SignQuotes } {
@@ -270,7 +276,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
     app: OFFICIAL_STORE.test(whole),
     threat: PLANNED_WORK.test(whole),
   };
-  const quoteOf = (sign: MessageSign, pattern: RegExp | undefined): string | undefined => {
+  const quoteOf = (sign: MessageSign, pattern: RegExp | undefined): SignQuote | undefined => {
     if (pattern === undefined || isExplained[sign] === true) {
       return undefined;
     }
@@ -286,7 +292,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
           : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
             sign === 'hide' && PROTECTED_THING.test(clause);
       if (!isAdvice) {
-        return excerpt(written, wordCount(before));
+        return excerpt(written, before, match[0]);
       }
     }
     return undefined;
@@ -307,28 +313,46 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
 const MAX_QUOTE_WORDS = 18;
 const MAX_WORD_LENGTH = 40;
 
-/** At most {@link MAX_QUOTE_WORDS} words of {@link written}, from shortly before the plain word at {@link index}. */
-function excerpt(written: string, index: number): string {
-  const words = written.replaceAll(LINK_MARK, '(link)').trim().split(/\s+/);
-  let start = 0;
-  if (words.length > MAX_QUOTE_WORDS) {
-    let seen = 0;
-    while (start < words.length - 1 && seen < index) {
-      seen += wordCount(plainWords(words[start] ?? ''));
-      start++;
+/**
+ * At most {@link MAX_QUOTE_WORDS} words of {@link written}, from shortly before {@link match}, which was
+ * found in its plain words after {@link before}. Letters are counted rather than words, because plain
+ * words join letters that were written apart ("o t p").
+ */
+function excerpt(written: string, before: string, match: string): SignQuote {
+  const words = written.trim().split(/\s+/);
+  const from = letterCount(before);
+  const to = from + letterCount(match);
+  let first = 0;
+  let last = 0;
+  let seen = 0;
+  for (const [at, word] of words.entries()) {
+    const letters = letterCount(plainWords(word));
+    if (letters > 0 && seen <= from) {
+      first = at;
     }
-    start = Math.max(0, Math.min(start - 3, words.length - MAX_QUOTE_WORDS));
+    if (letters > 0 && seen < to) {
+      last = at;
+    }
+    seen += letters;
   }
+
+  const start = Math.max(0, Math.min(first - 3, words.length - MAX_QUOTE_WORDS));
   const end = start + MAX_QUOTE_WORDS;
-  const shown = words
-    .slice(start, end)
-    .map((word) => (word.length > MAX_WORD_LENGTH ? `${word.slice(0, MAX_WORD_LENGTH)}…` : word))
-    .join(' ');
-  return `${start > 0 ? '… ' : ''}${shown}${end < words.length ? ' …' : ''}`;
+  const shown = (from: number, to: number) =>
+    words
+      .slice(from, Math.min(to, end))
+      .map((word) => (word.length > MAX_WORD_LENGTH ? `${word.slice(0, MAX_WORD_LENGTH)}…` : word))
+      .join(' ')
+      .replaceAll(LINK_MARK, '(link)');
+  return {
+    before: `${start > 0 ? '… ' : ''}${shown(start, first)}`.trim(),
+    words: shown(first, last + 1),
+    after: `${shown(last + 1, words.length)}${end < words.length ? ' …' : ''}`.trim(),
+  };
 }
 
-function wordCount(plain: string): number {
-  return plain.trim() === '' ? 0 : plain.trim().split(' ').length;
+function letterCount(plain: string): number {
+  return plain.replaceAll(' ', '').length;
 }
 
 /** Whole words only: a match never begins or ends inside another word. */

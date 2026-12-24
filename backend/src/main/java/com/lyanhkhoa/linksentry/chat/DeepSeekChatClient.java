@@ -123,6 +123,9 @@ public class DeepSeekChatClient {
               app. It opens from the home page and from a risky result. A list there gives the
               hotline that twenty Vietnamese banks and wallets publish. Send people to it for a
               number, and never write one yourself.
+            - The page "Sắp chuyển tiền?" (in English "About to send money?") has eight lines to
+              tick before a payment, such as being rushed or told to tell nobody, each with what
+              to do. Suggest it to anyone who is about to send money.
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how seventeen usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message.

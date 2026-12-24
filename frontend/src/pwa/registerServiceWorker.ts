@@ -1,6 +1,7 @@
 /** The pages that need nothing from the server. */
 const OFFLINE_PAGES = [
   () => import('@/pages/HelpPage'),
+  () => import('@/features/pay/PayPage'),
   () => import('@/features/scams/ScamsPage'),
   () => import('@/features/official/OfficialPage'),
 ];

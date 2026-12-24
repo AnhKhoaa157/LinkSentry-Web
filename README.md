@@ -38,8 +38,9 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
 | Common scams | Implemented | Seventeen usual scams at `/scams`, with a search box, each with a sample message to try and a link to send |
-| Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains, searchable in the browser; typing only a name into the scanner shows its domain |
+| Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains and, for 31 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
+| Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
 | Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 24, with a link to the story of the scam); runs fully in the browser |
@@ -769,9 +770,10 @@ Main routes:
 
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
-- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger. Someone who sent money can fill in a few boxes there and get one text to read to the bank or show the police; it is neither sent nor saved.
+- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It lists the hotline that twenty banks and wallets publish on their own sites (`frontend/src/features/official/hotlines.ts`, with the month they were last looked up); a number from anywhere else must not be added. Someone who sent money can fill in a few boxes there and get one text to read to the bank or show the police; it is neither sent nor saved.
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
-- `/help`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
+- `/pay` - eight lines to tick before sending money, each with what to do. A transfer code and a message that asks for money lead to it. The ticks are neither sent nor saved.
+- `/help`, `/pay`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 34, or ten made-up messages (`/quiz#messages`). Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
@@ -844,7 +846,7 @@ What was shared never reaches a server log or the browser history:
 2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the `url`, `text`, `title` and `image` fields in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
 3. The page removes the marker from the address bar, takes the fields from the service worker over a `MessageChannel`, exactly once, and uses the first text that contains a link, or else the picture, or else the text.
 
-The same service worker lets the app open without a network (`src/pwa/offline.ts`), for what it does on the device: the signs in a message, the help page and the usual scams. The network always comes first. Only the app's own files are kept, never the address that was opened, an API answer or anything a visitor typed. An installed app also keeps the help, scams and official pages before they are opened.
+The same service worker lets the app open without a network (`src/pwa/offline.ts`), for what it does on the device: the signs in a message, the help page and the usual scams. The network always comes first. Only the app's own files are kept, never the address that was opened, an API answer or anything a visitor typed. An installed app also keeps the help, pay, scams and official pages before they are opened.
 
 ### Extension
 
