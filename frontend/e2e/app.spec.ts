@@ -609,3 +609,18 @@ test('shows the page of the network, not the kept one, when there is a network',
   await expect(page.getByRole('button', { name: 'Kiểm tra', exact: true })).toBeVisible();
   await expect(page.getByText('old version')).toHaveCount(0);
 });
+
+test('still opens a page whose file is gone since a newer version went live', async ({ page, context }) => {
+  await openAndKeep(page, '/help');
+  let asked = 0;
+  await context.route('**/assets/HelpPage-*.js', async (route) => {
+    asked += 1;
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>the page itself</h1>' });
+  });
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Trợ giúp', exact: true }).first().click();
+
+  await expect(page.getByRole('heading', { name: 'Đã chuyển tiền' })).toBeVisible();
+  expect(asked).toBe(1);
+});
