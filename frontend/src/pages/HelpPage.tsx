@@ -55,7 +55,7 @@ export function HelpPage() {
           key={id}
           id={id}
           aria-labelledby={`${id}-heading`}
-          className="surface-panel scroll-mt-36 p-5 sm:p-6"
+          className="surface-panel scroll-mt-4 p-5 sm:p-6"
         >
           <h2 id={`${id}-heading`} className="section-title text-content-primary">
             {t(`help.${id}.title`)}
