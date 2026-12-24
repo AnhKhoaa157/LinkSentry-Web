@@ -318,6 +318,11 @@ const LINK_ELSEWHERE = anyOf(
 /** Fewer words than this are a note next to a link, not a message to read closely. */
 const MIN_WORDS = 5;
 
+/** Whether {@link text} is long enough to be a message, rather than a name or a link typed wrong. */
+export function isMessage(text: string): boolean {
+  return text.trim().split(/\s+/).length >= MIN_WORDS;
+}
+
 /** The signs in {@link text}. A link alone, or with a few words, only has signs of its own. */
 export function messageSigns(text: string): MessageSign[] {
   return readMessage(text).signs;

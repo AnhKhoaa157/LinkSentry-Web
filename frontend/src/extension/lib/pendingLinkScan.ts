@@ -35,6 +35,8 @@ interface PendingLinks {
   readonly sender: string | null;
   /** The selected payment code, or only its opening when it cannot be read. */
   readonly code: string | null;
+  /** Whether the selected text was as long as a message, rather than a word or two. */
+  readonly isMessage: boolean;
 }
 
 interface StoredPendingLinks extends PendingLinks {
@@ -56,7 +58,7 @@ export function isScannableLink(value: unknown): value is string {
 
 /** Parks the links for the popup, leaving out what cannot be scanned. */
 export async function parkPendingLinks(
-  { urls, signs, phones, sender, code }: PendingLinks,
+  { urls, signs, phones, sender, code, isMessage }: PendingLinks,
   now: number = Date.now(),
 ): Promise<void> {
   const entry: StoredPendingLinks = {
@@ -65,6 +67,7 @@ export async function parkPendingLinks(
     phones,
     sender,
     code,
+    isMessage,
     expiresAt: now + PENDING_LINK_TTL_MS,
   };
   await chrome.storage.session.set({ [PENDING_LINK_KEY]: entry });
@@ -96,7 +99,7 @@ export async function takePendingLinks(now: number = Date.now()): Promise<Pendin
   if (typeof stored !== 'object' || stored === null) {
     return null;
   }
-  const { urls, signs, phones, sender, code, expiresAt } = stored as Partial<
+  const { urls, signs, phones, sender, code, isMessage, expiresAt } = stored as Partial<
     Record<keyof StoredPendingLinks, unknown>
   >;
   if (typeof expiresAt !== 'number' || expiresAt < now) {
@@ -112,6 +115,7 @@ export async function takePendingLinks(now: number = Date.now()): Promise<Pendin
         phones: phones.filter((phone) => typeof phone === 'string'),
         sender: typeof sender === 'string' ? sender : null,
         code: typeof code === 'string' ? code : null,
+        isMessage: isMessage === true,
       }
     : null;
 }

@@ -14,6 +14,7 @@ import { postScan } from '@/features/scanner/api/postScan';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { relatedScam } from '@/features/scams/relatedScam';
+import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import type { MessageSign } from '@/features/scanner/messageSigns';
@@ -74,6 +75,7 @@ export function Popup() {
   const [apiError, setApiError] = useState<NormalizedApiError | null>(null);
   const [webAppConfigError, setWebAppConfigError] = useState(false);
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
+  const [isMessage, setIsMessage] = useState(false);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
   const [phones, setPhones] = useState<readonly PhoneNumber[]>([]);
   const [sender, setSender] = useState<string | null>(null);
@@ -123,6 +125,7 @@ export function Popup() {
       setPhones(pending.phones.map(readPhoneNumber).filter((phone) => phone !== null));
       setSender(pending.sender);
       setPaymentCode(pending.code);
+      setIsMessage(pending.isMessage);
       if (first === undefined) {
         setIsSelectionEmpty(true);
       } else if (others.length > 0) {
@@ -172,6 +175,7 @@ export function Popup() {
 
   const hasSigns = signs.length + phones.length > 0;
   const isExplained = isSelectionEmpty && (sender !== null || paymentCode !== null);
+  const isUnclear = isSelectionEmpty && isMessage && !hasSigns && !isExplained;
   const transfer = paymentCode === null ? null : readTransfer(paymentCode);
   const hasOutcome =
     !isPending &&
@@ -343,6 +347,18 @@ export function Popup() {
         ) : null}
 
         <MessagePhones phones={phones} />
+
+        {isUnclear ? (
+          <MessageQuestions
+            titleAs="h2"
+            payLink={payLink}
+            scamsLink={
+              <button type="button" onClick={() => openWebApp('/scams')}>
+                {t('scanner.unclear.scams')}
+              </button>
+            }
+          />
+        ) : null}
 
         {transfer !== null ? (
           <TransferResult transfer={transfer} titleAs="h2" payLink={payLink} />

@@ -29,7 +29,7 @@ function stubChrome(initial: Record<string, unknown> = {}) {
   return { store, action };
 }
 
-const NONE = { sender: null, code: null };
+const NONE = { sender: null, code: null, isMessage: false };
 
 describe('pending link hand-off', () => {
   afterEach(() => {
@@ -123,11 +123,22 @@ describe('pending link hand-off', () => {
 
   it('hands over the domain of a sender and a payment code only as text', async () => {
     stubChrome();
-    await parkPendingLinks({ urls: [], signs: [], phones: [], sender: 'gmail.com', code: '000201' }, 0);
-    expect(await takePendingLinks(1)).toMatchObject({ sender: 'gmail.com', code: '000201' });
+    await parkPendingLinks(
+      { urls: [], signs: [], phones: [], sender: 'gmail.com', code: '000201', isMessage: true },
+      0,
+    );
+    expect(await takePendingLinks(1)).toMatchObject({ sender: 'gmail.com', code: '000201', isMessage: true });
 
     stubChrome({
-      [PENDING_LINK_KEY]: { urls: [], signs: [], phones: [], sender: 7, code: {}, expiresAt: 5_000 },
+      [PENDING_LINK_KEY]: {
+        urls: [],
+        signs: [],
+        phones: [],
+        sender: 7,
+        code: {},
+        isMessage: 'yes',
+        expiresAt: 5_000,
+      },
     });
     expect(await takePendingLinks(1_000)).toMatchObject(NONE);
   });

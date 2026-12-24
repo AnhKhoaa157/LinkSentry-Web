@@ -25,7 +25,7 @@ import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { relatedScam } from '@/features/scams/relatedScam';
-import { readMessage, type MessageSign } from '@/features/scanner/messageSigns';
+import { isMessage, readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { readTransfer } from '@/features/scanner/qr/transferCode';
@@ -49,9 +49,6 @@ const OfficialHint = lazy(() =>
     () => ({ default: () => null }),
   ),
 );
-
-/** Fewer words than this are a name or a link typed wrong, not a message. */
-const MIN_MESSAGE_WORDS = 5;
 
 const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
@@ -173,7 +170,7 @@ export function Scanner() {
         return;
       }
 
-      if (url === '' && submitted.trim().split(/\s+/).length >= MIN_MESSAGE_WORDS) {
+      if (url === '' && isMessage(submitted)) {
         show({ isUnclear: true });
         return;
       }
@@ -401,7 +398,10 @@ export function Scanner() {
 
       {isUnclear ? (
         <div ref={unclearRef} role="status" className="scroll-mb-24">
-          <MessageQuestions />
+          <MessageQuestions
+            payLink={payLink}
+            scamsLink={<Link to="/scams">{t('scanner.unclear.scams')}</Link>}
+          />
         </div>
       ) : null}
 
