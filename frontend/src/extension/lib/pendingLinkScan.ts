@@ -3,7 +3,8 @@
  *
  * The service worker cannot show a result, so it parks the links the user chose
  * in `chrome.storage.session` and opens the popup, which takes them exactly
- * once. Of a selected text only its links, the names of the scam signs in it, the organisations it names, the phone
+ * once. Of a selected text only its links, the names of the scam signs in it and of the stories they
+ * lead to, the organisations it names, the phone
  * numbers worth a word, the domain of a sender's address or a payment code are parked, never the
  * text itself. Session storage stays in memory: it is never
  * written to disk, it is cleared when the browser closes, and only the extension's
@@ -13,6 +14,7 @@
  * Nothing here logs or renders a link.
  */
 import { TIER_LIMITS } from '@/features/license/tiers';
+import { readStories, type RelatedScams } from '@/features/scams/relatedScam';
 import { MESSAGE_SIGNS, type MessageSign } from '@/features/scanner/messageSigns';
 
 export const PENDING_LINK_KEY = 'linksentry.pendingLinkScan';
@@ -29,6 +31,8 @@ interface PendingLinks {
   readonly urls: readonly string[];
   /** What else stood out in the selected text, see `messageSigns.ts`. */
   readonly signs: readonly MessageSign[];
+  /** The story on the scams page that each sign leads to, see `relatedScam.ts`. */
+  readonly stories: RelatedScams;
   /** The ids of the organisations that a selected message names, see `officialSites.ts`. */
   readonly sites: readonly string[];
   /** The selected number, or the foreign and paid ones in a selected text. */
@@ -60,12 +64,13 @@ export function isScannableLink(value: unknown): value is string {
 
 /** Parks the links for the popup, leaving out what cannot be scanned. */
 export async function parkPendingLinks(
-  { urls, signs, sites, phones, sender, code, isMessage }: PendingLinks,
+  { urls, signs, stories, sites, phones, sender, code, isMessage }: PendingLinks,
   now: number = Date.now(),
 ): Promise<void> {
   const entry: StoredPendingLinks = {
     urls: urls.filter(isScannableLink).slice(0, MAX_LINKS),
     signs,
+    stories,
     sites,
     phones,
     sender,
@@ -102,7 +107,7 @@ export async function takePendingLinks(now: number = Date.now()): Promise<Pendin
   if (typeof stored !== 'object' || stored === null) {
     return null;
   }
-  const { urls, signs, sites, phones, sender, code, isMessage, expiresAt } = stored as Partial<
+  const { urls, signs, stories, sites, phones, sender, code, isMessage, expiresAt } = stored as Partial<
     Record<keyof StoredPendingLinks, unknown>
   >;
   if (typeof expiresAt !== 'number' || expiresAt < now) {
@@ -111,10 +116,12 @@ export async function takePendingLinks(now: number = Date.now()): Promise<Pendin
   if (!Array.isArray(urls) || !Array.isArray(signs) || !Array.isArray(phones)) {
     return null;
   }
+  const known = MESSAGE_SIGNS.filter((sign) => signs.includes(sign));
   return urls.every(isScannableLink)
     ? {
         urls,
-        signs: MESSAGE_SIGNS.filter((sign) => signs.includes(sign)),
+        signs: known,
+        stories: readStories(stories, known),
         sites: Array.isArray(sites) ? sites.filter((site) => typeof site === 'string') : [],
         phones: phones.filter((phone) => typeof phone === 'string'),
         sender: typeof sender === 'string' ? sender : null,

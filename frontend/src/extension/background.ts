@@ -17,7 +17,8 @@
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
 import { mentionedSites } from '@/features/official/findSites';
 import { findLinks } from '@/features/scanner/findLinks';
-import { isMessage, linkSigns, messageSigns } from '@/features/scanner/messageSigns';
+import { relatedScams } from '@/features/scams/relatedScam';
+import { isMessage, linkSigns, readMessage } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
@@ -85,7 +86,16 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
-const NOTHING = { urls: [], signs: [], sites: [], phones: [], sender: null, code: null, isMessage: false };
+const NOTHING = {
+  urls: [],
+  signs: [],
+  stories: {},
+  sites: [],
+  phones: [],
+  sender: null,
+  code: null,
+  isMessage: false,
+};
 
 /** What a click asks to check, or null when it is not one of ours. */
 function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
@@ -98,11 +108,13 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
     }
     const links = alone === null ? findLinks(text) : [];
     const sender = links.length === 0 ? readSender(text) : null;
+    const { signs, quotes } = readMessage(text);
     return {
       ...NOTHING,
       urls: sender === null || sender.isFreeMailbox ? links : [`https://${sender.domain}`],
       sender: sender?.domain ?? null,
-      signs: messageSigns(text),
+      signs,
+      stories: relatedScams(signs, quotes, text),
       sites: mentionedSites(text).map(({ id }) => id),
       isMessage: isMessage(text),
       phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
@@ -113,6 +125,7 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
         ...NOTHING,
         urls: [withoutNameBeforeHost(unwrapLink(info.linkUrl))],
         signs: linkSigns([info.linkUrl]),
+        stories: relatedScams(linkSigns([info.linkUrl]), {}, ''),
       }
     : null;
 }

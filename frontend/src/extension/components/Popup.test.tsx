@@ -35,6 +35,7 @@ function stubActiveTabWithPendingLink(
     urls: string[];
     expiresAt: number;
     signs?: string[];
+    stories?: Record<string, string>;
     phones?: string[];
     sender?: string;
     code?: string;
@@ -420,6 +421,7 @@ describe('Popup', () => {
     stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
       urls: [],
       signs: ['pay', 'relative'],
+      stories: { relative: 'relative' },
       expiresAt: Date.now() + 30_000,
     });
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });

@@ -326,6 +326,19 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('leads to the story that a message without a telling sign is about', () => {
+    renderWithProviders(<Scanner />);
+    fireEvent.change(urlInput(), {
+      target: { value: 'Hồ sơ vay của anh đã duyệt, anh nộp 10 phần trăm để bên em sửa số tài khoản' },
+    });
+    fireEvent.click(analyzeButton());
+
+    expect(screen.getByRole('link', { name: /read about this scam/i })).toHaveAttribute(
+      'href',
+      '/scams#loan',
+    );
+  });
+
   it('warns about a QR code that signs in to an account', async () => {
     vi.mocked(readQrFromImage).mockResolvedValue('tg://login?token=AQIDBAUGBwgJ');
     const user = userEvent.setup();

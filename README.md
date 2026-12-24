@@ -139,7 +139,7 @@ The URL is treated as **text** from beginning to end. Even when DeepSeek is enab
 ### 2.4 Extension and AI protocols
 
 - The extension uses Chrome/Edge Manifest V3.
-- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the right-click items and hands the chosen links, and what it kept of a selected text (the names of the scam signs, phone numbers, a sender's domain or a payment code), to the popup.
+- The extension requests only `activeTab`, `contextMenus`, and `storage`; it does not use `tabs`, `scripting`, `webRequest`, `cookies`, or content scripts. Its small module service worker only adds the right-click items and hands the chosen links, and what it kept of a selected text (the names of the scam signs, of the stories they lead to and of the organisations it mentions, phone numbers, a sender's domain or a payment code), to the popup.
 - DeepSeek is called through its HTTPS OpenAI-compatible Chat Completions API using the JDK `java.net.http.HttpClient`; no DeepSeek SDK is added.
 - The AI request is synchronous, non-streaming, single-attempt, and has a 20-second timeout with no retry.
 - DeepSeek receives JSON mode (`response_format: {"type":"json_object"}`); the backend strictly validates the response before returning it to the client.

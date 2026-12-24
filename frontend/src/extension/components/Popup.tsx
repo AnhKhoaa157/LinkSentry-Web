@@ -16,7 +16,7 @@ import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { SitesToAsk } from '@/features/official/MentionedSites';
 import { OFFICIAL_SITES, type OfficialSite } from '@/features/official/officialSites';
 import { helpPath } from '@/features/help/helpPart';
-import { relatedScam } from '@/features/scams/relatedScam';
+import type { RelatedScams } from '@/features/scams/relatedScam';
 import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
@@ -80,6 +80,7 @@ export function Popup() {
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
   const [isMessage, setIsMessage] = useState(false);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
+  const [stories, setStories] = useState<RelatedScams>({});
   const [sites, setSites] = useState<readonly OfficialSite[]>([]);
   const [phones, setPhones] = useState<readonly PhoneNumber[]>([]);
   const [sender, setSender] = useState<string | null>(null);
@@ -126,6 +127,7 @@ export function Popup() {
       }
       const [first, ...others] = pending.urls;
       setSigns(pending.signs);
+      setStories(pending.stories);
       setSites(OFFICIAL_SITES.filter(({ id }) => pending.sites.includes(id)));
       setPhones(pending.phones.map(readPhoneNumber).filter((phone) => phone !== null));
       setSender(pending.sender);
@@ -197,6 +199,7 @@ export function Popup() {
     }
 
     setSigns([]);
+    setStories({});
     setSites([]);
     setPhones([]);
     setSender(null);
@@ -331,7 +334,7 @@ export function Popup() {
           <MessageSigns
             signs={signs}
             storyLink={(sign, name) => {
-              const story = relatedScam(sign);
+              const story = stories[sign];
               return story === undefined ? null : (
                 <button
                   type="button"
