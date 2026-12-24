@@ -95,17 +95,12 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
       const code = text.trim();
       return { ...NOTHING, code: readTransfer(code) === null ? code.slice(0, 6) : code };
     }
-    const sender = readSender(text);
-    if (sender !== null) {
-      return {
-        ...NOTHING,
-        urls: sender.isFreeMailbox ? [] : [`https://${sender.domain}`],
-        sender: sender.domain,
-      };
-    }
+    const links = alone === null ? findLinks(text) : [];
+    const sender = links.length === 0 ? readSender(text) : null;
     return {
       ...NOTHING,
-      urls: alone === null ? findLinks(text) : [],
+      urls: sender === null || sender.isFreeMailbox ? links : [`https://${sender.domain}`],
+      sender: sender?.domain ?? null,
       signs: messageSigns(text),
       phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
     };

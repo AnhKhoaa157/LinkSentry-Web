@@ -215,6 +215,10 @@ describe('extension service worker', () => {
       'mailto:lan.nguyen@vcb-xt.top?subject=x',
       { urls: ['https://vcb-xt.top'], sender: 'vcb-xt.top', code: null },
     ],
+    [
+      'From: Bank <a@vcb-xt.top>\nTo: lan.nguyen@gmail.com',
+      { urls: ['https://vcb-xt.top'], sender: 'vcb-xt.top', code: null },
+    ],
     ['lan.nguyen@gmail.com', { urls: [], sender: 'gmail.com', code: null }],
     [` ${TRANSFER} `, { urls: [], sender: null, code: TRANSFER }],
     ['00020101021226280010shop.example.vn 1900 1234', { urls: [], sender: null, code: '000201' }],

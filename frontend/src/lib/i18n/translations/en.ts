@@ -296,7 +296,7 @@ export const en = {
   'scanner.noLink':
     'No link found. Paste a link such as https://example.com, a whole message that contains one, a phone number, or an e-mail address.',
   'scanner.sender.scanned':
-    'This is an e-mail address, so LinkSentry sends and scores only the part after the @. Senders can be faked too, so the right domain does not prove that the mail is genuine.',
+    'LinkSentry sends and scores only the part after the @ of the sender’s address. Senders can be faked too, so the right domain does not prove that the mail is genuine.',
   'scanner.sender.free.what': '{domain} is a free mail service, where anyone can open an address.',
   'scanner.sender.free.advice':
     'If the sender claims to be a bank, an authority or a large company, be very suspicious: they use a domain of their own. Do not tap links or reply; call the number on the official site.',

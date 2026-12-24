@@ -137,13 +137,14 @@ export function Scanner() {
 
       const links = findLinks(submitted);
       const sender = links.length === 0 ? readSender(submitted) : null;
-      if (sender?.isFreeMailbox) {
-        show({ freeMailbox: sender.domain });
-        return;
-      }
       const url = sender === null ? (links[0] ?? '') : `https://${sender.domain}`;
 
       const inMessage = { signs: messageSigns(submitted), messagePhones: findCostlyNumbers(submitted) };
+      if (sender?.isFreeMailbox) {
+        show({ ...inMessage, freeMailbox: sender.domain });
+        return;
+      }
+
       if (links.length > 1) {
         // A scam message can put a genuine link first, so never pick one silently.
         show({ ...inMessage, messageLinks: links });
