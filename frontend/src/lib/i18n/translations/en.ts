@@ -472,7 +472,7 @@ export const en = {
   'scanner.signs.relative.advice': 'Call their old number, or ask another relative.',
   'scanner.signs.official.what': 'The sender claims to be police, an official or an employee.',
   'scanner.signs.official.advice': 'Look up the number of that office yourself and call it.',
-  'scanner.signs.threat.what': 'It threatens a locked account, a cut service, a fine or an arrest.',
+  'scanner.signs.threat.what': 'It threatens a locked account, a cut service, a charge, a fine or an arrest.',
   'scanner.signs.threat.advice': 'Ask that organisation through its official channel.',
   'scanner.signs.easyMoney.what': 'It promises easy money, sure profit or a quick loan.',
   'scanner.signs.easyMoney.advice': 'Never pay first for a promise like that.',

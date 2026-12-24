@@ -13,6 +13,7 @@ import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
+import { helpPath } from '@/features/help/helpPart';
 import { relatedScam } from '@/features/scams/relatedScam';
 import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
@@ -339,7 +340,7 @@ export function Popup() {
             }}
             payLink={payLink}
             helpLink={
-              <button type="button" onClick={() => openWebApp('/help')}>
+              <button type="button" onClick={() => openWebApp(helpPath(signs))}>
                 {t('help.link')}
               </button>
             }

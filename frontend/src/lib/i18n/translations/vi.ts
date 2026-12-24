@@ -462,7 +462,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.signs.relative.advice': 'Hãy gọi số cũ của người đó, hoặc hỏi một người thân khác.',
   'scanner.signs.official.what': 'Người gửi xưng là công an, cán bộ hoặc nhân viên.',
   'scanner.signs.official.advice': 'Hãy tự tìm số điện thoại của nơi đó rồi gọi lại.',
-  'scanner.signs.threat.what': 'Tin dọa khóa tài khoản, cắt dịch vụ, phạt tiền hoặc bắt giữ.',
+  'scanner.signs.threat.what': 'Tin dọa khóa tài khoản, cắt dịch vụ, trừ tiền, phạt hoặc bắt giữ.',
   'scanner.signs.threat.advice': 'Hãy hỏi lại nơi đó qua kênh chính thức.',
   'scanner.signs.easyMoney.what': 'Tin hứa kiếm tiền dễ, lãi chắc chắn hoặc vay nhanh.',
   'scanner.signs.easyMoney.advice': 'Đừng đóng tiền trước cho những lời hứa như vậy.',

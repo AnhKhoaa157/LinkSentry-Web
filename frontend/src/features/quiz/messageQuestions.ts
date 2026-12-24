@@ -69,6 +69,20 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'cardFile',
+    scam: 'malware',
+    copy: {
+      vi: {
+        text: 'Mời bạn đến dự đám cưới của tụi mình! Tải tệp thiepcuoi.apk về mở để xem giờ và bản đồ nhé.',
+        why: 'Tệp .apk là tệp cài ứng dụng, không phải thiệp. Ứng dụng đó có thể đọc tin nhắn và mã OTP. Hãy gọi hỏi người gửi trước.',
+      },
+      en: {
+        text: 'You are invited to our wedding! Download card.apk and open it to see the time and the map.',
+        why: 'An .apk file installs an app, it is not a card. That app may read your messages and OTPs. Call the sender first.',
+      },
+    },
+  },
+  {
     id: 'forwardCalls',
     scam: 'sim',
     copy: {

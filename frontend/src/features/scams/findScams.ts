@@ -19,8 +19,8 @@ const COMMON_WORDS = new Set(['lua', 'dao', 'kieu', 'bi', 'tin', 'nhan', 'the', 
 const OTHER_NAMES: Readonly<Record<string, string>> = {
   police: 'cong an vien kiem sat toa an vneid phat nguoi dinh danh lenh bat police court',
   bank: 'ngan hang khoa the mat tien tai khoan phi thuong nien sms brandname bank',
-  delivery: 'ship shipper shiper giao hang buu dien buu pham don hang parcel courier',
-  job: 'viec lam online tuyen dung ctv cong tac vien viec nhe luong cao lam nhiem vu job task',
+  delivery: 'ship shipper shiper giao hang buu dien buu pham don hang hoi vien parcel courier',
+  job: 'viec lam online tuyen dung ctv cong tac vien viec nhe luong cao lam nhiem vu campuchia cambodia job task',
   relative: 'nguoi than ban be con cap cuu muon tien deepfake gia giong hack facebook zalo relative',
   prize: 'trung thuong qua tang iphone xe may vong quay tri an prize gift lucky',
   invest: 'dau tu chung khoan tien ao coin crypto forex san vang investment trading',
@@ -36,13 +36,15 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   refund:
     'hoan tien don hang loi cskh cham soc khach hang nhan vien san shopee lazada tiktok shop refund support',
   vote: 'binh chon cuoc thi vote mat facebook',
+  malware:
+    'thiep moi thiep cuoi thiep giang sinh tat nien tep la file apk ma doc virus cai ung dung app la malware invitation card',
   qrlogin:
     'quet ma qr zalo telegram whatsapp mat tai khoan zalo chiem zalo dang nhap may tinh scan qr code login',
   sextortion: 'tong tien anh nong clip nong khoa than goi video ghep mat blackmail nude',
   account: 'cho thue ban tai khoan ngan hang rua tien rent account mule',
   sim: 'khoa sim thue bao chinh chu nha mang viettel vinaphone mobifone sinh trac hoc sim card carrier',
   benefit:
-    'thuong tet ho tro tet cong doan nhan su luong tro cap an sinh li xi doi tien bonus union allowance',
+    'thuong tet ho tro tet cong doan nhan su luong tro cap an sinh li xi doi tien sinh con thai san bonus union allowance',
   recovery: 'lay lai tien thu hoi tien bi lua luat su recover refund',
 };
 
