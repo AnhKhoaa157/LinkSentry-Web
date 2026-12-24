@@ -20,6 +20,9 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // A test reads the server's list of brands from there. Without this, Vitest
+    // refuses the file whenever it changes and the test that reads it has not.
+    fs: { allow: ['.', '../backend/src/test/resources'] },
   },
   build: {
     outDir: 'dist',

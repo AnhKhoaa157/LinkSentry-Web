@@ -163,7 +163,7 @@ fake-wallet-country-first|https://vnzalopay.com/|BRAND_DOMAIN_MISMATCH
 fake-police-verification|https://congan-xacminh.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 fake-free-fire-gift|https://nhanqua-freefire.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 fake-robux|https://robux-free.xyz/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD
-fake-courier|https://spx-giaohang.top/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD
+fake-courier|https://spx-giaohang.top/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE;OFTEN_ABUSED_TLD
 police-newspaper|https://congan.com.vn/|
 court-magazine|https://tapchitoaan.vn/|
 notary-service|https://dichvucongchung.com/|
@@ -282,3 +282,10 @@ tax-app-update|https://etax-capnhat.online/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_
 foreign-tax-site|https://etaxnbr.gov.bd/|
 tax-word-alone|https://etax-consulting.example.com/|
 wallet-prize|https://nhanthuong-momo2027.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+train-tickets|https://duongsatvietnam-ve.com/|BRAND_DOMAIN_MISMATCH
+train-tickets-tet|https://dsvn-vetet.top/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE;OFTEN_ABUSED_TLD
+train-tickets-official|https://dsvn.vn/|
+grocer-gifts|https://bachhoaxanh-tangqua.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+conglomerate-invest|https://vingroupdautu.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+wallet-lucky-money|https://momo-lixi2027.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+shop-vip|https://shopeevip8.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE

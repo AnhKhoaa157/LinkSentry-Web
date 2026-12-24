@@ -128,6 +128,7 @@ describe('messageSigns', () => {
 
   it.each([
     'Anh ơi mai nhớ đóng tiền học cho con nha, hạn tới thứ 6',
+    'Ra quầy quét mã để nhận hàng nha em',
     'Cho mình mượn cuốn sách Toán nha, mai mình trả',
     'Tin nhắn hôm qua anh lỡ xóa rồi, em gửi lại giúp anh',
     'VCB: Tuyet doi KHONG cung cap ten dang nhap, mat khau, OTP cho bat ky ai, ke ca nhan vien ngan hang.',
@@ -328,6 +329,8 @@ describe('tricks seen at the end of 2026', () => {
     ['Bạn mở màn hình cho mình hướng dẫn huỷ gói hội viên nhé', 'app'],
     ['Mời anh chị vào nhóm VIP chứng khoán, khuyến nghị mã tăng 20%', 'easyMoney'],
     ['Tuyển người xem video tiktok, xem 1 video 30k, ngày làm 1 tiếng', 'easyMoney'],
+    ['Lì xì Tết 500k từ MoMo, quét mã để nhận trước 0h đêm nay', 'prize'],
+    ['Vé xe ngày 26 Tết còn 2 chỗ cuối, ai lấy bank cọc liền em giữ cho', 'pay'],
     ['Vé số trúng độc đắc cần tiền mặt gấp bán lại nửa giá', 'prize'],
   ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
 

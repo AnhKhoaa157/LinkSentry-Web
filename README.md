@@ -38,7 +38,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
 | Common scams | Implemented | Over twenty usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
-| Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains and, for 31 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
+| Official domains | Implemented | `/official`: the 111 names of the brand registry with their real domains and, for 31 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
 | Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
@@ -518,6 +518,10 @@ The current registry is manually curated local data containing:
 | Amazon | `amazon.com`, `amazon.*`, `*.amazon`, `amazon.jobs`, `amazon.dev`, `amazon.work`, `aboutamazon.com`, `amazon-corp.com` |
 | WalletConnect | `walletconnect.com`, `walletconnect.network`, `walletconnect.org` |
 | KuCoin | `kucoin.com` |
+| Đường sắt Việt Nam | `dsvn.vn` |
+| Bách Hóa Xanh | `bachhoaxanh.com` |
+| Petrolimex | `petrolimex.com.vn` |
+| Vingroup | `vingroup.net` |
 
 `google.*` covers the name under any country, such as `google.com.vn` or `google.co.uk`, but not under endings that anyone can register cheaply, such as `google.id.vn`. `*.google` covers the ending that Google itself runs. A result names three official domains at most.
 
@@ -719,7 +723,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.19.0"
+    "engineVersion": "0.20.0"
   }
 }
 ```
@@ -1038,7 +1042,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.19.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.20.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

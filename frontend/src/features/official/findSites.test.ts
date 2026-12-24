@@ -59,6 +59,7 @@ describe('mentionedSites', () => {
     ['Vietcombank thông báo tài khoản của bạn bị khóa, gọi ngay 0912345678', ['vietcombank']],
     ['Cháu là cán bộ điện lực, bác còn nợ tiền điện hai tháng', ['evn']],
     ['Dien luc bao cat dien trong 2 gio', ['evn']],
+    ['Còn vé tàu Tết giảm 50%, chuyển khoản giữ chỗ ngay', ['dsvn']],
     ['Bưu điện báo gói hàng của MB Bank gửi chị bị giữ', ['vnpost', 'mbbank']],
   ])('finds who is named in "%s"', (message, expected) => {
     expect(ids(mentionedSites(message))).toEqual(expected);
@@ -69,6 +70,7 @@ describe('mentionedSites', () => {
     'Chuyển vào 0123456789 Vietcombank giúp em',
     'Mua giúp anh 5 thẻ Viettel 500k rồi chụp mã gửi, hoặc gửi qua MoMo',
     'Lớp múa của bé diễn lúc 18h thứ bảy',
+    'Tối nay về tàu nhé, nhà gần đường sắt',
     'Shop giao hàng nhanh giúp em nha',
     'Kết bạn Zalo để được hỗ trợ',
   ])('leaves "%s" alone', (message) => {
