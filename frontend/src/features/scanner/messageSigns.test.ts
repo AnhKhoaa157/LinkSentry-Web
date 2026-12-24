@@ -328,6 +328,38 @@ describe('tricks seen at the end of 2026', () => {
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 
+describe('tricks before Tet 2027', () => {
+  it.each([
+    ['Anh chụp giúp em mặt trước mặt sau căn cước và quay video khuôn mặt để hoàn tất hồ sơ nhé', 'papers'],
+    ['Chị mở VNeID chụp mã QR gửi cho tôi để xác minh hồ sơ', 'papers'],
+    ['Bác chụp sổ tiết kiệm gửi cho cháu kiểm tra nhé bác', 'papers'],
+    ['Mình đăng ký nhầm số bạn, thôi có duyên thì kết bạn làm quen nha', 'stranger'],
+    ['Sorry, I think I have the wrong number, but you seem nice', 'stranger'],
+    ['Phòng nhân sự: anh chị truy cập link sau để tra cứu mức thưởng Tết của mình', 'prize'],
+    ['Em bên VinaPhone, sim của chị bị trùng thông tin, em gửi mã về máy chị đọc giúp em', 'official'],
+    ['Khách sạn báo chị ghi thiếu nội dung nên hệ thống treo, chị chuyển lại lần nữa nhé', 'pay'],
+    ['Shipper đây ạ, đơn của chị 0đ nhưng thu phí 28k, chị chuyển khoản em bỏ vô nhà cho', 'pay'],
+    ['Em đánh giá 5 sao khách sạn trên bản đồ là được 30k mỗi đánh giá', 'easyMoney'],
+    ['Em cần anh đứng tên giúp tài khoản ngân hàng, mỗi tháng trả anh 2 triệu', 'easyMoney'],
+    ['Tài khoản của bác liên quan đường dây ma túy, bác không được cúp máy', 'hide'],
+    ['Chúng tôi có video anh vào web đen, gửi 0.05 bitcoin trong 48 giờ', 'blackmail'],
+  ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
+
+  it.each([
+    'Em chụp ảnh căn cước nộp cho phòng nhân sự rồi anh nhé',
+    'Chị gửi em mã QR để em trả tiền bánh nhé',
+    'Điện thoại em hết pin nên em mượn máy của chị Hà nhắn, 6h em về',
+    'Mới làm quen với công việc nên em còn chậm, mọi người thông cảm',
+    'Thưởng Tết đã về tài khoản rồi nhé cả nhà, ai chưa thấy thì báo kế toán',
+    'Con được 8 cái lì xì, mỗi cái 50k, vui lắm mẹ ơi',
+    'Phòng khám nhắc lịch hẹn lúc 10h ngày mai, bấm phím 1 để xác nhận',
+    'Đơn 0 đồng tiền ship này ngon ghê, mua đi mày',
+    'Anh ơi em nộp phạt giao thông trên cổng dịch vụ công xong rồi',
+    'Em nhận việc mới lương cao hơn chỗ cũ, tối nay em bao',
+    'Tôi ở bên bảo hiểm xã hội tới 4h, xong tôi về đón con',
+  ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
+});
+
 describe('readMessage', () => {
   const asText = (quote?: SignQuote) =>
     quote === undefined ? '' : `${quote.before} ${quote.words} ${quote.after}`.trim();

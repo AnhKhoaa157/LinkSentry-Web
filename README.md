@@ -798,10 +798,10 @@ Facebook, Google and other sites replace the links on their pages with one of th
 - A name before `@`, as in `vietcombank.com.vn@evil.top`, only makes a link look like another site, and it may hold a password. `nameBeforeHost.ts` leaves it out in the browser, the page points it out, and only the real address `evil.top` is sent. The API itself refuses links that carry such a name.
 - One link is filled in and scanned. With several links, the page lists them all to be ticked, because a scam message can put a genuine link before the fake one. Each round takes as many as the license allows and ticks the rest for the next one.
 
-`messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, or claiming to be a relative with a new number. This also works for a message without a link.
+`messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, asking for a picture of your ID, or claiming to be a relative with a new number. This also works for a message without a link.
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
-- News such as a relative in hospital or a private video counts only when the message also asks for money.
+- News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus or lucky money counts only when the message also points to a link.
 - It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
