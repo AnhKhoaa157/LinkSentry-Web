@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 
-import type { MessageSign } from '@/features/scanner/messageSigns';
+import type { MessageSign, SignQuotes } from '@/features/scanner/messageSigns';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 interface Props {
   readonly signs: readonly MessageSign[];
+  /** The words of the message behind each sign. The extension only passes the signs on. */
+  readonly quotes?: SignQuotes;
   /** Leads to the help page: a route on the website, a new tab from the extension. */
   readonly helpLink: ReactNode;
   /** A way to read about the scam a sign belongs to. Only the website has that page. */
@@ -15,7 +17,7 @@ interface Props {
  * What stands out in a pasted message besides its links. It says nothing when there is nothing to
  * say: "no signs" would read as proof that the message is genuine.
  */
-export function MessageSigns({ signs, helpLink, storyLink }: Props) {
+export function MessageSigns({ signs, quotes = {}, helpLink, storyLink }: Props) {
   const { t } = useLocale();
 
   return (
@@ -28,6 +30,11 @@ export function MessageSigns({ signs, helpLink, storyLink }: Props) {
               <li key={sign}>
                 <strong className="text-content-primary">{t(`scanner.signs.${sign}.what`)}</strong>{' '}
                 {t(`scanner.signs.${sign}.advice`)} {storyLink?.(sign, t(`scanner.signs.${sign}.what`))}
+                {quotes[sign] === undefined ? null : (
+                  <q className="body-muted mt-0.5 block text-xs leading-5 wrap-anywhere italic">
+                    {quotes[sign]}
+                  </q>
+                )}
               </li>
             ))}
           </ul>

@@ -54,7 +54,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
-    'dang nhap(?! thanh cong)',
+    'dang nhap(?! (?:thanh cong|la|bat thuong|trai phep)\\b)',
     'cap nhat',
     'xac (?:minh|thuc|nhan)',
     'chuan hoa',
@@ -207,8 +207,18 @@ const MIN_WORDS = 5;
 
 /** The signs in {@link text}. A link alone, or with a few words, only has signs of its own. */
 export function messageSigns(text: string): MessageSign[] {
+  return readMessage(text).signs;
+}
+
+/** The part of the message that each sign was seen in, as it was written. */
+export type SignQuotes = Partial<Record<MessageSign, string>>;
+
+/** The signs in {@link text} with what they were seen in, to show next to them on this device only. */
+export function readMessage(text: string): { signs: MessageSign[]; quotes: SignQuotes } {
   const links = findWrittenLinks(text);
-  return [...linkSigns(links), ...wordSigns(text, links)];
+  const quotes = wordSigns(text, links);
+  const inWords = MESSAGE_SIGNS.filter((sign) => quotes[sign] !== undefined);
+  return { signs: [...linkSigns(links), ...inWords], quotes };
 }
 
 /** What stands out in how links are written, which the server cannot tell from the address alone. */
@@ -216,21 +226,26 @@ export function linkSigns(links: readonly string[]): MessageSign[] {
   return links.some((link) => hasNameBeforeHost(unwrapLink(link))) ? ['nameBeforeHost'] : [];
 }
 
-function wordSigns(text: string, links: readonly string[]): MessageSign[] {
-  let rest = readableText(text);
+/** Stands for a link that was taken out of the message. */
+const LINK_MARK = '\uE000';
+
+function wordSigns(text: string, links: readonly string[]): SignQuotes {
+  let rest = readableText(text).replaceAll(LINK_MARK, ' ');
   for (const link of links) {
     // The words of a link are for the scan. Links typed without a scheme are found with one.
-    rest = rest.replaceAll(link, ' ').replaceAll(link.replace(/^https:\/\//, ''), ' ');
+    rest = rest
+      .replaceAll(link, ` ${LINK_MARK} `)
+      .replaceAll(link.replace(/^https:\/\//, ''), ` ${LINK_MARK} `);
   }
   const clauses = rest
     // A mail breaks its lines in the middle of a sentence.
     .replace(/(?<![.!?;:,…\s])[^\S\n]*\n(?=\p{Ll})/gu, ' ')
     .split(/[\n!?;,…]+|\.(?!\w)|[.:](?=\s)/)
-    .map(plainWords)
-    .filter((clause) => clause !== '');
-  const whole = clauses.join(' ');
+    .map((written) => ({ written, clause: plainWords(written) }))
+    .filter(({ clause }) => clause !== '');
+  const whole = clauses.map(({ clause }) => clause).join(' ');
   if (whole.split(' ').length < MIN_WORDS || PUBLIC_ADVICE.test(whole)) {
-    return [];
+    return {};
   }
 
   const leadsSomewhere = links.length > 0 || LINK_ELSEWHERE.test(whole);
@@ -241,26 +256,65 @@ function wordSigns(text: string, links: readonly string[]): MessageSign[] {
     app: OFFICIAL_STORE.test(whole),
     threat: PLANNED_WORK.test(whole),
   };
-  const has = (sign: MessageSign, pattern: RegExp | undefined) =>
-    pattern !== undefined &&
-    isExplained[sign] !== true &&
-    clauses.some((clause) => {
+  const quoteOf = (sign: MessageSign, pattern: RegExp | undefined): string | undefined => {
+    if (pattern === undefined || isExplained[sign] === true) {
+      return undefined;
+    }
+    for (const { written, clause } of clauses) {
       const match = pattern.exec(clause);
       if (match === null) {
-        return false;
+        continue;
       }
-      if (sign === 'secret' || sign === 'app' || sign === 'login') {
-        return !ADVICE_NOT_TO.test(clause.slice(0, match.index));
+      const before = clause.slice(0, match.index);
+      const isAdvice =
+        sign === 'secret' || sign === 'app' || sign === 'login'
+          ? ADVICE_NOT_TO.test(before)
+          : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
+            sign === 'hide' && PROTECTED_THING.test(clause);
+      if (!isAdvice) {
+        return excerpt(written, wordCount(before));
       }
-      // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
-      return sign !== 'hide' || !PROTECTED_THING.test(clause);
-    });
-  const asksForMoney = has('pay', PATTERNS.pay);
-  const signs = MESSAGE_SIGNS.filter(
-    (sign) => has(sign, PATTERNS[sign]) || (asksForMoney && has(sign, PATTERNS_WITH_MONEY[sign])),
-  );
+    }
+    return undefined;
+  };
+  const asksForMoney = quoteOf('pay', PATTERNS.pay) !== undefined;
+  const quotes: SignQuotes = {};
+  for (const sign of MESSAGE_SIGNS) {
+    const quote =
+      quoteOf(sign, PATTERNS[sign]) ?? (asksForMoney ? quoteOf(sign, PATTERNS_WITH_MONEY[sign]) : undefined);
+    if (quote !== undefined) {
+      quotes[sign] = quote;
+    }
+  }
   // Everyday messages have deadlines too.
-  return signs.length === 1 && signs[0] === 'hurry' && !leadsSomewhere ? [] : signs;
+  return Object.keys(quotes).join() === 'hurry' && !leadsSomewhere ? {} : quotes;
+}
+
+const MAX_QUOTE_WORDS = 18;
+const MAX_WORD_LENGTH = 40;
+
+/** At most {@link MAX_QUOTE_WORDS} words of {@link written}, from shortly before the plain word at {@link index}. */
+function excerpt(written: string, index: number): string {
+  const words = written.replaceAll(LINK_MARK, '(link)').trim().split(/\s+/);
+  let start = 0;
+  if (words.length > MAX_QUOTE_WORDS) {
+    let seen = 0;
+    while (start < words.length - 1 && seen < index) {
+      seen += wordCount(plainWords(words[start] ?? ''));
+      start++;
+    }
+    start = Math.max(0, Math.min(start - 3, words.length - MAX_QUOTE_WORDS));
+  }
+  const end = start + MAX_QUOTE_WORDS;
+  const shown = words
+    .slice(start, end)
+    .map((word) => (word.length > MAX_WORD_LENGTH ? `${word.slice(0, MAX_WORD_LENGTH)}…` : word))
+    .join(' ');
+  return `${start > 0 ? '… ' : ''}${shown}${end < words.length ? ' …' : ''}`;
+}
+
+function wordCount(plain: string): number {
+  return plain.trim() === '' ? 0 : plain.trim().split(' ').length;
 }
 
 /** Whole words only: a match never begins or ends inside another word. */

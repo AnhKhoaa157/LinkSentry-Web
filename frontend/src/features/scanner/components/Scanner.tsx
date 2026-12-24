@@ -24,7 +24,7 @@ import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { relatedScam } from '@/features/scams/relatedScam';
-import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
+import { readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { readTransfer } from '@/features/scanner/qr/transferCode';
@@ -84,8 +84,18 @@ export function Scanner() {
     const notice = hasPendingSharedLaunch() ? 'receiving' : text !== '' ? 'sample' : null;
     return kept?.view ?? { ...EMPTY_VIEW, text, notice };
   });
-  const { text, phone, transfer, freeMailbox, messageLinks, signs, messagePhones, clientError, notice } =
-    view;
+  const {
+    text,
+    phone,
+    transfer,
+    freeMailbox,
+    messageLinks,
+    signs,
+    quotes,
+    messagePhones,
+    clientError,
+    notice,
+  } = view;
   const qrReaderRef = useRef<QrReaderHandle>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messageLinksRef = useRef<HTMLParagraphElement>(null);
@@ -140,7 +150,7 @@ export function Scanner() {
       const sender = links.length === 0 ? readSender(submitted) : null;
       const url = sender === null ? (links[0] ?? '') : `https://${sender.domain}`;
 
-      const inMessage = { signs: messageSigns(submitted), messagePhones: findCostlyNumbers(submitted) };
+      const inMessage = { ...readMessage(submitted), messagePhones: findCostlyNumbers(submitted) };
       if (sender?.isFreeMailbox) {
         show({ ...inMessage, freeMailbox: sender.domain });
         return;
@@ -282,7 +292,7 @@ export function Scanner() {
   const signsPanel =
     signs.length + messagePhones.length > 0 ? (
       <>
-        <MessageSigns signs={signs} helpLink={helpLink} storyLink={storyLink} />
+        <MessageSigns signs={signs} quotes={quotes} helpLink={helpLink} storyLink={storyLink} />
         <MessagePhones phones={messagePhones} />
       </>
     ) : null;

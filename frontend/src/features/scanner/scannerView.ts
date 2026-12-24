@@ -1,4 +1,4 @@
-import type { MessageSign } from '@/features/scanner/messageSigns';
+import type { MessageSign, SignQuotes } from '@/features/scanner/messageSigns';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
 import type { Transfer } from '@/features/scanner/qr/transferCode';
 
@@ -27,6 +27,7 @@ export interface ScannerView {
   readonly freeMailbox: string | null;
   readonly messageLinks: readonly string[];
   readonly signs: readonly MessageSign[];
+  readonly quotes: SignQuotes;
   readonly messagePhones: readonly PhoneNumber[];
   /** The key of its text, which follows the language of the page. */
   readonly clientError: string | null;
@@ -40,6 +41,7 @@ export const EMPTY_VIEW: ScannerView = {
   freeMailbox: null,
   messageLinks: [],
   signs: [],
+  quotes: {},
   messagePhones: [],
   clientError: null,
   notice: null,
