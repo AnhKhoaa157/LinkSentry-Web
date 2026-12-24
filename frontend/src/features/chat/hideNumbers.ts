@@ -21,20 +21,37 @@ const CODE_BEFORE_NAME = new RegExp(
   'giu',
 );
 
+const PASSWORD_NAME = '(?<![\\p{L}\\d])(?:mật khẩu|mat khau|mk|pass|password|passcode)(?![\\p{L}\\d])';
+/** A word right after "mật khẩu:" or "mk =", whatever it is made of. */
+const PASSWORD_AFTER_COLON = new RegExp(`(${PASSWORD_NAME}[^\\n:=.?!]{0,30}[:=]\\s*)([^\\s]{4,64})`, 'giu');
+/** Further on, only a word that mixes letters with digits or symbols, as no ordinary word does. */
+const PASSWORD_NEARBY = new RegExp(
+  `(${PASSWORD_NAME}(?:[ \\t]+[\\p{L}\\d]+){0,6}?[ \\t]+)((?=\\S*\\p{L})(?=\\S*[\\d@#$%^&*_+])\\S{5,64})`,
+  'giu',
+);
+/** "500k", "20tr", "8h30" and "24h" mix them too. */
+const AMOUNT_OR_TIME = /^\d[\d.,]*\p{L}{1,5}\d{0,2}[.,;!?)]*$/u;
+/** An account number shorter than the ones that {@link LONG_NUMBER} takes. */
+const SHORT_ACCOUNT =
+  /(?<![\p{L}\d])(stk|số tài khoản|so tai khoan|số tk|so tk|account number)((?:\s*:|\s+(?:là|la|is))?\s*)\d{5,7}(?![\d.,]*\d)/giu;
+
 const DATE = /^\d{1,2}[ -]\d{1,2}[ -]\d{4}$/;
 /** Hotlines are public, and people ask whether one is real. */
 const HOTLINE = /^1[89]00/;
 const STARTS_WITH_UNIT = new RegExp(`^${UNIT}`, 'iu');
 
 /**
- * The text as the assistant may see it. Someone in a hurry may paste a card number or an OTP, which
- * no answer needs. Amounts of money stay.
+ * The text as the assistant may see it. Someone in a hurry may paste a card number, a password or an
+ * OTP, which no answer needs. Amounts of money stay.
  */
 export function hideNumbers(text: string): string {
   return (
     text
       // Digits of another width, spaces that do not break, and accents typed as separate characters.
       .normalize('NFKC')
+      .replace(PASSWORD_AFTER_COLON, hidePassword)
+      .replace(PASSWORD_NEARBY, hidePassword)
+      .replace(SHORT_ACCOUNT, '$1$2***')
       .replace(NUMBER_WITH_DOTS, '***')
       .replace(AREA_CODE, '***')
       .replace(LONG_NUMBER, (number, at: number, whole: string) =>
@@ -47,4 +64,12 @@ export function hideNumbers(text: string): string {
       .replace(CODE_BEFORE_NAME, '***')
       .replace(CODE, '$1***')
   );
+}
+
+function hidePassword(whole: string, before: string, password: string): string {
+  if (AMOUNT_OR_TIME.test(password)) {
+    return whole;
+  }
+  // A full stop or a comma may end the sentence, or be part of the password: hiding it is safer.
+  return `${before}***`;
 }
