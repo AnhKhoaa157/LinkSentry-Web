@@ -374,4 +374,94 @@ export const SCAM_TYPES: readonly ScamType[] = [
       },
     },
   },
+  {
+    id: 'buyer',
+    sample:
+      'Chị ơi em đã chuyển khoản mua hàng rồi ạ. Chị bấm https://nhan-tien-nhanh.top/nhan rồi đăng nhập ngân hàng để nhận tiền giúp em.',
+    copy: {
+      vi: {
+        title: 'Người mua giả gửi link nhận tiền',
+        story:
+          'Người đang đăng bán hàng được hỏi mua rất nhanh, rồi nhận một link hoặc mã QR “để nhận tiền”. Trang đó lấy mật khẩu và mã OTP.',
+        signs: [
+          'Muốn nhận tiền mà phải đăng nhập hoặc nhập OTP.',
+          'Không xem hàng, không trả giá, trả tiền ngay.',
+          'Gửi ảnh chuyển khoản nhưng tài khoản chưa có tiền.',
+        ],
+        advice: 'Nhận tiền chỉ cần số tài khoản. Không nhập mật khẩu hay OTP theo link người mua gửi.',
+      },
+      en: {
+        title: 'Fake buyer with a link to get paid',
+        story:
+          'Someone buys what you are selling at once, then sends a link or QR code “to receive the money”. The page takes your password and OTP.',
+        signs: [
+          'You must sign in or enter an OTP to receive money.',
+          'No questions about the item and no haggling.',
+          'A picture of a transfer, but no money in your account.',
+        ],
+        advice:
+          'Receiving money only needs your account number. Never enter a password or OTP on a buyer’s link.',
+      },
+    },
+  },
+  {
+    id: 'vote',
+    sample:
+      'Em ơi bình chọn cho bé nhà chị thi vẽ với nhé. Em vào https://binhchon-betho.top/vote rồi đăng nhập Facebook để bỏ phiếu.',
+    copy: {
+      vi: {
+        title: 'Nhờ bình chọn để chiếm tài khoản',
+        story:
+          'Tài khoản của người quen nhắn nhờ bình chọn, xem ảnh hay nhận quà. Trang đó đòi đăng nhập, rồi kẻ gian chiếm tài khoản và đi mượn tiền bạn bè.',
+        signs: [
+          'Link đòi đăng nhập Facebook, Zalo hay Google để bỏ phiếu.',
+          'Hỏi xin mã xác nhận vừa gửi về điện thoại.',
+          'Người quen bỗng nhắn khác giọng thường ngày.',
+        ],
+        advice: 'Gọi điện hỏi lại người đó. Không đăng nhập, không đọc mã xác nhận cho ai.',
+      },
+      en: {
+        title: 'Vote for me, then your account is taken',
+        story:
+          'A friend’s account asks you to vote, look at a photo or claim a gift. The page asks you to sign in; the account is taken over and used to borrow money from friends.',
+        signs: [
+          'A link that needs your Facebook, Zalo or Google sign-in to vote.',
+          'A request for the code just sent to your phone.',
+          'A friend who suddenly does not sound like themselves.',
+        ],
+        advice: 'Call that person. Do not sign in, and never read a verification code to anyone.',
+      },
+    },
+  },
+  {
+    id: 'sextortion',
+    sample:
+      'Anh đã quay lại cuộc gọi video nhạy cảm của em. Chuyển 20 triệu trong hôm nay, không anh phát tán clip cho gia đình và đồng nghiệp.',
+    copy: {
+      vi: {
+        title: 'Dọa phát tán ảnh, clip riêng tư',
+        story:
+          'Kẻ gian dụ gọi video hoặc ghép mặt vào ảnh, clip, rồi đòi tiền để không gửi cho người quen. Trả một lần thì họ đòi tiếp.',
+        signs: [
+          'Đe gửi cho gia đình, bạn bè, công ty.',
+          'Đòi tiền gấp, thường bằng chuyển khoản hoặc tiền ảo.',
+          'Bắt giữ kín, không cho hỏi ai.',
+        ],
+        advice:
+          'Đừng trả tiền. Chụp lại tin nhắn, chặn tài khoản, báo công an và kể cho một người bạn tin tưởng.',
+      },
+      en: {
+        title: 'Threats to share private pictures',
+        story:
+          'Someone lures you into a video call, or puts your face into pictures, then demands money not to send them to people you know. Paying once brings more demands.',
+        signs: [
+          'A threat to send them to family, friends or your workplace.',
+          'Money wanted urgently, often by transfer or cryptocurrency.',
+          'Orders to keep it to yourself.',
+        ],
+        advice:
+          'Do not pay. Keep the messages, block the account, report it to the police and tell a person you trust.',
+      },
+    },
+  },
 ];
