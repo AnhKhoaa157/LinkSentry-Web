@@ -66,6 +66,14 @@ final class AnalyzerFixture {
             List.of("dichvucong", "vneid", "bocongan", "congan", "csgt", "bhxh", "baohiemxahoi", "vssid", "chinhphu",
                     "gdt", "thuedientu", "tongcucthue", "cucthue", "sbv", "nganhangnhanuoc", "toaan", "vienkiemsat",
                     "vksnd");
+    private static final List<String> NUMBERED_NAME_WORDS = List.of(
+            "support", "help", "review", "protec", "safety", "secur", "account", "business",
+            "confirm", "verif", "complian", "appeal", "recover", "information", "invoice",
+            "payment", "page", "login", "market", "item", "offer", "delivery", "booking", "checkin",
+            "transaction", "refund", "identity", "copyright", "contact", "violation", "update",
+            "case", "ticket", "order", "hotro", "xacnhan", "xacminh", "kiemtra", "thongbao",
+            "khieunai", "xetduyet", "dinhdanh");
+
     private static final List<String> FREE_PAGE_WORDS = List.of(
             "login", "logins", "signin", "sign-in", "logon", "verify", "verified", "verification",
             "account", "accounts", "secure", "confirm", "appeal", "appeals", "violation",
@@ -93,7 +101,8 @@ final class AnalyzerFixture {
                     .split(","));
     private static final List<String> FUSED_WORDS = List.of(
             "quoc-gia", "ngan-hang", "dich-vu", "cong-an", "dien-luc", "dau-tu", "tang-truong", "lucky", "khuyen-mai", "uu-dai", "qua-tang", "tri-an", "ho-tro", "cskh", "khach-hang", "khach-san",
-            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet", "freefire", "lien-quan");
+            "vay-tien", "tin-dung", "ke-khai", "cong-thong-tin", "dich-vu-cong", "wallet", "freefire", "lien-quan",
+            "mall", "seller", "wholesale", "suite", "update", "security", "secure", "support", "account", "check");
     private static final List<String> ABUSED_TLDS =
             List.of("top", "xyz", "icu", "vip", "club", "cyou", "sbs", "cfd", "buzz", "lat", "bond", "xin", "win", "bid", "loan",
                     "tk", "ml", "ga", "cf", "gq", "click", "support", "help", "bar", "casa", "monster");
@@ -166,7 +175,7 @@ final class AnalyzerFixture {
             new Brand("vnpt", "VNPT", List.of("vnpt", "vinaphone"), List.of("vnpt.vn", "vnpt.com.vn", "vinaphone.com.vn", "vnpt-ca.vn", "vnpt-invoice.com.vn", "vnpt-technology.vn")),
             new Brand("vnpost", "Bưu điện Việt Nam", List.of("vnpost", "vietnampost"), List.of(), List.of("vnpost.vn", "vietnampost.vn"), 0),
             new Brand("jtexpress", "J&T Express", List.of("jtexpress"), List.of(), List.of("jtexpress.vn", "jtexpress.com", "jtexpress.sg", "jtexpress.my", "jtexpress.ph", "jtexpress.co.th", "jtexpress.com.br", "jtexpress.com.cn"), 0),
-            new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), 0),
+            new Brand("tiktok", "TikTok", List.of("tiktok", "tiktokshop"), List.of(), List.of("tiktok.com", "tiktokshop.com", "tiktokv.com", "tiktokcdn.com"), 0, false, List.of("tiktokshop")),
             new Brand("netflix", "Netflix", List.of("netflix"), List.of("netflix.com", "netflix.net", "netflix.shop")),
             new Brand("shb", "SHB", List.of("shbbank", "shbfinance"), List.of("shb"), List.of("shb.com.vn", "shb.la"), 1),
             new Brand("ocb", "OCB", List.of("ocbbank", "ocbomni"), List.of("ocb"), List.of("ocb.com.vn"), 0),
@@ -190,8 +199,8 @@ final class AnalyzerFixture {
             new Brand("thegioididong", "Thế Giới Di Động", List.of("thegioididong"), List.of(), List.of("thegioididong.com"), 1),
             new Brand("dienmayxanh", "Điện Máy Xanh", List.of("dienmayxanh"), List.of(), List.of("dienmayxanh.com"), 1),
             new Brand("fptshop", "FPT Shop", List.of("fptshop"), List.of(), List.of("fptshop.com.vn"), 0),
-            new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), 1),
-            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com", "icloud.com.cn"), 0, false, List.of("icloud")),
+            new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), 1, true),
+            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com", "icloud.com.cn"), 0, true, List.of("icloud")),
             new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com", "paypal.me"), 0, false, List.of("paypal")),
             new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), 0),
             new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), 0),
@@ -228,11 +237,11 @@ final class AnalyzerFixture {
             new Brand("vetc", "VETC", List.of("vetc"), List.of(), List.of("vetc.com.vn"), 0),
             new Brand("epass", "ePass", List.of("epassvdtc", "vdtc", "giaothongso"), List.of("epass"), List.of("giaothongso.com.vn", "epass-vdtc.com.vn"), 0),
             new Brand("grab", "Grab", List.of("grabvn", "grabfood"), List.of("grab"), List.of("grab.com"), 0),
-            new Brand("whatsapp", "WhatsApp", List.of("whatsappvn"), List.of("whatsapp"), List.of("whatsapp.com", "whatsapp.net", "wa.me"), 0, false, List.of("whatsapp")),
+            new Brand("whatsapp", "WhatsApp", List.of("whatsappvn"), List.of("whatsapp"), List.of("whatsapp.com", "whatsapp.net", "wa.me", "whatsappbusiness.com"), 0, false, List.of("whatsapp")),
             new Brand("uniswap", "Uniswap", List.of("uniswap"), List.of(), List.of("uniswap.org"), 1, true),
             new Brand("pancakeswap", "PancakeSwap", List.of("pancakeswap"), List.of(), List.of("pancakeswap.finance"), 1, true),
-            new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1),
-            new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0),
+            new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1, true),
+            new Brand("trezor", "Trezor", List.of("trezor"), List.of(), List.of("trezor.io"), 0, true),
             new Brand("kraken", "Kraken", List.of("krakenvn"), List.of("kraken"), List.of("kraken.com"), 0),
             new Brand("vcbf", "VCBF", List.of("vcbf"), List.of(), List.of("vcbf.com"), 0),
             new Brand("google", "Google", List.of("google", "googlevn"), List.of("gmail", "youtube"), List.of("google.com", "google.*", "*.google", "youtube.com", "youtube.*", "gmail.com", "google.org", "google.net", "google.dev", "google-analytics.com", "google.github.io"), 0),
@@ -255,7 +264,9 @@ final class AnalyzerFixture {
         AnalysisRule abusedTld = new OftenAbusedTldRule(ABUSED_TLDS);
         FusedBrandName fusedNames =
                 new FusedBrandName(abusedTld, Stream.concat(LURES.stream(), FUSED_WORDS.stream()).toList());
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, LURES, fusedNames);
+        AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
+        AnalysisRule brandMismatch =
+                new BrandDomainMismatchRule(brandRegistry, abusedTld, LURES, fusedNames, freeHostingPage);
         AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry, fusedNames);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(KNOWN_SHORTENERS);
@@ -264,7 +275,6 @@ final class AnalyzerFixture {
         AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(
                 brandRegistry, FREE_PATH_HOSTS, FREE_HOSTS, List.of(brandMismatch, brandLookalike));
         AnalysisRule brandInFreePagePath = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
-        AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
                 List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandInFreePagePath);
@@ -283,7 +293,8 @@ final class AnalyzerFixture {
                                                 .flatMap(brand -> brand.officialDomains().stream()))
                                 .toList(),
                         FREE_HOSTS,
-                        FREE_PAGE_WORDS),
+                        FREE_PAGE_WORDS,
+                        NUMBERED_NAME_WORDS),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

@@ -91,7 +91,7 @@ class BrandLookalikeRuleTest {
         "ff.member.gaerna.vn, true",
         "ff-login-garenaa.com, true",
         "login2-garenna.com, true",
-        "my-garenna.com, false",
+        "my-garewa.com, false",
         "guild.arena.net, false",
         "login-arena.com, false",
         "gardena.com, false",
@@ -103,17 +103,48 @@ class BrandLookalikeRuleTest {
         assertThat(garena.analyze(urlFor(host, host, List.of(), "/")).isPresent()).isEqualTo(fires);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "gerana.vn, true",
+        "my-ganera.com, true",
+        "my-garenna.com, true",
+        "ttgarena.com, false",
+        "aregna.com, false",
+        "garenaxx.com, false",
+        "garena.com, false",
+    })
+    @DisplayName("a name with its letters moved or one repeated fires, with the first letter in place")
+    void jumbledLetters(String host, boolean fires) {
+        BrandLookalikeRule garena =
+                ruleFor(new Brand("garena", "Garena", List.of("garena"), List.of(), List.of("garena.vn"), 0));
+
+        assertThat(garena.analyze(urlFor(host, host, List.of(), "/")).isPresent()).isEqualTo(fires);
+    }
+
+    @Test
+    @DisplayName("jumbled letters never fire for another brand's own name or a six-letter bank")
+    void jumbledLettersLeaveOtherNamesAlone() {
+        BrandLookalikeRule banks = ruleFor(
+                new Brand("vietbank", "VietBank", List.of("vietbank"), List.of(), List.of("vietbank.com.vn"), 0),
+                new Brand("vietabank", "VietABank", List.of("vietabank"), List.of(), List.of("vietabank.com.vn"), 0),
+                new Brand("abbank", "ABBANK", List.of("abbank"), List.of(), List.of("abbank.vn"), 0));
+
+        assertThat(banks.analyze(urlFor("vietabank.com", "vietabank.com", List.of(), "/"))).isEmpty();
+        assertThat(banks.analyze(urlFor("ababank.com", "ababank.com", List.of(), "/"))).isEmpty();
+        assertThat(banks.analyze(urlFor("vietbnak.com", "vietbnak.com", List.of(), "/"))).isPresent();
+    }
+
     @Test
     @DisplayName("two mistyped letters fire only for a brand that allows them, and only in the whole label")
     void twoEditsFireOnlyWhereAllowed() {
         BrandLookalikeRule two = ruleFor(new Brand(
                 "vietcombank", "Vietcombank", List.of("vietcombank"), List.of(), List.of("vietcombank.com.vn"), 2));
 
-        assertThat(two.analyze(urlFor("vietconbamk.com", "vietconbamk.com", List.of(), "/"))).isPresent();
+        assertThat(two.analyze(urlFor("vietconbark.com", "vietconbark.com", List.of(), "/"))).isPresent();
         assertThat(two.analyze(urlFor("vetcombanks.com", "vetcombanks.com", List.of(), "/"))).isPresent();
-        assertThat(two.analyze(urlFor("vietconbamks.com", "vietconbamks.com", List.of(), "/"))).isEmpty();
-        assertThat(two.analyze(urlFor("my-vietconbamk.com", "my-vietconbamk.com", List.of(), "/"))).isEmpty();
-        assertThat(rule.analyze(urlFor("vietconbamk.com", "vietconbamk.com", List.of(), "/"))).isEmpty();
+        assertThat(two.analyze(urlFor("vietconbarks.com", "vietconbarks.com", List.of(), "/"))).isEmpty();
+        assertThat(two.analyze(urlFor("my-vietconbark.com", "my-vietconbark.com", List.of(), "/"))).isEmpty();
+        assertThat(rule.analyze(urlFor("vietconbark.com", "vietconbark.com", List.of(), "/"))).isEmpty();
     }
 
     @Test
@@ -280,9 +311,9 @@ class BrandLookalikeRuleTest {
         assertThat(finding.get().evidence()).contains("Vietcombank").doesNotContain("Techcombank");
     }
 
-    private static BrandLookalikeRule ruleFor(Brand brand) {
+    private static BrandLookalikeRule ruleFor(Brand... brands) {
         return new BrandLookalikeRule(
-                new BrandRegistry(List.of(brand)),
+                new BrandRegistry(List.of(brands)),
                 new FusedBrandName(new OftenAbusedTldRule(List.of("top")), List.of("login")));
     }
 

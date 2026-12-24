@@ -386,7 +386,7 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     id: 'whatsapp',
     name: 'WhatsApp',
     group: 'online',
-    domains: ['whatsapp.com', 'whatsapp.net', 'wa.me'],
+    domains: ['whatsapp.com', 'whatsapp.net', 'wa.me', 'whatsappbusiness.com'],
     words: 'whatsappvn',
   },
   {
