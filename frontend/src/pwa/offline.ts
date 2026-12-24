@@ -24,6 +24,9 @@ function isAppFile(path: string): boolean {
 const isPage = (response: Response) =>
   response.ok && (response.headers.get('content-type') ?? '').includes('text/html');
 
+/** The host answers a file that is gone with the page itself. */
+const isWanted = (name: string, response: Response) => response.ok && isPage(response) === (name === PAGE);
+
 /** Whether {@link respond} should answer the request; every other one is left to the browser. */
 export function isKeptOffline(request: Request, origin: string): boolean {
   const url = new URL(request.url);
@@ -34,24 +37,32 @@ export function isKeptOffline(request: Request, origin: string): boolean {
   );
 }
 
-/** Answers from the network, and from what was kept only when the network cannot be reached. */
+/**
+ * Answers from the network. What was kept is for when the network cannot be reached, or when it
+ * does not have the file: a newer version went live since the page was opened.
+ */
 export async function respond(
   request: Request,
   waitUntil: (work: Promise<unknown>) => void,
 ): Promise<Response> {
-  const isNavigation = request.mode === 'navigate';
-  const name = isNavigation ? PAGE : new URL(request.url).pathname;
+  const name = request.mode === 'navigate' ? PAGE : new URL(request.url).pathname;
+  const kept = async () => (await caches.open(OFFLINE_CACHE)).match(name);
+  let response: Response;
   try {
-    const response = await fetch(request);
-    waitUntil(keep(name, response.clone()).catch(() => undefined));
-    return response;
+    response = await fetch(request);
   } catch (error) {
-    const kept = await (await caches.open(OFFLINE_CACHE)).match(name);
-    if (kept === undefined) {
+    const copy = await kept();
+    if (copy === undefined) {
       throw error;
     }
-    return kept;
+    return copy;
   }
+  if (isWanted(name, response)) {
+    waitUntil(keep(name, response.clone()).catch(() => undefined));
+    return response;
+  }
+  // The answer of the network for a page always counts, also when it is an error.
+  return name === PAGE ? response : ((await kept().catch(() => undefined)) ?? response);
 }
 
 /** Keeps the page and the files it starts with, which were loaded before the worker was there. */
@@ -67,8 +78,7 @@ export async function keepStart(): Promise<void> {
 }
 
 async function keep(name: string, response: Response): Promise<void> {
-  // The host answers a file that is gone with the page itself.
-  if (!response.ok || isPage(response) !== (name === PAGE)) {
+  if (!isWanted(name, response)) {
     return;
   }
   const cache = await caches.open(OFFLINE_CACHE);
