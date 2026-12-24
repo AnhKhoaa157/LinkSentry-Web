@@ -633,6 +633,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Đòi mã OTP, ảnh căn cước hoặc quay khuôn mặt qua cuộc gọi.',
           'Gửi link hoặc ứng dụng ngoài kho chính thức.',
           'Bảo bấm dãy số bắt đầu bằng *21*, tức là chuyển cuộc gọi của bạn sang máy của họ.',
+          'Bảo nhắn “DS…” gửi 901 để “nâng cấp SIM”, tức là chuyển số của bạn sang SIM của họ.',
         ],
         advice:
           'Hãy cúp máy rồi tự xem trong VNeID, ứng dụng của nhà mạng hoặc ra cửa hàng. SIM bỗng mất sóng thì gọi ngay nhà mạng và ngân hàng bằng máy khác.',
@@ -646,6 +647,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Requests for an OTP, a picture of your ID or a scan of your face during the call.',
           'A link or an app from outside the official store.',
           'A code to dial that starts with *21*, which sends your calls to their phone.',
+          'A text such as “DS…” to 901 to “upgrade the SIM”, which moves your number to their SIM.',
         ],
         advice:
           'Hang up and check in VNeID, in the app of the carrier or at one of its shops. If the SIM suddenly loses its signal, call the carrier and your bank from another phone at once.',

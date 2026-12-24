@@ -407,9 +407,10 @@ export const vi: Record<TranslationKey, string> = {
     'Tên đó không phải nơi link dẫn tới. LinkSentry đã bỏ nó và chỉ kiểm tra địa chỉ thật ở phía sau.',
   'scanner.signs.secret.what': 'Tin đòi mã OTP, mật khẩu hoặc số thẻ.',
   'scanner.signs.secret.advice': 'Ngân hàng không hỏi những thứ này qua tin nhắn hay điện thoại.',
-  'scanner.signs.forward.what': 'Tin bảo bấm một dãy số chuyển cuộc gọi của bạn sang máy khác.',
+  'scanner.signs.forward.what':
+    'Tin bảo bấm hoặc nhắn một cú pháp chuyển cuộc gọi hay số của bạn sang máy khác.',
   'scanner.signs.forward.advice':
-    'Người kia sẽ nghe được cả cuộc gọi đọc mã OTP. Đừng bấm. Đã lỡ bấm thì bấm ##21# rồi nút gọi để tắt.',
+    'Người kia sẽ nhận được cả mã OTP của bạn. Đừng làm theo. Lỡ bấm *21* thì bấm ##21# rồi nút gọi để tắt. Lỡ nhắn cú pháp đổi SIM thì gọi ngay nhà mạng và ngân hàng.',
   'scanner.signs.scan.what': 'Tin nhờ quét mã QR để nhận, xem hoặc xác nhận điều gì đó.',
   'scanner.signs.scan.advice':
     'Quét bằng Zalo, Telegram hay WhatsApp, mã như vậy có thể mở tài khoản của bạn trên máy của họ. Đừng quét bằng các ứng dụng đó. Muốn biết mã làm gì, hãy chọn ảnh có mã ở đây.',

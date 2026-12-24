@@ -417,9 +417,10 @@ export const en = {
     'That name is not where the link leads. LinkSentry left it out and checks only the real address after it.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
-  'scanner.signs.forward.what': 'It has you dial a code that sends your calls to another phone.',
+  'scanner.signs.forward.what':
+    'It has you dial or text a code that moves your calls or your number to another phone.',
   'scanner.signs.forward.advice':
-    'The other side would then get the call that reads out an OTP. Do not dial it. If you did, dial ##21# and press call to turn it off.',
+    'The other side would then get your OTPs too. Do not do it. If you dialled *21*, dial ##21# and press call to turn it off. If you sent the text that changes the SIM, call your carrier and your bank at once.',
   'scanner.signs.scan.what': 'It asks you to scan a QR code to get, see or confirm something.',
   'scanner.signs.scan.advice':
     'Scanned with Zalo, Telegram or WhatsApp, such a code can open your account on their computer. Do not scan it with those apps. Choose the picture of the code here to see what it does.',
