@@ -138,8 +138,24 @@ function enabled(text: string): string {
     .replace(DECORATIVE, (letters) => letters.normalize('NFKC'))
     .replace(DISABLED_SCHEME, 'http$1$2://')
     .replace(DISABLED_FULL_STOP, '.')
-    .replace(SPACED_LINK, (written) => written.replace(/ (?:\. ?|chấm )/giu, '.'))
+    .replace(SPACED_LINK, (written) => (isSentenceEnd(written) ? written : joined(written)))
     .replace(BARE_IP, 'http://$&');
+}
+
+function joined(written: string): string {
+  return written.replace(/ (?:\. ?|chấm )/giu, '.');
+}
+
+/**
+ * Tells "ở kho-2 . shop mở" from "vcb-xacthuc . top": with a space on both sides, an ending that is
+ * also a word needs a long name with a hyphen before it.
+ */
+function isSentenceEnd(written: string): boolean {
+  const [name = '', ending] = written.split(' . ');
+  if (ending === undefined || /^(?:com|net|org|vn|xyz|icu)(?![a-z])/i.test(ending)) {
+    return false;
+  }
+  return /^[A-Z]/.test(ending) || !/^(?=.{8})[a-z\d]+-[a-z\d-]+$/i.test(name);
 }
 
 /** The links in {@link run}, a piece of text without spaces. */
