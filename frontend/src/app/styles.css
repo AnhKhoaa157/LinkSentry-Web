@@ -1444,6 +1444,42 @@
   margin: 14mm;
 }
 
+/* Written in index.html: only seen when the app has not started after a while. */
+.start-help {
+  max-width: 32rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 20vh 1.25rem 0;
+  color: var(--content-primary);
+  line-height: 1.75;
+  animation: start-help 1ms 6s both;
+}
+
+.start-help h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.start-help p {
+  margin-top: 1rem;
+}
+
+.start-help a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes start-help {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
 @media print {
   .site-header,
   .site-footer,

@@ -550,3 +550,18 @@ test('explains the answers of the quiz', async ({ page, api }) => {
   await expectAccessible(page);
   expect(api.postsTo('/scans')).toEqual([]);
 });
+
+test('says so when the app cannot be loaded', async ({ page }) => {
+  await page.route('**/assets/index-*.js', (route) => route.abort());
+  await page.goto('/');
+  const message = page.getByText('LinkSentry chưa tải được');
+  await expect(message).toBeHidden();
+  await expect(message).toBeVisible({ timeout: 10_000 });
+  await expectAccessible(page);
+
+  // The network is back.
+  await page.unroute('**/assets/index-*.js');
+  await page.getByRole('link', { name: 'tải lại trang' }).click();
+  await expect(page.getByRole('button', { name: 'Kiểm tra', exact: true })).toBeVisible();
+  await expect(message).toHaveCount(0);
+});

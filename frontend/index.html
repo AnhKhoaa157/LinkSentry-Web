@@ -31,7 +31,16 @@
     <title>LinkSentry: link này có gì đáng ngờ?</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- The app replaces this when it starts. It shows after a while, for when the app cannot be loaded. -->
+      <main class="start-help">
+        <h1>LinkSentry chưa tải được</h1>
+        <p>Kiểm tra mạng rồi <a href="">tải lại trang</a>.</p>
+        <p lang="en">
+          LinkSentry has not loaded. Check your connection, then <a href="">reload the page</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
