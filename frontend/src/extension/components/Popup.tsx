@@ -13,6 +13,8 @@ import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
+import { SitesToAsk } from '@/features/official/MentionedSites';
+import { OFFICIAL_SITES, type OfficialSite } from '@/features/official/officialSites';
 import { helpPath } from '@/features/help/helpPart';
 import { relatedScam } from '@/features/scams/relatedScam';
 import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
@@ -78,6 +80,7 @@ export function Popup() {
   const [isSelectionEmpty, setIsSelectionEmpty] = useState(false);
   const [isMessage, setIsMessage] = useState(false);
   const [signs, setSigns] = useState<readonly MessageSign[]>([]);
+  const [sites, setSites] = useState<readonly OfficialSite[]>([]);
   const [phones, setPhones] = useState<readonly PhoneNumber[]>([]);
   const [sender, setSender] = useState<string | null>(null);
   const [paymentCode, setPaymentCode] = useState<string | null>(null);
@@ -123,6 +126,7 @@ export function Popup() {
       }
       const [first, ...others] = pending.urls;
       setSigns(pending.signs);
+      setSites(OFFICIAL_SITES.filter(({ id }) => pending.sites.includes(id)));
       setPhones(pending.phones.map(readPhoneNumber).filter((phone) => phone !== null));
       setSender(pending.sender);
       setPaymentCode(pending.code);
@@ -193,6 +197,7 @@ export function Popup() {
     }
 
     setSigns([]);
+    setSites([]);
     setPhones([]);
     setSender(null);
     setPaymentCode(null);
@@ -360,6 +365,8 @@ export function Popup() {
             }
           />
         ) : null}
+
+        {signs.length + phones.length > 0 || isUnclear ? <SitesToAsk sites={sites} titleAs="h2" /> : null}
 
         {transfer !== null ? (
           <TransferResult transfer={transfer} titleAs="h2" payLink={payLink} />

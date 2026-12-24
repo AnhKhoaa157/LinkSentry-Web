@@ -89,6 +89,17 @@ test('points out the scam signs in a selected text without a link, and sends non
   await expectAccessible(popup);
 });
 
+test('gives the hotline of the bank that a selected text names, and sends none of it', async () => {
+  const popup = await checkSelection(
+    'Agribank đây, thẻ sắp hết hạn, bác đọc mã OTP vừa gửi cho cháu gia hạn nhé.',
+  );
+
+  await expect(popup.getByRole('heading', { name: 'Muốn hỏi lại nơi được nhắc tên?' })).toBeVisible();
+  await expect(popup.getByRole('link', { name: '1900 55 88 18' })).toBeVisible();
+  expect(api.posts.filter(({ path }) => path.includes('/scans'))).toEqual([]);
+  await expectAccessible(popup);
+});
+
 test('shows where a selected VietQR code sends the money, and sends none of it', async () => {
   const popup = await checkSelection(
     '00020101021238570010A00000072701270006970436011300110012345670208QRIBFTTA5303704540715000005802VN62180814Tien coc phong63041BC2',

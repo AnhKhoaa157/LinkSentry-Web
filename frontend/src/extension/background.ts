@@ -3,7 +3,7 @@
  *
  * Right-clicking an http(s) link offers "Check this link"; right-clicking a
  * selected text offers to check it. Choosing one parks the links, and the scam
- * signs, phone numbers, sender's domain or payment code found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
+ * signs, names of organisations, phone numbers, sender's domain or payment code found in the text, for the popup (see `pendingLinkScan.ts`) and opens the
  * popup, which scans the links. A link that a site such as Facebook wrapped is
  * parked as the address inside it (see `unwrapLink.ts`).
  * When the browser will not open the popup programmatically, a badge on the
@@ -15,6 +15,7 @@
  * to wake the worker.
  */
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
+import { mentionedSites } from '@/features/official/findSites';
 import { findLinks } from '@/features/scanner/findLinks';
 import { isMessage, linkSigns, messageSigns } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
@@ -84,7 +85,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
-const NOTHING = { urls: [], signs: [], phones: [], sender: null, code: null, isMessage: false };
+const NOTHING = { urls: [], signs: [], sites: [], phones: [], sender: null, code: null, isMessage: false };
 
 /** What a click asks to check, or null when it is not one of ours. */
 function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
@@ -102,6 +103,7 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
       urls: sender === null || sender.isFreeMailbox ? links : [`https://${sender.domain}`],
       sender: sender?.domain ?? null,
       signs: messageSigns(text),
+      sites: mentionedSites(text).map(({ id }) => id),
       isMessage: isMessage(text),
       phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
     };
