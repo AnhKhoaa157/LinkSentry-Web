@@ -13,6 +13,12 @@ import { useLocale } from '@/lib/i18n/useLocale';
 const SITUATIONS = [
   { id: 'opened', steps: ['help.opened.1', 'help.opened.2', 'help.opened.3'] },
   { id: 'typed', steps: ['help.typed.1', 'help.typed.2', 'help.typed.3', 'help.typed.4'] },
+  { id: 'sim', steps: ['help.sim.1', 'help.sim.2', 'help.sim.3', 'help.sim.4'] },
+  {
+    id: 'account',
+    steps: ['help.account.1', 'help.account.2', 'help.account.3', 'help.account.4', 'help.account.5'],
+  },
+  { id: 'identity', steps: ['help.identity.1', 'help.identity.2', 'help.identity.3', 'help.identity.4'] },
   { id: 'paid', steps: ['help.paid.1', 'help.paid.2', 'help.paid.3', 'help.paid.4', 'help.paid.5'] },
   {
     id: 'installed',

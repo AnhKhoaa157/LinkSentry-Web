@@ -108,7 +108,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:in(?:complete|correct)|wrong) address',
   ),
   app: anyOf(
-    '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
+    '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?<!(?:qua|trong|tren|bang) )(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
     'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o) (?:duong )?link',
     'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)',
     'chia se man hinh (?:dien thoai|ung dung ngan hang)|share your (?:phone )?screen',
@@ -195,7 +195,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   threat: anyOf(
     '(?:bi|tam)(?: tam)? khoa|khoa (?:tai khoan|tk|sim|thue bao|dich vu|the(?! (?:thao|duc|chat|hinh)))',
     'phong toa|dong bang|dinh chi|vo hieu hoa|thu hoi(?! (?:(?:so )?(?:von|tien)|\\d+))|thiet bi (?:khac|la(?= (?:dang|vua|da|vao)|$))',
-    '(?:ngung|cat) (?:cung cap|dien|nuoc|lien lac|dich vu)|(?:se|tam) (?:bi )?(?:tam )?(?:ngung|dung) (?:cap (?:dien|nuoc)|giao dich|hoat dong)|hang cam|chua chinh chu',
+    // A planned outage names its hours: "tạm ngừng cấp nước từ 13h đến 15h".
+    '(?:(?:ngung|cat) (?:cung cap|dien|nuoc|lien lac|dich vu)|(?:se|tam) (?:bi )?(?:tam )?(?:ngung|dung) (?:cap (?:dien|nuoc)|giao dich|hoat dong))(?! (?:[a-z]+ ){0,2}tu \\d+[a-z]*(?: \\d+)? den)|hang cam|chua chinh chu',
     'chuyen (?:[a-z]+ ){0,4}thi hanh an|cuong che',
     'lien quan (?:(?:toi|den) )?(?:[a-z]+ ){0,3}(?:duong day|ma tuy|toi pham|vu an)',
     'bi khoi to|khoi to (?:vu an|bi can)|lenh (?:bat|kham xet|khoi to)|bat giam|tam giam|vu an|truy na',

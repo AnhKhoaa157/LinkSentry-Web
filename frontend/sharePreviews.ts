@@ -11,7 +11,7 @@ const PAGES = {
   help: {
     image: 'share-help.jpg',
     title: 'Lỡ bấm rồi thì làm gì?',
-    description: 'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
+    description: 'Việc cần làm ngay khi đã nhập mật khẩu, chuyển tiền, mất Zalo hoặc cài ứng dụng lạ.',
   },
   call: {
     title: 'Có người lạ đang gọi?',

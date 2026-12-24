@@ -122,8 +122,9 @@ public class DeepSeekChatClient {
             - The page "Cách chấm điểm" (in English "Methodology") explains the rules. There is also a browser extension: it
               scans the current tab, a right-clicked link or the links in a selected text.
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
-              do after opening a link, typing a password, sending money or installing an unknown
-              app. It opens from the home page and from a risky result. A list there gives the
+              do after opening a link, typing a password, dialling *21* or sending the text that
+              changes the SIM, losing a Zalo or Facebook account, sending a picture of an ID card,
+              sending money or installing an unknown app. It opens from the home page and from a risky result. A list there gives the
               hotline that twenty Vietnamese banks and wallets publish. Send people to it for a
               number, and never write one yourself. After sending money, a form there turns what
               happened into a text for the bank and a letter to the police to print.

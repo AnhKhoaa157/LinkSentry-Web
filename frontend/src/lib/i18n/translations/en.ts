@@ -189,6 +189,31 @@ export const en = {
   'help.typed.3': 'Sign out of other devices if the app offers that, and turn on two-factor authentication.',
   'help.typed.4':
     'Go through your recent transactions. If one is not yours, tell the bank, then follow “I sent money”.',
+  'help.sim.title': 'I dialled *21* or sent the text that changes the SIM',
+  'help.sim.1': 'If you dialled *21*, dial ##21# and press call to stop your calls from being forwarded.',
+  'help.sim.2':
+    'If you sent the text that changes the SIM, or your phone suddenly has no signal, use another phone to ask your carrier to lock the SIM now.',
+  'help.sim.3':
+    'Call your bank and ask it to lock your online banking, because your OTPs may be going to someone else.',
+  'help.sim.4':
+    'Take your ID card to a shop of your carrier to get the number back. Then change your email, bank and social media passwords.',
+  'help.account.title': 'I lost my Zalo, Facebook or email account',
+  'help.account.1':
+    'Call family and friends now: nobody should send money if your account asks them for a loan.',
+  'help.account.2':
+    'If you can still get in, open the list of signed-in devices in the settings, sign out every device you do not know, then change the password.',
+  'help.account.3':
+    'If you cannot get in, use “Forgot password” in the official app. Do not give the code you receive to anyone.',
+  'help.account.4': 'Change the password everywhere else you used the same one, starting with your email.',
+  'help.account.5': 'Do not pay a stranger online to “recover the account”. Many of them are scammers too.',
+  'help.identity.title': 'I sent a picture of my ID card or my face',
+  'help.identity.1': 'Send nothing more, above all no video of your face, no signature and no OTP.',
+  'help.identity.2':
+    'Tell your bank that your ID has leaked, and ask whether an account or a loan was just opened in your name.',
+  'help.identity.3':
+    'Look up the phone numbers registered in your name in the VNeID app. If you do not know one, report it at a shop of that carrier.',
+  'help.identity.4':
+    'If someone demands a debt you never took on, do not pay. Keep the messages and the calling numbers, and report it to the police.',
   'help.paid.title': 'I sent money',
   'help.paid.1': 'Stop. Send nothing more, even if they say a fee is needed to get the money back.',
   'help.paid.2':
@@ -251,7 +276,7 @@ export const en = {
   'help.link': 'Already clicked or typed something? See what to do now',
   'home.helpTitle': 'Already clicked?',
   'home.helpDescription':
-    'What to do at once after opening a link, typing a password, sending money or installing an unknown app.',
+    'What to do at once after typing a password, sending money, losing an account or installing an unknown app.',
   'quiz.title': 'Real link or fake link?',
   'quiz.intro':
     'A message says who a link belongs to. Is that true? Only the registered domain tells: read the link from the right end of its name, just before the first single slash.',

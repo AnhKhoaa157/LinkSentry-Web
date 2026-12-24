@@ -181,6 +181,31 @@ export const vi: Record<TranslationKey, string> = {
   'help.typed.3': 'Đăng xuất khỏi các thiết bị khác nếu ứng dụng có mục này, và bật xác thực hai lớp.',
   'help.typed.4':
     'Xem lại lịch sử giao dịch. Nếu có khoản lạ, báo ngân hàng rồi làm tiếp phần “Đã chuyển tiền”.',
+  'help.sim.title': 'Đã bấm *21* hoặc nhắn cú pháp đổi SIM',
+  'help.sim.1': 'Nếu đã bấm *21*, hãy bấm ##21# rồi nút gọi để tắt chuyển cuộc gọi.',
+  'help.sim.2':
+    'Nếu đã nhắn cú pháp đổi SIM, hoặc điện thoại bỗng mất sóng, hãy dùng máy khác gọi nhà mạng nhờ khóa SIM ngay.',
+  'help.sim.3': 'Gọi ngân hàng nhờ khóa ngân hàng điện tử, vì mã OTP có thể đang tới máy của người khác.',
+  'help.sim.4':
+    'Mang căn cước ra cửa hàng của nhà mạng để lấy lại số. Sau đó đổi mật khẩu email, ngân hàng và mạng xã hội.',
+  'help.account.title': 'Mất Zalo, Facebook hoặc email',
+  'help.account.1':
+    'Gọi báo người thân và bạn bè ngay: ai nhận tin vay tiền từ tài khoản của bạn thì đừng chuyển.',
+  'help.account.2':
+    'Nếu còn vào được, hãy mở mục thiết bị đăng nhập trong phần cài đặt, đăng xuất mọi máy lạ rồi đổi mật khẩu.',
+  'help.account.3':
+    'Nếu không vào được, hãy dùng mục “Quên mật khẩu” trong ứng dụng chính thức. Đừng đưa mã vừa nhận cho ai.',
+  'help.account.4': 'Đổi mật khẩu ở những nơi dùng chung mật khẩu đó, bắt đầu từ email.',
+  'help.account.5':
+    'Đừng thuê người lạ trên mạng “lấy lại tài khoản”. Nhiều người trong số đó cũng lừa tiền.',
+  'help.identity.title': 'Đã gửi ảnh căn cước hoặc khuôn mặt',
+  'help.identity.1': 'Đừng gửi thêm gì, nhất là video quay mặt, chữ ký và mã OTP.',
+  'help.identity.2':
+    'Báo cho ngân hàng của bạn là giấy tờ đã bị lộ, và hỏi có tài khoản hay khoản vay nào vừa mở bằng tên bạn không.',
+  'help.identity.3':
+    'Xem các số điện thoại đứng tên mình trong ứng dụng VNeID. Thấy số lạ thì ra cửa hàng của nhà mạng để báo.',
+  'help.identity.4':
+    'Nếu có người đòi một khoản nợ bạn không vay, đừng trả. Hãy giữ lại tin nhắn, số gọi tới và trình báo công an.',
   'help.paid.title': 'Đã chuyển tiền',
   'help.paid.1': 'Dừng lại, đừng chuyển thêm, kể cả khi họ nói phải đóng phí mới lấy lại được tiền.',
   'help.paid.2':
@@ -243,7 +268,7 @@ export const vi: Record<TranslationKey, string> = {
   'help.link': 'Đã lỡ bấm hoặc nhập thông tin? Xem việc cần làm ngay',
   'home.helpTitle': 'Lỡ bấm rồi?',
   'home.helpDescription':
-    'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
+    'Việc cần làm ngay khi đã nhập mật khẩu, chuyển tiền, mất Zalo hoặc cài ứng dụng lạ.',
   'quiz.title': 'Link thật hay giả?',
   'quiz.intro':
     'Tin nhắn nói link này của ai đó. Có đúng không? Chỉ tên miền đã đăng ký mới trả lời được: hãy đọc từ bên phải của phần tên, ngay trước dấu gạch chéo đơn đầu tiên.',
