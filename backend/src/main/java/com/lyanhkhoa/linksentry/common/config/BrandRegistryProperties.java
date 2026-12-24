@@ -37,6 +37,7 @@ public record BrandRegistryProperties(@NotEmpty List<@Valid Entry> entries) {
      * @param officialDomains lowercase ASCII registrable domains this brand controls
      * @param typoEdits       how many mistyped letters may still count as this brand; see {@code Brand}
      * @param readInsideNames whether a name counts in the middle of a registered name; see {@code Brand}
+     * @param wholeNames      short names that count when they are all of a registered name; see {@code Brand}
      */
     public record Entry(
             @NotBlank String id,
@@ -45,5 +46,6 @@ public record BrandRegistryProperties(@NotEmpty List<@Valid Entry> entries) {
             @DefaultValue List<@NotBlank String> shortNames,
             @NotEmpty List<@NotBlank String> officialDomains,
             @DefaultValue("1") int typoEdits,
-            @DefaultValue("false") boolean readInsideNames) {}
+            @DefaultValue("false") boolean readInsideNames,
+            @DefaultValue List<@NotBlank String> wholeNames) {}
 }

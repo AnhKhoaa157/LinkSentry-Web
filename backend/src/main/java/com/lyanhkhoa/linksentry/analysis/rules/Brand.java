@@ -39,6 +39,9 @@ import java.util.stream.Collectors;
  * @param readInsideNames whether a token of five letters or more also counts in the middle of a
  *                         registered name, as in {@code helpmetamaskteam.com}. Only for invented
  *                         names that no ordinary word or genuine address contains
+ * @param wholeNames      the {@code shortNames} that no other organisation registers as its whole
+ *                         name, so that {@code roblox.mk} and {@code www-roblox.com} count without
+ *                         another warning sign, while {@code roblox-codes.com} does not; may be empty
  */
 public record Brand(
         String id,
@@ -47,7 +50,8 @@ public record Brand(
         List<String> shortNames,
         List<String> officialDomains,
         int typoEdits,
-        boolean readInsideNames) {
+        boolean readInsideNames,
+        List<String> wholeNames) {
 
     private static final int MAX_DOMAINS_SHOWN = 3;
 
@@ -69,7 +73,7 @@ public record Brand(
 
     /** A brand without short names whose tokens may be matched by a one-character typo. */
     public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
-        this(id, displayName, tokens, List.of(), officialDomains, 1, false);
+        this(id, displayName, tokens, List.of(), officialDomains, 1, false, List.of());
     }
 
     /** A brand whose name counts only at the start or end of a registered name. */
@@ -80,7 +84,19 @@ public record Brand(
             List<String> shortNames,
             List<String> officialDomains,
             int typoEdits) {
-        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, false);
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, false, List.of());
+    }
+
+    /** A brand whose short names always need another warning sign. */
+    public Brand(
+            String id,
+            String displayName,
+            List<String> tokens,
+            List<String> shortNames,
+            List<String> officialDomains,
+            int typoEdits,
+            boolean readInsideNames) {
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, readInsideNames, List.of());
     }
 
     public Brand {
@@ -89,6 +105,7 @@ public record Brand(
         Objects.requireNonNull(tokens, "tokens");
         Objects.requireNonNull(shortNames, "shortNames");
         Objects.requireNonNull(officialDomains, "officialDomains");
+        Objects.requireNonNull(wholeNames, "wholeNames");
 
         if (id.isBlank()) {
             throw new IllegalArgumentException("brand id must not be blank");
@@ -109,6 +126,11 @@ public record Brand(
         tokens = List.copyOf(dedupOrThrow(id, "token", tokens, TOKEN_PATTERN));
         shortNames = List.copyOf(dedupOrThrow(id, "short name", shortNames, TOKEN_PATTERN));
         officialDomains = List.copyOf(dedupOrThrow(id, "official domain", officialDomains, DOMAIN_PATTERN));
+
+        wholeNames = List.copyOf(wholeNames);
+        if (!shortNames.containsAll(wholeNames)) {
+            throw new IllegalArgumentException("brand '" + id + "' whole names must be short names too");
+        }
 
         for (String token : tokens) {
             if (GENERIC_TOKEN_BLOCKLIST.contains(token)) {

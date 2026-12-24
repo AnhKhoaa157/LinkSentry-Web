@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.16.0}
+    version: ${ENGINE_VERSION:0.17.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -566,14 +566,16 @@ linksentry:
         display-name: Apple
         tokens: appleid
         short-names: icloud
-        official-domains: apple.com,icloud.com,appleid.com,icloud-content.com,cdn-apple.com
+        official-domains: apple.com,icloud.com,appleid.com,icloud-content.com,cdn-apple.com,icloud.com.cn
         typo-edits: 0
+        whole-names: icloud
       - id: paypal
         display-name: PayPal
         tokens: paypalvn
         short-names: paypal
-        official-domains: paypal.com,paypal-corp.com
+        official-domains: paypal.com,paypal-corp.com,paypal.me
         typo-edits: 0
+        whole-names: paypal
       - id: binance
         display-name: Binance
         tokens: binancevn
@@ -592,6 +594,7 @@ linksentry:
         short-names: instagram
         official-domains: instagram.com
         typo-edits: 0
+        whole-names: instagram
       # Domains named on the organisation's own pages, found by web search on 2026-12-22
       # without opening the sites. MyEtherWallet's is also on MetaMask's public list of
       # genuine sites, eth-phishing-detect. metamask.com and coinbase-corp.com were not
@@ -632,6 +635,7 @@ linksentry:
         short-names: roblox,robux
         official-domains: roblox.com
         typo-edits: 0
+        whole-names: roblox
       - id: metamask
         display-name: MetaMask
         tokens: metamask
@@ -773,6 +777,7 @@ linksentry:
         short-names: whatsapp
         official-domains: whatsapp.com,whatsapp.net,wa.me
         typo-edits: 0
+        whole-names: whatsapp
       - id: uniswap
         display-name: Uniswap
         tokens: uniswap

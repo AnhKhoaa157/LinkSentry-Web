@@ -385,7 +385,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip`, or the path starts with a `.vn` ending, such as `techcombank.cfd/com.vn` | HIGH | 30 | It only looks like a `.vn` address. The first shape was not found among a million popular hosts |
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`, `lat`, `bond`, `xin`, `win`, `bid`, `loan`, `tk`, `ml`, `ga`, `cf`, `gq`, `click`, `support`, `help`, `bar`, `casa`, `monster`; alone it stays in the LOW band |
 | `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or behind a free name or tunnel such as `ddns.net` or `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
-| `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io` | HIGH | 30 | The only brand check that reads the path; other hosts are never read this way |
+| `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io`; or, for 15 points and MEDIUM, a brand name of 6 or more letters joined to other letters in the subdomain of another free host, such as `accessoinstagramlogin.altervista.org` | HIGH or MEDIUM | 30 or 15 | The only brand check that reads the path; other hosts are never read this way. A fan's blog can carry a joined name too, so it only reaches the MODERATE band; `github.io` is left out |
 | `CHAT_OR_FORM_LINK` | A chat, group or form on a service where anyone can create one, such as `t.me`, `zalo.me` or Google Forms | LOW | 5 | Alone it stays in the LOW band; the service's home page is not reported |
 | `RANDOM_LOOKING_DOMAIN` | Registered name of 8 or more characters switches between letters and digits at least 4 times | LOW | 10 | Provider-assigned names such as `cloudfront.net` are skipped, and `4x4` or `24x7` counts as one number |
 | `REPORTED_HOST` | The host, or its registrable domain, is on the public [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database) list | HIGH | 40 | Looked up in a copy in memory; see [Reported hosts](#reported-hosts) |
@@ -466,8 +466,8 @@ The current registry is manually curated local data containing:
 | Điện Máy Xanh | `dienmayxanh.com` |
 | FPT Shop | `fptshop.com.vn` |
 | Steam | `steamcommunity.com`, `steampowered.com` |
-| Apple | `apple.com`, `icloud.com`, `appleid.com`, `icloud-content.com`, `cdn-apple.com` |
-| PayPal | `paypal.com`, `paypal-corp.com` |
+| Apple | `apple.com`, `icloud.com`, `appleid.com`, `icloud-content.com`, `cdn-apple.com`, `icloud.com.cn` |
+| PayPal | `paypal.com`, `paypal-corp.com`, `paypal.me` |
 | Binance | `binance.com` |
 | Telegram | `telegram.org`, `t.me` |
 | Instagram | `instagram.com` |
@@ -521,6 +521,8 @@ The current registry is manually curated local data containing:
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
 `vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
+
+A few abbreviations (`roblox`, `instagram`, `whatsapp`, `paypal`, `icloud`) also count without a second sign when they are the whole registered name, alone or beside what a copied address adds, for example `roblox.mk`, `www-roblox.com` and `instagram-app.net`. On a public phishing list this finds 58 more names of 393,000; on 991,000 popular hosts it added only `roblox.vn` and `roblox.net`, which look like the brand's own and are left out by name.
 
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
@@ -713,7 +715,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.16.0"
+    "engineVersion": "0.17.0"
   }
 }
 ```
@@ -1030,7 +1032,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.16.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.17.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

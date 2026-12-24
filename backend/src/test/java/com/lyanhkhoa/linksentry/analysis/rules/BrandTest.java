@@ -141,4 +141,11 @@ class BrandTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new Brand("someapp", "Some App", List.of("login"), List.of("someapp.example")));
     }
+
+    @Test
+    @DisplayName("rejects a whole name that is not one of the short names")
+    void rejectsWholeNameThatIsNotAShortName() {
+        assertThatIllegalArgumentException().isThrownBy(() -> new Brand(
+                "x", "X", List.of("xbrand"), List.of("xb"), List.of("x.example"), 0, false, List.of("xbr")));
+    }
 }
