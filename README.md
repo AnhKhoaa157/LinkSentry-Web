@@ -42,7 +42,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz "Real link or fake link?" | Implemented | Ten links a game, drawn from 34, at `/quiz`; each answer explained by the registered domain; runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 22, with a link to the story of the scam); runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -772,7 +772,7 @@ Main routes:
 - `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
 - `/help`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
-- `/quiz` - ten links to tell apart, drawn from 30. Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
+- `/quiz` - ten links to tell apart, drawn from 34, or ten made-up messages (`/quiz#messages`). Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
 - `/scans/{scanId}` - private retained scan.

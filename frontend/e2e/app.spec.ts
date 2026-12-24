@@ -548,6 +548,12 @@ test('explains the answers of the quiz', async ({ page, api }) => {
 
   await expect(page.getByText('Tên miền đã đăng ký:')).toBeVisible();
   await expectAccessible(page);
+
+  await page.getByRole('link', { name: 'Đoán tin nhắn' }).click();
+  await expect(page.getByRole('heading', { name: 'Có nên dừng lại không?', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'Nên dừng lại' }).click();
+  await expect(page.getByRole('button', { name: 'Câu tiếp theo' })).toBeFocused();
+  await expectAccessible(page);
   expect(api.postsTo('/scans')).toEqual([]);
 });
 

@@ -2,10 +2,13 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+import { MESSAGE_QUESTIONS } from '@/features/quiz/messageQuestions';
 import { drawGame, GAME_LENGTH, QUESTIONS, shuffled } from '@/features/quiz/questions';
 import { QuizPage } from '@/features/quiz/QuizPage';
 import { findLinks } from '@/features/scanner/findLinks';
+import { messageSigns } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
+import { SCAM_TYPES } from '@/features/scams/scamTypes';
 import { apiClient } from '@/lib/api/client';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
@@ -92,5 +95,55 @@ describe('QuizPage', () => {
 
     await user.click(button('Play again'));
     expect(screen.getByText('Question 1 of 10 · 0 right')).toBeInTheDocument();
+  });
+});
+
+describe('message questions', () => {
+  it.each(MESSAGE_QUESTIONS.map((question) => [question.id, question] as const))(
+    'agrees with the scanner about %s',
+    (_, { scam, copy }) => {
+      for (const { text } of [copy.vi, copy.en]) {
+        expect(messageSigns(text).length > 0, text).toBe(scam !== undefined);
+      }
+      if (scam !== undefined) {
+        expect(SCAM_TYPES.map((type) => type.id)).toContain(scam);
+      }
+    },
+  );
+
+  it('has enough of both kinds for two games in a row', () => {
+    const everyday = MESSAGE_QUESTIONS.filter((question) => question.scam === undefined);
+    expect(everyday.length).toBeGreaterThanOrEqual(10);
+    expect(MESSAGE_QUESTIONS.length - everyday.length).toBeGreaterThanOrEqual(12);
+    expect(new Set(MESSAGE_QUESTIONS.map((question) => question.id)).size).toBe(MESSAGE_QUESTIONS.length);
+  });
+});
+
+describe('QuizPage about messages', () => {
+  it('explains each message, leads to the story of a scam and can be passed on', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+    renderWithProviders(<QuizPage />);
+    await user.click(screen.getByRole('link', { name: 'Guess the message' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Should you stop here?' })).toBeInTheDocument();
+
+    let scamCount = 0;
+    for (let number = 1; number <= GAME_LENGTH; number++) {
+      const page = document.body.textContent ?? '';
+      const question = MESSAGE_QUESTIONS.find((item) => page.includes(item.copy.en.text));
+      const isScam = question?.scam !== undefined;
+      scamCount += isScam ? 1 : 0;
+      await user.click(button('Stop here'));
+
+      expect(screen.getByRole('status')).toHaveTextContent(isScam ? 'Right.' : 'Not quite.');
+      expect(screen.getByRole('status')).toHaveTextContent(question?.copy.en.why ?? '?');
+      const story = screen.queryByRole('link', { name: /^Read about this scam/ });
+      expect(story?.getAttribute('href')).toBe(isScam ? `/scams#${question?.scam}` : undefined);
+      await user.click(button(number < GAME_LENGTH ? 'Next question' : 'See my score'));
+    }
+
+    expect(screen.getByRole('heading', { name: `You got ${scamCount} of 10 right` })).toBeInTheDocument();
+    expect(button('Send to family: Should you stop here?')).toBeInTheDocument();
+    expect(postSpy).not.toHaveBeenCalled();
   });
 });

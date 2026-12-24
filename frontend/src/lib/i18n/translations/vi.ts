@@ -141,7 +141,7 @@ export const vi: Record<TranslationKey, string> = {
   'home.methodologyLink': 'Xem cách chấm điểm',
   'home.quizTitle': 'Link thật hay giả?',
   'home.quizDescription':
-    'Mỗi lượt mười link, hai phút. Mỗi câu trả lời chỉ rõ tên miền nào mới là tên được đăng ký.',
+    'Đoán link thật hay giả, hoặc đoán tin nhắn nào nên dừng lại. Mỗi lượt mười câu, hai phút, câu nào cũng có giải thích.',
   'home.installTitle': 'Khỏi cần sao chép link',
   'home.installDescription':
     'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ tin nhắn hoặc ảnh chụp màn hình rồi chọn LinkSentry.',
@@ -208,12 +208,26 @@ export const vi: Record<TranslationKey, string> = {
   'quiz.next': 'Câu tiếp theo',
   'quiz.finish': 'Xem điểm',
   'quiz.score': 'Bạn đúng {score}/{total} câu',
-  'quiz.allRight': 'Đúng hết. Hãy gửi trò chơi này cho người thân hay nhận tin nhắn có link.',
+  'quiz.allRight': 'Đúng hết. Hãy gửi trò chơi này cho người thân.',
   'quiz.lookAgain': 'Xem lại những câu này nhé. Phần được tô là tên miền đã đăng ký.',
   'quiz.again': 'Chơi lại',
-  'quiz.toScanner': 'Quét một link',
+  'quiz.toScanner': 'Về ô kiểm tra',
   'quiz.note':
     'Các link giả ở đây do LinkSentry tự đặt ra. Địa chỉ thật vẫn có thể bị chép vào tin nhắn lừa đảo, nên khi tin nhắn hối thúc bạn, hãy tự mở ứng dụng hoặc tự gõ địa chỉ.',
+  'quiz.choose': 'Chọn trò chơi',
+  'quiz.chooseLinks': 'Đoán link',
+  'quiz.chooseMessages': 'Đoán tin nhắn',
+  'quiz.messages.title': 'Có nên dừng lại không?',
+  'quiz.messages.intro': 'Hãy để ý xem tin đòi gì ở bạn: tiền, mã, đăng nhập hay cài ứng dụng.',
+  'quiz.messages.question': 'Bạn nhận được tin này:',
+  'quiz.messages.stop': 'Nên dừng lại',
+  'quiz.messages.everyday': 'Tin bình thường',
+  'quiz.messages.isScam': 'Tin này viết theo một kiểu lừa hay gặp.',
+  'quiz.messages.isEveryday': 'Tin này không đòi hỏi gì đáng ngờ.',
+  'quiz.messages.story': 'Đọc về kiểu lừa này: {title}',
+  'quiz.messages.lookAgain': 'Xem lại những tin này nhé.',
+  'quiz.messages.note':
+    'Mọi tin ở đây do LinkSentry tự đặt ra. Ngoài đời, tin trông bình thường vẫn có thể là bước đầu của một vụ lừa, nên cứ dừng lại khi ai đó bắt đầu hỏi tiền hoặc hỏi mã.',
   'quiz.why.powerBill':
     'Đầu link có evn.com.vn, nhưng tên miền thật ở cuối là tra-cuu-tien-dien-no.top. Ai cũng đặt được phần đứng trước.',
   'quiz.why.police': 'Đuôi .gov.vn chỉ cấp cho cơ quan nhà nước Việt Nam, và đây đúng là trang của VNeID.',

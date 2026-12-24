@@ -1,0 +1,313 @@
+import type { Locale } from '@/lib/i18n/locale';
+
+/**
+ * The messages of the quiz, all made up. No name in them is that of a real person, and every link
+ * has a made-up registered domain.
+ */
+export interface MessageQuestion {
+  readonly id: string;
+  /** The id of the scam it belongs to, told on the page about scams. Everyday messages have none. */
+  readonly scam?: string;
+  readonly copy: Readonly<Record<Locale, { readonly text: string; readonly why: string }>>;
+}
+
+export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
+  {
+    id: 'lockedAccount',
+    scam: 'bank',
+    copy: {
+      vi: {
+        text: 'Ngân hàng thông báo: tài khoản của quý khách sẽ bị khóa sau 24 giờ. Truy cập https://xac-minh-khach-hang.top và nhập mã OTP để giữ tài khoản.',
+        why: 'Tin vừa dọa khóa vừa đòi nhập OTP qua link. Ngân hàng không hỏi mã OTP.',
+      },
+      en: {
+        text: 'Bank notice: your account will be locked in 24 hours. Go to https://verify-customer-now.top and enter your OTP to keep it.',
+        why: 'It threatens to lock the account and asks for the OTP behind a link. A bank does not ask for your OTP.',
+      },
+    },
+  },
+  {
+    id: 'parcelFee',
+    scam: 'delivery',
+    copy: {
+      vi: {
+        text: 'Em giao hàng ạ, em để đồ chỗ bảo vệ rồi. Anh chuyển khoản giúp em 32k vào số tài khoản này nhé.',
+        why: 'Số tiền nhỏ làm bạn trả cho nhanh. Hãy xem hàng trước, và chỉ trả khi đúng đơn mình đặt.',
+      },
+      en: {
+        text: 'Courier here, I left your parcel with the guard. Please pay the delivery fee of 2 dollars to this account.',
+        why: 'The small amount is meant to make you pay without thinking. See the parcel first, and pay only for what you ordered.',
+      },
+    },
+  },
+  {
+    id: 'newNumber',
+    scam: 'relative',
+    copy: {
+      vi: {
+        text: 'Bố ơi, điện thoại con hỏng, đây là số mới của con. Bố chuyển giúp con 3 triệu trả tiền sửa máy nhé.',
+        why: 'Số lạ xưng là người nhà rồi hỏi tiền ngay. Hãy gọi vào số cũ của con trước đã.',
+      },
+      en: {
+        text: 'Dad, I broke my phone, this is my new number. Can you send me money for the repair?',
+        why: 'An unknown number claims to be family and asks for money at once. Call the old number first.',
+      },
+    },
+  },
+  {
+    id: 'likeJob',
+    scam: 'job',
+    copy: {
+      vi: {
+        text: 'Tuyển cộng tác viên thả tim video, mỗi ngày nhận 400k, không cần kinh nghiệm. Nhắn Zalo cho quản lý để vào nhóm.',
+        why: 'Lương cao cho việc ai cũng làm được. Vài lần đầu có thể được trả tiền thật, sau đó họ bắt nạp tiền.',
+      },
+      en: {
+        text: 'Easy job: like videos and earn 40 a day, no experience needed. Message our manager on Telegram to join.',
+        why: 'High pay for something anyone can do. The first tasks may really be paid, then they ask you to put money in.',
+      },
+    },
+  },
+  {
+    id: 'secretCase',
+    scam: 'police',
+    copy: {
+      vi: {
+        text: 'Tôi là cán bộ điều tra. Anh có tên trong một vụ án rửa tiền. Anh ở yên trong phòng và không được nói với ai trong gia đình.',
+        why: 'Bắt giữ bí mật là để không ai kịp can bạn. Hãy cúp máy và tự đến công an nơi bạn ở.',
+      },
+      en: {
+        text: 'I am a police officer. Your name is in a money laundering case. Stay in your room and do not tell anyone.',
+        why: 'The secrecy is there so that nobody can stop you. Hang up and go to your local police yourself.',
+      },
+    },
+  },
+  {
+    id: 'prizeFee',
+    scam: 'prize',
+    copy: {
+      vi: {
+        text: 'Chúc mừng số điện thoại của bạn trúng thưởng một điện thoại đời mới. Đóng phí vận chuyển 200k trong hôm nay để nhận giải.',
+        why: 'Quà thật không bắt người nhận trả tiền trước. Hạn trong hôm nay là để bạn không kịp hỏi ai.',
+      },
+      en: {
+        text: 'Congratulations, you won a new phone! Pay the customs fee within 24 hours to receive your prize.',
+        why: 'A real gift does not cost the winner money first. The deadline is there so that you ask nobody.',
+      },
+    },
+  },
+  {
+    id: 'sureProfit',
+    scam: 'invest',
+    copy: {
+      vi: {
+        text: 'Thầy đọc lệnh mỗi tối, cam kết lãi 20% mỗi tuần. Nạp thử 1 triệu để vào nhóm, rút lúc nào cũng được.',
+        why: 'Không ai cam kết được lãi như vậy. Thường lúc đầu rút được một ít, nạp nhiều rồi thì không rút được nữa.',
+      },
+      en: {
+        text: 'Our expert trades every night with guaranteed returns of 20% a week. Make a small deposit to join, withdraw at any time.',
+        why: 'Nobody can guarantee that. Small sums can often be withdrawn at first, and large ones never.',
+      },
+    },
+  },
+  {
+    id: 'loanFee',
+    scam: 'loan',
+    copy: {
+      vi: {
+        text: 'Hồ sơ vay 40 triệu của anh đã được duyệt. Anh chuyển trước phí bảo hiểm 900k để bên em giải ngân ngay.',
+        why: 'Phải trả tiền trước rồi mới được vay là dấu hiệu rõ nhất. Khoản vay thường không bao giờ tới.',
+      },
+      en: {
+        text: 'Your loan is approved. Please transfer the insurance fee first: pay the fee now and we release the money today.',
+        why: 'Having to pay before you can borrow is the clearest sign. The loan usually never comes.',
+      },
+    },
+  },
+  {
+    id: 'buyerLink',
+    scam: 'buyer',
+    copy: {
+      vi: {
+        text: 'Em chuyển tiền mua tủ rồi nhé chị. Chị vào https://xac-nhan-nhan-tien.top đăng nhập ngân hàng để tiền về tài khoản.',
+        why: 'Nhận tiền thì chỉ cần số tài khoản, không cần đăng nhập ở đâu cả.',
+      },
+      en: {
+        text: 'I paid for the wardrobe. Log in to your bank at https://receive-your-money.top so the payment can arrive.',
+        why: 'To receive money you only give an account number. You never have to log in anywhere.',
+      },
+    },
+  },
+  {
+    id: 'voteLink',
+    scam: 'vote',
+    copy: {
+      vi: {
+        text: 'Cháu chị thi hát, em bình chọn giúp cháu nhé: https://binh-chon-giong-ca-nhi.top, nhớ đăng nhập Facebook mới tính phiếu.',
+        why: 'Trang bình chọn giả lấy mật khẩu của bạn, rồi dùng tài khoản đó nhắn tiếp cho bạn bè. Người gửi cũng có thể đã mất tài khoản.',
+      },
+      en: {
+        text: 'My niece is in a singing contest, please vote: https://vote-little-singers.top. You must log in with Facebook for it to count.',
+        why: 'The fake voting page takes your password, then writes to your friends. The sender may have lost their account too.',
+      },
+    },
+  },
+  {
+    id: 'ticketDeposit',
+    scam: 'ticket',
+    copy: {
+      vi: {
+        text: 'Phòng view biển dịp lễ chỉ còn 2 phòng, giá giảm một nửa. Chị chuyển cọc ngay để em giữ phòng, chậm là hết.',
+        why: 'Giá rẻ, sắp hết và cọc ngay: ba thứ này đi cùng nhau thì nên dừng. Hãy tự tìm số của khách sạn rồi gọi hỏi.',
+      },
+      en: {
+        text: 'Only 2 sea view rooms left for the holiday, half price. Send the deposit immediately and I will hold one for you.',
+        why: 'Cheap, almost gone and a deposit at once: stop when these come together. Find the number of the hotel yourself and call.',
+      },
+    },
+  },
+  {
+    id: 'powerApp',
+    scam: 'utility',
+    copy: {
+      vi: {
+        text: 'Điện lực báo nhà mình nợ quá hạn, chiều nay cắt điện. Anh tải ứng dụng theo link em gửi qua Zalo để thanh toán.',
+        why: 'Ứng dụng gửi qua Zalo có thể chiếm quyền điện thoại. Hãy tra tiền điện trong ứng dụng bạn vẫn dùng.',
+      },
+      en: {
+        text: 'Your power bill is overdue and will be cut today. Install the app from the link I send you to pay.',
+        why: 'An app sent in a chat can take over your phone. Check the bill in the app you already use.',
+      },
+    },
+  },
+  {
+    id: 'lunch',
+    copy: {
+      vi: {
+        text: 'Trưa nay ăn cơm ở quán cũ nhé, mình đặt bàn 12 giờ rồi.',
+        why: 'Chỉ là một lời hẹn: không đòi tiền, không hỏi mã, không có link.',
+      },
+      en: {
+        text: 'Lunch at the usual place today? I booked a table for noon.',
+        why: 'Just an invitation: no money, no code and no link.',
+      },
+    },
+  },
+  {
+    id: 'otpCode',
+    copy: {
+      vi: {
+        text: 'Mã OTP của quý khách là 482913, hiệu lực 3 phút. Không cung cấp mã này cho bất kỳ ai.',
+        why: 'Tin này mang mã đến chứ không hỏi mã. Nếu bạn không tự yêu cầu mã, có thể ai đó đang thử vào tài khoản của bạn: đừng đọc mã cho ai.',
+      },
+      en: {
+        text: 'Your OTP is 482913, valid for 3 minutes. Never share this code with anyone.',
+        why: 'It brings a code rather than asking for one. If you did not request it, someone may be trying your account: read the code to nobody.',
+      },
+    },
+  },
+  {
+    id: 'balance',
+    copy: {
+      vi: {
+        text: 'TK 0123 +2,500,000VND lúc 09:12. Số dư 7,310,000VND. Nội dung: LUONG THANG 11.',
+        why: 'Tin chỉ báo số dư, không bảo bạn làm gì. Muốn chắc, hãy mở ứng dụng ngân hàng để xem.',
+      },
+      en: {
+        text: 'Account 0123: +2,500.00 at 09:12. Balance 7,310.00. Reference: NOVEMBER SALARY.',
+        why: 'It only reports a balance and tells you to do nothing. To be sure, look in the app of your bank.',
+      },
+    },
+  },
+  {
+    id: 'dentist',
+    copy: {
+      vi: {
+        text: 'Nha khoa nhắc lịch: anh Nam có hẹn lúc 15h thứ Năm. Nếu bận, anh gọi lại số phòng khám trên phiếu hẹn.',
+        why: 'Tin nhắc đúng một lịch hẹn và bảo gọi số bạn đã có sẵn, không đưa số hay link mới.',
+      },
+      en: {
+        text: 'Dental reminder: you have an appointment on Thursday at 3 pm. If you cannot come, call the number on your card.',
+        why: 'It is about one appointment, and points to a number you already have rather than a new one.',
+      },
+    },
+  },
+  {
+    id: 'parcelHome',
+    copy: {
+      vi: {
+        text: 'Em giao đơn sách của chị, khoảng 10 phút nữa em tới. Chị có nhà không ạ?',
+        why: 'Người giao hàng chỉ hỏi bạn có nhà không. Cứ xem hàng rồi mới trả tiền.',
+      },
+      en: {
+        text: 'I have your book order and will be there in about 10 minutes. Are you at home?',
+        why: 'The courier only asks whether you are at home. See the parcel before you pay.',
+      },
+    },
+  },
+  {
+    id: 'classMeeting',
+    copy: {
+      vi: {
+        text: 'Cô nhắc các phụ huynh: thứ Hai họp lớp lúc 7 giờ tối tại phòng 203, mang theo sổ liên lạc của các con.',
+        why: 'Tin chỉ báo giờ và chỗ họp. Nếu sau đó có tin bảo chuyển tiền quỹ, hãy hỏi lại cô qua số bạn vẫn dùng.',
+      },
+      en: {
+        text: 'Dear parents, the class meeting is on Monday at 7 pm in room 203. Please bring the report book.',
+        why: 'It only gives a time and a place. If a later message asks for class money, ask the teacher on the number you know.',
+      },
+    },
+  },
+  {
+    id: 'powerWork',
+    copy: {
+      vi: {
+        text: 'Thông báo: khu vực phường tạm ngừng cấp điện từ 8h đến 11h Chủ nhật để bảo trì lưới điện.',
+        why: 'Lịch bảo trì báo cho cả khu vực, không nói bạn nợ tiền và không bảo cài gì.',
+      },
+      en: {
+        text: 'Notice: planned maintenance on Sunday, no electricity in your area from 8 to 11 am.',
+        why: 'Planned work concerns the whole area. It does not say that you owe money or need to install anything.',
+      },
+    },
+  },
+  {
+    id: 'photos',
+    copy: {
+      vi: {
+        text: 'Con gửi mẹ mấy tấm ảnh hôm sinh nhật bà nhé, tối con gọi về.',
+        why: 'Tin không nhờ bạn làm gì cả. Khi người nhà nhắn mượn tiền mới cần gọi lại để nghe giọng.',
+      },
+      en: {
+        text: 'Mum, here are the photos from the birthday. I will call you tonight.',
+        why: 'It asks for nothing. It is when family asks for money that you should call and hear their voice.',
+      },
+    },
+  },
+  {
+    id: 'ownApp',
+    copy: {
+      vi: {
+        text: 'Hóa đơn tiền nước tháng này là 86.000đ. Quý khách xem chi tiết trong ứng dụng vẫn dùng.',
+        why: 'Tin không kèm link và không dọa gì, chỉ bảo xem trong ứng dụng bạn đã có.',
+      },
+      en: {
+        text: 'Your water bill this month is 8.60. You can see the details in the app you already use.',
+        why: 'There is no link and no threat. It points to the app you already have.',
+      },
+    },
+  },
+  {
+    id: 'friends',
+    copy: {
+      vi: {
+        text: 'Hôm qua ăn lẩu vui ghê, tuần sau rủ thêm Hà với Minh đi cùng nha.',
+        why: 'Chỉ là chuyện trò giữa bạn bè: không tiền, không mã, không hối thúc.',
+      },
+      en: {
+        text: 'The hotpot last night was fun, let us bring more friends along next week.',
+        why: 'Friends talking: no money, no code and no rush.',
+      },
+    },
+  },
+];

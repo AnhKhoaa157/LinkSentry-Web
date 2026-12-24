@@ -148,7 +148,8 @@ export const en = {
     'A low score only means that no clear sign was found. Still ask who sent it, and why.',
   'home.methodologyLink': 'See how the score works',
   'home.quizTitle': 'Real link or fake link?',
-  'home.quizDescription': 'Ten links, two minutes. Each answer shows which domain is really registered.',
+  'home.quizDescription':
+    'Tell real links from fake ones, or spot the messages to stop at. Ten questions, two minutes, each one explained.',
   'home.installTitle': 'No need to copy links',
   'home.installDescription':
     'Install LinkSentry. When a strange message arrives, share it or a screenshot of it and choose LinkSentry.',
@@ -216,12 +217,26 @@ export const en = {
   'quiz.next': 'Next question',
   'quiz.finish': 'See my score',
   'quiz.score': 'You got {score} of {total} right',
-  'quiz.allRight': 'All of them. Show the quiz to someone who gets many messages with links.',
+  'quiz.allRight': 'All of them. Send the quiz to someone close to you.',
   'quiz.lookAgain': 'Look at these once more. The registered domain is marked.',
   'quiz.again': 'Play again',
   'quiz.toScanner': 'Scan a link',
   'quiz.note':
     'The fake links are made up for this quiz. A genuine address can still be copied into a scam message, so when a message rushes you, open the app or type the address yourself.',
+  'quiz.choose': 'Choose a game',
+  'quiz.chooseLinks': 'Guess the link',
+  'quiz.chooseMessages': 'Guess the message',
+  'quiz.messages.title': 'Should you stop here?',
+  'quiz.messages.intro': 'Look at what each message wants from you: money, a code, a login or an app.',
+  'quiz.messages.question': 'You receive this message:',
+  'quiz.messages.stop': 'Stop here',
+  'quiz.messages.everyday': 'Everyday message',
+  'quiz.messages.isScam': 'This one follows a common scam.',
+  'quiz.messages.isEveryday': 'This one asks for nothing suspicious.',
+  'quiz.messages.story': 'Read about this scam: {title}',
+  'quiz.messages.lookAgain': 'Look at these once more.',
+  'quiz.messages.note':
+    'All messages here are made up. In real life an ordinary message can still be the first step of a scam, so stop as soon as someone starts asking for money or a code.',
   'quiz.why.powerBill':
     'The link starts with evn.com.vn, but the real domain at the end is tra-cuu-tien-dien-no.top. Anyone can choose the part in front.',
   'quiz.why.police': 'Only Vietnamese state bodies get a .gov.vn address, and this one is the site of VNeID.',
