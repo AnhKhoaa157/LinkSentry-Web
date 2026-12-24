@@ -9,6 +9,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Flags a hostname that names a known brand but is not registered to that brand.
@@ -28,7 +31,8 @@ import java.util.Optional;
  *
  * <p>A brand's {@link Brand#shortNames()} belong to other organisations too, so one
  * counts only on an often-abused domain ending or beside a bait word in its own label:
- * {@code tcb-otp.com} names Techcombank, {@code tcb-bank.com.tw} does not.
+ * {@code tcb-otp.com} names Techcombank, {@code tcb-bank.com.tw} does not. Those that nobody else
+ * registers, {@link Brand#wholeNames()}, also count when they are the whole registered name.
  *
  * <p>A brand name joined to other characters, as in {@code vnpay01.com}, is read by
  * {@link FusedBrandName}.
@@ -46,6 +50,20 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     private static final Severity SEVERITY = Severity.HIGH;
 
     private static final int POINTS = 30;
+
+    /** What a copy of a site's address adds to the name: "www-roblox.com", "wvw-roblox.com", "robloxapp.info". */
+    private static final Pattern ADDRESS_PREFIX = Pattern.compile("^(?:h?[wv]{2,7}|m|my|app|web|get)-?");
+
+    private static final Pattern ADDRESS_SUFFIX = Pattern.compile("-?(?:app|web|online|official|com)$");
+
+    /**
+     * Busy names that look like the brand's own, though no page of the brand says so: they are neither
+     * called official nor counted against. The servers under roblox.vn are named as Roblox names its own.
+     */
+    private static final Set<String> UNCONFIRMED = Set.of("roblox.vn", "roblox.net");
+
+    /** A page here belongs to the GitHub account of the same name, and the brands hold theirs. */
+    private static final String GITHUB_PAGES = ".github.io";
 
     private static final String TITLE = "Hostname names a brand it is not registered to";
 
@@ -106,9 +124,24 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         return part.replaceFirst("[0-9]+$", "");
     }
 
+    private static boolean isWholeName(String registrableDomain, Brand brand) {
+        if (brand.wholeNames().isEmpty()
+                || UNCONFIRMED.contains(registrableDomain)
+                || registrableDomain.endsWith(GITHUB_PAGES)) {
+            return false;
+        }
+        String name = registrableDomain.substring(0, registrableDomain.indexOf('.'));
+        String withoutPrefix = ADDRESS_PREFIX.matcher(name).replaceFirst("");
+        return Stream.of(name, withoutPrefix)
+                .flatMap(text -> Stream.of(text, ADDRESS_SUFFIX.matcher(text).replaceFirst("")))
+                .anyMatch(brand.wholeNames()::contains);
+    }
+
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
-        if (brand.tokens().stream().anyMatch(host.hostTokens()::contains) || fusedNames.isIn(url, brand)) {
+        if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)
+                || fusedNames.isIn(url, brand)
+                || isWholeName(url.registrableDomain(), brand)) {
             return true;
         }
         return host.labels().stream()

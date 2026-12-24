@@ -184,18 +184,18 @@ final class AnalyzerFixture {
             new Brand("dienmayxanh", "Điện Máy Xanh", List.of("dienmayxanh"), List.of(), List.of("dienmayxanh.com"), 1),
             new Brand("fptshop", "FPT Shop", List.of("fptshop"), List.of(), List.of("fptshop.com.vn"), 0),
             new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), 1),
-            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com"), 0),
-            new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com"), 0),
+            new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com", "icloud.com.cn"), 0, false, List.of("icloud")),
+            new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com", "paypal.me"), 0, false, List.of("paypal")),
             new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), 0),
             new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), 0),
-            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), 0),
+            new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), 0, false, List.of("instagram")),
             new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "etaxmobile", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), 1),
             new Brand("bocongan", "Bộ Công an", List.of("bocongan"), List.of("congan"), List.of("gov.vn"), 1),
             new Brand("nganhangnhanuoc", "Ngân hàng Nhà nước Việt Nam", List.of("nganhangnhanuoc"), List.of("sbv"), List.of("gov.vn"), 1),
             new Brand("toaan", "Tòa án nhân dân", List.of("toaannhandan"), List.of("toaan"), List.of("gov.vn"), 1),
             new Brand("vienkiemsat", "Viện kiểm sát nhân dân", List.of("vienkiemsat"), List.of("vksnd"), List.of("gov.vn"), 1),
             new Brand("bambooairways", "Bamboo Airways", List.of("bambooairways"), List.of(), List.of("bambooairways.com"), 2),
-            new Brand("roblox", "Roblox", List.of("robloxvn"), List.of("roblox", "robux"), List.of("roblox.com"), 0),
+            new Brand("roblox", "Roblox", List.of("robloxvn"), List.of("roblox", "robux"), List.of("roblox.com"), 0, false, List.of("roblox")),
             new Brand("metamask", "MetaMask", List.of("metamask"), List.of(), List.of("metamask.io", "metamask.com", "metamask.github.io"), 1, true),
             new Brand("trustwallet", "Trust Wallet", List.of("trustwallet"), List.of(), List.of("trustwallet.com"), 1, true),
             new Brand("myetherwallet", "MyEtherWallet", List.of("myetherwallet"), List.of(), List.of("myetherwallet.com"), 2, true),
@@ -221,7 +221,7 @@ final class AnalyzerFixture {
             new Brand("vetc", "VETC", List.of("vetc"), List.of(), List.of("vetc.com.vn"), 0),
             new Brand("epass", "ePass", List.of("epassvdtc", "vdtc", "giaothongso"), List.of("epass"), List.of("giaothongso.com.vn", "epass-vdtc.com.vn"), 0),
             new Brand("grab", "Grab", List.of("grabvn", "grabfood"), List.of("grab"), List.of("grab.com"), 0),
-            new Brand("whatsapp", "WhatsApp", List.of("whatsappvn"), List.of("whatsapp"), List.of("whatsapp.com", "whatsapp.net", "wa.me"), 0),
+            new Brand("whatsapp", "WhatsApp", List.of("whatsappvn"), List.of("whatsapp"), List.of("whatsapp.com", "whatsapp.net", "wa.me"), 0, false, List.of("whatsapp")),
             new Brand("uniswap", "Uniswap", List.of("uniswap"), List.of(), List.of("uniswap.org"), 1, true),
             new Brand("pancakeswap", "PancakeSwap", List.of("pancakeswap"), List.of(), List.of("pancakeswap.finance"), 1, true),
             new Brand("ledger", "Ledger", List.of("ledgerlive", "ledgerwallet"), List.of("ledger"), List.of("ledger.com", "ledgerwallet.com", "ledger.fr"), 1),
@@ -254,11 +254,13 @@ final class AnalyzerFixture {
         AnalysisRule shortener = new KnownUrlShortenerRule(KNOWN_SHORTENERS);
         AnalysisRule fakeGovernment = new FakeGovernmentDomainRule(AGENCY_TOKENS);
         AnalysisRule fakeVnEnding = new FakeVnDomainEndingRule();
-        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
+        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(
+                brandRegistry, FREE_PATH_HOSTS, FREE_HOSTS, List.of(brandMismatch, brandLookalike));
+        AnalysisRule brandInFreePagePath = new BrandOnFreeHostingRule(brandRegistry, FREE_PATH_HOSTS);
         AnalysisRule freeHostingPage = new FreeHostingPageRule(FREE_HOSTS, FREE_PATH_HOSTS);
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
-                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandOnFreeHosting);
+                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandInFreePagePath);
         return List.of(
                 new MissingHttpsRule(),
                 ipLiteral,

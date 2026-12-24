@@ -77,7 +77,8 @@ class AnalysisConfig {
                         entry.shortNames(),
                         entry.officialDomains(),
                         entry.typoEdits(),
-                        entry.readInsideNames()))
+                        entry.readInsideNames(),
+                        entry.wholeNames()))
                 .toList();
         return new BrandRegistry(brands);
     }
@@ -109,11 +110,15 @@ class AnalysisConfig {
         AnalysisRule fakeGovernment =
                 new FakeGovernmentDomainRule(rulesProperties.fakeGovernmentDomain().agencyTokens());
         AnalysisRule fakeVnEnding = new FakeVnDomainEndingRule();
-        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
+        AnalysisRule brandOnFreeHosting = new BrandOnFreeHostingRule(
+                brandRegistry, freeHosting.pathHosts(), freeHosting.domains(), List.of(brandMismatch, brandLookalike));
+        // A brand joined to other letters in the hostname may be a fan's blog, where a word such
+        // as "login" in the path is only the subject of a post.
+        AnalysisRule brandInFreePagePath = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
         AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
-                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandOnFreeHosting);
+                List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandInFreePagePath);
 
         return List.of(
                 new MissingHttpsRule(),
