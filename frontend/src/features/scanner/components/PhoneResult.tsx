@@ -1,3 +1,4 @@
+import { hotlineOwner } from '@/features/official/hotlines';
 import { useCountryName } from '@/features/scanner/components/useCountryName';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -6,6 +7,7 @@ import { useLocale } from '@/lib/i18n/useLocale';
 export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
   const { t } = useLocale();
   const country = useCountryName()(phone);
+  const owner = hotlineOwner(phone.number)?.name;
 
   return (
     <section aria-labelledby="phone-heading" className="surface-inset mt-5 p-4 sm:p-5">
@@ -17,7 +19,9 @@ export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
           ? t(`scanner.phone.${phone.kind}.what`)
           : t('scanner.phone.foreignFrom', { country })}
       </p>
-      <p className="body-secondary mt-1 text-sm leading-6">{t(`scanner.phone.${phone.kind}.advice`)}</p>
+      <p className="body-secondary mt-1 text-sm leading-6">
+        {owner === undefined ? t(`scanner.phone.${phone.kind}.advice`) : t('hotline.owner', { owner })}
+      </p>
       <a
         href={`https://www.google.com/search?q=${encodeURIComponent(`"${phone.number}" lừa đảo`)}`}
         target="_blank"

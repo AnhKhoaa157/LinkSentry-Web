@@ -24,9 +24,9 @@ export function searchSites(query: string): readonly OfficialSite[] {
   return INDEX.filter(({ names }) => names.some((name) => name.includes(wanted))).map(({ site }) => site);
 }
 
-/** Words around a name in a question for its site, as in "trang web của ngân hàng Vietcombank". */
+/** Words around a name in a question for its site, as in "trang web của ngân hàng Vietcombank" or "hotline Vietcombank". */
 const FILLER =
-  /(?<!\p{L})(?:trang web|website|web|trang|app|ứng dụng|chính thức|official|site|of|the|của|ngân hàng|bank|là gì|\?)(?!\p{L})/giu;
+  /(?<!\p{L})(?:trang web|website|tổng đài|hotline|số điện thoại|web|trang|app|ứng dụng|chính thức|official|site|of|the|của|ngân hàng|bank|là gì|\?)(?!\p{L})/giu;
 
 /** The sites whose name is all that was typed, apart from words such as "trang web" and "ngân hàng". */
 export function namedSites(text: string): readonly OfficialSite[] {

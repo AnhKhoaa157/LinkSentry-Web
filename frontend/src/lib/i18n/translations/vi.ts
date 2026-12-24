@@ -106,7 +106,7 @@ export const vi: Record<TranslationKey, string> = {
   'official.copyFailed': 'Chưa sao chép được',
   'official.note':
     'Danh sách do người làm LinkSentry tự đối chiếu với trang của từng nơi, có thể thiếu hoặc cũ. Tên miền đúng cũng không có nghĩa là mọi nội dung ở đó đều đáng tin.',
-  'official.hint': 'Bạn đang tìm trang chính thức? Hãy tự gõ tên miền này:',
+  'official.hint': 'Bạn đang tìm nơi này? Hãy tự gõ tên miền chính thức:',
   'official.all': 'Xem tất cả tên miền chính thức',
   'recent.heading': 'Đã kiểm tra trên máy này ({count})',
   'recent.note': 'Chỉ lưu tên miền, không lưu cả link, cùng điểm và ngày, và chỉ trên máy này.',
@@ -211,6 +211,15 @@ export const vi: Record<TranslationKey, string> = {
   'help.contact.156': '156: phản ánh cuộc gọi hoặc tin nhắn lừa đảo.',
   'help.note':
     'Đây là lời khuyên chung. Nếu ngân hàng hoặc công an hướng dẫn khác, hãy làm theo họ. LinkSentry chỉ đọc link: không xem được tài khoản hay điện thoại của bạn, và không lấy lại tiền được.',
+  'hotline.title': 'Gọi ngân hàng của bạn',
+  'hotline.choose': 'Ngân hàng hoặc ví',
+  'hotline.none': 'Chọn một nơi',
+  'hotline.call': 'Gọi {number}',
+  'hotline.label': 'Tổng đài:',
+  'hotline.note':
+    'Số tổng đài lấy từ trang của chính từng nơi, xem lần cuối tháng 12/2026. Nếu khác số in sau thẻ hoặc trong ứng dụng, hãy gọi số đó.',
+  'hotline.owner':
+    '{owner} đăng số này làm tổng đài để bạn gọi đến. Nếu số này gọi cho bạn thì chưa chắc là {owner}, vì số hiện trên máy có thể bị giả: hãy cúp máy rồi tự bấm số để gọi lại, đừng đọc mã OTP hay mật khẩu.',
   'help.link': 'Đã lỡ bấm hoặc nhập thông tin? Xem việc cần làm ngay',
   'home.helpTitle': 'Lỡ bấm rồi?',
   'home.helpDescription':

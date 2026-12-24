@@ -1,3 +1,4 @@
+import { hotlineOwner } from '@/features/official/hotlines';
 import { useCountryName } from '@/features/scanner/components/useCountryName';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -13,13 +14,14 @@ export function MessagePhones({ phones }: { readonly phones: readonly PhoneNumbe
       <ul className="body-secondary mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
         {phones.map((phone) => {
           const country = countryOf(phone);
+          const owner = hotlineOwner(phone.number)?.name;
           return (
             <li key={phone.number}>
               <strong className="text-content-primary font-mono">{phone.number}</strong>{' '}
               {country === undefined
                 ? t(`scanner.phone.${phone.kind}.what`)
                 : t('scanner.phone.foreignFrom', { country })}{' '}
-              {t(`scanner.phone.${phone.kind}.advice`)}
+              {owner === undefined ? t(`scanner.phone.${phone.kind}.advice`) : t('hotline.owner', { owner })}
             </li>
           );
         })}

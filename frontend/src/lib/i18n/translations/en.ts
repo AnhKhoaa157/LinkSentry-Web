@@ -113,7 +113,7 @@ export const en = {
   'official.copyFailed': 'Could not copy',
   'official.note':
     "LinkSentry's maker checked this list by hand against each site, so it can be incomplete or out of date. The right domain does not mean that everything on it can be trusted.",
-  'official.hint': 'Looking for the official site? Type this domain yourself:',
+  'official.hint': 'Looking for this name? Type its official domain yourself:',
   'official.all': 'See all official domains',
   'recent.heading': 'Checked on this device ({count})',
   'recent.note':
@@ -220,6 +220,15 @@ export const en = {
   'help.contact.156': '156 (Vietnam): to report a scam call or message.',
   'help.note':
     'This is general advice. If your bank or the police tell you something else, follow them. LinkSentry only reads links: it cannot see your accounts or your phone, and it cannot get money back.',
+  'hotline.title': 'Call your bank',
+  'hotline.choose': 'Bank or wallet',
+  'hotline.none': 'Choose one',
+  'hotline.call': 'Call {number}',
+  'hotline.label': 'Hotline:',
+  'hotline.note':
+    'Each hotline comes from the site of the bank or wallet itself, last looked up in December 2026. If your card or its app shows another number, call that one.',
+  'hotline.owner':
+    '{owner} publishes this number for you to call. If it calls you, it may not be {owner}, because the number on the screen can be faked: hang up, dial it yourself, and never read out an OTP or a password.',
   'help.link': 'Already clicked or typed something? See what to do now',
   'home.helpTitle': 'Already clicked?',
   'home.helpDescription':

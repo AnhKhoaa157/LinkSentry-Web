@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { LinkText } from '@/components/ui/LinkText';
+import { dialLink, HOTLINES } from '@/features/official/hotlines';
 import type { OfficialSite } from '@/features/official/officialSites';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -10,6 +11,7 @@ export function SiteCard({ site }: { readonly site: OfficialSite }) {
   const [status, setStatus] = useState<'copied' | 'copyFailed' | null>(null);
   const [main = '', ...others] = site.domains;
   const isGovernment = others.includes('gov.vn') || main === 'gov.vn';
+  const hotline = HOTLINES.find(({ id }) => id === site.id);
   const alsoOwned = others.filter((domain) => domain !== 'gov.vn');
 
   async function copy() {
@@ -36,6 +38,17 @@ export function SiteCard({ site }: { readonly site: OfficialSite }) {
             {t('official.also')} {alsoOwned.join(', ')}
           </p>
         ) : null}
+        {hotline === undefined ? null : (
+          <p className="body-secondary mt-1 text-sm leading-6">
+            {t('hotline.label')}{' '}
+            <a
+              href={dialLink(hotline)}
+              className="text-accent-strong inline-block py-0.5 font-bold whitespace-nowrap underline underline-offset-4"
+            >
+              {hotline.number}
+            </a>
+          </p>
+        )}
       </div>
       <button
         type="button"

@@ -1,0 +1,48 @@
+export interface Hotline {
+  /** The id of the organisation in `officialSites.ts`. */
+  readonly id: string;
+  readonly name: string;
+  /** For personal customers, spaced the way it is read out. */
+  readonly number: string;
+}
+
+/**
+ * Hotlines that at least two pages of the organisation's own site gave, one of them recent, when
+ * they were last looked up in December 2026. Nothing from another site, a directory or an advert may be added:
+ * a wrong number here would send someone who was just robbed to a stranger. When one is changed, look the
+ * others up again too, and move the month in `hotline.note`.
+ */
+export const HOTLINES: readonly Hotline[] = [
+  { id: 'acb', name: 'ACB', number: '1900 54 54 86' },
+  { id: 'agribank', name: 'Agribank', number: '1900 55 88 18' },
+  { id: 'bidv', name: 'BIDV', number: '1900 9247' },
+  { id: 'eximbank', name: 'Eximbank', number: '1900 6655' },
+  { id: 'hdbank', name: 'HDBank', number: '1900 6060' },
+  { id: 'lpbank', name: 'LPBank', number: '024 62 668 668' },
+  { id: 'mbbank', name: 'MB Bank', number: '1900 54 54 26' },
+  { id: 'momo', name: 'MoMo', number: '1900 54 54 41' },
+  { id: 'msb', name: 'MSB', number: '1900 6083' },
+  { id: 'ocb', name: 'OCB', number: '1800 6678' },
+  { id: 'sacombank', name: 'Sacombank', number: '1800 58 58 88' },
+  { id: 'seabank', name: 'SeABank', number: '1900 555 587' },
+  { id: 'shb', name: 'SHB', number: '1800 58 88 56' },
+  { id: 'techcombank', name: 'Techcombank', number: '1800 588 822' },
+  { id: 'tpbank', name: 'TPBank', number: '1900 6036' },
+  { id: 'vib', name: 'VIB', number: '1900 2200' },
+  { id: 'vietcombank', name: 'Vietcombank', number: '1900 54 54 13' },
+  { id: 'vietinbank', name: 'VietinBank', number: '1900 558 868' },
+  { id: 'vpbank', name: 'VPBank', number: '1900 54 54 15' },
+  { id: 'zalopay', name: 'Zalopay', number: '1900 54 54 36' },
+];
+
+const digitsOf = (number: string): string => number.replace(/\D/g, '');
+
+/** What a link needs to dial {@link hotline}. */
+export function dialLink({ number }: Hotline): string {
+  return `tel:${digitsOf(number)}`;
+}
+
+/** Who published {@link number}, written as `readPhoneNumber` gives it, as their hotline. */
+export function hotlineOwner(number: string): Hotline | undefined {
+  return HOTLINES.find((hotline) => digitsOf(hotline.number) === number);
+}

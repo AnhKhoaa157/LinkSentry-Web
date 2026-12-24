@@ -295,6 +295,39 @@ describe('newer tricks', () => {
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 
+describe('tricks seen at the end of 2026', () => {
+  it.each([
+    ['Bạn nhận hỗ trợ 2 triệu tết, đăng ký số tài khoản và mã OTP tại đây', 'secret'],
+    ['Google: có người vừa vào tài khoản của bạn, trả lời tin này bằng mã 6 số để chặn', 'secret'],
+    ['Tour Đà Lạt 3n2đ chỉ 999k, chuyển khoản giữ chỗ trong hôm nay', 'pay'],
+    ['Luật sư hỗ trợ thu hồi tiền bị treo trên sàn, đóng trước 10%', 'pay'],
+    ['App cho vay báo bạn sai số tài khoản, nộp 10% để mở khoá khoản vay', 'pay'],
+    ['Your parcel is held at customs, pay 2.99 USD to release it', 'pay'],
+    ["Hey, it's Tom, can you buy some gift cards and send me the codes", 'pay'],
+    ['Bình chọn cho cháu mình với, đăng nhập facebook ở link này là vote được', 'login'],
+    ['iCloud của bạn bị đăng nhập từ Trung Quốc, bấm để khoá máy', 'threat'],
+    ['Thanh toán của bạn bị từ chối, xác nhận lại thẻ trong 12h nếu không huỷ phòng', 'threat'],
+    ['Bạn có bưu phẩm quốc tế bị tạm giữ, liên hệ số bên dưới trong hôm nay', 'threat'],
+    ['Công ty đòi nợ đây, anh A dùng số của bạn làm người tham chiếu', 'threat'],
+    ['Bạn mở màn hình cho mình hướng dẫn huỷ gói hội viên nhé', 'app'],
+    ['Mời anh chị vào nhóm VIP chứng khoán, khuyến nghị mã tăng 20%', 'easyMoney'],
+    ['Tuyển người xem video tiktok, xem 1 video 30k, ngày làm 1 tiếng', 'easyMoney'],
+    ['Vé số trúng độc đắc cần tiền mặt gấp bán lại nửa giá', 'prize'],
+  ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
+
+  it.each([
+    'Cảnh báo: có nhiều đối tượng giả danh công an gọi điện yêu cầu chuyển tiền, bà con cẩn thận',
+    'Nhà mình cắt nước từ 22h đến 4h sáng mai để sửa đường ống',
+    'Con đóng trước 2 cái cửa sổ giúp mẹ, trời sắp mưa',
+    'Con được điểm thưởng ở lớp nè mẹ',
+    'Mình chuyển trước 500 tiền xăng nha, còn lại chia sau',
+    'Anh mở màn hình lên cho sáng tí đi anh',
+    'Phòng nhân sự nhờ mọi người điền số tài khoản nhận lương vào phiếu giấy',
+    'I got gift cards for the kids, they will love them',
+    'Bạn đã thanh toán thành công 350.000đ cho Highlands Coffee',
+  ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
+});
+
 describe('readMessage', () => {
   it('quotes what each sign was seen in, as it was written', () => {
     const { signs, quotes } = readMessage(

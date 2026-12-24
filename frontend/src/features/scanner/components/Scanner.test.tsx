@@ -345,6 +345,16 @@ describe('Scanner', () => {
     expect(screen.queryByText('This is a foreign number (Cambodia).')).not.toBeInTheDocument();
   });
 
+  it('names who publishes a hotline, and says that a call from it can be faked', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.type(urlInput(), '1900 54 54 13');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText(/Vietcombank publishes this number.*can be faked/)).toBeVisible();
+  });
+
   it('says why an image could not be read, until the next try', async () => {
     vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
     vi.mocked(readText).mockResolvedValueOnce('');
