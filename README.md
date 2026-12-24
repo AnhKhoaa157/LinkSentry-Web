@@ -769,7 +769,7 @@ Main routes:
 
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
-- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger.
+- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It names no bank's number, because an outdated one would send people to a stranger. Someone who sent money can fill in a few boxes there and get one text to read to the bank or show the police; it is neither sent nor saved.
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
 - `/help`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 34, or ten made-up messages (`/quiz#messages`). Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
