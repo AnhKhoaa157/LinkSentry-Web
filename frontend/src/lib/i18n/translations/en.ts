@@ -353,6 +353,17 @@ export const en = {
   'scanner.initializing': 'Preparing this installation…',
   'scanner.queued': 'Your link will be scanned as soon as the server is ready.',
   'scanner.cancel': 'Cancel',
+  'scanner.unclear.title': 'No familiar sign found',
+  'scanner.unclear.intro':
+    'This message has no link to score. Many scams look just as ordinary, so ask yourself:',
+  'scanner.unclear.ask.what': 'Do they want money, an OTP, a password or pictures of your papers?',
+  'scanner.unclear.ask.advice': 'If so, stop first.',
+  'scanner.unclear.claim.what': 'Do they claim to be someone you know, a bank or an office?',
+  'scanner.unclear.claim.advice': 'Call back on a number you already had, not the one in the message.',
+  'scanner.unclear.hurry.what': 'Do they hurry you, threaten you or tell you to keep it secret?',
+  'scanner.unclear.hurry.advice': 'Tell someone you trust right away.',
+  'scanner.unclear.scams': 'See common scams',
+  'scanner.unclear.private': 'LinkSentry reads the message on your device and sends it nowhere.',
   'scanner.noLink':
     'No link found. Paste a link such as https://example.com, a whole message that contains one, a phone number, or an e-mail address.',
   'scanner.sender.scanned':

@@ -15,6 +15,7 @@ import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
+import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
@@ -48,6 +49,9 @@ const OfficialHint = lazy(() =>
     () => ({ default: () => null }),
   ),
 );
+
+/** Fewer words than this are a name or a link typed wrong, not a message. */
+const MIN_MESSAGE_WORDS = 5;
 
 const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
@@ -91,6 +95,7 @@ export function Scanner() {
     freeMailbox,
     messageLinks,
     signs,
+    isUnclear,
     quotes,
     messagePhones,
     clientError,
@@ -103,6 +108,7 @@ export function Scanner() {
   const serverFieldError = error?.fieldErrors?.url ?? null;
   const resultRef = useReveal<HTMLDivElement>(response);
   const explainedRef = useReveal<HTMLDivElement>(phone ?? transfer ?? freeMailbox);
+  const unclearRef = useReveal<HTMLDivElement>(isUnclear);
   // Without a link to score, the signs are the answer.
   const signsRef = useReveal<HTMLDivElement>(notice === 'signsOnly' ? signs : null);
   // A problem with the link itself goes to its field instead.
@@ -164,6 +170,11 @@ export function Scanner() {
 
       if (url === '' && inMessage.signs.length + inMessage.messagePhones.length > 0) {
         show({ ...inMessage, notice: 'signsOnly' });
+        return;
+      }
+
+      if (url === '' && submitted.trim().split(/\s+/).length >= MIN_MESSAGE_WORDS) {
+        show({ isUnclear: true });
         return;
       }
 
@@ -382,10 +393,16 @@ export function Scanner() {
         ) : null}
       </form>
 
-      {clientError !== null && text.trim() !== '' && text.length < 80 ? (
+      {(clientError !== null || isUnclear) && text.trim() !== '' && text.length < 80 ? (
         <Suspense>
           <OfficialHint text={text} />
         </Suspense>
+      ) : null}
+
+      {isUnclear ? (
+        <div ref={unclearRef} role="status" className="scroll-mb-24">
+          <MessageQuestions />
+        </div>
       ) : null}
 
       {phone !== null || transfer !== null || freeMailbox !== null ? (

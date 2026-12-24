@@ -345,6 +345,17 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.initializing': 'Đang chuẩn bị…',
   'scanner.queued': 'Link sẽ được kiểm tra ngay khi máy chủ sẵn sàng.',
   'scanner.cancel': 'Hủy',
+  'scanner.unclear.title': 'Chưa thấy dấu hiệu quen thuộc nào',
+  'scanner.unclear.intro':
+    'Tin này không có link để chấm điểm. Nhiều tin lừa đảo cũng trông bình thường như vậy, nên hãy tự hỏi:',
+  'scanner.unclear.ask.what': 'Họ có xin tiền, mã OTP, mật khẩu hay ảnh giấy tờ không?',
+  'scanner.unclear.ask.advice': 'Nếu có, dừng lại đã.',
+  'scanner.unclear.claim.what': 'Họ xưng là người quen, ngân hàng hay cơ quan nào đó?',
+  'scanner.unclear.claim.advice': 'Gọi lại bằng số bạn đã có từ trước, đừng dùng số trong tin.',
+  'scanner.unclear.hurry.what': 'Họ hối, dọa, hoặc dặn đừng kể với ai?',
+  'scanner.unclear.hurry.advice': 'Kể ngay cho một người bạn tin.',
+  'scanner.unclear.scams': 'Xem các kiểu lừa hay gặp',
+  'scanner.unclear.private': 'LinkSentry đọc tin ngay trên thiết bị của bạn và không gửi đi đâu.',
   'scanner.noLink':
     'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, cả tin nhắn có link, một số điện thoại, hoặc địa chỉ email.',
   'scanner.sender.scanned':

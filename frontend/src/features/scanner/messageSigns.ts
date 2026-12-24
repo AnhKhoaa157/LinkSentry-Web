@@ -54,6 +54,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'gui ma (?:[a-z]+ ){0,6}doc (?:giup|cho|lai)|doc (?:[a-z]+ ){0,3}so tren the',
     'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|sau the|tren the)',
     '(?:tra loi|gui|doc|cung cap) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
+    '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve|gui)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
     `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
@@ -61,6 +62,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
     `(?:chup|quay) (?:[a-z0-9]+ ){0,6}${PAPER} (?:[a-z0-9]+ ){0,4}(?:gui|cho|de) (?:[a-z]+ )?(?:toi|em|minh|ben|chau|con|xac)`,
+    'gui (?:[a-z]+ ){0,2}anh chan dung',
     'vneid (?:[a-z0-9]+ ){0,4}ma qr|ma qr (?:[a-z]+ ){0,3}(?:vneid|can cuoc|cccd)',
     '(?:send|upload) (?:[a-z]+ ){0,5}(?:id card|passport|selfie|driving licen[cs]e)',
   ),
@@ -68,6 +70,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:tung|phat tan) (?:[a-z0-9]+ ){0,3}(?:clip|video|anh|hinh) (?:[a-z0-9]+ ){0,4}(?:len mang|cho (?:vo|chong|gia dinh|ban be|nguoi than|dong nghiep))',
     'khong tra (?:no |tien |het )?thi (?:[a-z]+ ){0,4}(?:dang|gui|bao) (?:[a-z]+ ){0,4}(?:len mang|len facebook|cho (?:gia dinh|ban be|dong nghiep|cong ty))',
     '(?:clip|video|anh|hinh) (?:[a-z]+ ){0,3}(?:web den|web sex|web nguoi lon|phim nguoi lon)',
+    'hacked your|recorded you|(?:everyone|your (?:family|friends|contacts)) (?:will )?sees?',
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
@@ -123,6 +126,15 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?<!(?:minh|to|tui|em|con) )(?:chuyen khoan|ck) (?:full|het|xong (?:em|minh|toi|shop|ben)|(?:cho )?(?:em|minh|toi|shop)(?!(?: [a-z0-9]+)* roi$))',
     '(?:the cao|the game|the dien thoai) (?:[a-z0-9]+ ){0,4}(?:gui|chup|doc) (?:[a-z]+ ){0,2}ma',
     '(?:giup do|ung ho|quyen gop) (?:[a-z0-9]+ ){0,8}(?:stk|so tai khoan)',
+    '(?:me|bo|ba|ong|bac|co|chu|anh|chi|ban|vo|chong|quy khach) (?:hay |giup |nho |phai |can |vui long )?(?:gui|chuyen|nop|dong|tra) (?:[a-z]+ ){0,3}\\d+ ?(?:trieu|tr|phan tram|cu)\\b(?!(?: [a-z0-9]+)* roi\\b)',
+    '(?:gui|chuyen) (?:cho )?(?:toi|tao) \\d+|(?:giup|ho|gium) (?:[a-z]+ )?tra (?:tien|no)|nho (?:[a-z]+ ){1,2}chuyen tien',
+    '(?:yeu cau|can|phai) (?:dong|nop) (?:[a-z]+ ){0,2}(?:phi|tien)|(?:dong|nop) (?:le phi|vien phi)',
+    'mua (?:giup|ho|gium) (?:[a-z]+ ){0,2}(?:\\d+ )?the (?:[a-z0-9]+ ){1,6}(?:chup|gui|doc)|(?:chuyen|ck) (?:khoan )?(?:cho )?(?:em|minh) mot nua',
+    '(?:need|for|post) (?:[a-z]+ ){0,2}bail|bail money|(?:i|we) need (?:[a-z]+ ){0,2}money|pay (?:only )?\\d[\\d ]*to',
+    'chuyen (?:[a-z0-9]+ ){0,4}(?:vo|sang) (?:so|stk|tai khoan) (?:cua|nay|ben|\\d+)|cho (?:toi|em|minh|chau) xin \\d+ ?(?:k|nghin|ngan|trieu|tr)|giu cho \\d+|chuyen (?:khoan )?(?:tien )?phi|chuyen tra (?:em|minh|toi|lai)',
+    '(?:send|transfer|wire) (?:me |us )?\\d[\\d ]*(?:dollars|usd|euros?|pounds)?|need to pay (?:[a-z]+ ){0,3}(?:today|now|rent|bill)',
+    '(?:gui|chuyen) tien gap|(?:tam long|ung ho|giup do) (?:[a-z]+ ){0,3}(?:gui )?ve so|coc online|thanh toan truoc (?:giao|nhan) sau|doi (?:boi thuong|tien chuoc)',
+    'needs? (?:[a-z]+ ){0,2}payment|processing fee',
     'send (?:me )?(?:[a-z]+ )?money|transfer (?:the )?money|deposit',
     'pay (?:a|the) (?:[a-z]+ ){0,2}fee|customs fee|pay now|(?:unpaid|outstanding) (?:toll|duty|fee|balance)|pay (?:a|my) bill for me',
     'pay [\\d ]+(?:usd |dollars |eur )?to (?:release|unlock|receive|claim|unblock)',
@@ -150,7 +162,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'doi so (?:moi|dien thoai|roi)|dung (?:tam |nho )?(?:may|dien thoai|so) (?:cua )?(?:ban|nguoi)|so (?:dien thoai )?moi cua (?:con|em|anh|chi|minh|chau|sep|bo|me|co|thay)',
     '(?:mat|hong|hu) (?:dien thoai|dt)|dien thoai (?:(?!nen )[a-z]+ )?(?:hong|hu|mat)',
     'dang (?:o )?cap cuu|bi tai nan',
-    '(?:my|is a) new number|temporary number|(?:lost|dropped|broke) my phone|had an accident',
+    '(?:my|is a) new number|text me on this number|my phone (?:fell|died|broke|is broken)|temporary number|(?:lost|dropped|broke) my phone|had an accident',
   ),
   official: anyOf(
     '(?:toi|em|anh|chi|minh|day|chau|con) la (?:can bo|cong an|(?:cuc )?canh sat|toa an|nhan vien|dieu tra vien|kiem sat vien|giao dich vien)',
@@ -171,6 +183,11 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'trieu tap|rua tien|vi pham (?:phap luat|tieu chuan|chinh sach|ban quyen|giao thong|toc do|trat tu)|se bi xoa|se (?:bi )?mat (?:tai khoan|tk|nick)|xu phat|muc phat|phat nguoi|thanh toan (?:[a-z]+ ){0,3}bi tu choi|(?:chua|khong) nop phat|no (?:xau|qua han)',
     '(?:buu pham|buu kien|kien hang|don hang) (?:[a-z]+ ){0,3}bi (?:tam )?giu|bi tich thu|bi dang nhap (?:tu|o|boi|tren)|co nguoi (?:[a-z]+ )?(?:dang nhap|vao tai khoan)',
     'cong ty (?:[a-z]+ )?(?:doi|thu hoi) no|nguoi tham chieu|tra no thay|khong tra (?:[a-z]+ ){0,3}goi (?:[a-z]+ ){0,2}(?:ho hang|nguoi than|co quan|cong ty)',
+    'bien mat|bi (?:[a-z]+ ){0,2}bao cao|bien ban (?:[a-z]+ ){0,3}(?:chua|xu ly|vi pham)|(?:dang|vua|da) dung (?:can cuoc|cccd|the|tai khoan|ten|so) (?:[a-z]+ )?cua (?:ban|anh|chi|bac|ong|ba|quy khach)',
+    '(?:nhiem|dinh|co) (?:virus|ma doc)|khong (?:the )?gia han|gia han khong',
+    'account (?:[a-z]+ ){0,2}restricted|with your (?:account|card)|(?:has|have) (?:a )?virus',
+    'dang nhap (?:tren|tu|o|bang) (?:[a-z]+ ){1,3}la$|was charged \\d+|if you did not (?:authori[sz]e|make|order|request)',
+    'dang nhap la (?:vao|o|tu|tren)|tu dong tru \\d+|or lose your|(?:car crash|accident) (?:[a-z]+ ){0,6}payment',
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
@@ -191,17 +208,24 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'danh gia (?:[a-z0-9]+ ){0,8}\\d+ ?k|\\d+ ?k (?:moi|mot|1) (?:[a-z]+ )?danh gia|(?:can|tuyen|vi tri|trung tuyen) (?:[a-z]+ ){0,6}tai nha',
     '(?:co phieu|chung khoan) mien phi|ho (?:ma|lenh)',
     'keo (?:thom|(?:[a-z]+ ){0,3}chac thang)|thua (?:thay|ben (?:em|minh)) den',
+    '(?:theo doi|follow|tuong tac) (?:[a-z]+ ){0,2}\\d+ (?:kenh|trang|bai)|von \\d+ ?(?:trieu|tr) (?:[a-z0-9]+ ){0,6}(?:thanh|duoc|lai) \\d+|chuyen gia (?:[a-z]+ ){0,2}kem|xoa no xau',
+    '\\d+ (?:usd |dollars )?(?:a day|daily|per day)|remote job',
+    'sinh loi|(?:loi nhuan|lai|loi|tien) gap (?:doi|ba|\\d+)|cho vay (?:[a-z]+ ){0,3}(?:khong lai|lai thap)',
+    '(?:made|earned) (?:over )?\\d+ (?:dollars |usd )?(?:this|last|in a) (?:week|month|day)|trading crypto',
     '(?:earn|make) \\d+ (?:a|per) (?:day|week)|work from home|easy job|commission|guaranteed (?:profit|return)s?',
   ),
   prize: anyOf(
     '(?:thue bao|khach hang|so) may man|may man trung',
     've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|(?<!hoac )hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
     'nhan lai \\d+ (?:phi|tien)|diem thuong(?! (?:o|cua) (?:lop|truong))|tro cap|tang (?:ban|quy khach|ngay|mien phi)',
-    'you(?: have|ve)? won|prize|free gift|refund(?:ed)?|reward(?:s| points)?',
+    '(?:ban|quy khach|anh|chi) duoc (?:lua )?chon|duoc chon (?:ngau nhien|tham gia|nhan)|(?:khao sat|tra loi) (?:[a-z0-9]+ ){0,8}nhan|nhan ngay (?!mai|tai|ca)|(?:quyen|huong|nhan) thua ke|(?:thuong|qua) cho khach|nhan ma (?:qua|thuong|uu dai)',
+    'you (?:have been|are|were) selected|inherit(?:ance)?',
+    'you(?: have|ve)? won|(?:number|you|email) won|lottery|prize|free gift|refund(?:ed)?|reward(?:s| points)?',
   ),
   stranger: anyOf(
     '(?:muon|duoc|cho|minh|ket ban) (?:[a-z]+ ){0,2}lam quen(?! (?:voi )?(?:cong|viec|moi|lop|truong|may|cach))|lam quen (?:nhe|nha|voi (?:ban|em|anh|chi))',
     'tim (?:nguoi|ban) (?:[a-z]+ ){0,2}(?:tam su|nghiem tuc|tri ky)',
+    'send you (?:a|some) (?:[a-z]+ )?(?:box|package|parcel|gift)|give me your address|(?:hello|hi) (?:my )?dear\\b',
     'wrong number|lets be friends|get to know you',
   ),
   moveChat: anyOf(
@@ -223,17 +247,20 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
  */
 const PATTERNS_WITH_MONEY: Partial<Record<MessageSign, RegExp>> = {
   blackmail: anyOf(
+    '(?:vo|chong|gia dinh|bo me|sep) (?:[a-z]+ )?(?:[a-z]+ ){0,2}biet (?:chuyen|viec)|khong (?:den|toi) tay',
     '(?:clip|video|hinh(?: anh)?|nhung anh|buc anh) (?:[a-z]+ ){0,2}(?:nhay cam|nong|khoa than|sex|rieng tu)',
     'quay (?:lai|man hinh) (?:[a-z]+ ){0,4}(?:cuoc goi|video)',
     '(?:nude|intimate|private|recorded) (?:[a-z]+ ){0,2}(?:photo|picture|video)s?',
   ),
   hide: anyOf(
     '(?:khong|dung)(?: duoc)? (?:noi|ke|bao|goi) (?:[a-z0-9]+ ){0,3}(?:vo|chong|bo|me)',
-    '(?:do not|dont) tell (?:mum|mom|dad)',
+    '(?:do not|dont) tell (?:mum|mom|dad|grandpa|grandma)',
   ),
   relative: anyOf(
     '(?:bi|vua|gay) (?:[a-z]+ )?(?:nga|tai nan)|cap cuu|phau thuat|mo gap|nhap vien|(?:o|nam) (?:o )?benh vien',
-    'cong an (?:bat|giu)|bi (?:bat|tam giu)|(?:o|len) (?:don )?cong an',
+    'cong an (?:bat|giu)|bi (?:bat|tam giu)|(?:o|len|den) (?:don )?(?:cong an|canh sat)|don cong an',
+    '(?:khong|chua) (?:nghe may|goi duoc|lien lac)|la ban (?:hoc |than )?cua',
+    'in jail|in hospital|arrested|accident',
   ),
 };
 
@@ -284,8 +311,8 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
-  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day',
-  '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link',
+  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day',
+  '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)',
 );
 
 /** Fewer words than this are a note next to a link, not a message to read closely. */

@@ -803,7 +803,7 @@ Facebook, Google and other sites replace the links on their pages with one of th
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
 - News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus or lucky money counts only when the message also points to a link.
-- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
+- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out next to a link it stays silent, because "no signs" would read as proof. A message without a link gets three questions to ask oneself instead (`MessageQuestions.tsx`). That matters: on made-up scam messages it had never seen, it pointed something out in about four of ten, and in almost none of the everyday ones. When adding wording, write new messages first and measure on those, not on the ones the wording was made for.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
 #### Checking who sent an e-mail

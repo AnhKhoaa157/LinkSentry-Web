@@ -29,6 +29,8 @@ export interface ScannerView {
   readonly signs: readonly MessageSign[];
   readonly quotes: SignQuotes;
   readonly messagePhones: readonly PhoneNumber[];
+  /** A message without a link in which nothing stood out. */
+  readonly isUnclear: boolean;
   /** The key of its text, which follows the language of the page. */
   readonly clientError: string | null;
   readonly notice: keyof typeof NOTICE_KEYS | null;
@@ -43,6 +45,7 @@ export const EMPTY_VIEW: ScannerView = {
   signs: [],
   quotes: {},
   messagePhones: [],
+  isUnclear: false,
   clientError: null,
   notice: null,
 };

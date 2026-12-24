@@ -385,6 +385,33 @@ describe('money that is said to be on its way', () => {
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 
+describe('requests in words of their own', () => {
+  it.each([
+    ['Mẹ, con đang ở đồn công an vì va quẹt xe, mẹ gửi 15 triệu cho chú này để con được về', 'relative'],
+    ['Em ơi chị đang họp, em mua giúp chị 5 thẻ Viettel 500 nghìn rồi chụp mã gửi chị', 'pay'],
+    ['Ba ơi con lỡ làm hỏng máy của bạn, ba chuyển 7 triệu vô số của bạn con nha ba', 'pay'],
+    ['Tôi là luật sư ở Mỹ, ông có quyền thừa kế 5 triệu đô, cần nộp lệ phí tòa án', 'prize'],
+    ['Vợ anh biết chuyện này chưa, gửi tôi 30 triệu thì ảnh sẽ không tới tay cô ấy', 'blackmail'],
+    ['Đầu tư vàng qua app, vốn 3 triệu sau một tuần thành 5 triệu', 'easyMoney'],
+    ['Máy tính của bạn đã nhiễm virus, gọi kỹ thuật viên theo số này để được hỗ trợ từ xa', 'threat'],
+    ['Nhà mạng thông báo bạn đủ điều kiện đổi SIM 5G miễn phí, soạn cú pháp rồi đọc lại mã', 'secret'],
+    ["Grandma, it's me, I'm in jail and need bail money, please don't tell mom", 'relative'],
+    ['Hello dear, I want to send you a box, please give me your address', 'stranger'],
+    ['Your PayPal was charged 499 dollars, call this number if you did not authorize it', 'threat'],
+  ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
+
+  it.each([
+    'Mình được chọn đi thi học sinh giỏi thành phố rồi nè',
+    'Anh mua giúp em cái thẻ cào 50k ở tiệm đầu hẻm nhé',
+    'Ông nội gửi con 200 nghìn lì xì sớm, con nhớ gọi cảm ơn ông',
+    'Chị ơi em trả lại chị 1 triệu hôm trước mượn rồi nhé',
+    'Hôm qua công an phường xuống nhắc cả xóm khóa cửa cẩn thận dịp Tết',
+    'Máy tính anh bị virus phải mang ra tiệm cài lại, mai anh gửi file sau',
+    'Sếp đang bay, chiều 3h mới xuống sân bay, có gì mai họp',
+    'Your appointment with Dr Smith is confirmed for Monday at 9 am',
+  ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
+});
+
 describe('readMessage', () => {
   const asText = (quote?: SignQuote) =>
     quote === undefined ? '' : `${quote.before} ${quote.words} ${quote.after}`.trim();

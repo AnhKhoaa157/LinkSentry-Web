@@ -126,6 +126,24 @@ describe('Scanner', () => {
     expect(screen.queryByText('It asks for an OTP, a password or a card number.')).not.toBeInTheDocument();
   });
 
+  it('asks questions about a message in which nothing stands out, instead of calling it an error', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.type(urlInput(), 'Aunt Lan sent me, open the back gate at noon');
+    await user.click(analyzeButton());
+
+    expect(screen.getByRole('heading', { name: 'No familiar sign found' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'See common scams' })).toHaveAttribute('href', '/scams');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(urlInput()).toHaveValue('Aunt Lan sent me, open the back gate at noon');
+    expect(postSpy).not.toHaveBeenCalled();
+
+    await user.type(urlInput(), '!');
+    expect(screen.queryByRole('heading', { name: 'No familiar sign found' })).not.toBeInTheDocument();
+  });
+
   it('scans the link in a QR image and sends nothing but the link', async () => {
     vi.mocked(readQrFromImage).mockResolvedValue(SHARED_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
