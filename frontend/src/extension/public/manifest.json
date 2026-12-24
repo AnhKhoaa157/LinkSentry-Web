@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LinkSentry Scanner",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Scans this tab, a link or selected text for lexical phishing risk signals with the LinkSentry API. Never visits a link.",
   "action": {
     "default_popup": "popup.html",

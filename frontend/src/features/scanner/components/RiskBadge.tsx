@@ -17,8 +17,18 @@ const TONES: Record<RiskLevel, 'low' | 'moderate' | 'high' | 'critical'> = {
   CRITICAL: 'critical',
 };
 
+interface Props {
+  readonly riskLevel: RiskLevel;
+  /** Whether something in the message around the link stood out, which the level knows nothing of. */
+  readonly hasSigns?: boolean;
+}
+
 /** Text-and-colour risk indicator. Never colour alone. */
-export function RiskBadge({ riskLevel }: { readonly riskLevel: RiskLevel }) {
+export function RiskBadge({ riskLevel, hasSigns = false }: Props) {
   const { t } = useLocale();
-  return <Badge tone={TONES[riskLevel]}>{t(LABEL_KEYS[riskLevel])}</Badge>;
+  return (
+    <Badge tone={TONES[riskLevel]}>
+      {t(riskLevel === 'LOW' && hasSigns ? 'riskBadge.lowButLook' : LABEL_KEYS[riskLevel])}
+    </Badge>
+  );
 }

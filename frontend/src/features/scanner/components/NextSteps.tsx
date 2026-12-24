@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
+import { recommendedActionKey } from '@/features/scanner/recommendedAction';
 import {
   drawResultImage,
   mainReasons,
@@ -33,6 +33,7 @@ interface SummaryInput {
   readonly score: number;
   readonly registrableDomain: string | null;
   readonly findings: readonly Finding[];
+  readonly hasSigns: boolean;
 }
 
 /**
@@ -50,7 +51,7 @@ interface SummaryInput {
  */
 function buildSafeSummary(
   t: Translate,
-  { riskLevel, score, registrableDomain, findings }: SummaryInput,
+  { riskLevel, score, registrableDomain, findings, hasSigns }: SummaryInput,
 ): string {
   const lines = [
     t('nextSteps.summary.title'),
@@ -70,7 +71,7 @@ function buildSafeSummary(
   }
 
   lines.push(
-    t('nextSteps.summary.recommendedAction', { action: t(RECOMMENDED_ACTION_KEY[riskLevel]) }),
+    t('nextSteps.summary.recommendedAction', { action: t(recommendedActionKey(riskLevel, hasSigns)) }),
     t('nextSteps.summary.safetyNote'),
   );
 
@@ -86,6 +87,8 @@ interface Props {
   readonly registrableDomain: string | null;
   readonly findings: readonly Finding[];
   readonly analyzedAt: string;
+  /** Whether something in the message around the link stood out. */
+  readonly hasSigns?: boolean;
 }
 
 /**
@@ -95,13 +98,20 @@ interface Props {
  * is the one that writes text to the clipboard and draws the picture, so the values it must never
  * disclose are values it is never handed.
  */
-export function NextSteps({ riskLevel, score, registrableDomain, findings, analyzedAt }: Props) {
+export function NextSteps({
+  riskLevel,
+  score,
+  registrableDomain,
+  findings,
+  analyzedAt,
+  hasSigns = false,
+}: Props) {
   const { locale, t } = useLocale();
   const [status, setStatus] = useState<Status | null>(null);
 
   const summary = useMemo(
-    () => buildSafeSummary(t, { riskLevel, score, registrableDomain, findings }),
-    [t, riskLevel, score, registrableDomain, findings],
+    () => buildSafeSummary(t, { riskLevel, score, registrableDomain, findings, hasSigns }),
+    [t, riskLevel, score, registrableDomain, findings, hasSigns],
   );
 
   // A new scan can reuse this component instance, so a stale "Summary copied."
@@ -147,7 +157,7 @@ export function NextSteps({ riskLevel, score, registrableDomain, findings, analy
         reasonsLabel: t('resultImage.reasons'),
         reasons: reasons.titles,
         moreReasons: reasons.more > 0 ? t('resultImage.moreReasons', { count: reasons.more }) : null,
-        action: t(RECOMMENDED_ACTION_KEY[level]),
+        action: t(recommendedActionKey(level, hasSigns)),
         note: t('resultImage.note'),
         site: /^https?:$/.test(window.location.protocol)
           ? t('resultImage.site', { site: window.location.host })
@@ -164,7 +174,7 @@ export function NextSteps({ riskLevel, score, registrableDomain, findings, analy
       <h3 id={HEADING_ID} className="text-content-primary text-lg font-bold">
         {t('nextSteps.heading')}
       </h3>
-      <p className="body-secondary mt-2 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[riskLevel])}</p>
+      <p className="body-secondary mt-2 text-sm leading-6">{t(recommendedActionKey(riskLevel, hasSigns))}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
         <button type="button" onClick={handleCopy} className="ui-button ui-button-secondary">

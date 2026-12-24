@@ -537,6 +537,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.analyzedLink': 'Link đã kiểm tra (đã ẩn thông tin riêng)',
   'scanner.details': 'Chi tiết của link',
   'scanner.scoreOutOf': '/100',
+  'scanner.resultNoteLook': 'Số điểm này chỉ dựa trên chữ trong link, chưa tính những gì nêu ngay bên dưới.',
   'scanner.resultNote': 'Điểm này chỉ dựa trên chữ trong link. Điểm thấp không có nghĩa là link an toàn.',
   'scanner.savedResultLink': 'Mở kết quả đã lưu',
   'scanner.savedResultDescription': 'Chỉ các thiết bị cùng giấy phép này mới xem được.',
@@ -652,6 +653,7 @@ export const vi: Record<TranslationKey, string> = {
   'severity.HIGH': 'Cao',
 
   'riskBadge.low': 'Rủi ro thấp',
+  'riskBadge.lowButLook': 'Điểm thấp, nhưng cần xem kỹ',
   'riskBadge.moderate': 'Rủi ro trung bình',
   'riskBadge.high': 'Rủi ro cao',
   'riskBadge.critical': 'Rủi ro nghiêm trọng',
@@ -659,6 +661,8 @@ export const vi: Record<TranslationKey, string> = {
   'nextSteps.heading': 'Nên làm gì tiếp?',
   'nextSteps.action.low':
     'Chưa thấy dấu hiệu rõ ràng. Vẫn nên xem ai gửi link này, và tự mở ứng dụng hoặc trang chính thức trước khi nhập thông tin.',
+  'nextSteps.action.lowButLook':
+    'Đừng yên tâm vì điểm thấp này. Có điểm cần xem kỹ, nên hãy hỏi lại người hoặc nơi gửi qua số hay trang bạn tự tìm.',
   'nextSteps.action.moderate':
     'Hãy xem kỹ tên miền đã đăng ký. Nếu link đến bất ngờ, hãy tự mở trang chính thức thay vì bấm link này.',
   'nextSteps.action.high':

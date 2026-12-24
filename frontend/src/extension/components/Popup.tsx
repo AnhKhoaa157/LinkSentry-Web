@@ -388,10 +388,11 @@ export function Popup() {
             takeLinks={takeSelectionLinks}
             limit={TIER_LIMITS[accessTier ?? 'FREE'].batch}
             onSettled={finishSelection}
+            hasSigns={signs.length > 0}
           />
         ) : null}
 
-        {scanResponse ? <PopupResult data={scanResponse.data} /> : null}
+        {scanResponse ? <PopupResult data={scanResponse.data} hasSigns={signs.length > 0} /> : null}
       </div>
 
       <div className="popup-links">

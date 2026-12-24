@@ -126,6 +126,22 @@ describe('ScanResult', () => {
     expect(screen.getByText(/does not mean the link is safe/i)).toBeInTheDocument();
   });
 
+  it('says that a low score is about the link alone when the message around it stands out', () => {
+    const low: ScanData = { ...baseData, score: 0, riskLevel: 'LOW', findings: [] };
+    const { rerender } = renderWithProviders(
+      <ScanResult data={low} signs={<p>It asks for an OTP.</p>} hasSigns />,
+    );
+
+    expect(screen.getByText('Low score, but look closely')).toBeInTheDocument();
+    expect(screen.getByText(/Do not let this low score settle it/)).toBeInTheDocument();
+    expect(screen.queryByText(/No clear sign was found/)).not.toBeInTheDocument();
+
+    // The panel may hold only an ordinary phone number, which says nothing against the message.
+    rerender(<ScanResult data={low} signs={<p>0912 345 678</p>} />);
+    expect(screen.queryByText('Low score, but look closely')).not.toBeInTheDocument();
+    expect(screen.getByText(/No clear sign was found/)).toBeInTheDocument();
+  });
+
   it('renders HTML-shaped submitted content as inert plain text, never markup, a link, or an iframe', () => {
     // Backend redaction should already strip anything hostile, but the frontend
     // must never trust that: rendering this verbatim must not produce a live

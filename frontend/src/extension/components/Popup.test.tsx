@@ -538,6 +538,21 @@ describe('Popup', () => {
     expect(screen.getByText('Look closely at this')).toBeInTheDocument();
   });
 
+  it('says that a low score is about the link alone when the selected text has signs', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [SCAN_URL],
+      signs: ['threat'],
+      expiresAt: Date.now() + 30_000,
+    });
+    const low = { ...validTrialScanResponse.data, score: 0, riskLevel: 'LOW', findings: [] };
+    vi.spyOn(apiClient, 'post').mockResolvedValue({ data: { ...validTrialScanResponse, data: low } });
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByText('Low score, but look closely')).toBeInTheDocument();
+    expect(screen.queryByText(/No clear sign was found/)).not.toBeInTheDocument();
+  });
+
   it('sets the installation up before it scans a link handed over by the context menu', async () => {
     let finishSetup: ((response: DeviceBootstrapResponse) => void) | undefined;
     vi.mocked(bootstrapDevice).mockReturnValueOnce(
