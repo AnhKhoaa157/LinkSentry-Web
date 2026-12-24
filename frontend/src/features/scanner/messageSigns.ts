@@ -79,6 +79,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   papers: anyOf(
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
+    `^(?:(?:hay|vui long|can|phai|chi can) )?(?:gui|chup) (?!(?:lai|tra)\\b)(?:[a-z0-9]+ ){0,4}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
     `(?:chup|quay) (?:[a-z0-9]+ ){0,6}${PAPER} (?:[a-z0-9]+ ){0,4}(?:gui|cho|de) (?:[a-z]+ )?(?:toi|em|minh|ben|chau|con|xac)`,
     'gui (?:[a-z]+ ){0,2}anh chan dung|quay (?:ro |can )?(?:mat|can cuoc|cccd)\\b(?! (?:di|lai|ve|ra|vao|sang))|quet (?:[a-z]+ )?(?:can cuoc|cccd) (?:va|kem|cung)|cap nhat khuon mat',
     '(?:doc|cung cap|khai)(?! (?:giup|ho)\\b) (?:[a-z0-9]+ ){0,3}so (?:can cuoc|cccd|cmnd)',
@@ -87,7 +88,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   blackmail: anyOf(
     '(?:tung|phat tan) (?:[a-z0-9]+ ){0,3}(?:clip|video|anh|hinh) (?:[a-z0-9]+ ){0,4}(?:len mang|cho (?:vo|chong|gia dinh|ban be|nguoi than|dong nghiep))',
-    'khong tra (?:no |tien |het )?thi (?:[a-z]+ ){0,4}(?:dang|gui|bao) (?:[a-z]+ ){0,4}(?:len mang|len facebook|cho (?:gia dinh|ban be|dong nghiep|cong ty))',
+    'khong tra (?:no |tien |het )?thi (?:[a-z]+ ){0,4}(?:dang|gui|bao) (?:[a-z]+ ){0,4}(?:len (?:mang|facebook|fb|nhom|hoi nhom)|cho (?:gia dinh|ban be|dong nghiep|cong ty))',
     '(?:clip|video|anh|hinh) (?:[a-z]+ ){0,3}(?:web den|web sex|web nguoi lon|phim nguoi lon)',
     '\\d+ ?(?:trieu|tr|cu) (?:[a-z]+ ){0,4}(?:huy|xoa) (?:[a-z]+ ){0,2}(?:clip|video|phim|anh|hinh)|khong muon (?:bi )?lo\\b',
     'hacked your|recorded you|(?:everyone|your (?:family|friends|contacts)) (?:will )?sees?',
@@ -97,6 +98,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'dang nhap(?! (?:thanh cong|la|bat thuong|trai phep)\\b)',
     'cap nhat',
     'xac (?:minh|thuc|nhan)',
+    'bo sung (?:[a-z]+ )?(?:dia chi|thong tin|ho so)',
     'chuan hoa',
     'dong bo',
     'doi mat khau',
@@ -113,14 +115,14 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   app: anyOf(
     '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?<!(?:qua|trong|tren|bang) )(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
     'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o|tai) (?:duong )?link',
-    'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)',
+    'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)|(?:qua|tu|bang) (?:ung dung|app) (?:gui|dinh) kem',
     'chia se man hinh (?:dien thoai|ung dung ngan hang)|share your (?:phone )?screen',
     'mo man hinh (?:[a-z]+ ){0,2}cho (?:toi|em|minh|ben)',
     'apk',
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '(?:dat|chuyen) coc|coc (?:truoc|giu (?:cho|phong|hang)|\\d+ ?(?:k|tr|trieu|giu))|lay coc|tam ung|ung (?:truoc|giup)|thu phi truoc|lay lai tien',
+    '(?:dat|chuyen) coc(?!(?: [a-z0-9]+)* (?:roi|xong)\\b)|coc (?:truoc|giu (?:cho|phong|hang)|\\d+ ?(?:k|tr|trieu|giu|truoc))|lay coc|tam ung|ung (?:truoc|giup)|thu phi truoc|lay lai tien',
     'dua truoc cho (?:toi|em|minh|ben)|(?:trieu|tien) (?:de )?(?:boi thuong|bao lanh)',
     '(?:nop|dong) (?:giup|ho) (?:[a-z]+ )?(?:phi|thue)|chuyen khoan (?:truoc )?(?:\\d+ )?(?:de )?giu (?:cho|ve|phong)',
     '(?:dong|nop|chuyen|thanh toan) truoc (?:phi|\\d+(?: ?(?:k|tr|trieu|ngan|nghin)|$))',
@@ -212,15 +214,15 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:nhiem|dinh|co) (?:virus|ma doc)|khong (?:the )?gia han|gia han khong',
     'account (?:[a-z]+ ){0,2}restricted|with your (?:account|card)|(?:has|have) (?:a )?virus',
     'dang nhap (?:tren|tu|o|bang) (?:[a-z]+ ){1,3}la$|was charged \\d+|if you did not (?:authori[sz]e|make|order|request)',
-    'dang nhap la (?:vao|o|tu|tren)|tu dong tru \\d+|or lose your|(?:car crash|accident) (?:[a-z]+ ){0,6}payment',
+    'dang nhap la (?:vao|o|tu|tren)|tu dong tru \\d+[a-z0-9]*|or lose your|(?:car crash|accident) (?:[a-z]+ ){0,6}payment',
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
-    '(?:tuyen|tim|lam) mau nhi|thu hoi (?:[a-z]+ )?tien (?:treo|bi lua|da mat|lua dao)|dung ten (?:[a-z]+ ){0,2}tai khoan|chuyen khoan (?:[a-z]+ ){0,3}hoan (?:lai|tien)|(?:thung|vali) (?:tien|do la)',
+    '(?:tuyen|tim|lam) mau nhi|thu hoi (?:[a-z]+ )?tien (?:treo|bi lua|da mat|lua dao)|dung ten (?:[a-z]+ ){0,2}tai khoan|chuyen khoan (?:[a-z]+ ){0,3}hoan (?:lai|tien)|(?:thung|va ?li) (?:tien|do la)',
     'viec nhe|luong cao(?! hon)|cong tac vien|ctv|(?<!(?:trong|bo|canh|bong|doa|cay|vuon|tang|mau) )hoa hong|tuyen (?:[a-z]+ ){0,6}tai nha|viec lam tai nha|lam nhiem vu|chot don',
     'kiem (?:them )?(?:thu nhap|tien)|thu nhap (?:[a-z]+ ){0,2}\\d+|viec (?:lam )?online|loi nhuan|hoan von',
     'cam ket (?:lai|sinh loi)|lai (?:suat )?\\d+ (?:moi|mot|hang) (?:thang|tuan|ngay)|(?:thay|chuyen gia) (?:[a-z]+ )?doc lenh|nhan lai \\d+ ?(?:k|tr|trieu)',
-    '(?:moi (?:ngay|gio|tuan|thang)|phut) (?:[a-z0-9]+ ){0,4}(?:nhan|kiem) (?:ve |duoc )?\\d+|kiem \\d+ (?:\\d+ ?)?(?:k|tr|trieu)',
+    '(?:moi (?:ngay|gio|tuan|thang)|phut) (?:[a-z0-9]+ ){0,4}(?:nhan|kiem) (?:ve |duoc )?\\d+|kiem (?:them )?\\d+ (?:\\d+ ?)?(?:k|tr|trieu)|kiem them \\d+ ?(?:k|tr|trieu) moi|(?:doc|theo|danh|vao) lenh (?:[a-z]+ )?(?:chuyen gia|thay)|(?:nguoi|chi|anh) (?:[a-z]+ )?lai \\d+ ?(?:tr|trieu)',
     'nap thu \\d+ ?(?:k|tr|trieu)\\b|(?:dau tu|san) (?:[a-z]+ ){0,3}lai (?:lam|cao|khung)',
     'luong \\d+ ?k (?:moi |mot )?ngay|\\d+ (?:a|per) day|part time job',
     'nhan \\d+ ?(?:k|d|nghin|ngan) (?:moi |mot )?(?:luot|nhiem vu|bai|video|danh gia)|x ?\\d+ (?:tai khoan|von)',
@@ -244,7 +246,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   prize: anyOf(
     '(?:thue bao|khach hang|so) may man|may man trung',
-    've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|(?<!hoac )hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
+    've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ (?:chiec|xe|cay vang|chi vang|iphone)|(?:xe|iphone)(?= )|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|(?<!hoac )hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
     'duoc (?:nhan )?ho tro \\d+(?!(?: [a-z0-9]+)* roi\\b)|nhan lai \\d+ (?:phi|tien)|diem thuong(?! (?:o|cua) (?:lop|truong))|tro cap|tang (?:ban|quy khach|ngay|mien phi)',
     '(?:ban|quy khach|anh|chi) duoc (?:lua )?chon|duoc chon (?:ngau nhien|tham gia|nhan)|(?:khao sat|tra loi) (?:[a-z0-9]+ ){0,8}nhan|nhan ngay (?!mai|tai|ca)|(?:quyen|huong|nhan) thua ke|(?:thuong|qua) cho khach|nhan ma (?:qua|thuong|uu dai)',
     'you (?:have been|are|were) selected|inherit(?:ance)?',
@@ -346,7 +348,7 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
-  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day',
+  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
   '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)',
 );
 
