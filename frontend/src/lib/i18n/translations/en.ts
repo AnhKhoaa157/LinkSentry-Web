@@ -36,6 +36,10 @@ export const en = {
   'scams.count': '{count} scams.',
   'scams.none':
     'Nothing matches. Try another word, or paste the whole message into the checker on the home page.',
+  'scams.share': 'Send to family',
+  'scams.shareNamed': 'Send to family: {title}',
+  'scams.share.copied': 'Address copied. Paste it into a message.',
+  'scams.share.failed': 'Could not copy the address.',
   'scams.signs': 'What gives it away',
   'scams.advice': 'What to do:',
   'scams.sample': 'Sample message (in Vietnamese)',
