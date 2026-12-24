@@ -32,7 +32,6 @@ export function MethodologyPage() {
   return (
     <div className="methodology-page mx-auto w-full max-w-6xl space-y-10">
       <header className="page-intro space-y-4">
-        <p className="eyebrow">{t('methodology.eyebrow')}</p>
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('methodology.title')}</h1>
         <p className="body-secondary text-base leading-7">{t('methodology.intro')}</p>
       </header>

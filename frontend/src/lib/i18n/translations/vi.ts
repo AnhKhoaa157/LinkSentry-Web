@@ -22,7 +22,6 @@ export const vi: Record<TranslationKey, string> = {
   'nav.help': 'Trợ giúp',
   'page.loadError': 'Không tải được trang này. Có thể mạng vừa mất, hoặc web vừa có bản mới. Hãy tải lại.',
   'page.reload': 'Tải lại trang',
-  'scams.eyebrow': 'Biết trước để khỏi mắc',
   'scams.title': 'Các kiểu lừa hay gặp',
   'scams.intro':
     'Mỗi kiểu có cách nhận ra, việc nên làm và một tin mẫu để thử. Tin mẫu do LinkSentry tự viết, không phải tin của ai.',
@@ -30,6 +29,10 @@ export const vi: Record<TranslationKey, string> = {
   'scams.placeholder': 'Ví dụ: shipper, trúng thưởng',
   'scams.count': '{count} kiểu lừa.',
   'scams.none': 'Không thấy kiểu nào khớp. Thử một từ khác, hoặc dán cả tin vào ô kiểm tra ở trang chủ.',
+  'read.button': 'Đọc to',
+  'read.named': 'Đọc to: {title}',
+  'read.stop': 'Dừng đọc',
+  'read.stopNamed': 'Dừng đọc: {title}',
   'share.button': 'Gửi cho người thân',
   'share.named': 'Gửi cho người thân: {title}',
   'share.copied': 'Đã chép địa chỉ, dán vào tin nhắn để gửi.',
@@ -146,7 +149,6 @@ export const vi: Record<TranslationKey, string> = {
   'home.installDescription':
     'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ tin nhắn hoặc ảnh chụp màn hình rồi chọn LinkSentry.',
   'home.installButton': 'Cài LinkSentry',
-  'help.eyebrow': 'Sau khi bấm',
   'help.title': 'Lỡ bấm rồi thì làm gì?',
   'help.intro':
     'Ai cũng có thể bị lừa, và mỗi phút đều đáng giá. Hãy tìm phần đúng với bạn rồi làm từ trên xuống. Nếu dính tới tiền hoặc ngân hàng, hãy gọi ngân hàng trước, đọc tiếp sau.',
@@ -228,7 +230,6 @@ export const vi: Record<TranslationKey, string> = {
   'home.helpTitle': 'Lỡ bấm rồi?',
   'home.helpDescription':
     'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
-  'quiz.eyebrow': 'Trò chơi',
   'quiz.title': 'Link thật hay giả?',
   'quiz.intro':
     'Tin nhắn nói link này của ai đó. Có đúng không? Chỉ tên miền đã đăng ký mới trả lời được: hãy đọc từ bên phải của phần tên, ngay trước dấu gạch chéo đơn đầu tiên.',
@@ -395,6 +396,10 @@ export const vi: Record<TranslationKey, string> = {
     'Chỉ cài ứng dụng từ App Store hoặc Google Play, và đừng cho người lạ xem màn hình.',
   'scanner.signs.pay.what': 'Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.',
   'scanner.signs.pay.advice': 'Hãy gọi hỏi lại qua số bạn đã biết từ trước.',
+  'scanner.signs.receipt.what':
+    'Người gửi nói đã chuyển tiền, nhưng tiền về chậm, hoặc xin trả lại tiền chuyển dư.',
+  'scanner.signs.receipt.advice':
+    'Ảnh chuyển khoản làm giả rất dễ. Chỉ giao hàng hay trả lại tiền khi ứng dụng ngân hàng của bạn báo tiền đã vào.',
   'scanner.signs.hide.what': 'Tin dặn bạn giấu gia đình hoặc ngân hàng.',
   'scanner.signs.hide.advice': 'Hãy hỏi ngay một người bạn tin.',
   'scanner.signs.relative.what': 'Tin nói là người quen đổi số hoặc gặp chuyện gấp.',
@@ -738,7 +743,6 @@ export const vi: Record<TranslationKey, string> = {
   'history.insights.noFindings': 'Không có dấu hiệu nào trong khoảng thời gian này.',
   'history.insights.unknownRule': 'Một dấu hiệu khác',
 
-  'methodology.eyebrow': 'Các quy tắc hoạt động ra sao',
   'methodology.title': 'Cách chấm điểm',
   'methodology.intro':
     'Máy chủ đọc chữ trong link và so với những quy tắc cố định. Mỗi dấu hiệu tìm thấy có số điểm và lời giải thích riêng. AI không chấm điểm.',
@@ -815,7 +819,6 @@ export const vi: Record<TranslationKey, string> = {
   'methodology.limit.2': 'Điểm cao không chứng minh chắc chắn link có ý xấu.',
   'methodology.limit.3': 'LinkSentry không mở link, nên không biết trang đó chứa gì hay chuyển tới đâu.',
 
-  'license.pageEyebrow': 'Thiết bị này',
   'license.pageTitle': 'Giấy phép và kích hoạt',
   'license.pageIntro':
     'LinkSentry không có tài khoản hay mật khẩu. Mỗi trình duyệt và tiện ích có một mã kích hoạt riêng.',

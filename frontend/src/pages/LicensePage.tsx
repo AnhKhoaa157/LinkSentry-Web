@@ -18,7 +18,6 @@ export function LicensePage() {
   return (
     <div className="license-page mx-auto w-full max-w-6xl space-y-7">
       <header className="page-intro space-y-4">
-        <p className="eyebrow">{t('license.pageEyebrow')}</p>
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('license.pageTitle')}</h1>
         <p className="body-secondary text-sm leading-6">{t('license.pageIntro')}</p>
       </header>

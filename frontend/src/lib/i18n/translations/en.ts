@@ -27,7 +27,6 @@ export const en = {
   'page.loadError':
     'This page could not be loaded. The network may be down, or a new version just went live. Please reload.',
   'page.reload': 'Reload the page',
-  'scams.eyebrow': 'Know them first',
   'scams.title': 'Common scams',
   'scams.intro':
     'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
@@ -36,6 +35,10 @@ export const en = {
   'scams.count': '{count} scams.',
   'scams.none':
     'Nothing matches. Try another word, or paste the whole message into the checker on the home page.',
+  'read.button': 'Read aloud',
+  'read.named': 'Read aloud: {title}',
+  'read.stop': 'Stop reading',
+  'read.stopNamed': 'Stop reading: {title}',
   'share.button': 'Send to family',
   'share.named': 'Send to family: {title}',
   'share.copied': 'Address copied. Paste it into a message.',
@@ -154,7 +157,6 @@ export const en = {
   'home.installDescription':
     'Install LinkSentry. When a strange message arrives, share it or a screenshot of it and choose LinkSentry.',
   'home.installButton': 'Install LinkSentry',
-  'help.eyebrow': 'After the click',
   'help.title': 'I clicked. What now?',
   'help.intro':
     'Anyone can be fooled, and every minute counts. Find what happened to you and work down the list. If money or a bank account is involved, call your bank first and read on afterwards.',
@@ -236,7 +238,6 @@ export const en = {
   'home.helpTitle': 'Already clicked?',
   'home.helpDescription':
     'What to do at once after opening a link, typing a password, sending money or installing an unknown app.',
-  'quiz.eyebrow': 'Quiz',
   'quiz.title': 'Real link or fake link?',
   'quiz.intro':
     'A message says who a link belongs to. Is that true? Only the registered domain tells: read the link from the right end of its name, just before the first single slash.',
@@ -406,6 +407,9 @@ export const en = {
     'Install apps only from the App Store or Google Play, and never show a stranger your screen.',
   'scanner.signs.pay.what': 'It asks for a transfer, a deposit or a fee.',
   'scanner.signs.pay.advice': 'Call back on a number you already knew.',
+  'scanner.signs.receipt.what': 'The sender says money was sent but is late, or wants an overpayment back.',
+  'scanner.signs.receipt.advice':
+    'A picture of a transfer is easy to fake. Send goods or money back only once your own banking app shows the money.',
   'scanner.signs.hide.what': 'It tells you to keep this from your family or your bank.',
   'scanner.signs.hide.advice': 'Ask someone you trust right away.',
   'scanner.signs.relative.what': 'It claims to be someone you know with a new number or an emergency.',
@@ -759,7 +763,6 @@ export const en = {
   'history.insights.noFindings': 'No signs in this period.',
   'history.insights.unknownRule': 'Another detected rule',
 
-  'methodology.eyebrow': 'How the rules work',
   'methodology.title': 'Methodology',
   'methodology.intro':
     'The server reads the text of a link and compares it with fixed rules. Each sign it finds has its own points and explanation. AI never sets the score.',
@@ -836,7 +839,6 @@ export const en = {
   'methodology.limit.3':
     'LinkSentry does not open the link, so it cannot know what the page holds or where it leads.',
 
-  'license.pageEyebrow': 'This installation',
   'license.pageTitle': 'License and activation',
   'license.pageIntro':
     'There are no end-user accounts or passwords. Each browser and extension installation has its own public activation code.',

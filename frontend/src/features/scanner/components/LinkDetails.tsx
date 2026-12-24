@@ -14,7 +14,7 @@ export function LinkDetails({ normalized, submitted }: Props) {
 
   return (
     <details className="surface-inset px-4">
-      <summary className="text-content-primary cursor-pointer py-3.5 text-sm font-bold">
+      <summary className="chevron text-content-primary cursor-pointer py-3.5 text-sm font-bold">
         {t('scanner.details')}
       </summary>
       <p className="body-muted mt-1 text-xs font-bold">{t('scanner.analyzedLink')}</p>

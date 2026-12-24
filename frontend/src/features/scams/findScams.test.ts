@@ -34,6 +34,9 @@ describe('findScams', () => {
     ['giả công an', 'police'],
     ['lấy lại tiền', 'recovery'],
     ['việc làm online', 'job'],
+    ['mua hàng online', 'shop'],
+    ['bill giả', 'receipt'],
+    ['hoàn tiền shopee', 'refund'],
   ])('puts the scam called %j first', (query, id) => expect(ids(query)[0]).toBe(id));
 
   it('keeps the usual order when nothing but punctuation is typed', () => {

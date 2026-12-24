@@ -10,6 +10,7 @@ export const RELATED_SCAM = {
   official: 'police',
   prize: 'prize',
   stranger: 'romance',
+  receipt: 'receipt',
 } as const satisfies Partial<Record<MessageSign, string>>;
 
 export type RelatedScamId = (typeof RELATED_SCAM)[keyof typeof RELATED_SCAM];

@@ -19,11 +19,11 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer border-border-default mt-auto border-t">
-      <div className="page-container grid gap-5 py-7 text-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-7">
+      <div className="page-container grid gap-5 py-7 text-sm lg:grid-cols-[auto_minmax(14rem,1fr)_minmax(0,auto)] lg:items-center lg:gap-7">
         <Brand />
         <p className="body-muted max-w-2xl leading-6">{t('footer.description')}</p>
         {/* On a page too short to scroll, the chat button would stand on the last link. */}
-        <nav aria-label={t('nav.more')} className="mr-10 sm:mr-8">
+        <nav aria-label={t('nav.more')} className="mr-10 lg:mr-8">
           <ul className="flex flex-wrap gap-x-5">
             {pages.map(([to, label]) => (
               <li key={to}>

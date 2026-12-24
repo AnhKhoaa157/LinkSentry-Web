@@ -56,7 +56,7 @@ export function OfficialPage() {
         <div className="space-y-3">
           {SITE_GROUPS.map((group) => (
             <details key={group} className="surface-panel">
-              <summary className="text-content-primary cursor-pointer p-5 text-base font-bold">
+              <summary className="chevron text-content-primary cursor-pointer p-5 text-base font-bold">
                 {t(`official.group.${group}`)}
               </summary>
               <div className="px-4 pb-4 sm:px-5 sm:pb-5">

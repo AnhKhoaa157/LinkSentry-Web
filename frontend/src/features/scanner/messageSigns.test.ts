@@ -360,6 +360,31 @@ describe('tricks before Tet 2027', () => {
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 
+describe('money that is said to be on its way', () => {
+  it.each([
+    'Shop ơi mình ck 2tr5 rồi đó, bill nè. Chuyển khác ngân hàng nên tiền về trễ, shop cứ giao trước nha',
+    'Bác ơi cháu bắn tiền sang rồi đấy, chắc tại mạng nên chưa nổ loa, cháu lấy hàng đi trước nhé',
+    'chi oi e thanh toan roi ma ben ngan hang bao dang xu ly, chi cho e nhan hang truoc nha',
+    'Mình lỡ chuyển dư cho shop 1 triệu, có bill đây, shop chuyển lại phần dư giúp mình qua số này',
+    'Bên em đặt 50 giỏ quà, kế toán đã làm ủy nhiệm chi, ngày mai tiền vào, hôm nay cho xe tới chở hàng',
+    'Em trả tiền qua QR rồi nha anh, máy trừ tiền rồi mà bên anh chưa có tin, em lấy hàng về trước',
+    'I sent you too much by mistake, please send back the extra 200 dollars',
+    'I have paid, the payment is pending because of the weekend, please ship it today',
+  ])('points out %j', (text) => expect(messageSigns(text)).toContain('receipt'));
+
+  it.each([
+    'Mình chuyển khoản 350k rồi nhé, nội dung tên mình, shop gửi hàng giúp mình về quận 7',
+    'Hàng về chậm mấy hôm, shop xin lỗi chị nhé, chị đã chuyển khoản rồi thì yên tâm ạ',
+    'Hệ thống ngân hàng bảo trì từ 0h đến 4h ngày 26/12, quý khách thông cảm',
+    'Shop gửi hàng trước Tết giúp mình nha, mình thanh toán rồi',
+    'Chưa thấy shop trả lời, mình đã chuyển khoản từ hôm qua, khi nào giao hàng ạ',
+    'Mình đặt nhầm size, đã thanh toán rồi, shop đổi giúp size L với',
+    'Quán gửi lại chị tiền thừa 20k ạ, cảm ơn chị',
+    'Áo này lỗi đường may chị ơi, shop đổi cho chị cái khác hoặc hoàn tiền nhé',
+    'Nhà em mới mở tiệm, mời chị ghé ủng hộ',
+  ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
+});
+
 describe('readMessage', () => {
   const asText = (quote?: SignQuote) =>
     quote === undefined ? '' : `${quote.before} ${quote.words} ${quote.after}`.trim();

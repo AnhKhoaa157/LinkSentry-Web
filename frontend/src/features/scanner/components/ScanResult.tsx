@@ -112,7 +112,7 @@ export function ScanResult({ data, signs }: Props) {
         <FindingsList findings={findings.slice(0, SHOWN_FINDINGS)} />
         {moreFindings.length > 0 ? (
           <details>
-            <summary className="text-accent-strong cursor-pointer py-2 text-sm font-bold">
+            <summary className="chevron text-accent-strong w-fit cursor-pointer py-2 text-sm font-bold">
               {t('scanner.moreFindings', { count: moreFindings.length })}
             </summary>
             <div className="mt-2">
