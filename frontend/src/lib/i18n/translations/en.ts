@@ -598,6 +598,20 @@ export const en = {
     'One sentence to say before you hang up, and how to check whoever they claim to be.',
   'nav.pay': 'Before you pay',
   'home.payDescription': 'Eight things to ask yourself in a minute, with what to do about each that is true.',
+  'prepare.title': 'Get ready before a scam comes',
+  'prepare.intro':
+    'Ten things to set up on your phone, a few minutes each. Take your time: the ticks are kept only on this device and sent nowhere.',
+  'prepare.progress': 'Done: {count} of {total}',
+  'prepare.bank': 'Bank',
+  'prepare.phone': 'Phone',
+  'prepare.accounts': 'Accounts',
+  'prepare.family': 'Family',
+  'prepare.note':
+    'The names in the settings differ between phones and versions. Even with everything done, stop and check when someone rushes you to send money or read out a code.',
+  'prepare.link': 'Set up a few things that make scams harder',
+  'nav.prepare': 'Be ready',
+  'home.prepareDescription':
+    'Ten things to do on your phone in advance, from the transfer limit to Zalo and unknown apps.',
   'tips.intro':
     'One page in large print to keep next to the phone of your parents or grandparents. At the end is room for the numbers of their bank and family.',
   'tips.print': 'Print this page',

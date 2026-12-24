@@ -8,6 +8,7 @@ const pages = [
   ['/scams', 'nav.scams'],
   ['/call', 'nav.call'],
   ['/pay', 'nav.pay'],
+  ['/prepare', 'nav.prepare'],
   ['/quiz', 'nav.quiz'],
   ['/methodology', 'nav.methodology'],
   ['/license', 'nav.license'],

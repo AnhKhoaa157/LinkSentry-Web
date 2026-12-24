@@ -17,6 +17,7 @@ const OfficialPage = lazyPage(async () => (await import('@/features/official/Off
 const TipsPage = lazyPage(async () => (await import('@/features/tips/TipsPage')).TipsPage);
 const CallPage = lazyPage(async () => (await import('@/features/call/CallPage')).CallPage);
 const PayPage = lazyPage(async () => (await import('@/features/pay/PayPage')).PayPage);
+const PreparePage = lazyPage(async () => (await import('@/features/prepare/PreparePage')).PreparePage);
 const HelpPage = lazyPage(async () => (await import('@/pages/HelpPage')).HelpPage);
 const LicensePage = lazyPage(async () => (await import('@/pages/LicensePage')).LicensePage);
 const MethodologyPage = lazyPage(async () => (await import('@/pages/MethodologyPage')).MethodologyPage);
@@ -32,6 +33,7 @@ const PAGE_TITLES: Readonly<Record<string, TranslationKey>> = {
   methodology: 'methodology.title',
   official: 'official.title',
   pay: 'pay.title',
+  prepare: 'prepare.title',
   quiz: 'quiz.title',
   scams: 'scams.title',
   scans: 'scanPage.title',
@@ -70,6 +72,7 @@ export function AppRoutes() {
         <Route path="help" element={<HelpPage />} />
         <Route path="call" element={<CallPage />} />
         <Route path="pay" element={<PayPage />} />
+        <Route path="prepare" element={<PreparePage />} />
         <Route path="official" element={<OfficialPage />} />
         <Route path="scams" element={<ScamsPage />} />
         <Route path="tips" element={<TipsPage />} />
