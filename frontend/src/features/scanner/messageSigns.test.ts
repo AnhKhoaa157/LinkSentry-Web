@@ -228,6 +228,8 @@ describe('newer tricks', () => {
     ['Bên em rút tiền mặt từ thẻ, chị chụp hai mặt thẻ gửi em', 'secret'],
     ['Đơn hàng nước ngoài bị giữ tại kho, thanh toán 30k để thông quan', 'pay'],
     ['Kèo thơm hôm nay, vào nhóm kín, thua thầy đền', 'easyMoney'],
+    ['Bên em mua lại tài khoản ngân hàng không dùng, trả 1 triệu một tài khoản', 'easyMoney'],
+    ['Con trai chị nợ 20 triệu, không trả thì bên em đăng ảnh cả nhà lên mạng', 'blackmail'],
     ['Bạn đã được duyệt hạn mức thẻ tín dụng 100 triệu', 'easyMoney'],
     ['Cần tuyển mẹ bỉm đóng gói hàng tại nhà, trả công theo ngày', 'easyMoney'],
   ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
@@ -241,6 +243,8 @@ describe('newer tricks', () => {
     'Mai em làm việc tại nhà nhé, sếp cho phép rồi',
     'Shipper nhận hàng tại nhà bạn trong khung giờ sáng nha',
     'Ngân hàng đã duyệt hạn mức cho công ty mình rồi sếp ơi',
+    'Mai em ra mở tài khoản ngân hàng cho mẹ, mẹ nhớ mang căn cước',
+    'Chụp xong cô đăng ảnh cả lớp lên mạng cho phụ huynh xem nhé',
     'Trận tối nay đội mình chắc thắng, qua nhà mình xem nhé',
     'Chụp cho mẹ hai mặt áo để mẹ xem vải thế nào',
     'Muốn xoá ảnh cũ thì vào cài đặt máy nhé mẹ',

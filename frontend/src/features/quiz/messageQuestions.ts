@@ -181,6 +181,34 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'rentAccount',
+    scam: 'account',
+    copy: {
+      vi: {
+        text: 'Em cần thuê tài khoản ngân hàng nhận tiền bán hàng, trả anh 500k mỗi tuần, anh không phải làm gì cả.',
+        why: 'Tài khoản cho thuê thường dùng để nhận tiền lừa. Giấy tờ đứng tên bạn nên bạn là người bị hỏi tới trước.',
+      },
+      en: {
+        text: 'I need a bank account to receive payments. Easy job: rent me yours and earn 50 a week for doing nothing.',
+        why: 'Rented accounts usually receive stolen money. The papers are in your name, so you are the first to be asked about it.',
+      },
+    },
+  },
+  {
+    id: 'recoverMoney',
+    scam: 'recovery',
+    copy: {
+      vi: {
+        text: 'Anh từng bị lừa trên mạng đúng không? Bên em lấy lại tiền cho anh, chỉ cần đóng phí hồ sơ 1 triệu trước.',
+        why: 'Họ nhắm vào người vừa mất tiền để lừa thêm lần nữa. Không ai cam kết lấy lại được tiền.',
+      },
+      en: {
+        text: 'Did you lose money online? We can recover it for you. Please pay the filing fee first.',
+        why: 'They pick people who just lost money, to rob them again. Nobody can promise to get it back.',
+      },
+    },
+  },
+  {
     id: 'lunch',
     copy: {
       vi: {
