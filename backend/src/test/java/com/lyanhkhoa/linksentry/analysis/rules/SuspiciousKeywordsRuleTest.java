@@ -53,6 +53,17 @@ class SuspiciousKeywordsRuleTest {
         assertThatIllegalArgumentException().isThrownBy(() -> new SuspiciousKeywordsRule(List.of(), List.of(), List.of()));
     }
 
+    @Test
+    @DisplayName("on a free host the page name is read, for whole words only")
+    void readsThePageNameOnAFreeHost() {
+        SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
+                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"));
+
+        assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("account-appeal-c2c4e"), "/"))).isPresent();
+        assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("appealing-photos"), "/"))).isEmpty();
+        assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of(), "/"))).isEmpty();
+    }
+
     private static NormalizedUrl urlWithSubdomainsAndPath(List<String> subdomains, String path) {
         String host = String.join(".", subdomains) + (subdomains.isEmpty() ? "" : ".") + "example.com";
         String raw = "https://" + host + path;

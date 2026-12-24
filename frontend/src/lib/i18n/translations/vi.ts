@@ -171,7 +171,8 @@ export const vi: Record<TranslationKey, string> = {
     'Gọi ngay cho ngân hàng của bạn, báo bị lừa và nhờ liên hệ ngân hàng bên nhận để giữ khoản tiền. Gọi càng sớm càng còn cơ hội, dù không chắc lấy lại được.',
   'help.paid.3':
     'Giữ lại bằng chứng: biên lai, số tài khoản nhận, số điện thoại, tin nhắn, ảnh chụp màn hình. Chưa xóa gì cả.',
-  'help.paid.4': 'Đến công an phường, xã hoặc cơ quan công an gần nhất để trình báo.',
+  'help.paid.4':
+    'Đến công an phường, xã hoặc cơ quan công an gần nhất để trình báo. Bạn in sẵn đơn được ở bên dưới.',
   'help.paid.5':
     'Cẩn thận với người hứa “lấy lại tiền bị lừa” rồi đòi phí trước. Đây là chiêu hay nhắm vào người vừa mất tiền.',
   'lossReport.title': 'Soạn sẵn nội dung báo ngân hàng và công an',
@@ -193,6 +194,9 @@ export const vi: Record<TranslationKey, string> = {
   'lossReport.request': 'Nhờ ngân hàng liên hệ ngân hàng bên nhận để giữ khoản tiền này.',
   'lossReport.preview': 'Nội dung để đọc hoặc gửi',
   'lossReport.copy': 'Sao chép nội dung',
+  'lossReport.print': 'In đơn trình báo công an',
+  'lossReport.print.note':
+    'Đơn để trống họ tên, số căn cước, địa chỉ cho bạn viết tay. Đây là mẫu gợi ý, nơi nhận đơn có thể đưa bạn mẫu riêng của họ.',
   'lossReport.copied': 'Đã sao chép.',
   'lossReport.failed': 'Không sao chép được. Bạn hãy chọn chữ ở trên rồi sao chép.',
   'lossReport.private':

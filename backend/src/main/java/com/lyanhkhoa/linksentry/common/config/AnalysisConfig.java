@@ -129,7 +129,9 @@ class AnalysisConfig {
                 new SuspiciousKeywordsRule(
                         rulesProperties.suspiciousKeywords().keywords(),
                         rulesProperties.suspiciousKeywords().phrases(),
-                        trustedSignInDomains(rulesProperties, brandRegistry)),
+                        trustedSignInDomains(rulesProperties, brandRegistry),
+                        freeHosting.domains(),
+                        rulesProperties.suspiciousKeywords().freePageWords()),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

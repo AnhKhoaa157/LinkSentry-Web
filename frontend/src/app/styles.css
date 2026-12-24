@@ -1489,7 +1489,62 @@
   }
 }
 
+.police-letter {
+  display: none;
+}
+
 @media print {
+  /* A letter that is ready is what the reader wants on paper, not the page it was written on. */
+  body:has(.police-letter) #root {
+    display: none;
+  }
+
+  .police-letter {
+    display: block;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13pt;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .police-letter > * {
+    margin-bottom: 6pt;
+  }
+
+  .police-letter h1 {
+    margin-top: 14pt;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .police-letter-center {
+    text-align: center;
+  }
+
+  .police-letter-line {
+    display: flex;
+    gap: 4pt;
+  }
+
+  .police-letter-line span {
+    flex: 1;
+    border-bottom: 1px dotted black;
+  }
+
+  .police-letter li::before {
+    content: '\2610  ';
+  }
+
+  .police-letter-signature {
+    width: 50%;
+    margin: 18pt 0 0 auto;
+    text-align: center;
+    break-inside: avoid;
+  }
+
   .site-header,
   .site-footer,
   .chat-widget {
