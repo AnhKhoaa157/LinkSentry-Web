@@ -34,6 +34,17 @@ test('checks the real address after a name that hides it, and warns about the na
   await expectAccessible(page);
 });
 
+test('gives the real address and hotline of the bank that a message names', async ({ page, api }) => {
+  await page.goto('/');
+  await submit(page, `Agribank thông báo thẻ bị khóa, xác minh trong 24h tại ${SUSPICIOUS}`);
+
+  await expect(page.getByRole('heading', { name: 'Nên làm gì tiếp?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Muốn hỏi lại nơi được nhắc tên?' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '1900 55 88 18' })).toHaveAttribute('href', 'tel:1900558818');
+  expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
+  await expectAccessible(page);
+});
+
 test('fits the smallest phones, with the score clear of the menu', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
