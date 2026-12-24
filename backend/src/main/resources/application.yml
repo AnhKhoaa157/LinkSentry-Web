@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.17.0}
+    version: ${ENGINE_VERSION:0.18.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -217,6 +217,9 @@ linksentry:
       # suffixes that only eligible organisations can register under. Official brand
       # domains from the registry below are added to this list.
       trusted-domains: gov.vn,edu.vn,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
+      # Read whole in the page name on a free website host, where nobody runs a real sign-in
+      # or an appeal. Words that hobby projects use too (auth, wallet, password) are left out.
+      free-page-words: login,logins,signin,sign-in,logon,verify,verified,verification,account,accounts,secure,confirm,appeal,appeals,violation,violations,restriction,restrictions,restricted,copyright,blue-badge,webmail,mailbox,recovery,suspended,suspension,unlock,refund,airdrop,giveaway,billing,banking,claim
     known-url-shorteners:
       domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy,bom.to,bom.so,by.com.vn,megaurl.in,s.id,tiny.cc,t.ly,lnkd.in,tr.ee,short.gy,dub.sh,clck.ru,vk.cc,shorturl.asia,goo.su,surl.li,ouo.io,v.gd,gg.gg,u.to,qrco.de,n9.cl
     fake-government-domain:

@@ -129,8 +129,16 @@ test('jumps to a part of the help page', async ({ page }) => {
   // What was typed for the bank makes one text, and nothing of it is sent.
   await page.getByText('Soạn sẵn nội dung báo ngân hàng và công an').click();
   await page.getByLabel('Số tiền').fill('5.000.000đ');
-  await expect(page.getByText('Số tiền: 5.000.000đ')).toBeVisible();
+  await expect(page.locator('#paid').getByText('Số tiền: 5.000.000đ')).toBeVisible();
   await expectAccessible(page);
+
+  // On paper it is a letter to the police and nothing else of the page.
+  const letter = page.getByText('ĐƠN TRÌNH BÁO', { exact: true });
+  await expect(letter).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(letter).toBeVisible();
+  await expect(page.locator('#paid')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
 
   // The address someone was sent opens the same part.
   await page.goto('about:blank');

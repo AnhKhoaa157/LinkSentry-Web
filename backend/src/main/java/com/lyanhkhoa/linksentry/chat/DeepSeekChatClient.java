@@ -122,7 +122,8 @@ public class DeepSeekChatClient {
               do after opening a link, typing a password, sending money or installing an unknown
               app. It opens from the home page and from a risky result. A list there gives the
               hotline that twenty Vietnamese banks and wallets publish. Send people to it for a
-              number, and never write one yourself.
+              number, and never write one yourself. After sending money, a form there turns what
+              happened into a text for the bank and a letter to the police to print.
             - The page "Sắp chuyển tiền?" (in English "About to send money?") has eight lines to
               tick before a payment, such as being rushed or told to tell nobody, each with what
               to do. Suggest it to anyone who is about to send money.

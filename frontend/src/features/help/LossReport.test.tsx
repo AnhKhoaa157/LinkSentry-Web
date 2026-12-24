@@ -35,4 +35,21 @@ describe('LossReport', () => {
     await user.type(screen.getByLabelText('Amount'), '1');
     expect(screen.queryByText('Copied.')).toBeNull();
   });
+
+  it('prints a letter that leaves the name and the ID number to be written by hand', async () => {
+    const user = userEvent.setup();
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    renderWithProviders(<LossReport />);
+    await user.click(screen.getByText('Prepare what to tell your bank and the police'));
+    expect(document.querySelector('.police-letter')).toBeNull();
+
+    await user.type(screen.getByLabelText('Amount'), '5,000,000 VND');
+    await user.click(screen.getByRole('button', { name: 'Print a letter for the police' }));
+
+    expect(print).toHaveBeenCalledOnce();
+    const letter = document.querySelector('.police-letter');
+    expect(letter).toHaveTextContent('ĐƠN TRÌNH BÁO');
+    expect(letter).toHaveTextContent('Số tiền: 5,000,000 VND');
+    expect(letter).toHaveTextContent('Số căn cước:');
+  });
 });

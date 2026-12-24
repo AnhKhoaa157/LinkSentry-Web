@@ -179,7 +179,7 @@ export const en = {
     'Call your bank now, say that you were scammed, and ask it to contact the receiving bank to hold the money. The sooner you call, the better the chance, though nothing is certain.',
   'help.paid.3':
     'Keep the evidence: receipts, the receiving account, phone numbers, messages, screenshots. Delete nothing yet.',
-  'help.paid.4': 'Report it at the nearest police station.',
+  'help.paid.4': 'Report it at the nearest police station. You can print a letter for them below.',
   'help.paid.5':
     'Be careful with anyone who promises to recover your money and asks for a fee first. It is a common trick on people who have just lost money.',
   'lossReport.title': 'Prepare what to tell your bank and the police',
@@ -201,6 +201,9 @@ export const en = {
   'lossReport.request': 'Please contact the receiving bank and ask them to hold the money.',
   'lossReport.preview': 'Text to read out or send',
   'lossReport.copy': 'Copy the text',
+  'lossReport.print': 'Print a letter for the police',
+  'lossReport.print.note':
+    'The letter is in Vietnamese. Your name, ID number and address are left blank to fill in by hand. It is only a suggestion: the police may give you their own form.',
   'lossReport.copied': 'Copied.',
   'lossReport.failed': 'Could not copy. Select the text above and copy it.',
   'lossReport.private':

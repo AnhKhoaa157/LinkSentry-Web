@@ -66,6 +66,13 @@ final class AnalyzerFixture {
             List.of("dichvucong", "vneid", "bocongan", "congan", "csgt", "bhxh", "baohiemxahoi", "vssid", "chinhphu",
                     "gdt", "thuedientu", "tongcucthue", "cucthue", "sbv", "nganhangnhanuoc", "toaan", "vienkiemsat",
                     "vksnd");
+    private static final List<String> FREE_PAGE_WORDS = List.of(
+            "login", "logins", "signin", "sign-in", "logon", "verify", "verified", "verification",
+            "account", "accounts", "secure", "confirm", "appeal", "appeals", "violation",
+            "violations", "restriction", "restrictions", "restricted", "copyright", "blue-badge",
+            "webmail", "mailbox", "recovery", "suspended", "suspension", "unlock", "refund",
+            "airdrop", "giveaway", "billing", "banking", "claim");
+
     private static final List<String> FREE_HOSTS = List.of(
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,"
@@ -274,7 +281,9 @@ final class AnalyzerFixture {
                                         TRUSTED_DOMAINS.stream(),
                                         brandRegistry.brands().stream()
                                                 .flatMap(brand -> brand.officialDomains().stream()))
-                                .toList()),
+                                .toList(),
+                        FREE_HOSTS,
+                        FREE_PAGE_WORDS),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

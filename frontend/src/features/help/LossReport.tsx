@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { PoliceLetter } from '@/features/help/PoliceLetter';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** In the order a bank asks for them. */
@@ -16,7 +17,7 @@ const EMPTY: Readonly<Record<Field, string>> = {
 };
 
 /**
- * Puts what a bank and the police ask for into one text, to read out or to paste. What is typed here
+ * Puts what a bank and the police ask for into one text, to read out, to paste, or to print as a letter. What is typed here
  * stays in the memory of this page: it is not sent, not stored, and gone when the page is left.
  */
 export function LossReport() {
@@ -95,10 +96,15 @@ export function LossReport() {
             <button type="button" onClick={() => void copy()} className="ui-button ui-button-primary">
               {t('lossReport.copy')}
             </button>
+            <button type="button" onClick={() => window.print()} className="ui-button ui-button-secondary">
+              {t('lossReport.print')}
+            </button>
             <span role="status" className="body-secondary text-sm">
               {status === null ? '' : t(`lossReport.${status}`)}
             </span>
           </div>
+          <p className="body-secondary mt-3 text-sm leading-6">{t('lossReport.print.note')}</p>
+          <PoliceLetter facts={values} />
         </>
       ) : null}
       <p className="body-muted mt-4 text-xs leading-5">{t('lossReport.private')}</p>

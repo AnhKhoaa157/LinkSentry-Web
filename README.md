@@ -374,7 +374,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `SPECIAL_USE_OR_PRIVATE_HOST` | Private, loopback, link-local, documentation, or other special-use IP | MEDIUM | 15 | Uses the local address table; does not check reachability |
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
-| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
+| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. In the page name on a free host, whole words such as `login`, `account`, `verified`, `appeal`, `violation`, `restricted`, `copyright` and `blue-badge` count too, as in `account-appeal-c2c4e.firebaseapp.com`. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup. Abbreviations that other organisations share need a second sign, see 5.2 |
 | `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM or HIGH | 20 or 30 | A mistyped name, hyphen collapse, ASCII lookalike spelling, or accented and foreign letters (HIGH, 30) |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
@@ -715,7 +715,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.17.0"
+    "engineVersion": "0.18.0"
   }
 }
 ```
@@ -772,7 +772,7 @@ Main routes:
 
 - `/` - scanner.
 - `/methodology` - explanation of registrable domains, signals, and limitations.
-- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It lists the hotline that twenty banks and wallets publish on their own sites (`frontend/src/features/official/hotlines.ts`, with the month they were last looked up); a number from anywhere else must not be added. Someone who sent money can fill in a few boxes there and get one text to read to the bank or show the police; it is neither sent nor saved.
+- `/help` - what to do after opening a link, typing a password, sending money, or installing an unknown app. General advice, linked from every result above low risk. It lists the hotline that twenty banks and wallets publish on their own sites (`frontend/src/features/official/hotlines.ts`, with the month they were last looked up); a number from anywhere else must not be added. Someone who sent money can fill in a few boxes there and get one text to read to the bank or show the police, or print it as a letter to the police with the name and ID number left blank to write by hand; it is neither sent nor saved.
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
 - `/pay` - eight lines to tick before sending money, each with what to do. A transfer code and a message that asks for money lead to it. The ticks are neither sent nor saved.
 - `/help`, `/pay`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
@@ -1032,7 +1032,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.17.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.18.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

@@ -23,6 +23,10 @@ import java.util.stream.Collectors;
  * {@code snapthemoment} does not match {@code nap-the}. Domains in
  * {@code trustedDomains} are skipped: a sign-in subdomain is ordinary there.
  *
+ * <p>On a free host the page's own name is not a subdomain, though anyone picks it in a moment.
+ * There a longer list of whole words is read, such as {@code appeal} in
+ * {@code account-appeal-c2c4e.firebaseapp.com}: the services they name run on their own domain.
+ *
  * <p>Deliberately restricted to the hostname, never the path: a word like
  * {@code login} in a subdomain is attacker-controlled and a real signal, but the
  * same word in a path is routine — {@code github.com/login} is a legitimate page.
@@ -46,6 +50,8 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
     private final List<String> keywords;
     private final List<Pattern> phrases;
     private final Set<String> trustedDomains;
+    private final List<String> freeHosts;
+    private final LureWords freePageWords;
 
     /**
      * @param keywords       words to match, case-insensitively, against subdomain
@@ -56,6 +62,19 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
      *                       {@code edu.vn}, this rule never reports
      */
     public SuspiciousKeywordsRule(List<String> keywords, List<String> phrases, List<String> trustedDomains) {
+        this(keywords, phrases, trustedDomains, List.of(), List.of());
+    }
+
+    /**
+     * @param freeHosts     hosts that give each site its own subdomain
+     * @param freePageWords words or hyphenated phrases to match whole in the page name on those hosts
+     */
+    public SuspiciousKeywordsRule(
+            List<String> keywords,
+            List<String> phrases,
+            List<String> trustedDomains,
+            List<String> freeHosts,
+            List<String> freePageWords) {
         Objects.requireNonNull(keywords, "keywords");
         if (keywords.isEmpty()) {
             throw new IllegalArgumentException("keywords must not be empty");
@@ -69,6 +88,14 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
         }).toList();
         this.phrases = phrases.stream().map(SuspiciousKeywordsRule::phrasePattern).toList();
         this.trustedDomains = Set.copyOf(trustedDomains);
+        this.freeHosts = freeHosts.stream().map(host -> "." + host).toList();
+        this.freePageWords = new LureWords(freePageWords);
+    }
+
+    private boolean freePageNameMatches(String host) {
+        return freeHosts.stream()
+                .filter(host::endsWith)
+                .anyMatch(freeHost -> freePageWords.appearIn(host.substring(0, host.length() - freeHost.length())));
     }
 
     private static Pattern phrasePattern(String phrase) {
@@ -100,7 +127,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
                 .anyMatch(label -> keywords.stream().anyMatch(label::contains));
         boolean phraseMatches = url.domainFeatures().labels().stream()
                 .anyMatch(label -> phrases.stream().anyMatch(phrase -> phrase.matcher(label.value()).find()));
-        if (!keywordMatches && !phraseMatches) {
+        if (!keywordMatches && !phraseMatches && !freePageNameMatches(url.asciiHost())) {
             return Optional.empty();
         }
         return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION));
