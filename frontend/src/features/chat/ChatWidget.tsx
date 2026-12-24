@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { privatePart } from '@/features/chat/containsLink';
+import { hideNumbers } from '@/features/chat/hideNumbers';
 import { postChat, type ChatResult, type ChatTurn } from '@/features/chat/postChat';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import { normalizeApiError } from '@/lib/api/errors';
@@ -113,7 +114,7 @@ export function ChatWidget({ isOpen, onOpenChange, result, onDetachResult }: Pro
     const turns = next
       .filter((item) => !item.isLocalOnly)
       .slice(-MAX_SENT_TURNS)
-      .map(({ role, content }) => ({ role, content }));
+      .map(({ role, content }) => ({ role, content: role === 'USER' ? hideNumbers(content) : content }));
     void postChat(turns, result, { locale })
       .then((reply) => setEntries((current) => [...current, entry('ASSISTANT', reply)]))
       .catch((error: unknown) =>

@@ -718,7 +718,8 @@ export const en = {
   'chat.inputLabel': 'Your question',
   'chat.placeholder': 'Ask a question…',
   'chat.send': 'Send',
-  'chat.privacy': 'AI answers can be wrong. Your messages go to DeepSeek, so leave out personal information.',
+  'chat.privacy':
+    'AI answers can be wrong. Your messages go to DeepSeek, with card and account numbers hidden. Leave out personal information.',
   'chat.linkNotice':
     'I do not take links here, so this message was not sent. Paste it into the scanner on the home page, then choose “Ask the assistant” on the result.',
   'chat.emailNotice':
