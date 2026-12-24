@@ -28,7 +28,7 @@ export function SiteFooter() {
               <li key={to}>
                 <Link
                   to={to}
-                  className="text-content-secondary hover:text-content-primary inline-flex min-h-9 items-center underline underline-offset-4"
+                  className="text-content-secondary hover:text-content-primary inline-flex min-h-11 items-center underline underline-offset-4"
                 >
                   {t(label)}
                 </Link>

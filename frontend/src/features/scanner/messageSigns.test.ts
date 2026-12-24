@@ -104,6 +104,24 @@ describe('messageSigns', () => {
     ['Vui lòng cc mã OTP vừa gửi về máy để e hủy giao dịch giúp mình ạ', ['secret']],
     ['Kích hoạt sim 5G miễn phí, soạn tin theo cú pháp rồi đọc mã cho em', ['secret']],
     ['Trường mầm non thông báo: phụ huynh đóng học phí gấp vào stk mới', ['pay']],
+    ['Thuế cơ sở mời hộ kinh doanh cài eTax bản mới theo đường link để được giảm thuế', ['app']],
+    ['Hồ sơ VNeID mức 2 của ông bà bị sai thông tin, đề nghị bổ sung qua số cán bộ 0912345678', ['official']],
+    ['Điện lực thông báo quý khách còn nợ 2 tháng, chiều nay sẽ ngừng cấp điện', ['threat']],
+    ['Mình gửi quà cho bạn, hải quan giữ thùng hàng, bạn đóng giúp phí 12 triệu', ['pay']],
+    ['Tuyển mẫu nhí, ba mẹ làm thử thách chuyển khoản sẽ được hoàn lại', ['easyMoney']],
+    ['Combo Phú Quốc 3N2Đ giá sốc đã gồm vé máy bay, chuyển khoản 50% giữ vé', ['pay']],
+    ['Con bị công an giữ xe, mẹ chuyển cho con 3 triệu vào số bạn con', ['pay', 'relative']],
+    ['Thẻ của bạn được nâng hạn mức, đọc giúp em 3 số mặt sau thẻ', ['secret']],
+    [
+      'Bưu phẩm chưa nhận liên quan tới đường dây ma túy, giữ máy để gặp điều tra viên',
+      ['official', 'threat'],
+    ],
+    ['Bên bảo hiểm xã hội đây ạ, bác bị trùng sổ, bác đọc số căn cước để cháu tra', ['official']],
+    ['Ngân hàng gửi quý khách ứng dụng thu thập sinh trắc học ở link bên dưới', ['app']],
+    ['Em gọi từ công an phường, anh mở app để em hướng dẫn cập nhật dữ liệu dân cư', ['official']],
+    ['Bà ơi cháu Tuấn đây, cháu đổi số rồi, bà gửi cháu 5 triệu với', ['pay', 'relative']],
+    ['Anh yêu, em kẹt ở sân bay, hải quan bắt nộp 2000 đô, anh giúp em với', ['pay']],
+    ['Anh ở chiến trường Syria muốn gửi em thùng tiền giữ hộ', ['easyMoney']],
   ])('names what stands out in %j', (message, signs) => {
     expect(messageSigns(message)).toEqual(signs);
   });
@@ -154,6 +172,21 @@ describe('messageSigns', () => {
     'Có ai đọc mã giảm giá cho em với, em đặt trà sữa',
     'Bạn ơi ngân hàng này chuyển sang tài khoản khác được không',
     'Cho em xin cc và số phòng để đặt vé nhé',
+    'Tải tài liệu ôn thi ở link cô gửi trong nhóm lớp nhé',
+    'Anh gọi nhân viên bảo hành chưa, máy giặt lại kêu rồi',
+    'May mắn nhận được phòng view biển, đẹp lắm luôn',
+    'Hai vali vàng với xanh con để ở phòng khách nha mẹ',
+    'Bài tập về đường dây 500kV, mai nộp cho thầy nhé',
+    'Mẹ chuyển số bàn ghế cũ qua cho người ta chưa',
+    'Phường thông báo lịch làm căn cước cho trẻ em từ 8h sáng thứ bảy tại nhà văn hóa',
+    'Hải quan giữ hàng 3 ngày rồi mới thông quan, chắc tuần sau hàng về kho',
+    'Bên em đã nhận được chuyển khoản, cuối tuần giao hàng cho chị ạ',
+    'Bên phường gọi mình lên lấy căn cước rồi đó, mai đi nha',
+    'Bạn thêm mình vào nhóm lớp với, mình đổi điện thoại nên mất nhóm',
+    'Em xin số thẻ thư viện của chị để mượn sách với',
+    'Cô gửi các em app học từ vựng cô hay dùng nè, tải trên App Store',
+    'Con xin mẹ 50k mua sách bài tập ạ',
+    'Anh lên nộp phạt chưa, họ làm tới 5h chiều thôi',
   ])('stays silent for %j', (message) => {
     expect(messageSigns(message)).toEqual([]);
   });
