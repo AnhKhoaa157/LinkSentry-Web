@@ -13,6 +13,7 @@ import { unwrapLink } from '@/features/scanner/unwrapLink';
 export const MESSAGE_SIGNS = [
   'nameBeforeHost',
   'secret',
+  'forward',
   'papers',
   'blackmail',
   'login',
@@ -36,6 +37,10 @@ const SECRET =
   '(?:otp|ma (?:xac (?:thuc|nhan|minh)|bao mat|pin|cvv)|mat khau|cvv|cvc|so the|thong tin (?:the(?! thao)|dang nhap|tai khoan)|(?:2|hai) mat the|password|passcode|(?<!(?:het|sac|can|cuc|thay|yeu) )pin|' +
   '(?:verification|security|login) code|card number)';
 
+/** What a phone dials to send its calls to another number, as in *21*0912345678#. */
+const FORWARD_CODE = '(?:21|61|62|67|002|004)';
+const DIALS_FORWARD = new RegExp(`\\*${FORWARD_CODE}\\*`);
+
 const PAPER =
   '(?:cccd|cmnd|can cuoc|ho chieu|so tiet kiem|mat (?:truoc|sau) (?:the|giay|can cuoc)|khuon mat|selfie)';
 
@@ -58,6 +63,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
     `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
+  forward: anyOf(`${FORWARD_CODE} (?:sdt|so|84\\d+|0\\d+)`),
   papers: anyOf(
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
@@ -376,6 +382,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
   const isExplained: Partial<Record<MessageSign, boolean>> = {
     secret: CARRIES_CODE.test(whole),
     login: !leadsSomewhere,
+    forward: !DIALS_FORWARD.test(rest),
     pay: BALANCE_NOTE.test(rest),
     receipt: !SAYS_PAID.test(whole),
     app: OFFICIAL_STORE.test(whole),

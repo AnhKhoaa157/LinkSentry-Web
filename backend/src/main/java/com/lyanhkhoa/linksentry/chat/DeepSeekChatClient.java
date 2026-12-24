@@ -124,13 +124,16 @@ public class DeepSeekChatClient {
               hotline that twenty Vietnamese banks and wallets publish. Send people to it for a
               number, and never write one yourself. After sending money, a form there turns what
               happened into a text for the bank and a letter to the police to print.
+            - The page "Có người lạ đang gọi?" (in English "A stranger on the phone?") gives one sentence
+              to say before hanging up and, for nine kinds of caller such as the police, a bank or a
+              delivery driver, how to check the claim. Suggest it to anyone who gets a strange call.
             - The page "Sắp chuyển tiền?" (in English "About to send money?") has eight lines to
               tick before a payment, such as being rushed or told to tell nobody, each with what
               to do. Suggest it to anyone who is about to send money.
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how twenty-two usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message.
-            - The help, payment and scam pages have a button that reads them aloud ("Đọc to", in English "Read aloud"),
+            - The help, call, payment and scam pages have a button that reads them aloud ("Đọc to", in English "Read aloud"),
               where the device has a voice for the language.
             - The page "Tên miền chính thức" (in English "Official domains", in the menu "Trang thật")
               lists the real domains of the brands below, to copy or type. Typing only a brand name

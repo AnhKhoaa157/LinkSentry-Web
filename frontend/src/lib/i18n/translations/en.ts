@@ -350,7 +350,6 @@ export const en = {
   'scanner.paste.blocked':
     'The browser did not allow reading what you copied. Press and hold the field above, then choose “Paste”.',
   'scanner.analyzing': 'Analyzing…',
-  'scanner.initializing': 'Preparing this installation…',
   'scanner.queued': 'Your link will be scanned as soon as the server is ready.',
   'scanner.cancel': 'Cancel',
   'scanner.unclear.title': 'No familiar sign found',
@@ -404,6 +403,9 @@ export const en = {
     'That name is not where the link leads. LinkSentry left it out and checks only the real address after it.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
+  'scanner.signs.forward.what': 'It has you dial a code that sends your calls to another phone.',
+  'scanner.signs.forward.advice':
+    'The other side would then get the call that reads out an OTP. Do not dial it. If you did, dial ##21# and press call to turn it off.',
   'scanner.signs.papers.what':
     'It asks for a picture of your papers, face or savings book, or the QR code in VNeID.',
   'scanner.signs.papers.advice':
@@ -497,6 +499,24 @@ export const en = {
   'pay.rule.3': 'Keep the messages, the phone number and the receipt until you have what you paid for.',
   'pay.already': 'Already sent it and something feels wrong? See what to do now',
   'pay.link': 'About to send money? Ask yourself these eight things first',
+  'call.title': 'A stranger on the phone?',
+  'call.intro': 'You may hang up at any time. A genuine caller will not mind that you call back to check.',
+  'call.sayTitle': 'Say this, then hang up',
+  'call.say': '“I am busy. I will call back myself.”',
+  'call.rule.1':
+    'Do not read out an OTP, a password or a card number, even if they know your name and address.',
+  'call.rule.2': 'Do not install an app, tap a link or share your screen because a caller says so.',
+  'call.rule.3': 'Do not send money while you are still on the phone.',
+  'call.question': 'Who do they claim to be?',
+  'call.check': 'Check it yourself:',
+  'call.afterTitle': 'After you hang up',
+  'call.after':
+    'Tell someone in your family. To report the number, call 156 in Vietnam. The number on your screen can be faked, so do not call it back to check.',
+  'call.already': 'Already read out a code, installed an app or sent money? See what to do now',
+  'call.link': 'Is this number calling you? See what to say',
+  'nav.call': 'A stranger calling?',
+  'home.callDescription':
+    'One sentence to say before you hang up, and how to check whoever they claim to be.',
   'nav.pay': 'Before you pay',
   'home.payDescription': 'Eight things to ask yourself in a minute, with what to do about each that is true.',
   'tips.intro':
@@ -506,7 +526,6 @@ export const en = {
   'tips.link': 'Print one page in large text for older people',
   'scanner.engineVersion': 'Rule set {version}',
   'scanner.analyzedAt': 'Analyzed {date}',
-  'scanner.limitTitle': 'What this result cannot prove',
   'scanner.limitBody':
     'LinkSentry does not open the link, so it does not know what the page holds or where it leads.',
   'scanner.batch.label': 'Links in what you pasted',

@@ -442,6 +442,7 @@ test('gives chat apps a title and a picture for each page people share', async (
   for (const [path, title] of [
     ['/', 'LinkSentry: link này có gì đáng ngờ?'],
     ['/help.html', 'Lỡ bấm rồi thì làm gì?'],
+    ['/call.html', 'Có người lạ đang gọi?'],
     ['/pay.html', 'Sắp chuyển tiền?'],
     ['/scams.html', 'Các kiểu lừa hay gặp'],
     ['/official.html', 'Tên miền chính thức'],
@@ -466,7 +467,7 @@ test('tells search engines which pages to list', async ({ page, request }) => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
     ([, path]) => path ?? '',
   );
-  expect(paths).toHaveLength(8);
+  expect(paths).toHaveLength(9);
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

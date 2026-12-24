@@ -15,6 +15,7 @@ const QuizPage = lazyPage(async () => (await import('@/features/quiz/QuizPage'))
 const ScamsPage = lazyPage(async () => (await import('@/features/scams/ScamsPage')).ScamsPage);
 const OfficialPage = lazyPage(async () => (await import('@/features/official/OfficialPage')).OfficialPage);
 const TipsPage = lazyPage(async () => (await import('@/features/tips/TipsPage')).TipsPage);
+const CallPage = lazyPage(async () => (await import('@/features/call/CallPage')).CallPage);
 const PayPage = lazyPage(async () => (await import('@/features/pay/PayPage')).PayPage);
 const HelpPage = lazyPage(async () => (await import('@/pages/HelpPage')).HelpPage);
 const LicensePage = lazyPage(async () => (await import('@/pages/LicensePage')).LicensePage);
@@ -24,6 +25,7 @@ const ScanPage = lazyPage(async () => (await import('@/pages/ScanPage')).ScanPag
 /** The page heading that names the browser tab, by the first part of the path. */
 const PAGE_TITLES: Readonly<Record<string, TranslationKey>> = {
   admin: 'admin.dashboard.title',
+  call: 'call.title',
   help: 'help.title',
   history: 'history.title',
   license: 'license.pageTitle',
@@ -66,6 +68,7 @@ export function AppRoutes() {
         <Route path="history" element={<HistoryPage />} />
         <Route path="methodology" element={<MethodologyPage />} />
         <Route path="help" element={<HelpPage />} />
+        <Route path="call" element={<CallPage />} />
         <Route path="pay" element={<PayPage />} />
         <Route path="official" element={<OfficialPage />} />
         <Route path="scams" element={<ScamsPage />} />

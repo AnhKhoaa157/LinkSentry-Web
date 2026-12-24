@@ -342,7 +342,6 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.paste.blocked':
     'Trình duyệt không cho đọc nội dung đã sao chép. Hãy nhấn giữ vào ô ở trên rồi chọn “Dán”.',
   'scanner.analyzing': 'Đang kiểm tra…',
-  'scanner.initializing': 'Đang chuẩn bị…',
   'scanner.queued': 'Link sẽ được kiểm tra ngay khi máy chủ sẵn sàng.',
   'scanner.cancel': 'Hủy',
   'scanner.unclear.title': 'Chưa thấy dấu hiệu quen thuộc nào',
@@ -394,6 +393,9 @@ export const vi: Record<TranslationKey, string> = {
     'Tên đó không phải nơi link dẫn tới. LinkSentry đã bỏ nó và chỉ kiểm tra địa chỉ thật ở phía sau.',
   'scanner.signs.secret.what': 'Tin đòi mã OTP, mật khẩu hoặc số thẻ.',
   'scanner.signs.secret.advice': 'Ngân hàng không hỏi những thứ này qua tin nhắn hay điện thoại.',
+  'scanner.signs.forward.what': 'Tin bảo bấm một dãy số chuyển cuộc gọi của bạn sang máy khác.',
+  'scanner.signs.forward.advice':
+    'Người kia sẽ nghe được cả cuộc gọi đọc mã OTP. Đừng bấm. Đã lỡ bấm thì bấm ##21# rồi nút gọi để tắt.',
   'scanner.signs.papers.what': 'Tin xin ảnh giấy tờ, khuôn mặt, sổ tiết kiệm hoặc mã QR trong VNeID.',
   'scanner.signs.papers.advice':
     'Người khác có thể dùng chúng để vay tiền hay mở tài khoản đứng tên bạn. Chỉ nộp tận nơi hoặc trong ứng dụng chính thức.',
@@ -484,6 +486,23 @@ export const vi: Record<TranslationKey, string> = {
   'pay.rule.3': 'Giữ lại tin nhắn, số điện thoại và biên lai cho tới khi nhận được thứ đã trả tiền.',
   'pay.already': 'Đã chuyển rồi mà thấy không ổn? Xem việc cần làm ngay',
   'pay.link': 'Sắp chuyển tiền? Tự hỏi tám câu này trước',
+  'call.title': 'Có người lạ đang gọi?',
+  'call.intro':
+    'Bạn được quyền cúp máy bất cứ lúc nào. Người gọi thật sẽ không phiền khi bạn tự gọi lại để kiểm tra.',
+  'call.sayTitle': 'Nói câu này rồi cúp máy',
+  'call.say': '“Tôi đang bận. Tôi sẽ tự gọi lại sau.”',
+  'call.rule.1': 'Đừng đọc mã OTP, mật khẩu hay số thẻ, kể cả khi họ đọc đúng tên và địa chỉ của bạn.',
+  'call.rule.2': 'Đừng cài ứng dụng, bấm link hay chia sẻ màn hình theo lời người gọi.',
+  'call.rule.3': 'Đừng chuyển tiền khi vẫn còn đang nghe máy.',
+  'call.question': 'Người gọi xưng là ai?',
+  'call.check': 'Tự kiểm tra:',
+  'call.afterTitle': 'Sau khi cúp máy',
+  'call.after':
+    'Kể cho một người trong nhà. Muốn báo số vừa gọi, hãy gọi 156. Số hiện trên máy có thể bị giả, nên đừng bấm gọi lại số đó để kiểm tra.',
+  'call.already': 'Đã lỡ đọc mã, cài ứng dụng hoặc chuyển tiền? Xem việc cần làm ngay',
+  'call.link': 'Số này đang gọi cho bạn? Xem nên nói gì',
+  'nav.call': 'Có người lạ gọi?',
+  'home.callDescription': 'Một câu để nói rồi cúp máy, và cách tự kiểm tra người gọi xưng là ai.',
   'nav.pay': 'Sắp chuyển tiền?',
   'home.payDescription': 'Tám câu tự hỏi trong một phút. Câu nào đúng thì có việc nên làm ngay bên dưới.',
   'tips.intro':
@@ -493,7 +512,6 @@ export const vi: Record<TranslationKey, string> = {
   'tips.link': 'In một trang chữ to cho người lớn tuổi',
   'scanner.engineVersion': 'Bộ quy tắc {version}',
   'scanner.analyzedAt': 'Kiểm tra lúc {date}',
-  'scanner.limitTitle': 'Kết quả này không thể chứng minh điều gì',
   'scanner.limitBody': 'LinkSentry không mở link, nên không biết trang đó chứa gì hay chuyển tới đâu.',
   'scanner.batch.label': 'Các link tìm thấy',
   'scanner.batch.limit':

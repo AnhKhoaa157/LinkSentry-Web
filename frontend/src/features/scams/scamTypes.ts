@@ -601,6 +601,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Hạn rất ngắn, như sau 2 giờ hoặc ngay trong ngày.',
           'Đòi mã OTP, ảnh căn cước hoặc quay khuôn mặt qua cuộc gọi.',
           'Gửi link hoặc ứng dụng ngoài kho chính thức.',
+          'Bảo bấm dãy số bắt đầu bằng *21*, tức là chuyển cuộc gọi của bạn sang máy của họ.',
         ],
         advice:
           'Hãy cúp máy rồi tự xem trong VNeID, ứng dụng của nhà mạng hoặc ra cửa hàng. SIM bỗng mất sóng thì gọi ngay nhà mạng và ngân hàng bằng máy khác.',
@@ -613,6 +614,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'A very short deadline, such as two hours or today.',
           'Requests for an OTP, a picture of your ID or a scan of your face during the call.',
           'A link or an app from outside the official store.',
+          'A code to dial that starts with *21*, which sends your calls to their phone.',
         ],
         advice:
           'Hang up and check in VNeID, in the app of the carrier or at one of its shops. If the SIM suddenly loses its signal, call the carrier and your bank from another phone at once.',
