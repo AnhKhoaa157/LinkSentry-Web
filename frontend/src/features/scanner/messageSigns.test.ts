@@ -464,6 +464,13 @@ describe('requests in words of their own', () => {
     ["Grandma, it's me, I'm in jail and need bail money, please don't tell mom", 'relative'],
     ['Hello dear, I want to send you a box, please give me your address', 'stranger'],
     ['Your PayPal was charged 499 dollars, call this number if you did not authorize it', 'threat'],
+    ['Chuyến xe bị hủy, anh chị đọc giúp em số tài khoản và mã vừa gửi về máy', 'secret'],
+    ["What's the 6-digit code I just sent you? I typed your number by accident", 'secret'],
+    ['We noticed an unusual sign-in to your account, review it now', 'threat'],
+    ['Your membership has expired, renew here to avoid losing access', 'threat'],
+    ['Your toll balance of 6.99 is overdue', 'pay'],
+    ['You have been randomly selected to receive a new phone', 'prize'],
+    ['Members earn 20% weekly with zero risk', 'easyMoney'],
   ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
 
   it.each([
@@ -476,6 +483,10 @@ describe('requests in words of their own', () => {
     'Sếp đang bay, chiều 3h mới xuống sân bay, có gì mai họp',
     'Mai qua phòng 21 nhé, gọi số 0912345678 trước khi tới',
     'Your appointment with Dr Smith is confirmed for Monday at 9 am',
+    'Chuyển nhầm phòng rồi em ơi, họp ở phòng 302 nha',
+    'Gửi nhầm file rồi, để em gửi lại',
+    'We got our tax refund, finally fixing the car',
+    'I paid the deposit last week and we get the keys on Monday',
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 

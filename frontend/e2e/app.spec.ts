@@ -116,6 +116,20 @@ test('points out the signs of a message without a link, and sends nothing', asyn
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+test('does not call the message fine when only its link scores low', async ({ page }) => {
+  await page.goto('/');
+
+  await submit(
+    page,
+    'Tai khoan se bi khoa trong 24h, bam https://laisuat-0.example va nhap ma OTP de mo lai',
+  );
+
+  await expect(page.getByText('Điểm thấp, nhưng cần xem kỹ')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('chưa tính những gì nêu ngay bên dưới')).toBeVisible();
+  await expect(page.locator('.scan-result').getByText('Chưa thấy dấu hiệu rõ ràng')).toHaveCount(0);
+  await expectAccessible(page);
+});
+
 /** What a link leads to stops just below the sticky header: neither under it nor far down the screen. */
 async function expectBelowHeader(page: Page, target: Locator) {
   const gap = async () => {

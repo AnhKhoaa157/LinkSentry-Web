@@ -15,6 +15,8 @@ interface Props {
   readonly data: ScanData;
   /** What else stood out in the pasted text; the score knows nothing of it. */
   readonly signs?: ReactNode;
+  /** Whether that is a sign of a scam, and not only a phone number or a name it mentions. */
+  readonly hasSigns?: boolean;
 }
 
 const LEVEL_KEYS: Record<RiskLevel, TranslationKey> = {
@@ -31,7 +33,7 @@ const SHOWN_FINDINGS = 3;
  * The backend-owned risk state first, whose link it is, then what to do about it and
  * the reasons. The submitted value stays a plain text node.
  */
-export function ScanResult({ data, signs }: Props) {
+export function ScanResult({ data, signs, hasSigns = false }: Props) {
   const { locale, t } = useLocale();
   const chat = useChat();
   const analyzedDate = new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
@@ -40,6 +42,7 @@ export function ScanResult({ data, signs }: Props) {
   }).format(new Date(data.analyzedAt));
 
   const findings = [...data.findings].sort((left, right) => right.points - left.points);
+  const needsALook = data.riskLevel === 'LOW' && hasSigns;
   const moreFindings = findings.slice(SHOWN_FINDINGS);
 
   return (
@@ -47,7 +50,7 @@ export function ScanResult({ data, signs }: Props) {
       <div data-risk={data.riskLevel} className="scan-result__score rounded-[var(--radius-panel)] border">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-5 pb-3 sm:px-7 sm:pt-6">
           <p className="scan-result__level text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl">
-            {t(LEVEL_KEYS[data.riskLevel])}
+            {t(needsALook ? 'riskBadge.lowButLook' : LEVEL_KEYS[data.riskLevel])}
           </p>
           <h2 id="scan-result-heading" className="text-content-primary text-3xl leading-none font-bold">
             {data.score}
@@ -63,7 +66,7 @@ export function ScanResult({ data, signs }: Props) {
         <div className="space-y-4 p-5 pt-4 sm:px-7 sm:pb-6">
           <LinkOwner normalized={data.normalized} />
           <p className="body-secondary border-border-default border-t pt-3 text-xs leading-5">
-            {t('scanner.resultNote')}
+            {t(needsALook ? 'scanner.resultNoteLook' : 'scanner.resultNote')}
           </p>
         </div>
       </div>
@@ -76,6 +79,7 @@ export function ScanResult({ data, signs }: Props) {
         registrableDomain={data.normalized.registrableDomain}
         findings={data.findings}
         analyzedAt={data.analyzedAt}
+        hasSigns={hasSigns}
       />
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">

@@ -5,8 +5,14 @@ import { RiskBadge } from '@/features/scanner/components/RiskBadge';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
 import { useLocale } from '@/lib/i18n/useLocale';
 
+interface Props {
+  readonly data: ScanData;
+  /** Whether something in the selected message around the link stood out. */
+  readonly hasSigns: boolean;
+}
+
 /** One result in the popup. `data.input` is never rendered or handed on. */
-export function PopupResult({ data }: { readonly data: ScanData }) {
+export function PopupResult({ data, hasSigns }: Props) {
   const { t } = useLocale();
 
   return (
@@ -14,7 +20,7 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
       <div className="popup-score-card" data-risk={data.riskLevel}>
         <div className="popup-score-card__topline">
           <h2 className="popup-section-label">{t('popup.result.label')}</h2>
-          <RiskBadge riskLevel={data.riskLevel} />
+          <RiskBadge riskLevel={data.riskLevel} hasSigns={hasSigns} />
         </div>
         <div className="popup-score-card__body">
           <p className="popup-score">
@@ -40,6 +46,7 @@ export function PopupResult({ data }: { readonly data: ScanData }) {
         registrableDomain={data.normalized.registrableDomain}
         findings={data.findings}
         analyzedAt={data.analyzedAt}
+        hasSigns={hasSigns}
       />
 
       <div className="popup-findings">

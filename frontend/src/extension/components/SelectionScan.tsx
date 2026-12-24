@@ -20,6 +20,8 @@ interface Props {
   /** The most links this installation may scan at once. */
   readonly limit: number;
   readonly onSettled: () => void;
+  /** Whether something else in the selected text stood out. */
+  readonly hasSigns: boolean;
 }
 
 interface Outcome {
@@ -33,7 +35,7 @@ interface Outcome {
  * Scans several links from a selected text and shows them side by side, because a scam message can
  * put a genuine link next to a fake one. The riskiest one is opened first.
  */
-export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
+export function SelectionScan({ takeLinks, limit, onSettled, hasSigns }: Props) {
   const { ensureReady } = useLicense();
   const { t } = useLocale();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -93,7 +95,7 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
                   {result.normalized.registrableDomain ?? t('nextSteps.summary.domainUnknown')}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
-                  <RiskBadge riskLevel={result.riskLevel} />
+                  <RiskBadge riskLevel={result.riskLevel} hasSigns={hasSigns} />
                   <span className="font-bold">{result.score}</span>
                 </span>
               </button>
@@ -101,7 +103,7 @@ export function SelectionScan({ takeLinks, limit, onSettled }: Props) {
           ))}
         </ol>
       ) : null}
-      {shown ? <PopupResult key={opened} data={shown} /> : null}
+      {shown ? <PopupResult key={opened} data={shown} hasSigns={hasSigns} /> : null}
     </>
   );
 }

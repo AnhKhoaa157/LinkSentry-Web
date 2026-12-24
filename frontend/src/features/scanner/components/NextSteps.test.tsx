@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -56,7 +57,7 @@ function mockClipboard(writeText: (text: string) => Promise<void>) {
 }
 
 /** Renders, presses the copy button, and returns exactly what reached the clipboard. */
-async function copiedTextFor(props: Partial<typeof baseProps> = {}): Promise<string> {
+async function copiedTextFor(props: Partial<ComponentProps<typeof NextSteps>> = {}): Promise<string> {
   const writeText = mockClipboard(() => Promise.resolve());
   renderWithProviders(<NextSteps {...baseProps} {...props} />);
 
@@ -79,6 +80,13 @@ describe('NextSteps guidance', () => {
 
     expect(screen.getByRole('heading', { name: 'Recommended next steps' })).toBeInTheDocument();
     expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it('does not say in a copied summary that nothing was found, when the message stood out', async () => {
+    const summary = await copiedTextFor({ riskLevel: 'LOW', score: 0, findings: [], hasSigns: true });
+
+    expect(summary).toContain('Do not let this low score settle it.');
+    expect(summary).not.toContain('No clear sign was found.');
   });
 
   it('never tells the user a LOW result is safe', () => {

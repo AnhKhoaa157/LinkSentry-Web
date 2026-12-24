@@ -14,3 +14,8 @@ export const RECOMMENDED_ACTION_KEY: Record<RiskLevel, TranslationKey> = {
   HIGH: 'nextSteps.action.high',
   CRITICAL: 'nextSteps.action.critical',
 };
+
+/** "No clear sign was found" would contradict the {@link hasSigns | signs} of the message around the link. */
+export function recommendedActionKey(riskLevel: RiskLevel, hasSigns: boolean): TranslationKey {
+  return riskLevel === 'LOW' && hasSigns ? 'nextSteps.action.lowButLook' : RECOMMENDED_ACTION_KEY[riskLevel];
+}

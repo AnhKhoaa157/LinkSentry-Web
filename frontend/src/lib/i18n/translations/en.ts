@@ -550,6 +550,8 @@ export const en = {
   'scanner.analyzedLink': 'Checked link (private parts hidden)',
   'scanner.details': 'Details of the link',
   'scanner.scoreOutOf': '/100',
+  'scanner.resultNoteLook':
+    'This score reads only the text of the link. What stands out is listed right below and is not part of the score.',
   'scanner.resultNote':
     'This score comes only from the text of the link. A low score does not mean that the link is safe.',
   'scanner.savedResultLink': 'Open your private result',
@@ -669,6 +671,7 @@ export const en = {
   'severity.HIGH': 'High',
 
   'riskBadge.low': 'Low risk',
+  'riskBadge.lowButLook': 'Low score, but look closely',
   'riskBadge.moderate': 'Moderate risk',
   'riskBadge.high': 'High risk',
   'riskBadge.critical': 'Critical risk',
@@ -676,6 +679,8 @@ export const en = {
   'nextSteps.heading': 'Recommended next steps',
   'nextSteps.action.low':
     'No clear sign was found. Still look at who sent the link, and open the official app or site yourself before entering information.',
+  'nextSteps.action.lowButLook':
+    'Do not let this low score settle it. Something here stands out, so ask the sender or the office through a number or a site that you find yourself.',
   'nextSteps.action.moderate':
     'Look closely at the registered domain. If you did not expect the link, open the official site yourself instead of using it.',
   'nextSteps.action.high':

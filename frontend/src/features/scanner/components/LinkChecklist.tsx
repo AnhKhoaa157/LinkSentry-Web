@@ -10,7 +10,7 @@ import { postBatchScan } from '@/features/scanner/api/postBatchScan';
 import { buildBatchScanCsv, shouldStopBatchAfter } from '@/features/scanner/batchScan';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { RiskBadge } from '@/features/scanner/components/RiskBadge';
-import { RECOMMENDED_ACTION_KEY } from '@/features/scanner/recommendedAction';
+import { recommendedActionKey } from '@/features/scanner/recommendedAction';
 import { ScanMemoryContext } from '@/features/scanner/scanMemory';
 import { scanRequestSchema } from '@/features/scanner/schemas/scanRequest';
 import type { ScanData } from '@/features/scanner/schemas/scanResponse';
@@ -27,6 +27,8 @@ type Outcome =
 interface Props {
   /** Distinct links, such as those found in a pasted message. */
   readonly links: readonly string[];
+  /** Whether something else in the message stood out. */
+  readonly hasSigns?: boolean;
 }
 
 /** Why the server would refuse a link, so that it costs no free scan. */
@@ -39,7 +41,7 @@ function problemOf(link: string): string | null {
  * Several links, of which the visitor ticks the ones to check, because each costs a scan. The
  * backend takes a limited number at a time; what is left over is ticked for the next round.
  */
-export function LinkChecklist({ links }: Props) {
+export function LinkChecklist({ links, hasSigns = false }: Props) {
   const memory = useContext(ScanMemoryContext);
   const { accessTier, ensureReady } = useLicense();
   const isServerWaking = useServerWakingSince() !== null;
@@ -202,7 +204,7 @@ export function LinkChecklist({ links }: Props) {
                 )}
                 {result !== null ? (
                   <p className="flex items-center gap-2 py-1">
-                    <RiskBadge riskLevel={result.riskLevel} />
+                    <RiskBadge riskLevel={result.riskLevel} hasSigns={hasSigns} />
                     <span className="text-content-primary text-sm font-bold">
                       {result.score}
                       {t('scanner.scoreOutOf')}
@@ -215,7 +217,7 @@ export function LinkChecklist({ links }: Props) {
                 ) : null}
               </div>
 
-              {result !== null ? <CheckedLink result={result} /> : null}
+              {result !== null ? <CheckedLink result={result} hasSigns={hasSigns} /> : null}
               {problem !== null ? (
                 <p className="text-danger pb-2 text-sm">{localizeValidationMessage(t, problem)}</p>
               ) : null}
@@ -277,7 +279,7 @@ export function LinkChecklist({ links }: Props) {
 }
 
 /** One checked link: whose it is, what to do, and the reasons for its score on request. */
-function CheckedLink({ result }: { readonly result: ScanData }) {
+function CheckedLink({ result, hasSigns }: { readonly result: ScanData; readonly hasSigns: boolean }) {
   const { t } = useLocale();
 
   return (
@@ -285,7 +287,9 @@ function CheckedLink({ result }: { readonly result: ScanData }) {
       <p className="text-content-primary font-mono text-base font-bold wrap-anywhere">
         <LinkText>{result.normalized.registrableDomain ?? result.normalized.asciiHost}</LinkText>
       </p>
-      <p className="body-secondary mt-2 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[result.riskLevel])}</p>
+      <p className="body-secondary mt-2 text-sm leading-6">
+        {t(recommendedActionKey(result.riskLevel, hasSigns))}
+      </p>
       {result.findings.length > 0 ? (
         <details className="mt-1">
           <summary className="chevron text-accent-strong w-fit cursor-pointer py-3 text-sm font-bold">

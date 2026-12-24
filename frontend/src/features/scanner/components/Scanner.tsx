@@ -456,7 +456,7 @@ export function Scanner() {
           >
             {t('scanner.message.manyLinks', { count: messageLinks.length })}
           </p>
-          <LinkChecklist key={messageLinks.join('\n')} links={messageLinks} />
+          <LinkChecklist key={messageLinks.join('\n')} links={messageLinks} hasSigns={signs.length > 0} />
         </div>
       ) : null}
 
@@ -485,7 +485,7 @@ export function Scanner() {
       {response !== null ? (
         <div ref={resultRef} className="mt-6">
           {/* The page scrolls to the score, so the signs stand below it to be seen. */}
-          <ScanResult data={response.data} signs={signsPanel} />
+          <ScanResult data={response.data} signs={signsPanel} hasSigns={signs.length > 0} />
 
           <p className="body-muted mt-4 text-xs leading-5">
             {isLicensed && response.data.scanId ? (
