@@ -27,6 +27,7 @@ describe('findScams', () => {
     ['hẹn hò', 'romance'],
     ['shiper', 'delivery'],
     ['vay nóng', 'loan'],
+    ['đòi nợ', 'debt'],
     ['cắt điện', 'utility'],
     ['tống tiền', 'sextortion'],
     ['trúng thưởng iphone', 'prize'],

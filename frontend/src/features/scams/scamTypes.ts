@@ -298,6 +298,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'debt',
+    group: 'money',
+    sample:
+      'Em trai anh vay bên tôi 5 triệu, để số anh làm người tham chiếu. Chiều nay không trả thì tôi đăng ảnh cả nhà lên mạng.',
+    copy: {
+      vi: {
+        title: 'Đòi khoản nợ bạn không vay',
+        story:
+          'Họ gọi liên tục vì một người quen vay tiền qua ứng dụng, hoặc cố ý chuyển nhầm tiền cho bạn rồi bắt trả cả gốc lẫn lãi. Họ dọa ghép ảnh, đăng lên mạng, gọi tới chỗ làm.',
+        signs: [
+          'Bắt bạn trả thay người khác vì có số của bạn trong danh bạ.',
+          'Tài khoản tự nhiên có tiền, nội dung ghi là cho vay.',
+          'Dọa đăng ảnh, gọi cho người thân và cơ quan.',
+        ],
+        advice:
+          'Bạn không vay thì không phải trả. Lưu tin nhắn, số điện thoại rồi chặn và báo công an. Có tiền lạ chuyển vào thì đừng tiêu, đừng tự chuyển lại, hãy gọi ngân hàng để họ trả về đúng chỗ.',
+      },
+      en: {
+        title: 'A debt you never took on',
+        story:
+          'They keep calling because someone you know borrowed through an app, or they send you money “by mistake” and then demand it back with interest. They threaten to post edited pictures and to call your workplace.',
+        signs: [
+          'You must pay for someone else because your number was in their contacts.',
+          'Money appears in your account, and its message calls it a loan.',
+          'Threats to post pictures or to call your family and employer.',
+        ],
+        advice:
+          'You do not have to pay what you did not borrow. Keep the messages and numbers, then block them and tell the police. Do not spend money that came from nowhere or send it back yourself: ask your bank to return it.',
+      },
+    },
+  },
+  {
     id: 'utility',
     group: 'posing',
     sample:

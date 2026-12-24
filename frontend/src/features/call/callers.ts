@@ -173,6 +173,25 @@ export const CALLERS: readonly Caller[] = [
     },
   },
   {
+    id: 'debt',
+    more: '/scams#debt',
+    hotlines: [],
+    copy: {
+      vi: {
+        name: 'Người đòi nợ, bên thu hồi nợ',
+        real: 'Bạn không ký vay thì không phải trả, kể cả khi người vay để số của bạn làm liên hệ.',
+        check:
+          'Hỏi họ tên công ty và số hợp đồng, rồi cúp máy. Nếu có khoản vay thật, tự gọi nơi bạn đã vay. Bị dọa thì lưu lại và báo công an.',
+      },
+      en: {
+        name: 'A debt collector',
+        real: 'You do not have to pay a loan you did not sign for, even if the borrower gave your number as a contact.',
+        check:
+          'Ask for the company and the contract number, then hang up. If you do have a loan, call the lender yourself. Keep any threat and tell the police.',
+      },
+    },
+  },
+  {
     id: 'offer',
     more: '/scams#prize',
     hotlines: [],

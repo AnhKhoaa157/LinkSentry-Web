@@ -298,7 +298,7 @@ export function Scanner() {
   const helpLink = <Link to={helpPath(signs)}>{t('help.link')}</Link>;
   const payLink = <Link to="/pay">{t('pay.link')}</Link>;
   const storyLink = (sign: MessageSign, name: string) => {
-    const story = relatedScam(sign);
+    const story = relatedScam(sign, quotes[sign]);
     return story === undefined ? null : (
       <Link
         to={{ pathname: '/scams', hash: story }}
