@@ -426,7 +426,7 @@ The current registry is manually curated local data containing:
 | Cổng Dịch vụ công | `gov.vn` |
 | Cục Cảnh sát giao thông | `csgt.vn`, `gov.vn` |
 | Bảo hiểm xã hội Việt Nam | `gov.vn` |
-| EVN | `evn.com.vn`, `evnspc.vn` |
+| EVN | `evn.com.vn`, `evnspc.vn`, `evnhcmc.vn`, `evnhanoi.vn`, `npc.com.vn`, `cpc.vn` |
 | Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
 | Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
 | Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn`, `garenanow.com`, `freefiremobile.com` |

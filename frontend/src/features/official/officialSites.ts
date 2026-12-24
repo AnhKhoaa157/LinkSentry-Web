@@ -38,7 +38,13 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     domains: ['baohiemxahoi.gov.vn', 'gov.vn'],
     words: 'vssid baohiemxahoi',
   },
-  { id: 'evn', name: 'EVN', group: 'gov', domains: ['evn.com.vn', 'evnspc.vn'], words: 'evnspc' },
+  {
+    id: 'evn',
+    name: 'EVN',
+    group: 'gov',
+    domains: ['evn.com.vn', 'evnspc.vn', 'evnhcmc.vn', 'evnhanoi.vn', 'npc.com.vn', 'cpc.vn'],
+    words: 'evnspc evnhcmc evnhanoi evnnpc evncpc dienluc tiendien',
+  },
   {
     id: 'thue',
     name: 'Cơ quan Thuế',

@@ -69,7 +69,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'quet (?:[a-z]+ ){0,3}(?:ma|qr) (?:[a-z0-9]+ ){0,6}(?:nhan (?:qua|thuong|tien|li xi|voucher|hoan)|hoan tien|binh chon|vote|bo phieu|xac (?:thuc|minh|nhan)|dang nhap|kich hoat|mo khoa|(?:xem|coi) (?:clip|anh|video|hinh|noi dung)|(?:giup|ho|dum) (?:minh|em|anh|chi|chau|con|toi|voi|nhe))',
     'quet (?:giup|ho|dum) (?:[a-z]+ ){0,4}(?:ma|qr)',
     '(?:nhan (?:qua|thuong|tien|li xi|voucher)|binh chon|dang nhap|xac (?:thuc|minh)|mo khoa) (?:[a-z0-9]+ ){0,6}quet (?:[a-z]+ ){0,2}(?:ma|qr)',
-    'scan (?:[a-z]+ ){0,3}(?:code|qr) (?:[a-z0-9]+ ){0,5}(?:claim|verify|vote|receive|unlock|log ?in|sign in|help|prize|gift)',
+    'scan (?:[a-z]+ ){0,3}(?:code|qr) (?:[a-z0-9]+ ){0,5}(?:for me|claim|verify|vote|receive|unlock|log ?in|sign in|help|prize|gift)',
   ),
   papers: anyOf(
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,

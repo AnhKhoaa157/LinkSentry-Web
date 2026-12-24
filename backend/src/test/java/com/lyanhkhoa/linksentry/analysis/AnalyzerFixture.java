@@ -158,7 +158,11 @@ final class AnalyzerFixture {
             new Brand("dichvucong", "Cổng Dịch vụ công", List.of("dichvucong", "dvcqg"), List.of("gov.vn")),
             new Brand("csgt", "Cục Cảnh sát giao thông", List.of("csgt", "canhsatgiaothong"), List.of("csgt.vn", "gov.vn")),
             new Brand("bhxh", "Bảo hiểm xã hội Việt Nam", List.of("bhxh", "vssid", "baohiemxahoi"), List.of("gov.vn")),
-            new Brand("evn", "EVN", List.of("evn", "evnspc"), List.of("evn.com.vn", "evnspc.vn")),
+            new Brand(
+                    "evn",
+                    "EVN",
+                    List.of("evn", "evnspc", "evnhcmc", "evnhanoi", "evnnpc", "evncpc"),
+                    List.of("evn.com.vn", "evnspc.vn", "evnhcmc.vn", "evnhanoi.vn", "npc.com.vn", "cpc.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
             new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
             new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn", "garenanow.com", "freefiremobile.com"), 1),
