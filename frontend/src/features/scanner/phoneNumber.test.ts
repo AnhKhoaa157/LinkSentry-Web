@@ -22,6 +22,17 @@ describe('readPhoneNumber', () => {
     ['156', 'report', '156'],
     ['0123 456 7890', 'unknown', '01234567890'],
     ['99999', 'unknown', '99999'],
+    ['912 345 678', 'unknown', '912345678'],
+    ['482913', 'code', '482913'],
+    ['4111 1111 1111 1111', 'card', '4111111111111111'],
+    ['9704 2292 1234 5678', 'card', '9704229212345678'],
+    ['4111 1111 1111 1112', 'account', '4111111111111112'],
+    ['1903 6512 3456 78', 'account', '19036512345678'],
+    ['079203001234', 'account', '079203001234'],
+    // Not a call to Russia.
+    ['0071000123456', 'account', '0071000123456'],
+    ['+7 916 123 45 67', 'foreign', '+79161234567'],
+    ['007 916 123 45 67', 'foreign', '+79161234567'],
   ])('reads %s', (text, kind, number) => {
     expect(readPhoneNumber(text)).toMatchObject({ kind, number });
   });
@@ -38,12 +49,18 @@ describe('readPhoneNumber', () => {
     expect(readPhoneNumber(text)).toMatchObject({ kind: 'foreign', region });
   });
 
-  it.each(['', 'https://a.example', '192.168.1.1', '22/12/2026', '22.12.2026', 'Gọi 0912345678', '12'])(
-    'leaves %j alone',
-    (text) => {
-      expect(readPhoneNumber(text)).toBeNull();
-    },
-  );
+  it.each([
+    '',
+    'https://a.example',
+    '192.168.1.1',
+    '22/12/2026',
+    '22.12.2026',
+    '10.000.000',
+    'Gọi 0912345678',
+    '12',
+  ])('leaves %j alone', (text) => {
+    expect(readPhoneNumber(text)).toBeNull();
+  });
 });
 
 describe('findCostlyNumbers', () => {

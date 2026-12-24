@@ -82,6 +82,17 @@ export const en = {
   'scanner.phone.unknown.what': 'This does not look like a usual Vietnamese phone number.',
   'scanner.phone.unknown.advice':
     'A digit may be missing or extra. If it called you exactly like this, do not call back.',
+  'scanner.phone.card.what': 'This looks like the number of a bank card.',
+  'scanner.phone.card.advice':
+    'Do not send the card number, its expiry date or the three digits on the back to anyone. If you did, have the bank lock the card now.',
+  'scanner.phone.account.what': 'This looks like a bank account or an ID number.',
+  'scanner.phone.account.advice':
+    'LinkSentry cannot tell whose it is. Before you send money, read the account name that your banking app shows. If it is your own ID number, do not send it to strangers.',
+  'scanner.phone.code.what': 'This looks like an OTP code.',
+  'scanner.phone.code.advice':
+    'Do not read out or send the code to anyone, even someone who claims to be your bank or the police. A code that arrives without your asking means that someone is trying to get into your account.',
+  'scanner.phone.privateNote': 'LinkSentry reads the digits on your device and sends them nowhere.',
+  'scanner.phone.selected': 'The digits you selected',
   'scanner.phone.inMessage': 'Phone numbers in this message',
   'scanner.phone.search': 'Search Google for this number',
   'scanner.phone.note':
@@ -156,6 +167,9 @@ export const en = {
   'home.installTitle': 'No need to copy links',
   'home.installDescription':
     'Install LinkSentry. When a strange message arrives, share it or a screenshot of it and choose LinkSentry.',
+  'home.iphoneTitle': 'Keep it on your iPhone',
+  'home.iphoneDescription':
+    'Tap the Share button in Safari, then “Add to Home Screen”. The help pages will then open without a network too.',
   'home.installButton': 'Install LinkSentry',
   'help.title': 'I clicked. What now?',
   'help.intro':

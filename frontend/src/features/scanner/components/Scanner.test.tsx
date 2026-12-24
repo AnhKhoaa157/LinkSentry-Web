@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -335,6 +335,22 @@ describe('Scanner', () => {
     expect(await screen.findByText('25')).toBeInTheDocument();
     expect(screen.getByText(/read from the picture and may have a few wrong characters/i)).toBeVisible();
     expect(postSpy).toHaveBeenCalledExactlyOnceWith('/api/v1/scans', { url: SHARED_URL }, expect.anything());
+  });
+
+  it.each([
+    ['4111 1111 1111 1111', /number of a bank card/, '/help#typed'],
+    ['19036512345678', /bank account or an ID number/, '/pay'],
+    ['482913', /looks like an OTP/, '/help#typed'],
+  ])('never offers to search the web for %s, which is private', async (digits, what, more) => {
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.type(urlInput(), digits);
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+
+    const result = within(await screen.findByRole('region', { name: digits.replaceAll(' ', '') }));
+    expect(result.getByText(what)).toBeVisible();
+    expect(result.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([more]);
   });
 
   it('explains a phone number on the spot, without sending it', async () => {

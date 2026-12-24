@@ -24,7 +24,7 @@ function isAppFile(path: string): boolean {
 const isPage = (response: Response) =>
   response.ok && (response.headers.get('content-type') ?? '').includes('text/html');
 
-/** The host answers a file that is gone with the page itself. */
+/** A host may answer a file that is gone with the page itself. */
 const isWanted = (name: string, response: Response) => response.ok && isPage(response) === (name === PAGE);
 
 /** Whether {@link respond} should answer the request; every other one is left to the browser. */

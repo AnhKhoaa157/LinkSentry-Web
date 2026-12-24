@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 
 import { SiteFooter } from '@/components/layout/SiteFooter';
@@ -21,8 +21,8 @@ export function AppLayout() {
   const [scanMemory] = useState(createScanMemory);
 
   // A link opens the next page at its top; the browser itself restores the place on Back. A link to
-  // a part of a page is left to that page.
-  useEffect(() => {
+  // a part of a page is left to that page. Before the browser paints, or the page would jump.
+  useLayoutEffect(() => {
     if (navigationType !== 'POP' && hash === '') {
       window.scrollTo(0, 0);
     }

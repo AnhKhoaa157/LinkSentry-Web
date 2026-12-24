@@ -75,6 +75,17 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.phone.unknown.what': 'Dãy số này không giống số điện thoại Việt Nam thông thường.',
   'scanner.phone.unknown.advice':
     'Có thể bạn gõ thiếu hoặc thừa số. Nếu nó đã gọi cho bạn đúng như vậy, đừng gọi lại.',
+  'scanner.phone.card.what': 'Dãy này giống số thẻ ngân hàng.',
+  'scanner.phone.card.advice':
+    'Đừng gửi số thẻ, ngày hết hạn hay ba số ở mặt sau cho ai. Đã lỡ gửi thì gọi ngân hàng khóa thẻ ngay.',
+  'scanner.phone.account.what': 'Dãy này giống số tài khoản hoặc số căn cước.',
+  'scanner.phone.account.advice':
+    'LinkSentry không biết số này của ai. Trước khi chuyển tiền, hãy đọc tên chủ tài khoản mà ứng dụng ngân hàng hiện ra. Nếu là căn cước của bạn, đừng gửi cho người lạ.',
+  'scanner.phone.code.what': 'Dãy này giống một mã OTP.',
+  'scanner.phone.code.advice':
+    'Đừng đọc hay gửi mã cho ai, kể cả người xưng là ngân hàng hoặc công an. Mã tự gửi tới mà bạn không yêu cầu nghĩa là có người đang thử vào tài khoản của bạn.',
+  'scanner.phone.privateNote': 'LinkSentry chỉ đọc dãy số ngay trên thiết bị của bạn, không gửi đi đâu.',
+  'scanner.phone.selected': 'Dãy số bạn đã chọn',
   'scanner.phone.inMessage': 'Số điện thoại trong tin này',
   'scanner.phone.search': 'Tìm số này trên Google',
   'scanner.phone.note':
@@ -148,6 +159,9 @@ export const vi: Record<TranslationKey, string> = {
   'home.installTitle': 'Khỏi cần sao chép link',
   'home.installDescription':
     'Cài LinkSentry vào máy. Khi có tin nhắn lạ, bạn bấm Chia sẻ tin nhắn hoặc ảnh chụp màn hình rồi chọn LinkSentry.',
+  'home.iphoneTitle': 'Để sẵn trên iPhone',
+  'home.iphoneDescription':
+    'Bấm nút Chia sẻ của Safari, rồi chọn “Thêm vào MH chính”. Các trang trợ giúp sẽ mở được cả khi mất mạng.',
   'home.installButton': 'Cài LinkSentry',
   'help.title': 'Lỡ bấm rồi thì làm gì?',
   'help.intro':

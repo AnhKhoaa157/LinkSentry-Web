@@ -47,7 +47,10 @@ export function TipsPage() {
           {[bank, family].map((name) => (
             <li key={name} className="flex flex-wrap items-end gap-3">
               {name}
-              <span aria-hidden="true" className="min-w-40 flex-1 border-b-2 border-dotted border-current" />
+              <span
+                aria-hidden="true"
+                className="min-w-[min(10rem,100%)] flex-1 border-b-2 border-dotted border-current"
+              />
             </li>
           ))}
         </ul>

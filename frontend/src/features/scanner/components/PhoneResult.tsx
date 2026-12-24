@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 
 import { hotlineOwner } from '@/features/official/hotlines';
 import { useCountryName } from '@/features/scanner/components/useCountryName';
-import type { PhoneNumber } from '@/features/scanner/phoneNumber';
+import { isPrivateNumber, type PhoneNumber } from '@/features/scanner/phoneNumber';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** What a phone number itself tells, and what to do. Never a verdict on who is calling. */
@@ -27,20 +27,36 @@ export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
       <p className="body-secondary mt-1 text-sm leading-6">
         {owner === undefined ? t(`scanner.phone.${phone.kind}.advice`) : t('hotline.owner', { owner })}
       </p>
-      <a
-        href={`https://www.google.com/search?q=${encodeURIComponent(`"${phone.number}" lừa đảo`)}`}
-        target="_blank"
-        rel="noreferrer"
-        className="ui-button ui-button-secondary mt-4"
-      >
-        {t('scanner.phone.search')}
-      </a>
-      <p className="mt-3 text-sm font-bold">
-        <Link to="/call" className="underline underline-offset-4">
-          {t('call.link')}
-        </Link>
-      </p>
-      <p className="body-muted mt-3 text-xs leading-5">{t('scanner.phone.note')}</p>
+      {isPrivateNumber(phone) ? (
+        <>
+          <p className="mt-3 text-sm font-bold">
+            <Link
+              to={phone.kind === 'account' ? '/pay' : '/help#typed'}
+              className="underline underline-offset-4"
+            >
+              {t(phone.kind === 'account' ? 'pay.link' : 'help.link')}
+            </Link>
+          </p>
+          <p className="body-muted mt-3 text-xs leading-5">{t('scanner.phone.privateNote')}</p>
+        </>
+      ) : (
+        <>
+          <a
+            href={`https://www.google.com/search?q=${encodeURIComponent(`"${phone.number}" lừa đảo`)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="ui-button ui-button-secondary mt-4"
+          >
+            {t('scanner.phone.search')}
+          </a>
+          <p className="mt-3 text-sm font-bold">
+            <Link to="/call" className="underline underline-offset-4">
+              {t('call.link')}
+            </Link>
+          </p>
+          <p className="body-muted mt-3 text-xs leading-5">{t('scanner.phone.note')}</p>
+        </>
+      )}
     </section>
   );
 }

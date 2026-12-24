@@ -37,6 +37,14 @@ export function canInstall(): boolean {
   return offer !== null;
 }
 
+/** Safari on an iPhone has no such offer, only an item in its share sheet, and other apps' browsers lack that. */
+export function canAddToHomeScreen(): boolean {
+  return (
+    /iPhone.*Version\/.*Safari\//.test(navigator.userAgent) &&
+    !window.matchMedia('(display-mode: standalone)').matches
+  );
+}
+
 /** Opens the browser's own dialog. An offer works once, so it is gone whatever the answer. */
 export async function install(): Promise<void> {
   const current = offer;
