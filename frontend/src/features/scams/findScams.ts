@@ -15,22 +15,51 @@ function plainWords(text: string): string {
 /** Words that almost every search and every story has. */
 const COMMON_WORDS = new Set(['lua', 'dao', 'kieu', 'bi', 'tin', 'nhan', 'the', 'a', 'scam', 'scams']);
 
+/** What people call a scam when its title and story use other words, in plain words of both languages. */
+const OTHER_NAMES: Readonly<Record<string, string>> = {
+  police: 'cong an vien kiem sat toa an vneid phat nguoi dinh danh lenh bat police court',
+  bank: 'ngan hang khoa the mat tien tai khoan phi thuong nien sms brandname bank',
+  delivery: 'ship shipper shiper giao hang buu dien buu pham don hang parcel courier',
+  job: 'viec lam online tuyen dung ctv cong tac vien viec nhe luong cao lam nhiem vu job task',
+  relative: 'nguoi than ban be con cap cuu muon tien deepfake gia giong hack facebook zalo relative',
+  prize: 'trung thuong qua tang iphone xe may vong quay tri an prize gift lucky',
+  invest: 'dau tu chung khoan tien ao coin crypto forex san vang investment trading',
+  loan: 'vay tien vay nong app vay tin dung den no loan',
+  utility: 'tien dien tien nuoc cat dien evn hoa don electricity water bill',
+  hospital: 'benh vien cap cuu con tai nan nha truong hospital accident',
+  ticket: 've may bay ve xe khach san tour du lich phong homestay ticket hotel travel',
+  romance: 'tinh cam tinh yeu hen ho yeu qua mang ban trai ban gai tan tinh dating love',
+  buyer: 'ban hang nguoi mua cho dat coc bien lai chuyen khoan gia buyer seller',
+  vote: 'binh chon cuoc thi vote mat facebook',
+  sextortion: 'tong tien anh nong clip nong khoa than goi video ghep mat blackmail nude',
+  account: 'cho thue ban tai khoan ngan hang rua tien rent account mule',
+  recovery: 'lay lai tien thu hoi tien bi lua luat su recover refund',
+};
+
 /**
- * The scams that mention every word typed, or the start of it, in the title, story, signs or sample.
- * When none does, those that mention the most, if that is at least half of the words.
+ * The scams that mention every word typed, or the start of it, in their names, story, signs or
+ * sample. When none does, those that mention the most, if that is at least half of the words. The
+ * ones with the most of those words in their names come first.
  */
 export function findScams(query: string, locale: Locale): typeof SCAM_TYPES {
   const wanted = plainWords(query).split(' ');
+  const telling = wanted.filter((word) => !COMMON_WORDS.has(word));
   const scored = SCAM_TYPES.map((scam) => {
-    const { sample, copy } = scam;
-    const { title, story, signs, advice } = copy[locale];
-    const text = ` ${plainWords([title, story, ...signs, advice, sample].join(' '))}`;
-    const has = (word: string) => text.includes(` ${word}`);
-    const telling = wanted.filter((word) => !COMMON_WORDS.has(word));
-    return { scam, isFull: wanted.every(has), share: telling.filter(has).length / (telling.length || 1) };
+    const { title, story, signs, advice } = scam.copy[locale];
+    const names = ` ${plainWords(title)} ${OTHER_NAMES[scam.id] ?? ''}`;
+    const text = `${names} ${plainWords([story, ...signs, advice, scam.sample].join(' '))}`;
+    const count = (words: readonly string[], within: string) =>
+      words.filter((word) => within.includes(` ${word}`)).length;
+    return {
+      scam,
+      isFull: count(wanted, text) === wanted.length,
+      share: count(telling, text) / (telling.length || 1),
+      named: count(telling, names),
+    };
   });
   const full = scored.filter(({ isFull }) => isFull);
   const best = Math.max(...scored.map(({ share }) => share));
   const found = full.length > 0 ? full : scored.filter(({ share }) => share === best && share >= 0.5);
-  return found.map(({ scam }) => scam);
+  // Not toSorted, which phones from before 2023 lack.
+  return [...found].sort((a, b) => b.named - a.named).map(({ scam }) => scam);
 }

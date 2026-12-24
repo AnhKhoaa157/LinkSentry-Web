@@ -22,6 +22,24 @@ describe('findScams', () => {
     expect(ids('zzz')).toEqual([]);
   });
 
+  it.each([
+    ['lừa đảo tình cảm', 'romance'],
+    ['hẹn hò', 'romance'],
+    ['shiper', 'delivery'],
+    ['vay nóng', 'loan'],
+    ['cắt điện', 'utility'],
+    ['tống tiền', 'sextortion'],
+    ['trúng thưởng iphone', 'prize'],
+    ['tiền ảo', 'invest'],
+    ['giả công an', 'police'],
+    ['lấy lại tiền', 'recovery'],
+    ['việc làm online', 'job'],
+  ])('puts the scam called %j first', (query, id) => expect(ids(query)[0]).toBe(id));
+
+  it('keeps the usual order when nothing but punctuation is typed', () => {
+    expect(ids('?')).toEqual(SCAM_TYPES.map(({ id }) => id));
+  });
+
   it('lists everything when nothing but punctuation is typed', () => {
     expect(findScams('  ?! ', 'en')).toHaveLength(SCAM_TYPES.length);
   });
