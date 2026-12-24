@@ -14,6 +14,7 @@ interface VercelHeader {
 }
 
 interface VercelConfig {
+  rewrites?: { source: string; destination: string }[];
   headers?: { source: string; headers: VercelHeader[] }[];
 }
 
@@ -70,6 +71,17 @@ describe('Vercel deployment config', () => {
         ],
       },
     ]);
+  });
+
+  it('has browsers keep the files whose name changes with their content, and never the page in their place', () => {
+    const rule = vercelConfig.headers?.find((entry) => entry.source === '/assets/(.*)');
+    expect(rule?.headers).toEqual([{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
+
+    const servesPage = (path: string) =>
+      vercelConfig.rewrites?.some(({ source }) => new RegExp(`^${source}$`).test(path));
+    expect(servesPage('/assets/gone-1a2b3c.js')).toBe(false);
+    expect(servesPage('/history')).toBe(true);
+    expect(servesPage('/call')).toBe(true);
   });
 
   it('lets the app call the deployed API origin that the extension is also built against', () => {
