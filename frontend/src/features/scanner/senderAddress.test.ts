@@ -8,6 +8,7 @@ describe('readSender', () => {
     ['  mailto:No.Reply+1@Mail.Example.COM. ', 'mail.example.com'],
     ['"Vietcombank" <no-reply@vcb.example>', 'vcb.example'],
     ['Từ: Vietcombank <a@vcb.example>', 'vcb.example'],
+    ['"hotro@vietcombank.com.vn" <a@vcb.example>', 'vcb.example'],
     ['From: a@vcb.example', 'vcb.example'],
     ['mailto:a@vcb.example?subject=Xin%20chao', 'vcb.example'],
     ['Từ: Vietcombank <a@vcb.example>\nTới: lan@gmail.com\nTiêu đề: Khoá tài khoản', 'vcb.example'],

@@ -53,6 +53,23 @@ const DISABLED_SCHEME = /\bh(?:xxp(s?)(?:\[:\]|:)|ttp(s?)\[:\])\/\//gi;
 const DISABLED_FULL_STOP =
   /(?<=[\p{L}\p{N}])(?:\[(?:\.|dot)\]|\((?:\.|dot)\)|\{(?:\.|dot)\})(?=[\p{L}\p{N}])/giu;
 
+/**
+ * How people write a link to get it past a filter: "vcb-xacthuc .top", "vietcombank chấm com". The
+ * name has to look like one, because a sentence may have a space before its full stop too.
+ */
+const COMMON_ENDING =
+  '(?:com|net|org|vn|info|top|xyz|vip|club|online|site|shop|store|icu|cc|live|life|app|link|click)';
+const DISTINCT_NAME = '(?:(?=[a-z-]*\\d|[a-z\\d]+-)(?=[\\d-]*[a-z])[a-z\\d-]{3,63}|[a-z]{8,63})';
+const SPACED_LINK = new RegExp(
+  `(?<![\\p{L}\\p{N}.@/-])(?:${DISTINCT_NAME}(?: \\. ?${COMMON_ENDING}| chấm ${COMMON_ENDING}){1,2}|` +
+    `[a-z\\d-]{3,63}(?: chấm (?:com|net|org|vn)){1,2})(?![\\p{L}\\p{N}])`,
+  'giu',
+);
+/** An address without a name, which is only taken for one with a path behind it. */
+const BARE_IP = /(?<![\w./@:-])(?:\d{1,3}\.){3}\d{1,3}(?=(?::\d{2,5})?\/[a-z])/gi;
+/** Letters of a decorative font, which browsers read as plain ones. */
+const DECORATIVE = /[\u{1d400}-\u{1d7ff}]+/gu;
+
 /** Characters with no width. Browsers skip them, so they must not split a host here either. */
 const INVISIBLE = /\p{Default_Ignorable_Code_Point}/gu;
 
@@ -117,7 +134,12 @@ export function findWrittenLinks(text: string): string[] {
 }
 
 function enabled(text: string): string {
-  return text.replace(DISABLED_SCHEME, 'http$1$2://').replace(DISABLED_FULL_STOP, '.');
+  return text
+    .replace(DECORATIVE, (letters) => letters.normalize('NFKC'))
+    .replace(DISABLED_SCHEME, 'http$1$2://')
+    .replace(DISABLED_FULL_STOP, '.')
+    .replace(SPACED_LINK, (written) => written.replace(/ (?:\. ?|chấm )/giu, '.'))
+    .replace(BARE_IP, 'http://$&');
 }
 
 /** The links in {@link run}, a piece of text without spaces. */
