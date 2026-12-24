@@ -21,6 +21,8 @@ export const NOTICE_KEYS = {
 /** What the box holds and what the browser itself found in it; the score comes from the server. */
 export interface ScannerView {
   readonly text: string;
+  /** All that was pasted, of which the box may only keep the link. It stays in this page. */
+  readonly message: string;
   readonly phone: PhoneNumber | null;
   readonly transfer: Transfer | null;
   /** What a QR code without a link does. */
@@ -40,6 +42,7 @@ export interface ScannerView {
 
 export const EMPTY_VIEW: ScannerView = {
   text: '',
+  message: '',
   phone: null,
   transfer: null,
   qrAction: null,

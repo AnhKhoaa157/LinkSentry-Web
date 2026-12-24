@@ -53,6 +53,14 @@ const OfficialHint = lazy(() =>
   ),
 );
 
+/** Loaded with the same list, once a message has something to ask about. */
+const MentionedSites = lazy(() =>
+  import('@/features/official/MentionedSites').then(
+    ({ MentionedSites }) => ({ default: MentionedSites }),
+    () => ({ default: () => null }),
+  ),
+);
+
 const HINT_ID = 'scanner-url-hint';
 const CLIENT_ERROR_ID = 'scanner-url-error';
 const SERVER_FIELD_ERROR_ID = 'scanner-url-field-error';
@@ -90,6 +98,7 @@ export function Scanner() {
   });
   const {
     text,
+    message,
     phone,
     transfer,
     qrAction,
@@ -157,7 +166,11 @@ export function Scanner() {
       const sender = links.length === 0 ? readSender(submitted) : null;
       const url = sender === null ? (links[0] ?? '') : `https://${sender.domain}`;
 
-      const inMessage = { ...readMessage(submitted), messagePhones: findCostlyNumbers(submitted) };
+      const inMessage = {
+        message: submitted,
+        ...readMessage(submitted),
+        messagePhones: findCostlyNumbers(submitted),
+      };
       if (sender?.isFreeMailbox) {
         show({ ...inMessage, freeMailbox: sender.domain });
         return;
@@ -175,7 +188,7 @@ export function Scanner() {
       }
 
       if (url === '' && isMessage(submitted)) {
-        show({ isUnclear: true });
+        show({ message: submitted, isUnclear: true });
         return;
       }
 
@@ -310,6 +323,11 @@ export function Scanner() {
     );
   };
 
+  const mentioned = (
+    <Suspense>
+      <MentionedSites message={message} />
+    </Suspense>
+  );
   const signsPanel =
     signs.length + messagePhones.length > 0 ? (
       <>
@@ -321,6 +339,7 @@ export function Scanner() {
           storyLink={storyLink}
         />
         <MessagePhones phones={messagePhones} />
+        {mentioned}
       </>
     ) : null;
 
@@ -414,6 +433,7 @@ export function Scanner() {
             payLink={payLink}
             scamsLink={<Link to="/scams">{t('scanner.unclear.scams')}</Link>}
           />
+          {mentioned}
         </div>
       ) : null}
 

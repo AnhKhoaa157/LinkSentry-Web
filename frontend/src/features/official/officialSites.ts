@@ -242,7 +242,7 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     name: 'Bưu điện Việt Nam',
     group: 'shop',
     domains: ['vnpost.vn', 'vietnampost.vn'],
-    words: 'vietnampost',
+    words: 'vietnampost buudien buudienvietnam',
   },
   {
     id: 'jtexpress',

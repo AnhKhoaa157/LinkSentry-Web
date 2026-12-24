@@ -1,7 +1,7 @@
 import evidence from '../../../../backend/src/test/resources/brand-registry-evidence.csv?raw';
 import { describe, expect, it } from 'vitest';
 
-import { namedSites, searchSites } from '@/features/official/findSites';
+import { mentionedSites, namedSites, searchSites } from '@/features/official/findSites';
 import { OFFICIAL_SITES } from '@/features/official/officialSites';
 
 const ids = (sites: readonly { id: string }[]) => sites.map(({ id }) => id);
@@ -51,5 +51,27 @@ describe('namedSites', () => {
     expect(namedSites('ngân hàng')).toEqual([]);
     expect(namedSites('shopee nói mình trúng thưởng')).toEqual([]);
     expect(namedSites('?')).toEqual([]);
+  });
+});
+
+describe('mentionedSites', () => {
+  it.each([
+    ['Vietcombank thông báo tài khoản của bạn bị khóa, gọi ngay 0912345678', ['vietcombank']],
+    ['Cháu là cán bộ điện lực, bác còn nợ tiền điện hai tháng', ['evn']],
+    ['Dien luc bao cat dien trong 2 gio', ['evn']],
+    ['Bưu điện báo gói hàng của MB Bank gửi chị bị giữ', ['vnpost', 'mbbank']],
+  ])('finds who is named in "%s"', (message, expected) => {
+    expect(ids(mentionedSites(message))).toEqual(expected);
+  });
+
+  it.each([
+    'Tài khoản bị khóa, vào https://vietcombank.top.example hoặc vietcombank-vn.top để mở',
+    'Chuyển vào 0123456789 Vietcombank giúp em',
+    'Mua giúp anh 5 thẻ Viettel 500k rồi chụp mã gửi, hoặc gửi qua MoMo',
+    'Lớp múa của bé diễn lúc 18h thứ bảy',
+    'Shop giao hàng nhanh giúp em nha',
+    'Kết bạn Zalo để được hỗ trợ',
+  ])('leaves "%s" alone', (message) => {
+    expect(mentionedSites(message)).toEqual([]);
   });
 });
