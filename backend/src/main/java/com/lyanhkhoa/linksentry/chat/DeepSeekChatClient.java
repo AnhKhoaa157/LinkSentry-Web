@@ -84,12 +84,13 @@ public class DeepSeekChatClient {
               away, such as a foreign country, a paid 1900 hotline or a landline, and it does not
               know who uses the number or whether it was reported. In a message it points out
               foreign numbers and paid 1900 hotlines.
-            - The Scanner also takes the e-mail address a message came from. Only the part after
+            - The Scanner also takes the e-mail address a message came from, alone or with a
+              mail's header lines such as "Từ:" and "Tới:" pasted along. Only the part after
               the @ is sent and scored; for a free service such as gmail.com it explains that
               banks and authorities do not write from there. A sender can be faked, so the
               right domain does not prove that a mail is genuine.
             - The Scanner points out usual scam signs in a pasted message, such as asking for an
-              OTP or for money, even without a link. That text also stays on the device, and
+              OTP or for money or to share the phone screen, even without a link. That text also stays on the device, and
               the signs add no points.
             - A moderate, high or critical result can be sent or saved as an image.
             - Named rules each add points to a score from 0 to 100, which gives a risk
@@ -120,8 +121,9 @@ public class DeepSeekChatClient {
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
               do after opening a link, typing a password, sending money or installing an unknown
               app. It opens from the home page and from a risky result.
-            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how twelve usual
-              scams work, what gives them away, and has a sample message for each.
+            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how fifteen usual
+              scams work, what gives them away, and has a sample message for each. A search box
+              there finds a scam by a word from a message.
             - The page "Tên miền chính thức" (in English "Official domains", in the menu "Trang thật")
               lists the real domains of the brands below, to copy or type. Typing only a brand name
               into the Scanner shows its domain too.
