@@ -22,7 +22,7 @@ export const RELATED_BY_WORDS = [
   ['official', /điện lực|dien luc|cấp nước|cap nuoc/i, 'utility'],
   ['official', /ngân hàng|ngan hang|giao dịch viên|giao dich vien/i, 'bank'],
   ['official', /nhà mạng|nha mang|viettel|vinaphone|mobifone/i, 'sim'],
-  ['blackmail', /(?:không|khong) (?:trả|tra)(?!\p{L})/iu, 'loan'],
+  ['blackmail', /(?:không|khong) (?:trả|tra)(?!\p{L})/iu, 'debt'],
 ] as const satisfies ReadonlyArray<readonly [MessageSign, RegExp, string]>;
 
 export type RelatedScamId =

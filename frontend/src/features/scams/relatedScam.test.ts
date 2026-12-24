@@ -23,7 +23,7 @@ describe('RELATED_SCAM', () => {
   });
 
   it.each([
-    ['Nợ tiền không trả thì tao đăng ảnh mày lên facebook cho cả xã biết', 'loan'],
+    ['Nợ tiền không trả thì tao đăng ảnh mày lên facebook cho cả xã biết', 'debt'],
     ['Tôi có clip nhạy cảm của bạn, chuyển 10 triệu không thì tôi gửi cho bạn bè', 'sextortion'],
   ])('tells a threat over a debt from one over a video in "%s"', (message, story) => {
     expect(relatedScam('blackmail', readMessage(message).quotes.blackmail)).toBe(story);

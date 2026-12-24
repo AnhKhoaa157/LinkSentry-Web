@@ -167,6 +167,20 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'debtNotMine',
+    scam: 'debt',
+    copy: {
+      vi: {
+        text: 'Bạn của chị vay bên tôi 3 triệu rồi trốn, trong máy có số chị. Chị trả thay trong chiều nay, không tôi ghép ảnh chị đăng khắp nơi.',
+        why: 'Có số của bạn trong danh bạ không làm bạn thành người vay. Đừng trả. Giữ tin nhắn này và báo công an.',
+      },
+      en: {
+        text: 'Your friend borrowed 3 million from us and ran, and your number is in the phone. Pay for them this afternoon or I post edited pictures of you everywhere.',
+        why: 'Being in the contacts of a borrower does not make the loan yours. Do not pay. Keep the message and tell the police.',
+      },
+    },
+  },
+  {
     id: 'buyerLink',
     scam: 'buyer',
     copy: {

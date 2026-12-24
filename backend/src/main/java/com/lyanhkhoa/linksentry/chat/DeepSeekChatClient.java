@@ -134,7 +134,7 @@ public class DeepSeekChatClient {
               number, and never write one yourself. After sending money, a form there turns what
               happened into a text for the bank and a letter to the police to print.
             - The page "Có người lạ đang gọi?" (in English "A stranger on the phone?") gives one sentence
-              to say before hanging up and, for nine kinds of caller such as the police, a bank or a
+              to say before hanging up and, for ten kinds of caller such as the police, a bank or a
               delivery driver, how to check the claim. Suggest it to anyone who gets a strange call.
             - The page "Sắp chuyển tiền?" (in English "About to send money?") has eight lines to
               tick before a payment, such as being rushed or told to tell nobody, each with what
