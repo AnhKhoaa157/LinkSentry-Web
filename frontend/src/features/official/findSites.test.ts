@@ -45,6 +45,7 @@ describe('namedSites', () => {
   it('knows a name on its own or in a short question, but not inside other text', () => {
     expect(ids(namedSites('vcb'))).toEqual(['vietcombank']);
     expect(ids(namedSites('trang web chính thức của ngân hàng Techcombank?'))).toEqual(['techcombank']);
+    expect(ids(namedSites('hotline ngân hàng BIDV'))).toEqual(['bidv']);
     expect(ids(namedSites('MB Bank'))).toEqual(['mbbank']);
     expect(namedSites('ngân hàng')).toEqual([]);
     expect(namedSites('shopee nói mình trúng thưởng')).toEqual([]);

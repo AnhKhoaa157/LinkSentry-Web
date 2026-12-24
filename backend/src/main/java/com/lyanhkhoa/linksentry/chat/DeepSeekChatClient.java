@@ -120,7 +120,9 @@ public class DeepSeekChatClient {
               scans the current tab, a right-clicked link or the links in a selected text.
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
               do after opening a link, typing a password, sending money or installing an unknown
-              app. It opens from the home page and from a risky result.
+              app. It opens from the home page and from a risky result. A list there gives the
+              hotline that twenty Vietnamese banks and wallets publish. Send people to it for a
+              number, and never write one yourself.
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how seventeen usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message.

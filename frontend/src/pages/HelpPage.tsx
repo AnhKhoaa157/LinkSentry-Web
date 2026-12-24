@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { Card } from '@/components/ui/Card';
 import { ShareLink } from '@/components/ui/ShareLink';
+import { BankHotline } from '@/features/help/BankHotline';
 import { LossReport } from '@/features/help/LossReport';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -28,7 +29,6 @@ const CONTACTS = ['help.contact.bank', 'help.contact.police', 'help.contact.156'
 
 /**
  * What to do after the click: general advice that banks, the press and local authorities agree on.
- * It names no bank's number, because one that goes out of date would send people to a stranger.
  */
 export function HelpPage() {
   const { t } = useLocale();
@@ -60,6 +60,8 @@ export function HelpPage() {
           ))}
         </ul>
       </nav>
+
+      <BankHotline />
 
       {SITUATIONS.map(({ id, steps }) => (
         <section

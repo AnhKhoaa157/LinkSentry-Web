@@ -70,6 +70,7 @@ export function OfficialPage() {
       )}
 
       <p className="body-secondary text-sm leading-6">{t('official.note')}</p>
+      <p className="body-secondary text-sm leading-6">{t('hotline.note')}</p>
     </div>
   );
 }

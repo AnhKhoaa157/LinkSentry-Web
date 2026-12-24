@@ -118,6 +118,11 @@ async function expectBelowHeader(page: Page, target: Locator) {
 
 test('jumps to a part of the help page', async ({ page }) => {
   await page.goto('/help');
+  await page.getByLabel('Ngân hàng hoặc ví').selectOption('Vietcombank');
+  await expect(page.getByRole('link', { name: 'Gọi 1900 54 54 13' })).toHaveAttribute(
+    'href',
+    'tel:1900545413',
+  );
   await page.getByRole('link', { name: 'Đã chuyển tiền' }).click();
   await expectBelowHeader(page, page.locator('#paid'));
 
@@ -473,6 +478,7 @@ test('finds the official domain of a name, in the menu and from the scanner', as
   await expect(page.getByRole('heading', { name: 'Tên miền chính thức', level: 1 })).toBeVisible();
   await page.getByText('Ngân hàng', { exact: true }).click();
   await expect(page.getByText('techcombank.com.vn', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: '1800 588 822' })).toBeVisible();
   await expectAccessible(page);
 
   await page.getByLabel('Tìm theo tên').fill('bao hiem');
