@@ -36,6 +36,8 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   refund:
     'hoan tien don hang loi cskh cham soc khach hang nhan vien san shopee lazada tiktok shop refund support',
   vote: 'binh chon cuoc thi vote mat facebook',
+  qrlogin:
+    'quet ma qr zalo telegram whatsapp mat tai khoan zalo chiem zalo dang nhap may tinh scan qr code login',
   sextortion: 'tong tien anh nong clip nong khoa than goi video ghep mat blackmail nude',
   account: 'cho thue ban tai khoan ngan hang rua tien rent account mule',
   sim: 'khoa sim thue bao chinh chu nha mang viettel vinaphone mobifone sinh trac hoc sim card carrier',

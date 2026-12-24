@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { getDeviceStatus } from '@/features/license/api/device';
+import * as serverWake from '@/lib/api/serverWake';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
@@ -80,5 +81,15 @@ describe('SiteHeader license status', () => {
     await screen.findByRole('link', { name: /installation status: licensed/i });
 
     expect(document.body).not.toHaveTextContent('super-secret-device-credential');
+  });
+
+  it('explains a sleeping server only on the pages that need it', () => {
+    vi.spyOn(serverWake, 'useServerWakingSince').mockReturnValue(Date.now());
+    const { unmount } = renderWithProviders(<SiteHeader />, { route: '/' });
+    expect(screen.getByText(/the server is starting again/i)).toBeInTheDocument();
+    unmount();
+
+    renderWithProviders(<SiteHeader />, { route: '/scams' });
+    expect(screen.queryByText(/the server is starting again/i)).not.toBeInTheDocument();
   });
 });

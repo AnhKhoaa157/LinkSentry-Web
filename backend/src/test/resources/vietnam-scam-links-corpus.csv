@@ -218,6 +218,14 @@ published-warning-isacombank|https://isacembank.com/|BRAND_LOOKALIKE_HOSTNAME
 wallet-name-inside|https://helpmetamaskteam.com/|BRAND_DOMAIN_MISMATCH
 wallet-name-inside-official|https://support.metamask.io/|
 electricity-south-official|https://cskh.evnspc.vn/|
+electricity-city-official|https://cskh.evnhcmc.vn/|
+electricity-north-official|https://cskh.npc.com.vn/|
+electricity-city|https://evnhcmc-tracuu.com/|BRAND_DOMAIN_MISMATCH
+electricity-capital-bill|https://evnhanoi.thanhtoan-hoadon.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+bank-biometrics|https://vietcombank-sinhtrachoc.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE;SUSPICIOUS_KEYWORDS
+biometrics-alone|https://sinh-trac-hoc-ngan-hang.com/|SUSPICIOUS_KEYWORDS
+money-recovery|https://thuhoitien-luadao.com/|SUSPICIOUS_KEYWORDS
+tax-refund|https://thuedientu-hoanthue.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 short-name-inside-word|https://vibrantbank.com/|
 published-warning-public-service|https://dichvuconghs.com/|BRAND_DOMAIN_MISMATCH
 public-service-for-companies|https://dichvucongty.com/|

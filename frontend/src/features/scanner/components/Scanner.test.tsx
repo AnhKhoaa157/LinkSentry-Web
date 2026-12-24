@@ -319,8 +319,27 @@ describe('Scanner', () => {
     renderWithProviders(<Scanner />);
     await user.upload(qrImageInput(), qrImage());
 
-    expect(await screen.findByText(/holds no web link/i)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'This code joins the Wi-Fi network “quancafe.vn”.' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/12345678/)).not.toBeInTheDocument();
     expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('warns about a QR code that signs in to an account', async () => {
+    vi.mocked(readQrFromImage).mockResolvedValue('tg://login?token=AQIDBAUGBwgJ');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.upload(qrImageInput(), qrImage());
+
+    expect(
+      await screen.findByRole('heading', { name: 'This is a code to sign in to an account.' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read about this scam' })).toHaveAttribute(
+      'href',
+      '/scams#qrlogin',
+    );
   });
 
   it('checks the words of a picture without a QR code', async () => {
@@ -401,7 +420,7 @@ describe('Scanner', () => {
 
     vi.mocked(readQrFromImage).mockResolvedValue('Ban so 12');
     await user.upload(qrImageInput(), qrImage());
-    expect(await screen.findByText(/holds no web link/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /only text, and no web link/i })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 

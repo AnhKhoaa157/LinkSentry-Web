@@ -407,9 +407,13 @@ export const vi: Record<TranslationKey, string> = {
     'Tên đó không phải nơi link dẫn tới. LinkSentry đã bỏ nó và chỉ kiểm tra địa chỉ thật ở phía sau.',
   'scanner.signs.secret.what': 'Tin đòi mã OTP, mật khẩu hoặc số thẻ.',
   'scanner.signs.secret.advice': 'Ngân hàng không hỏi những thứ này qua tin nhắn hay điện thoại.',
-  'scanner.signs.forward.what': 'Tin bảo bấm một dãy số chuyển cuộc gọi của bạn sang máy khác.',
+  'scanner.signs.forward.what':
+    'Tin bảo bấm hoặc nhắn một cú pháp chuyển cuộc gọi hay số của bạn sang máy khác.',
   'scanner.signs.forward.advice':
-    'Người kia sẽ nghe được cả cuộc gọi đọc mã OTP. Đừng bấm. Đã lỡ bấm thì bấm ##21# rồi nút gọi để tắt.',
+    'Người kia sẽ nhận được cả mã OTP của bạn. Đừng làm theo. Lỡ bấm *21* thì bấm ##21# rồi nút gọi để tắt. Lỡ nhắn cú pháp đổi SIM thì gọi ngay nhà mạng và ngân hàng.',
+  'scanner.signs.scan.what': 'Tin nhờ quét mã QR để nhận, xem hoặc xác nhận điều gì đó.',
+  'scanner.signs.scan.advice':
+    'Quét bằng Zalo, Telegram hay WhatsApp, mã như vậy có thể mở tài khoản của bạn trên máy của họ. Đừng quét bằng các ứng dụng đó. Muốn biết mã làm gì, hãy chọn ảnh có mã ở đây.',
   'scanner.signs.papers.what': 'Tin xin ảnh giấy tờ, khuôn mặt, sổ tiết kiệm hoặc mã QR trong VNeID.',
   'scanner.signs.papers.advice':
     'Người khác có thể dùng chúng để vay tiền hay mở tài khoản đứng tên bạn. Chỉ nộp tận nơi hoặc trong ứng dụng chính thức.',
@@ -454,10 +458,35 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.qr.aim': 'Đưa camera vào mã QR. Hình được đọc ngay trên thiết bị của bạn, không gửi đi đâu.',
   'scanner.qr.reading': 'Đang đọc ảnh…',
   'scanner.qr.link':
-    'Đây là link đọc được từ mã QR. Chỉ link được gửi đi, còn hình không rời thiết bị của bạn.',
+    'Đây là link đọc được từ mã QR. Chỉ link được gửi đi, còn hình không rời thiết bị của bạn. Nếu có người bảo quét mã này bằng Zalo hay ứng dụng khác thì đừng làm: đó có thể là mã đăng nhập tài khoản của bạn.',
   'scanner.qr.transfer':
     'Đây là mã chuyển khoản hoặc thanh toán (như VietQR), không phải link, nên LinkSentry không chấm điểm. Trước khi chuyển tiền, hãy kiểm tra tên người nhận trong ứng dụng ngân hàng.',
-  'scanner.qr.other': 'Mã QR này không chứa link web nên không có gì để kiểm tra.',
+  'scanner.qrAction.login.what': 'Đây là mã đăng nhập tài khoản.',
+  'scanner.qrAction.login.advice':
+    'Quét nó bằng Telegram hay WhatsApp là mở tài khoản của bạn trên máy đang hiện mã. Nếu không phải máy của bạn thì đừng quét, dù người gửi nói để nhận quà, bình chọn hay giúp họ.',
+  'scanner.qrAction.secret.what': 'Mã này chứa chìa khóa tạo mã xác thực hai lớp.',
+  'scanner.qrAction.secret.advice':
+    'Ai có ảnh này đều tạo được mã của tài khoản đó. Chỉ quét khi chính bạn đang bật xác thực hai lớp, và đừng gửi ảnh cho ai.',
+  'scanner.qrAction.app.what': 'Mã này mở một ứng dụng trên điện thoại.',
+  'scanner.qrAction.app.advice':
+    'LinkSentry không đọc được ứng dụng sẽ làm gì. Có mã đăng nhập tài khoản của bạn trên máy người khác, nên đừng quét khi có người lạ nhờ.',
+  'scanner.qrAction.contact.what': 'Mã này lưu một liên hệ vào danh bạ.',
+  'scanner.qrAction.contact.advice': 'Tên trong đó do người tạo mã tự đặt, nên không chứng minh họ là ai.',
+  'scanner.qrAction.mail.what': 'Mã này soạn sẵn một email.',
+  'scanner.qrAction.mail.advice': 'Đọc kỹ người nhận và nội dung trước khi bấm gửi.',
+  'scanner.qrAction.map.what': 'Mã này mở một vị trí trên bản đồ.',
+  'scanner.qrAction.map.advice': 'Trong mã không có link web nào.',
+  'scanner.qrAction.call.what': 'Mã này gọi tới số {number}.',
+  'scanner.qrAction.call.advice': 'Chưa có cuộc gọi nào được thực hiện. Chỉ gọi khi bạn nhận ra số này.',
+  'scanner.qrAction.sms.what': 'Mã này soạn sẵn tin nhắn gửi tới số {number}.',
+  'scanner.qrAction.sms.advice':
+    'Tin gửi tới số ngắn như 6xxx, 8xxx, 9xxx có thể mất tiền hoặc đăng ký dịch vụ. Đọc kỹ rồi hãy bấm gửi.',
+  'scanner.qrAction.wifi.what': 'Mã này cho máy vào mạng Wi-Fi “{name}”.',
+  'scanner.qrAction.wifi.advice': 'Ở mạng lạ, đừng nhập mật khẩu hay OTP vào trang tự hiện ra khi kết nối.',
+  'scanner.qrAction.text.what': 'Mã này chỉ chứa chữ, không có link web.',
+  'scanner.qrAction.text.advice':
+    'Nếu có người bảo quét mã này bằng Zalo hay một ứng dụng khác thì đừng làm: đó có thể là mã đăng nhập tài khoản của bạn.',
+  'scanner.qrAction.private': 'Mã được đọc ngay trên thiết bị của bạn, không gửi đi đâu.',
   'scanner.qr.error.load': 'Không tải được phần đọc ảnh. Hãy kiểm tra mạng rồi thử lại.',
   'scanner.qr.error.denied':
     'Trình duyệt chưa được phép dùng camera. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn ảnh có mã.',

@@ -426,7 +426,7 @@ The current registry is manually curated local data containing:
 | Cổng Dịch vụ công | `gov.vn` |
 | Cục Cảnh sát giao thông | `csgt.vn`, `gov.vn` |
 | Bảo hiểm xã hội Việt Nam | `gov.vn` |
-| EVN | `evn.com.vn`, `evnspc.vn` |
+| EVN | `evn.com.vn`, `evnspc.vn`, `evnhcmc.vn`, `evnhanoi.vn`, `npc.com.vn`, `cpc.vn` |
 | Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
 | Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
 | Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn`, `garenanow.com`, `freefiremobile.com` |
@@ -805,7 +805,7 @@ Facebook, Google and other sites replace the links on their pages with one of th
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
 - News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus or lucky money counts only when the message also points to a link.
-- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out next to a link it stays silent, because "no signs" would read as proof. A message without a link gets three questions to ask oneself instead (`MessageQuestions.tsx`). That matters: on made-up scam messages it had never seen, it pointed something out in about four of ten, and in almost none of the everyday ones. When adding wording, write new messages first and measure on those, not on the ones the wording was made for.
+- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out next to a link it stays silent, because "no signs" would read as proof. A message without a link gets three questions to ask oneself instead (`MessageQuestions.tsx`). That matters: on made-up scam messages it had never seen, it pointed something out in four to seven of ten, and in almost none of the everyday ones. When adding wording, write new messages first and measure on those, not on the ones the wording was made for.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
 #### Checking who sent an e-mail
@@ -820,7 +820,7 @@ An e-mail address alone, or as mail apps show it (`Vietcombank <no-reply@example
 
 Below the link field, **Use the camera** and **Choose an image** read a QR code. A screenshot can also be pasted anywhere on the page. `src/features/scanner/qr/readQr.ts` decodes the picture in the browser, so neither the picture nor the text of a code without a link is sent anywhere.
 
-- A link in the code is scanned at once, like a shared one. Wi-Fi, contact and other codes are not: the page says so and scans nothing.
+- A link in the code is scanned at once, like a shared one. For any other code, `qr/qrAction.ts` tells what a phone would do with it, such as call, text a short number, join a Wi-Fi network or, for Telegram and WhatsApp, sign someone else in to the reader's account. Nothing of it is sent.
 - A VietQR transfer code is read by `qr/transferCode.ts`: bank, account or card number, amount and message, with what to compare in the banking app. A code with a wrong checksum is not shown, because one wrong digit is another account. Other payment codes, which also start with `000201`, are only named.
 - The decoder is the [`qr`](https://github.com/paulmillr/qr) package, plain JavaScript. It is a separate file of about 18 KB compressed, downloaded only when one of the buttons is used.
 - A picture without a code is read for its words by [`tesseract.js`](https://github.com/naptha/tesseract.js), see `src/features/scanner/ocr/readText.ts`. Its files are served from this site and downloaded only then. It needs WebAssembly, which `vercel.json` allows for its worker file alone; the pages themselves still may not use it. It skips white letters on a coloured bubble, so when it finds hardly any text the background is flattened (`flattenBackground.ts`) and the picture read once more.

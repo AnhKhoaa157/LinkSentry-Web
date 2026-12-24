@@ -212,6 +212,20 @@ test('scans the QR code in a pasted screenshot', async ({ page, api }) => {
   expect(api.postsTo('/scans')).toEqual([{ url: SUSPICIOUS }]);
 });
 
+test('tells that a QR code would sign someone in to an account', async ({ page, api }) => {
+  await page.goto('/');
+  await page.getByLabel('Chọn ảnh').setInputFiles({
+    name: 'qr.gif',
+    mimeType: 'image/gif',
+    buffer: Buffer.from(encodeQR('tg://login?token=AQIDBAUGBwgJ', 'gif', { scale: 6 })),
+  });
+
+  await expect(page.getByRole('heading', { name: 'Đây là mã đăng nhập tài khoản.' })).toBeVisible();
+  await page.getByRole('link', { name: 'Đọc về kiểu lừa này' }).click();
+  await expect(page.getByRole('heading', { name: 'Nhờ quét mã QR để chiếm Zalo' })).toBeInViewport();
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
 /** A chat as a phone shows it, with the link broken over two lines. */
 async function chatScreenshot(context: BrowserContext, bubble = 'background:#fff'): Promise<Buffer> {
   const chat = await context.newPage();

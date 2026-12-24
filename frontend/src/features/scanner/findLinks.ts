@@ -67,6 +67,11 @@ const SPACED_LINK = new RegExp(
 );
 /** An address without a name, which is only taken for one with a path behind it. */
 const BARE_IP = /(?<![\w./@:-])(?:\d{1,3}\.){3}\d{1,3}(?=(?::\d{2,5})?\/[a-z])/gi;
+/** Browsers read a backslash in the address as a slash. */
+const BACKSLASHED = /\bhttps?:\\{1,2}[^\s?#]+/gi;
+/** Two links copied without a space between them. A link inside another one follows a sign such as "=". */
+const GLUED_LINK = /(?<=[\p{L}\p{N}])(?=https?:\/\/)/giu;
+const LINK_WITH_PATH = /https?:\/\/[^\s/]{1,253}\/\S+/gi;
 /** Letters of a decorative font, which browsers read as plain ones. */
 const DECORATIVE = /[\u{1d400}-\u{1d7ff}]+/gu;
 
@@ -139,6 +144,8 @@ function enabled(text: string): string {
     .replace(DISABLED_SCHEME, 'http$1$2://')
     .replace(DISABLED_FULL_STOP, '.')
     .replace(SPACED_LINK, (written) => (isSentenceEnd(written) ? written : joined(written)))
+    .replace(BACKSLASHED, (link) => link.replaceAll('\\', '/').replace(/^(https?:)\/+/i, '$1//'))
+    .replace(LINK_WITH_PATH, (link) => link.replace(GLUED_LINK, ' '))
     .replace(BARE_IP, 'http://$&');
 }
 

@@ -36,6 +36,7 @@ describe('searchSites', () => {
   it('finds a name by a part of it, without accents or spaces', () => {
     expect(ids(searchSites('Bao hiem xa'))).toEqual(['bhxh']);
     expect(ids(searchSites('sài gòn'))).toEqual(['saigonbank']);
+    expect(ids(searchSites('điện lực'))).toEqual(['evn']);
     expect(ids(searchSites('điện máy'))).toEqual(['dienmayxanh']);
     expect(searchSites('khong co noi nay')).toEqual([]);
   });

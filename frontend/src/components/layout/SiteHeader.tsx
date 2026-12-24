@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 
 import { Brand } from '@/components/layout/Brand';
 import { NavIcon, type IconName } from '@/components/layout/NavIcon';
@@ -17,10 +17,14 @@ interface NavigationItem {
   readonly icon?: IconName;
 }
 
+/** The other pages are only for reading, where the notice would cover the text for nothing. */
+const NEEDS_SERVER = /^\/(?:$|scans\/|history|license)/;
+
 /** Wordmark and primary navigation, which a phone shows along the bottom of the screen. */
 export function SiteHeader() {
   const { t } = useLocale();
   const { isLicensed } = useLicense();
+  const { pathname } = useLocation();
   const navigation: readonly NavigationItem[] = [
     { to: '/', label: t('nav.home'), icon: '/' },
     ...(isLicensed ? [{ to: '/history', label: t('nav.history'), icon: '/history' } as const] : []),
@@ -70,7 +74,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <ServerWakeNotice />
+      {NEEDS_SERVER.test(pathname) ? <ServerWakeNotice /> : null}
     </header>
   );
 }

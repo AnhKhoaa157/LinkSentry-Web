@@ -55,6 +55,34 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'scanForMe',
+    scam: 'qrlogin',
+    copy: {
+      vi: {
+        text: 'Cậu ơi mở Zalo quét hộ tớ mã QR này với, tớ đang thi lấy giải, mã sắp hết hạn rồi!',
+        why: 'Đó có thể là mã đăng nhập trên máy của họ. Quét và bấm đồng ý là họ vào được Zalo của bạn. Tài khoản bạn bè gửi tin này có khi cũng đã bị chiếm.',
+      },
+      en: {
+        text: 'Hey, open your chat app and scan this QR code for me? I am in a contest and it expires in a minute!',
+        why: 'It may be the sign-in code of their computer. Scan it, agree, and they are in your account. The friend who sent this may have lost theirs already.',
+      },
+    },
+  },
+  {
+    id: 'forwardCalls',
+    scam: 'sim',
+    copy: {
+      vi: {
+        text: 'Nhà mạng xin chào, để giữ số thuê bao anh bấm *21*0900000000# rồi nhấn nút gọi giúp em nhé.',
+        why: 'Dãy *21* chuyển cuộc gọi của bạn sang số của họ, kể cả cuộc gọi đọc mã OTP. Muốn tắt thì bấm ##21# rồi nút gọi.',
+      },
+      en: {
+        text: 'This is your phone carrier. To keep your number, dial *21*0900000000# and press call.',
+        why: 'A code with *21* sends your calls to their phone, also the one that reads out an OTP. Dial ##21# to turn it off.',
+      },
+    },
+  },
+  {
     id: 'likeJob',
     scam: 'job',
     copy: {
@@ -391,6 +419,19 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
       en: {
         text: 'The shirt you ordered is sold out in size M. Would you like size L, or shall we cancel the order in the app?',
         why: 'The shop only asks what you want, and everything happens inside the marketplace app.',
+      },
+    },
+  },
+  {
+    id: 'menuCode',
+    copy: {
+      vi: {
+        text: 'Bàn mình ở tầng 2 nhé, tới nơi thì quét mã QR dán trên bàn để xem thực đơn.',
+        why: 'Mã nằm ở ngay quán và chỉ mở thực đơn. Nếu nó đòi đăng nhập hay chuyển tiền thì hãy dừng lại.',
+      },
+      en: {
+        text: 'Our table is on the second floor. Scan the QR code on the table for the menu when you get there.',
+        why: 'The code is there in the restaurant and only opens a menu. Stop if it asks you to sign in or to pay first.',
       },
     },
   },

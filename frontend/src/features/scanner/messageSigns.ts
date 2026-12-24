@@ -14,6 +14,7 @@ export const MESSAGE_SIGNS = [
   'nameBeforeHost',
   'secret',
   'forward',
+  'scan',
   'papers',
   'blackmail',
   'login',
@@ -37,9 +38,12 @@ const SECRET =
   '(?:otp|ma (?:xac (?:thuc|nhan|minh)|bao mat|pin|cvv)|mat khau|cvv|cvc|so the|thong tin (?:the(?! thao)|dang nhap|tai khoan)|(?:2|hai) mat the|password|passcode|(?<!(?:het|sac|can|cuc|thay|yeu) )pin|' +
   '(?:verification|security|login) code|card number)';
 
-/** What a phone dials to send its calls to another number, as in *21*0912345678#. */
+/**
+ * What a phone dials to send its calls to another number, as in *21*0912345678#. The text "DS
+ * 8984… gửi 901" moves the number itself to another SIM.
+ */
 const FORWARD_CODE = '(?:21|61|62|67|002|004)';
-const DIALS_FORWARD = new RegExp(`\\*${FORWARD_CODE}\\*`);
+const DIALS_FORWARD = new RegExp(`\\*${FORWARD_CODE}\\*|\\b901\\b`);
 
 const PAPER =
   '(?:cccd|cmnd|can cuoc|ho chieu|so tiet kiem|mat (?:truoc|sau) (?:the|giay|can cuoc)|khuon mat|selfie)';
@@ -63,7 +67,13 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
     `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
-  forward: anyOf(`${FORWARD_CODE} (?:sdt|so|84\\d+|0\\d+)`),
+  forward: anyOf(`${FORWARD_CODE} (?:sdt|so|84\\d+|0\\d+)`, '(?:ds|cu phap|doi sim) (?:[a-z0-9]+ ){0,6}901'),
+  scan: anyOf(
+    'quet (?:[a-z]+ ){0,3}(?:ma|qr) (?:[a-z0-9]+ ){0,6}(?:nhan (?:qua|thuong|tien|li xi|voucher|hoan)|hoan tien|binh chon|vote|bo phieu|xac (?:thuc|minh|nhan)|dang nhap|kich hoat|mo khoa|(?:xem|coi) (?:clip|anh|video|hinh|noi dung)|(?:giup|ho|dum) (?:minh|em|anh|chi|chau|con|toi|voi|nhe))',
+    'quet (?:giup|ho|dum) (?:[a-z]+ ){0,4}(?:ma|qr)',
+    '(?:nhan (?:qua|thuong|tien|li xi|voucher)|binh chon|dang nhap|xac (?:thuc|minh)|mo khoa) (?:[a-z0-9]+ ){0,6}quet (?:[a-z]+ ){0,2}(?:ma|qr)',
+    'scan (?:[a-z]+ ){0,3}(?:code|qr) (?:[a-z0-9]+ ){0,5}(?:for me|claim|verify|vote|receive|unlock|log ?in|sign in|help|prize|gift)',
+  ),
   papers: anyOf(
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
@@ -76,6 +86,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:tung|phat tan) (?:[a-z0-9]+ ){0,3}(?:clip|video|anh|hinh) (?:[a-z0-9]+ ){0,4}(?:len mang|cho (?:vo|chong|gia dinh|ban be|nguoi than|dong nghiep))',
     'khong tra (?:no |tien |het )?thi (?:[a-z]+ ){0,4}(?:dang|gui|bao) (?:[a-z]+ ){0,4}(?:len mang|len facebook|cho (?:gia dinh|ban be|dong nghiep|cong ty))',
     '(?:clip|video|anh|hinh) (?:[a-z]+ ){0,3}(?:web den|web sex|web nguoi lon|phim nguoi lon)',
+    '\\d+ ?(?:trieu|tr|cu) (?:[a-z]+ ){0,4}(?:huy|xoa) (?:[a-z]+ ){0,2}(?:clip|video|phim|anh|hinh)|khong muon (?:bi )?lo\\b',
     'hacked your|recorded you|(?:everyone|your (?:family|friends|contacts)) (?:will )?sees?',
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
@@ -140,6 +151,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'chuyen (?:[a-z0-9]+ ){0,4}(?:vo|sang) (?:so|stk|tai khoan) (?:cua|nay|ben|\\d+)|cho (?:toi|em|minh|chau) xin \\d+ ?(?:k|nghin|ngan|trieu|tr)|giu cho \\d+|chuyen (?:khoan )?(?:tien )?phi|chuyen tra (?:em|minh|toi|lai)',
     '(?:send|transfer|wire) (?:me |us )?\\d[\\d ]*(?:dollars|usd|euros?|pounds)?|need to pay (?:[a-z]+ ){0,3}(?:today|now|rent|bill)',
     '(?:gui|chuyen) tien gap|(?:tam long|ung ho|giup do) (?:[a-z]+ ){0,3}(?:gui )?ve so|coc online|thanh toan truoc (?:giao|nhan) sau|doi (?:boi thuong|tien chuoc)',
+    '(?:nop|dong|nap) (?:them |truoc )?\\d+ (?:de|moi) (?:duoc )?(?:mo|rut|nhan|kich hoat|giai ngan)|nap (?:[a-z]+ ){0,2}quy\\b|(?:gui|chuyen) tien cho (?:[a-z]+ ){1,5}(?<!(?:thang|tuan|hom|sang|chieu|toi|nam|dot) )nay(?! roi)',
     'needs? (?:[a-z]+ ){0,2}payment|processing fee',
     'send (?:me )?(?:[a-z]+ )?money|transfer (?:the )?money|deposit',
     'pay (?:a|the) (?:[a-z]+ ){0,2}fee|customs fee|pay now|(?:unpaid|outstanding) (?:toll|duty|fee|balance)|pay (?:a|my) bill for me',
@@ -184,6 +196,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:bi|tam)(?: tam)? khoa|khoa (?:tai khoan|tk|sim|thue bao|dich vu|the(?! (?:thao|duc|chat|hinh)))',
     'phong toa|dong bang|dinh chi|vo hieu hoa|thu hoi(?! (?:(?:so )?(?:von|tien)|\\d+))|thiet bi (?:khac|la(?= (?:dang|vua|da|vao)|$))',
     '(?:ngung|cat) (?:cung cap|dien|nuoc|lien lac|dich vu)|(?:se|tam) (?:bi )?(?:tam )?(?:ngung|dung) (?:cap (?:dien|nuoc)|giao dich|hoat dong)|hang cam|chua chinh chu',
+    'chuyen (?:[a-z]+ ){0,4}thi hanh an|cuong che',
     'lien quan (?:(?:toi|den) )?(?:[a-z]+ ){0,3}(?:duong day|ma tuy|toi pham|vu an)',
     'bi khoi to|khoi to (?:vu an|bi can)|lenh (?:bat|kham xet|khoi to)|bat giam|tam giam|vu an|truy na',
     'trieu tap|rua tien|vi pham (?:phap luat|tieu chuan|chinh sach|ban quyen|giao thong|toc do|trat tu)|se bi xoa|se (?:bi )?mat (?:tai khoan|tk|nick)|xu phat|muc phat|phat nguoi|thanh toan (?:[a-z]+ ){0,3}bi tu choi|(?:chua|khong) nop phat|no (?:xau|qua han)',
@@ -216,6 +229,9 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'keo (?:thom|(?:[a-z]+ ){0,3}chac thang)|thua (?:thay|ben (?:em|minh)) den',
     '(?:theo doi|follow|tuong tac) (?:[a-z]+ ){0,2}\\d+ (?:kenh|trang|bai)|von \\d+ ?(?:trieu|tr) (?:[a-z0-9]+ ){0,6}(?:thanh|duoc|lai) \\d+|chuyen gia (?:[a-z]+ ){0,2}kem|xoa no xau',
     '\\d+ (?:usd |dollars )?(?:a day|daily|per day)|remote job',
+    '(?:vao|bo|nap|goi) (?:von )?\\d+ ?(?:trieu|tr|k|cu) (?:[a-z0-9]+ ){0,4}(?:rut|nhan|lai|thu|ve) (?:[a-z]+ ){0,2}\\d+',
+    '(?:tuyen|luong) (?:[a-z0-9]+ ){0,6}(?:campuchia|cambodia|myanmar|tam giac vang)|(?:campuchia|myanmar) (?:[a-z0-9]+ ){0,3}luong \\d+',
+    'dat phong (?:[a-z]+ ){0,3}ao\\b|xong don (?:nao )?tra tien',
     'sinh loi|(?:loi nhuan|lai|loi|tien) gap (?:doi|ba|\\d+)|cho vay (?:[a-z]+ ){0,3}(?:khong lai|lai thap)',
     '(?:made|earned) (?:over )?\\d+ (?:dollars |usd )?(?:this|last|in a) (?:week|month|day)|trading crypto',
     '(?:earn|make) \\d+ (?:a|per) (?:day|week)|work from home|easy job|commission|guaranteed (?:profit|return)s?',

@@ -527,6 +527,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'qrlogin',
+    sample:
+      'Chị ơi em đang thi giải thưởng của trường, chị mở Zalo quét giúp em mã QR này với, chỉ 5 giây thôi ạ. Mã sắp hết hạn rồi chị.',
+    copy: {
+      vi: {
+        title: 'Nhờ quét mã QR để chiếm Zalo',
+        story:
+          'Có người gửi ảnh mã QR, nói quét để nhận quà, xem clip hoặc giúp họ một tay. Đó là mã đăng nhập trên máy tính của họ: quét bằng Zalo, Telegram hay WhatsApp rồi bấm đồng ý là họ vào được tài khoản của bạn, đọc tin nhắn và đi mượn tiền bạn bè, không cần mật khẩu hay OTP.',
+        signs: [
+          'Bảo mở đúng Zalo hoặc Telegram để quét, thay vì máy ảnh.',
+          'Giục quét ngay vì mã sắp hết hạn.',
+          'Quét xong ứng dụng hỏi có đồng ý đăng nhập trên thiết bị khác không.',
+        ],
+        advice:
+          'Chỉ quét mã đăng nhập hiện trên máy của chính bạn. Lỡ quét rồi thì vào phần thiết bị đang đăng nhập, đăng xuất máy lạ, đổi mật khẩu và báo cho bạn bè.',
+      },
+      en: {
+        title: 'Scan this QR code, then your account is theirs',
+        story:
+          'Someone sends a picture of a QR code and says it brings a gift, shows a clip or helps them out. It is the sign-in code of their computer: scan it with Zalo, Telegram or WhatsApp, agree, and they are in your account, reading your messages and borrowing money from friends, without a password or an OTP.',
+        signs: [
+          'You must scan it with Zalo or Telegram, not with the camera.',
+          'Hurry, because the code is about to expire.',
+          'After the scan, the app asks whether to sign in on another device.',
+        ],
+        advice:
+          'Only scan a sign-in code that your own computer shows. If you scanned one, open the list of signed-in devices, sign the unknown one out, change your password and warn your friends.',
+      },
+    },
+  },
+  {
     id: 'sextortion',
     sample:
       'Anh đã quay lại cuộc gọi video nhạy cảm của em. Chuyển 20 triệu trong hôm nay, không anh phát tán clip cho gia đình và đồng nghiệp.',
@@ -602,6 +633,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Đòi mã OTP, ảnh căn cước hoặc quay khuôn mặt qua cuộc gọi.',
           'Gửi link hoặc ứng dụng ngoài kho chính thức.',
           'Bảo bấm dãy số bắt đầu bằng *21*, tức là chuyển cuộc gọi của bạn sang máy của họ.',
+          'Bảo nhắn “DS…” gửi 901 để “nâng cấp SIM”, tức là chuyển số của bạn sang SIM của họ.',
         ],
         advice:
           'Hãy cúp máy rồi tự xem trong VNeID, ứng dụng của nhà mạng hoặc ra cửa hàng. SIM bỗng mất sóng thì gọi ngay nhà mạng và ngân hàng bằng máy khác.',
@@ -615,6 +647,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Requests for an OTP, a picture of your ID or a scan of your face during the call.',
           'A link or an app from outside the official store.',
           'A code to dial that starts with *21*, which sends your calls to their phone.',
+          'A text such as “DS…” to 901 to “upgrade the SIM”, which moves your number to their SIM.',
         ],
         advice:
           'Hang up and check in VNeID, in the app of the carrier or at one of its shops. If the SIM suddenly loses its signal, call the carrier and your bank from another phone at once.',

@@ -20,6 +20,7 @@ import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
 import { PhoneResult } from '@/features/scanner/components/PhoneResult';
+import { QrActionResult } from '@/features/scanner/components/QrActionResult';
 import { QrReader, type QrReaderHandle, type ReadFrom } from '@/features/scanner/components/QrReader';
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
@@ -27,6 +28,7 @@ import { findLinks } from '@/features/scanner/findLinks';
 import { relatedScam } from '@/features/scams/relatedScam';
 import { isMessage, readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
+import { readQrAction } from '@/features/scanner/qr/qrAction';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { readTransfer } from '@/features/scanner/qr/transferCode';
 import { ScanMemoryContext } from '@/features/scanner/scanMemory';
@@ -89,6 +91,7 @@ export function Scanner() {
     text,
     phone,
     transfer,
+    qrAction,
     freeMailbox,
     messageLinks,
     signs,
@@ -104,7 +107,7 @@ export function Scanner() {
 
   const serverFieldError = error?.fieldErrors?.url ?? null;
   const resultRef = useReveal<HTMLDivElement>(response);
-  const explainedRef = useReveal<HTMLDivElement>(phone ?? transfer ?? freeMailbox);
+  const explainedRef = useReveal<HTMLDivElement>(phone ?? transfer ?? qrAction ?? freeMailbox);
   const unclearRef = useReveal<HTMLDivElement>(isUnclear);
   // Without a link to score, the signs are the answer.
   const signsRef = useReveal<HTMLDivElement>(notice === 'signsOnly' ? signs : null);
@@ -251,8 +254,16 @@ export function Scanner() {
     const code = readTransfer(read);
     if (code !== null) {
       setView({ ...EMPTY_VIEW, transfer: code });
+    } else if (content === 'transfer') {
+      showNotice('qrTransfer');
     } else {
-      showNotice(content === 'transfer' ? 'qrTransfer' : 'qrOther');
+      const action = readQrAction(read);
+      if (action.kind === 'text' && isMessage(read)) {
+        handlePaste(read);
+        return;
+      }
+      const number = action.kind === 'call' ? readPhoneNumber(action.number) : null;
+      setView({ ...EMPTY_VIEW, qrAction: action, phone: number });
     }
   }
 
@@ -405,8 +416,9 @@ export function Scanner() {
         </div>
       ) : null}
 
-      {phone !== null || transfer !== null || freeMailbox !== null ? (
+      {phone !== null || transfer !== null || qrAction !== null || freeMailbox !== null ? (
         <div ref={explainedRef} role="status" className="scroll-mb-24">
+          {qrAction !== null ? <QrActionResult action={qrAction} /> : null}
           {phone !== null ? <PhoneResult phone={phone} /> : null}
           {transfer !== null ? <TransferResult transfer={transfer} payLink={payLink} /> : null}
           {freeMailbox !== null ? <FreeMailboxResult domain={freeMailbox} /> : null}

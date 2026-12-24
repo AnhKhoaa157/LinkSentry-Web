@@ -75,7 +75,7 @@ describe('Vercel deployment config', () => {
 
   it('has browsers keep the files whose name changes with their content, and never the page in their place', () => {
     const rule = vercelConfig.headers?.find((entry) => entry.source === '/assets/(.*)');
-    expect(rule?.headers).toEqual([{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
+    expect(rule?.headers).toEqual([{ key: 'Cache-Control', value: 'public, max-age=604800, immutable' }]);
 
     const servesPage = (path: string) =>
       vercelConfig.rewrites?.some(({ source }) => new RegExp(`^${source}$`).test(path));

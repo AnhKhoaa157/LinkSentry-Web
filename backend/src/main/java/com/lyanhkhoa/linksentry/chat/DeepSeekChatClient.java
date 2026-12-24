@@ -77,7 +77,10 @@ public class DeepSeekChatClient {
             - The Scanner also reads a QR code, with the camera or from an image, on the
               visitor's device. A bank transfer code such as VietQR is not scored: the
               page shows its bank, account number, amount and message, read on the device, to be
-              compared with the banking app. It does not know who owns the account. From an image without a code, such as a screenshot of a chat, it reads
+              compared with the banking app. It does not know who owns the account. For a code
+              without a link it tells what a phone would do, such as call, send a text, join a
+              Wi-Fi network or sign in to an account. Scanning a stranger's code with Zalo,
+              Telegram or WhatsApp can sign them in to the visitor's account. From an image without a code, such as a screenshot of a chat, it reads
               the words, also on the device. It may misread a letter, so the visitor should
               compare the domain with the picture.
             - The Scanner also takes a phone number alone. It only tells what the digits give

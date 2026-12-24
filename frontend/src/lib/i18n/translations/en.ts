@@ -417,9 +417,13 @@ export const en = {
     'That name is not where the link leads. LinkSentry left it out and checks only the real address after it.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
-  'scanner.signs.forward.what': 'It has you dial a code that sends your calls to another phone.',
+  'scanner.signs.forward.what':
+    'It has you dial or text a code that moves your calls or your number to another phone.',
   'scanner.signs.forward.advice':
-    'The other side would then get the call that reads out an OTP. Do not dial it. If you did, dial ##21# and press call to turn it off.',
+    'The other side would then get your OTPs too. Do not do it. If you dialled *21*, dial ##21# and press call to turn it off. If you sent the text that changes the SIM, call your carrier and your bank at once.',
+  'scanner.signs.scan.what': 'It asks you to scan a QR code to get, see or confirm something.',
+  'scanner.signs.scan.advice':
+    'Scanned with Zalo, Telegram or WhatsApp, such a code can open your account on their computer. Do not scan it with those apps. Choose the picture of the code here to see what it does.',
   'scanner.signs.papers.what':
     'It asks for a picture of your papers, face or savings book, or the QR code in VNeID.',
   'scanner.signs.papers.advice':
@@ -464,10 +468,37 @@ export const en = {
   'scanner.qr.aim': 'Point the camera at the QR code. The picture is read on your device and never sent.',
   'scanner.qr.reading': 'Reading the picture…',
   'scanner.qr.link':
-    'This link was read from the QR code. Only the link is sent; the picture never leaves your device.',
+    'This link was read from the QR code. Only the link is sent; the picture never leaves your device. If someone tells you to scan this code with Zalo or another app, do not: it may sign in to your account.',
   'scanner.qr.transfer':
     'This is a bank transfer or payment code (such as VietQR), not a link, so LinkSentry does not scan it. Before you pay, check the recipient name in your banking app.',
-  'scanner.qr.other': 'This QR code holds no web link, so there is nothing to scan.',
+  'scanner.qrAction.login.what': 'This is a code to sign in to an account.',
+  'scanner.qrAction.login.advice':
+    'Scanning it with Telegram or WhatsApp opens your account on the device that shows the code. If that is not your own device, do not scan it, even to claim a gift, to vote or to help someone.',
+  'scanner.qrAction.secret.what': 'This code holds the key that makes two-step codes.',
+  'scanner.qrAction.secret.advice':
+    'Anyone with this picture can make the codes of that account. Only scan it while you are turning on two-step sign-in yourself, and send the picture to nobody.',
+  'scanner.qrAction.app.what': 'This code opens an app on the phone.',
+  'scanner.qrAction.app.advice':
+    'LinkSentry cannot read what the app would do. Some codes sign your account in on another person’s device, so do not scan one because a stranger asks.',
+  'scanner.qrAction.contact.what': 'This code saves a contact.',
+  'scanner.qrAction.contact.advice':
+    'Whoever made the code chose the name in it, so it does not prove who they are.',
+  'scanner.qrAction.mail.what': 'This code prepares an email.',
+  'scanner.qrAction.mail.advice': 'Read the recipient and the text before you send it.',
+  'scanner.qrAction.map.what': 'This code opens a place on the map.',
+  'scanner.qrAction.map.advice': 'It holds no web link.',
+  'scanner.qrAction.call.what': 'This code calls {number}.',
+  'scanner.qrAction.call.advice': 'No call was made. Only call if you recognize the number.',
+  'scanner.qrAction.sms.what': 'This code prepares a text message to {number}.',
+  'scanner.qrAction.sms.advice':
+    'A text to a short number such as 6xxx, 8xxx or 9xxx can cost money or sign you up for a service. Read it before you send it.',
+  'scanner.qrAction.wifi.what': 'This code joins the Wi-Fi network “{name}”.',
+  'scanner.qrAction.wifi.advice':
+    'On a network you do not know, type no password or OTP into a page that opens by itself.',
+  'scanner.qrAction.text.what': 'This code holds only text, and no web link.',
+  'scanner.qrAction.text.advice':
+    'If someone tells you to scan it with Zalo or another app, do not: it may sign in to your account.',
+  'scanner.qrAction.private': 'The code was read on your device and sent nowhere.',
   'scanner.qr.error.load': 'The picture reader could not be loaded. Check your connection and try again.',
   'scanner.qr.error.denied':
     'The browser was not allowed to use the camera. Allow it in the browser settings, or choose an image of the code.',

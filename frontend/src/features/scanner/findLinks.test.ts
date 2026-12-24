@@ -33,6 +33,11 @@ describe('findLinks', () => {
     ['TRUY CAP VIETCOMBANK-XACTHUC.TOP DE MO KHOA', ['https://VIETCOMBANK-XACTHUC.TOP']],
     ['Link:bit.ly/3xYz9 nhe', ['https://bit.ly/3xYz9']],
     ['Dang nhap 789.club nhan 50k', ['https://789.club']],
+    // Two links copied without a space between them, but not a link that another one carries.
+    ['https://a.top/1https://b.top/2', ['https://a.top/1', 'https://b.top/2']],
+    ['https://a.top/go?to=https://b.top/2', ['https://a.top/go?to=https://b.top/2']],
+    // Browsers read a backslash as a slash.
+    ['Vao http:\\\\vcb-otp.top\\kh nhe', ['http://vcb-otp.top/kh']],
     [
       'Vao vcb-xacthuc.lol hoac vietinbank88.hair, vcb-otp.unknown nhe',
       ['https://vcb-xacthuc.lol', 'https://vietinbank88.hair', 'https://vcb-otp.unknown'],
