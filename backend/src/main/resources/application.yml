@@ -212,7 +212,7 @@ linksentry:
       keywords: login,verify,secure,account,update,confirm,signin,banking,password,billing
       # Vietnamese scam phrases without diacritics, matched with or without hyphens
       # anywhere in the hostname.
-      phrases: xac-minh,nap-the,trung-thuong,hoan-tien,phat-nguoi,nhan-qua,khoa-tai-khoan,sinh-trac-hoc,thu-hoi-tien,thu-hoi-von,lay-lai-tien
+      phrases: xac-minh,nap-the,trung-thuong,hoan-tien,phat-nguoi,nhan-qua,khoa-tai-khoan,sinh-trac-hoc,thu-hoi-tien,thu-hoi-von,lay-lai-tien,xac-thuc,nang-han-muc,huy-hoi-vien,huy-dich-vu,nhan-li-xi
       # Domains where a sign-in subdomain is ordinary. gov.vn and edu.vn are reserved
       # suffixes that only eligible organisations can register under. Official brand
       # domains from the registry below are added to this list.
