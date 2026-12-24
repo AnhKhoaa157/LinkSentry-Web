@@ -39,9 +39,10 @@ const SECRET =
  */
 const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   secret: anyOf(
-    `(?:cung cap|gui|doc|nhap|dien|khai bao|xac (?:nhan|minh)) (?:[a-z0-9]+ ){0,4}${SECRET}`,
+    `(?:cung cap|cc|gui|doc|nhap|dien|khai bao|xac (?:nhan|minh)) (?:[a-z0-9]+ ){0,4}${SECRET}`,
     `cho (?:toi|em|minh|anh|chi|shop|ben) (?:[a-z0-9]+ ){0,4}${SECRET}`,
     '(?:otp|ma xac (?:thuc|nhan|minh)) (?:[a-z0-9]+ ){0,3}(?:gui|doc) (?:lai |sang |qua )?(?:cho )?(?:toi|em|minh|shop|ben)',
+    'doc (?:[a-z]+ ){0,2}ma (?!(?:don|van|giam|khuyen|san|hang|so|buu|lop|phong)\\b)(?:[a-z0-9]+ ){0,3}cho (?:toi|em|e|minh|anh|chi|shop|ben)',
     `(?:send|enter|give|tell|provide|share|confirm) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
   blackmail: anyOf(
@@ -79,6 +80,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:chuyen|nap|gui)(?: khoan| tien)? nham',
     '(?:vui long|hay|yeu cau|can|phai|de nghi|giup|ho) (?:[a-z0-9]+ ){0,3}(?:chuyen (?:khoan|tien)|nap (?:tien|them))',
     '(?<!da |vua )(?:dong|nop|nap|chuyen) (?:them )?\\d[\\d ]*(?:k|d|dong|vnd|nghin|ngan|trieu|tr|usd)',
+    '(?<!(?:da|vua|em|e|minh|toi) )ck (?:them )?\\d+ ?(?:k|tr|trieu)(?!(?: [a-z0-9]+)* roi\\b)',
+    '(?:vao|sang|qua) (?:so tai khoan|so tk|stk|tai khoan) moi',
     'send (?:me )?(?:[a-z]+ )?money|transfer (?:the )?money|deposit',
     'pay (?:a|the) (?:[a-z]+ ){0,2}fee|customs fee|pay now|(?:unpaid|outstanding) (?:toll|duty|fee|balance)|pay (?:a|my) bill for me',
     '(?:pay|send|transfer) (?:[a-z0-9]+ ){0,4}(?:bitcoin|btc|usdt|gift cards?)',

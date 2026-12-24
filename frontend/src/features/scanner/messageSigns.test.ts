@@ -99,6 +99,11 @@ describe('messageSigns', () => {
     ],
     ['Mình là Lan bạn học cũ, đang kẹt tiền, cho mình mượn 5 triệu mai trả', ['pay']],
     ['Your parcel is on hold due to unpaid duty of $1.99. Pay now to avoid return: usps-hold.top', ['pay']],
+    // Short forms people use when they type fast.
+    ['Tôi có clip nóng của bạn, ck 20tr ko tôi gửi cho bạn bè fb của bạn', ['blackmail', 'pay']],
+    ['Vui lòng cc mã OTP vừa gửi về máy để e hủy giao dịch giúp mình ạ', ['secret']],
+    ['Kích hoạt sim 5G miễn phí, soạn tin theo cú pháp rồi đọc mã cho em', ['secret']],
+    ['Trường mầm non thông báo: phụ huynh đóng học phí gấp vào stk mới', ['pay']],
   ])('names what stands out in %j', (message, signs) => {
     expect(messageSigns(message)).toEqual(signs);
   });
@@ -142,6 +147,13 @@ describe('messageSigns', () => {
     'Nhóm VIP của câu lạc bộ mình họp tối thứ bảy nhé mọi người',
     'Chị bấm vào link này để vào phòng họp nhé https://zoom.us/j/123456789',
     'OTP is wrong, see you at the usual place after work tomorrow',
+    'E ck 200k tiền cơm rồi nhé chị',
+    'Lương tháng này ck 12tr rồi nhé anh em',
+    'Mình ck 150k cho Lan mua quà sinh nhật nhé',
+    'Shop đọc mã đơn cho em với, em chưa nhận được hàng',
+    'Có ai đọc mã giảm giá cho em với, em đặt trà sữa',
+    'Bạn ơi ngân hàng này chuyển sang tài khoản khác được không',
+    'Cho em xin cc và số phòng để đặt vé nhé',
   ])('stays silent for %j', (message) => {
     expect(messageSigns(message)).toEqual([]);
   });
