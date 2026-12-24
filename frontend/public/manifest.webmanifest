@@ -22,6 +22,18 @@
       "icons": [{ "src": "/brand/pwa-192.png", "sizes": "192x192" }]
     },
     {
+      "name": "Các kiểu lừa hay gặp",
+      "short_name": "Kiểu lừa",
+      "url": "/scams",
+      "icons": [{ "src": "/brand/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Tên miền chính thức",
+      "short_name": "Trang thật",
+      "url": "/official",
+      "icons": [{ "src": "/brand/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "Link thật hay giả?",
       "short_name": "Trò chơi",
       "url": "/quiz",
