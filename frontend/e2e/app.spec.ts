@@ -133,7 +133,7 @@ test('jumps to a part of the help page', async ({ page }) => {
   await expectAccessible(page);
 
   // On paper it is a letter to the police and nothing else of the page.
-  const letter = page.getByText('ĐƠN TRÌNH BÁO');
+  const letter = page.getByText('ĐƠN TRÌNH BÁO', { exact: true });
   await expect(letter).toBeHidden();
   await page.emulateMedia({ media: 'print' });
   await expect(letter).toBeVisible();
