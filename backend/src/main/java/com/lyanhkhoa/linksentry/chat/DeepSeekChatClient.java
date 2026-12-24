@@ -79,10 +79,13 @@ public class DeepSeekChatClient {
               page shows its bank, account number, amount and message, read on the device, to be
               compared with the banking app. It does not know who owns the account. For a code
               without a link it tells what a phone would do, such as call, send a text, join a
-              Wi-Fi network or sign in to an account. Scanning a stranger's code with Zalo,
-              Telegram or WhatsApp can sign them in to the visitor's account. From an image without a code, such as a screenshot of a chat, it reads
-              the words, also on the device. It may misread a letter, so the visitor should
-              compare the domain with the picture.
+              Wi-Fi network or sign in to an account. The danger of scanning a stranger's code
+              with Zalo, Telegram or WhatsApp is that the stranger gets into the visitor's own
+              account and then asks the visitor's friends for money. Say it in that direction, and
+              say not to scan a code to vote, to get a gift or to help someone.
+            - From an image without a code, such as a screenshot of a chat, the Scanner reads the
+              words, also on the device. It may misread a letter, so the visitor should compare the
+              domain with the picture.
             - The Scanner also takes a phone number alone. It only tells what the digits give
               away, such as a foreign country, a paid 1900 hotline or a landline, and it does not
               know who uses the number or whether it was reported. In a message it points out
