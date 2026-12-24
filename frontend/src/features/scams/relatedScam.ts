@@ -13,6 +13,7 @@ export const RELATED_SCAM = {
   receipt: 'receipt',
   forward: 'sim',
   scan: 'qrlogin',
+  bait: 'vote',
   app: 'malware',
 } as const satisfies Partial<Record<MessageSign, string>>;
 

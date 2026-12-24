@@ -453,6 +453,8 @@ export const vi: Record<TranslationKey, string> = {
     'Đừng chuyển tiền, vì họ sẽ đòi tiếp. Hãy giữ lại tin nhắn và báo công an.',
   'scanner.signs.login.what': 'Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.',
   'scanner.signs.login.advice': 'Hãy tự mở ứng dụng chính thức thay vì bấm link.',
+  'scanner.signs.bait.what': 'Tin khơi tò mò để bạn bấm link, như “video này có phải bạn không”.',
+  'scanner.signs.bait.advice': 'Đừng bấm. Hãy gọi hỏi người gửi, vì tài khoản của họ có thể đã bị chiếm.',
   'scanner.signs.app.what': 'Tin bảo bạn cài ứng dụng, mở tệp hoặc chia sẻ màn hình.',
   'scanner.signs.app.advice':
     'Chỉ cài ứng dụng từ App Store hoặc Google Play, và đừng cho người lạ xem màn hình.',

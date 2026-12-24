@@ -18,6 +18,7 @@ export const MESSAGE_SIGNS = [
   'papers',
   'blackmail',
   'login',
+  'bait',
   'app',
   'pay',
   'receipt',
@@ -35,7 +36,7 @@ export const MESSAGE_SIGNS = [
 export type MessageSign = (typeof MESSAGE_SIGNS)[number];
 
 const SECRET =
-  '(?:otp|ma (?:xac (?:thuc|nhan|minh)|bao mat|pin|cvv)|mat khau|cvv|cvc|so the|thong tin (?:the(?! thao)|dang nhap|tai khoan)|(?:2|hai) mat the|password|passcode|(?<!(?:het|sac|can|cuc|thay|yeu) )pin|' +
+  '(?:otp|ma (?:xac (?:thuc|nhan|minh)|bao mat|pin|cvv)|mat khau|cvv|cvc|so the|thong tin (?:the(?! thao)|dang nhap|tai khoan)|(?:12|24|cum) tu (?:[a-z]+ )?(?:khoi phuc|bi mat)|(?:seed|recovery) phrase|(?:2|hai) mat the|password|passcode|(?<!(?:het|sac|can|cuc|thay|yeu) )pin|' +
   '(?:verification|security|login) code|card number)';
 
 /**
@@ -64,7 +65,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'gui ma (?:[a-z]+ ){0,6}doc (?:giup|cho|lai)|doc (?:[a-z]+ ){0,3}so tren the',
     'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|sau the|tren the)',
     '(?:tra loi|gui|doc|cung cap) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
-    '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve|gui)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
+    '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve(?= (?:cho|may|so|day|dien thoai|zalo)\\b|$)|gui)|(?:nhan|lay) (?:ho|giup|dum|gium) (?:(?:em|minh|toi|chau|con) )?(?:cai |mot )?ma (?!(?:don|van|giam|san|hang|buu|ve)\\b)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
     `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
@@ -80,6 +81,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
     `(?:chup|quay) (?:[a-z0-9]+ ){0,6}${PAPER} (?:[a-z0-9]+ ){0,4}(?:gui|cho|de) (?:[a-z]+ )?(?:toi|em|minh|ben|chau|con|xac)`,
     'gui (?:[a-z]+ ){0,2}anh chan dung|quay (?:ro |can )?(?:mat|can cuoc|cccd)\\b(?! (?:di|lai|ve|ra|vao|sang))|quet (?:[a-z]+ )?(?:can cuoc|cccd) (?:va|kem|cung)|cap nhat khuon mat',
+    '(?:doc|cung cap|khai)(?! (?:giup|ho)\\b) (?:[a-z0-9]+ ){0,3}so (?:can cuoc|cccd|cmnd)',
     'vneid (?:[a-z0-9]+ ){0,4}ma qr|ma qr (?:[a-z]+ ){0,3}(?:vneid|can cuoc|cccd)',
     '(?:send|upload) (?:[a-z]+ ){0,5}(?:id card|passport|selfie|driving licen[cs]e)',
   ),
@@ -110,7 +112,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   app: anyOf(
     '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?<!(?:qua|trong|tren|bang) )(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
-    'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o) (?:duong )?link',
+    'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o|tai) (?:duong )?link',
     'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)',
     'chia se man hinh (?:dien thoai|ung dung ngan hang)|share your (?:phone )?screen',
     'mo man hinh (?:[a-z]+ ){0,2}cho (?:toi|em|minh|ben)',
@@ -215,7 +217,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   easyMoney: anyOf(
     '(?:tuyen|tim|lam) mau nhi|thu hoi (?:[a-z]+ )?tien (?:treo|bi lua|da mat|lua dao)|dung ten (?:[a-z]+ ){0,2}tai khoan|chuyen khoan (?:[a-z]+ ){0,3}hoan (?:lai|tien)|(?:thung|vali) (?:tien|do la)',
-    'viec nhe|luong cao(?! hon)|cong tac vien|ctv|hoa hong|tuyen (?:[a-z]+ ){0,6}tai nha|viec lam tai nha|lam nhiem vu|chot don',
+    'viec nhe|luong cao(?! hon)|cong tac vien|ctv|(?<!(?:trong|bo|canh|bong|doa|cay|vuon|tang|mau) )hoa hong|tuyen (?:[a-z]+ ){0,6}tai nha|viec lam tai nha|lam nhiem vu|chot don',
     'kiem (?:them )?(?:thu nhap|tien)|thu nhap (?:[a-z]+ ){0,2}\\d+|viec (?:lam )?online|loi nhuan|hoan von',
     'cam ket (?:lai|sinh loi)|lai (?:suat )?\\d+ (?:moi|mot|hang) (?:thang|tuan|ngay)|(?:thay|chuyen gia) (?:[a-z]+ )?doc lenh|nhan lai \\d+ ?(?:k|tr|trieu)',
     '(?:moi (?:ngay|gio|tuan|thang)|phut) (?:[a-z0-9]+ ){0,4}(?:nhan|kiem) (?:ve |duoc )?\\d+|kiem \\d+ (?:\\d+ ?)?(?:k|tr|trieu)',
@@ -224,11 +226,11 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'nhan \\d+ ?(?:k|d|nghin|ngan) (?:moi |mot )?(?:luot|nhiem vu|bai|video|danh gia)|x ?\\d+ (?:tai khoan|von)',
     '\\d+ video \\d+ ?k|xem video (?:[a-z]+ ){0,3}(?:kiem|nhan) tien',
     '(?:like|tha tim) (?:[a-z]+ )?(?:video|tiktok|youtube|bai)',
-    'vay (?:nhanh|online|tin chap|duoc duyet)|khong (?:can )?the chap|khong can chung minh (?:thu nhap|tai chinh)|nhan (?:ho|giup|dum) \\d+ ?(?:tr|trieu)|giai ngan|duyet (?:[a-z]+ ){0,2}(?:han muc|the) (?:the )?tin dung',
+    'vay (?:nhanh|online|tin chap|duoc duyet)|khong (?:can )?the chap|khong can chung minh (?:thu nhap|tai chinh)|nhan (?:ho|giup|dum) (?:(?:em|minh|toi|anh|chi) )?\\d+ ?(?:tr|trieu)|giai ngan|duyet (?:[a-z]+ ){0,2}(?:han muc|the) (?:the )?tin dung',
     '(?:mua|thue|muon) (?:lai )?(?:tai khoan|tk|the) (?:ngan hang|atm)|cho thue (?:tai khoan|tk)\\b',
     '(?:nhom|room|group) (?:[a-z]+ ){0,2}(?:chung khoan|dau tu|co phieu|crypto|coin)|khuyen nghi (?:ma|co phieu)',
     'dau tu (?:[a-z0-9]+ ){0,8}loi \\d+|(?:nhom|minh|em|anh) loi \\d+|nhom kin|vay (?:[a-z]+ )?lai (?:suat )?\\d+',
-    'danh gia (?:[a-z0-9]+ ){0,8}\\d+ ?k|\\d+ ?k (?:moi|mot|1) (?:[a-z]+ )?danh gia|(?:can|tuyen|vi tri|trung tuyen) (?:[a-z]+ ){0,6}tai nha',
+    'danh gia (?:[a-z0-9]+ ){0,8}\\d+ ?k|\\d+ ?k (?:moi|mot|1) (?:[a-z]+ )?danh gia|(?:can(?! cuoc)|tuyen|vi tri|trung tuyen) (?:[a-z]+ ){0,6}tai nha(?! van hoa)',
     '(?:co phieu|chung khoan) mien phi|ho (?:ma|lenh)',
     'keo (?:thom|(?:[a-z]+ ){0,3}chac thang)|thua (?:thay|ben (?:em|minh)) den',
     '(?:theo doi|follow|tuong tac) (?:[a-z]+ ){0,2}\\d+ (?:kenh|trang|bai)|von \\d+ ?(?:trieu|tr) (?:[a-z0-9]+ ){0,6}(?:thanh|duoc|lai) \\d+|chuyen gia (?:[a-z]+ ){0,2}kem|xoa no xau',
@@ -292,6 +294,13 @@ const PATTERNS_WITH_MONEY: Partial<Record<MessageSign, RegExp>> = {
 
 /** What someone waits for anyway is only worth pointing out when a link offers it. */
 const PATTERNS_WITH_LINK: Partial<Record<MessageSign, RegExp>> = {
+  bait: anyOf(
+    '(?:video|clip|anh|hinh|bai viet) (?:[a-z]+ ){0,3}(?:co phai|phai|la|giong) (?:la )?(?:ban|cau|may|ong|ba|chi|anh|em)(?: phai)? (?:khong|ko|k|ha|a|vay|qua)\\b',
+    '(?:nhin|trong) giong (?:ban|cau|may)\\b|(?:ban|cau|may) (?:[a-z]+ ){0,3}trong (?:video|clip|anh|hinh) nay',
+    '(?:xem|biet) (?:thu )?(?:ai|nhung ai) (?:vua |da |hay |dang )?(?:xem|vao|ghe|theo doi|chan|huy ket ban)',
+    '(?:noi xau|boc phot|dang tin) (?:[a-z]+ ){0,2}(?:ban|cau|em|anh|chi) (?:tren|o|kia|ne|day)\\b|(?:lo|full) clip|clip (?:nong|hot|full|(?:[a-z]+ )?khong che)',
+    'is (?:this|that) (?:really )?you|(?:you|your) (?:[a-z]+ ){0,3}in this (?:video|photo|picture)|who (?:viewed|visited|blocked) (?:you|your)|(?:said|posted) (?:[a-z]+ ){0,3}about you',
+  ),
   prize: anyOf(
     'li xi|thuong tet|(?:muc|tien) thuong|(?:nhan|goi|dang ky) (?:[a-z]+ ){0,3}ho tro|(?:quy|goi|tien|muc) (?:[a-z]+ ){0,2}ho tro|0 dong|luong huu',
   ),

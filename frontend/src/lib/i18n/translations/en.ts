@@ -464,6 +464,9 @@ export const en = {
     'Do not pay, because they will ask again. Keep the messages and tell the police.',
   'scanner.signs.login.what': 'It tells you to sign in, verify, update or cancel something through a link.',
   'scanner.signs.login.advice': 'Open the official app yourself instead of using the link.',
+  'scanner.signs.bait.what': 'It stirs your curiosity to get a click, as in “is this you in the video?”.',
+  'scanner.signs.bait.advice':
+    'Do not tap it. Call the sender and ask, because their account may have been taken over.',
   'scanner.signs.app.what': 'It asks you to install an app, open a file or share your screen.',
   'scanner.signs.app.advice':
     'Install apps only from the App Store or Google Play, and never show a stranger your screen.',
