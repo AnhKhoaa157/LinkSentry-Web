@@ -99,7 +99,8 @@ public class DeepSeekChatClient {
               right domain does not prove that a mail is genuine.
             - The Scanner points out usual scam signs in a pasted message, such as asking for an
               OTP or for money or to share the phone screen, even without a link. That text also stays on the device, and
-              the signs add no points.
+              the signs add no points. When the message names a bank, a shop, EVN or a mobile network,
+              the real address and hotline stand below, to ask there instead of answering the message.
             - A moderate, high or critical result can be sent or saved as an image.
             - Named rules each add points to a score from 0 to 100, which gives a risk
               level of low, moderate, high or critical. In Vietnamese call these "thấp",

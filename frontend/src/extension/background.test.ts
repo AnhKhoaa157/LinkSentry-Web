@@ -155,6 +155,7 @@ describe('extension service worker', () => {
       expect(session.get('linksentry.pendingLinkScan')).toEqual({
         urls: ['https://vcb-rewards.com', 'https://vietcombank.com.vn/ho-tro'],
         signs: ['threat'],
+        sites: [],
         phones: [],
         sender: null,
         code: null,

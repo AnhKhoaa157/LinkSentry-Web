@@ -133,6 +133,9 @@ export const en = {
   'official.copyFailed': 'Could not copy',
   'official.note':
     "LinkSentry's maker checked this list by hand against each site, so it can be incomplete or out of date. The right domain does not mean that everything on it can be trusted.",
+  'official.mentioned.title': 'Want to ask whoever it names?',
+  'official.mentioned.advice':
+    'A name in a message does not mean they sent it. Use the address or number here, not the ones in the message.',
   'official.hint': 'Looking for this name? Type its official domain yourself:',
   'official.all': 'See all official domains',
   'recent.heading': 'Checked on this device ({count})',

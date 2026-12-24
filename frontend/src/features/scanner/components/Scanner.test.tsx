@@ -342,6 +342,22 @@ describe('Scanner', () => {
     );
   });
 
+  it.each([
+    'Đây là Agribank, bác đọc mã OTP vừa gửi về máy cho cháu gia hạn thẻ',
+    'Bên Agribank nhắn chị ghé làm lại giấy tờ thẻ giúp em nha',
+  ])('gives the hotline of the bank that "%s" names', async (text) => {
+    const postSpy = vi.spyOn(apiClient, 'post');
+    const user = userEvent.setup();
+
+    renderWithProviders(<Scanner />);
+    await user.type(screen.getByLabelText(/^Link, message/), text);
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+
+    expect(await screen.findByRole('heading', { name: 'Want to ask whoever it names?' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '1900 55 88 18' })).toHaveAttribute('href', 'tel:1900558818');
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
   it('checks the words of a picture without a QR code', async () => {
     vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
     vi.mocked(readText).mockResolvedValueOnce(`Vietcombank thông báo, vào ${SHARED_URL} ngay 09:41`);

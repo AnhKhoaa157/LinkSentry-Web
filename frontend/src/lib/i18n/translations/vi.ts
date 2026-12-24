@@ -126,6 +126,9 @@ export const vi: Record<TranslationKey, string> = {
   'official.copyFailed': 'Chưa sao chép được',
   'official.note':
     'Danh sách do người làm LinkSentry tự đối chiếu với trang của từng nơi, có thể thiếu hoặc cũ. Tên miền đúng cũng không có nghĩa là mọi nội dung ở đó đều đáng tin.',
+  'official.mentioned.title': 'Muốn hỏi lại nơi được nhắc tên?',
+  'official.mentioned.advice':
+    'Tin có nhắc tên không có nghĩa là họ gửi. Hãy dùng địa chỉ hoặc số ở đây, đừng dùng link hay số trong tin.',
   'official.hint': 'Bạn đang tìm nơi này? Hãy tự gõ tên miền chính thức:',
   'official.all': 'Xem tất cả tên miền chính thức',
   'recent.heading': 'Đã kiểm tra trên máy này ({count})',

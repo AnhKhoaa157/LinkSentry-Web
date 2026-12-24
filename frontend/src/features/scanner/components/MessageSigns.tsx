@@ -34,9 +34,9 @@ export function MessageSigns({ signs, quotes = {}, helpLink, payLink, storyLink 
                 {t(`scanner.signs.${sign}.advice`)} {storyLink?.(sign, t(`scanner.signs.${sign}.what`))}
                 {quotes[sign] === undefined ? null : (
                   <q className="body-muted mt-0.5 block text-xs leading-5 wrap-anywhere italic">
-                    {quotes[sign].before}{' '}
-                    <strong className="text-content-primary">{quotes[sign].words}</strong>{' '}
-                    {quotes[sign].after}
+                    {quotes[sign].before === '' ? null : `${quotes[sign].before} `}
+                    <strong className="text-content-primary">{quotes[sign].words}</strong>
+                    {quotes[sign].after === '' ? null : ` ${quotes[sign].after}`}
                   </q>
                 )}
               </li>
