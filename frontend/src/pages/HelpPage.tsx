@@ -9,16 +9,8 @@ import { LossReport } from '@/features/help/LossReport';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
 
-/** What happened, in the order it gets worse, and what to do about it, most urgent first. */
+/** What happened, the ones where minutes count first, and what to do about it in that order. */
 const SITUATIONS = [
-  { id: 'opened', steps: ['help.opened.1', 'help.opened.2', 'help.opened.3'] },
-  { id: 'typed', steps: ['help.typed.1', 'help.typed.2', 'help.typed.3', 'help.typed.4'] },
-  { id: 'sim', steps: ['help.sim.1', 'help.sim.2', 'help.sim.3', 'help.sim.4'] },
-  {
-    id: 'account',
-    steps: ['help.account.1', 'help.account.2', 'help.account.3', 'help.account.4', 'help.account.5'],
-  },
-  { id: 'identity', steps: ['help.identity.1', 'help.identity.2', 'help.identity.3', 'help.identity.4'] },
   { id: 'paid', steps: ['help.paid.1', 'help.paid.2', 'help.paid.3', 'help.paid.4', 'help.paid.5'] },
   {
     id: 'installed',
@@ -30,6 +22,14 @@ const SITUATIONS = [
       'help.installed.5',
     ],
   },
+  { id: 'typed', steps: ['help.typed.1', 'help.typed.2', 'help.typed.3', 'help.typed.4'] },
+  { id: 'sim', steps: ['help.sim.1', 'help.sim.2', 'help.sim.3', 'help.sim.4'] },
+  {
+    id: 'account',
+    steps: ['help.account.1', 'help.account.2', 'help.account.3', 'help.account.4', 'help.account.5'],
+  },
+  { id: 'identity', steps: ['help.identity.1', 'help.identity.2', 'help.identity.3', 'help.identity.4'] },
+  { id: 'opened', steps: ['help.opened.1', 'help.opened.2', 'help.opened.3'] },
 ] as const satisfies ReadonlyArray<{ id: string; steps: readonly TranslationKey[] }>;
 
 const CONTACTS = ['help.contact.bank', 'help.contact.police', 'help.contact.156'] as const;

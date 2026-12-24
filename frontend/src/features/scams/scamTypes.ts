@@ -9,8 +9,12 @@ interface ScamCopy {
   readonly advice: string;
 }
 
+/** Someone posing as an office or a person you know; easy money; buying and selling; chats and accounts. */
+export const SCAM_GROUPS = ['posing', 'money', 'trade', 'online'] as const;
+
 interface ScamType {
   readonly id: string;
+  readonly group: (typeof SCAM_GROUPS)[number];
   /** A made-up message in Vietnamese, as people here receive it. Its domain belongs to no real company. */
   readonly sample: string;
   readonly copy: Readonly<Record<Locale, ScamCopy>>;
@@ -20,6 +24,7 @@ interface ScamType {
 export const SCAM_TYPES: readonly ScamType[] = [
   {
     id: 'police',
+    group: 'posing',
     sample:
       'Tôi là cán bộ công an phường. Tài khoản của anh liên quan đến vụ án rửa tiền. Anh cài đặt ứng dụng theo link https://vneid.cap-nhat-dinh-danh.top/tai và không được nói với ai.',
     copy: {
@@ -49,6 +54,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'bank',
+    group: 'posing',
     sample:
       'Vietcombank: Tài khoản của quý khách bị đăng nhập trên thiết bị lạ. Nếu không phải quý khách, vui lòng truy cập https://vietcombank.huy-dang-nhap.top/otp và nhập mã OTP để hủy.',
     copy: {
@@ -79,6 +85,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'delivery',
+    group: 'posing',
     sample:
       'Shipper giao hàng không gặp anh nên em gửi đồ ở nhà bên. Anh chuyển khoản 38k vào số tài khoản này giúp em nhé.',
     copy: {
@@ -108,6 +115,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'refund',
+    group: 'posing',
     sample:
       'Em bên chăm sóc khách hàng của sàn. Đơn của chị bị lỗi nên được hoàn tiền gấp đôi. Chị kết bạn Zalo em rồi đọc mã OTP để em kích hoạt lệnh hoàn tiền.',
     copy: {
@@ -139,6 +147,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'job',
+    group: 'money',
     sample:
       'Shopee tuyển cộng tác viên làm việc tại nhà, việc nhẹ lương cao 500k/ngày. Kết bạn Zalo với quản lý để nhận nhiệm vụ đầu tiên.',
     copy: {
@@ -171,6 +180,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'relative',
+    group: 'posing',
     sample:
       'Mẹ ơi con đây, điện thoại con hỏng nên nhắn bằng số này. Mẹ chuyển gấp cho con 5 triệu đóng tiền viện phí, đừng nói với bố nhé.',
     copy: {
@@ -200,6 +210,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'prize',
+    group: 'money',
     sample:
       'Chúc mừng bạn đã trúng thưởng xe máy SH! Truy cập https://tri-an.nhan-qua-cuoi-nam.vip/sh và đóng phí hồ sơ để nhận giải trong hôm nay.',
     copy: {
@@ -228,6 +239,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'invest',
+    group: 'money',
     sample:
       'Tham gia nhóm Zalo để được chuyên gia đọc lệnh, cam kết lãi 30% mỗi tháng. Chỉ cần nạp 2 triệu là bắt đầu có lợi nhuận.',
     copy: {
@@ -257,6 +269,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'loan',
+    group: 'money',
     sample:
       'Vay nhanh 50 triệu không thế chấp, giải ngân trong 5 phút. Anh chuyển phí hồ sơ 1 triệu trước để bên em duyệt nhé.',
     copy: {
@@ -286,6 +299,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'utility',
+    group: 'posing',
     sample:
       'Nhân viên điện lực thông báo: nhà anh chưa thanh toán tiền điện, sẽ bị cắt điện sau 2 giờ. Vui lòng kết bạn Zalo để được hướng dẫn cài ứng dụng thanh toán.',
     copy: {
@@ -317,6 +331,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'hospital',
+    group: 'posing',
     sample:
       'Con anh bị tai nạn ở trường, đang cấp cứu trong bệnh viện. Anh chuyển khoản gấp 20 triệu tiền viện phí để bác sĩ mổ ngay.',
     copy: {
@@ -348,6 +363,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'shop',
+    group: 'trade',
     sample:
       'Xả kho cuối năm, nồi chiên chính hãng còn 199k, chỉ còn 5 suất. Đặt tại https://dien-may-xa-kho.top, chuyển khoản trước để giữ giá, không ship COD.',
     copy: {
@@ -379,6 +395,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'ticket',
+    group: 'trade',
     sample:
       'Vé máy bay Tết giá rẻ, chỉ còn 3 suất. Anh chuyển khoản trước 50% giữ chỗ trong hôm nay, tối em gửi mã vé.',
     copy: {
@@ -410,6 +427,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'romance',
+    group: 'online',
     sample:
       'Anh gửi quà từ nước ngoài về tặng em, trong đó có nhiều tiền. Hải quan đang giữ, em đóng phí thông quan 15 triệu giúp anh nhé.',
     copy: {
@@ -440,6 +458,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'buyer',
+    group: 'trade',
     sample:
       'Chị ơi em đã chuyển khoản mua hàng rồi ạ. Chị bấm https://nhan-tien-nhanh.top/nhan rồi đăng nhập ngân hàng để nhận tiền giúp em.',
     copy: {
@@ -470,6 +489,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'receipt',
+    group: 'trade',
     sample:
       'Em chuyển khoản 3 triệu rồi nha shop, bill đây ạ. Ngân hàng đang lỗi nên tiền về chậm, shop giao hàng cho xe ôm giúp em ngay, em đang gấp.',
     copy: {
@@ -501,6 +521,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'vote',
+    group: 'online',
     sample:
       'Em ơi bình chọn cho bé nhà chị thi vẽ với nhé. Em vào https://binhchon-betho.top/vote rồi đăng nhập Facebook để bỏ phiếu.',
     copy: {
@@ -530,6 +551,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'malware',
+    group: 'online',
     sample:
       'Mời anh chị dự tiệc cưới của hai cháu. Thiệp có bản đồ và giờ đón khách, anh chị tải tệp thiepmoi.apk về mở giúp nhé.',
     copy: {
@@ -561,6 +583,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'qrlogin',
+    group: 'online',
     sample:
       'Chị ơi em đang thi giải thưởng của trường, chị mở Zalo quét giúp em mã QR này với, chỉ 5 giây thôi ạ. Mã sắp hết hạn rồi chị.',
     copy: {
@@ -592,6 +615,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'sextortion',
+    group: 'online',
     sample:
       'Anh đã quay lại cuộc gọi video nhạy cảm của em. Chuyển 20 triệu trong hôm nay, không anh phát tán clip cho gia đình và đồng nghiệp.',
     copy: {
@@ -623,6 +647,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'account',
+    group: 'money',
     sample:
       'Bên em thuê lại tài khoản ngân hàng không dùng, trả 1 triệu mỗi tháng. Anh chỉ cần mở tài khoản rồi giao thẻ và mã đăng nhập cho em.',
     copy: {
@@ -654,6 +679,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'sim',
+    group: 'posing',
     sample:
       'Em gọi từ nhà mạng, thuê bao của anh chưa chính chủ, sẽ bị khóa hai chiều sau 2 giờ. Anh làm theo em hướng dẫn để xác thực khuôn mặt ngay nhé.',
     copy: {
@@ -689,6 +715,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'benefit',
+    group: 'posing',
     sample:
       'Công đoàn thông báo: đoàn viên đăng ký nhận hỗ trợ Tết 1.500.000đ tại link sau, đăng nhập tài khoản ngân hàng để nhận tiền. Hạn cuối hôm nay.',
     copy: {
@@ -720,6 +747,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
   },
   {
     id: 'recovery',
+    group: 'money',
     sample:
       'Văn phòng luật nhận lấy lại tiền bị lừa đảo qua mạng, cam kết thu hồi 100%. Anh đóng phí hồ sơ 2 triệu trước để bên em làm việc với ngân hàng.',
     copy: {

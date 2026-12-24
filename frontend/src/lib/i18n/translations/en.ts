@@ -32,6 +32,12 @@ export const en = {
     'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
   'scams.search': 'Search by a word in your message',
   'scams.placeholder': 'For example: shipper, vote, prize',
+  'scams.group': 'Kinds of scams',
+  'scams.group.all': 'All',
+  'scams.group.posing': 'Posing as someone',
+  'scams.group.money': 'Easy money, loans',
+  'scams.group.trade': 'Buying, selling',
+  'scams.group.online': 'Chats, accounts',
   'scams.count': '{count} scams.',
   'scams.none':
     'Nothing matches. Try another word, or paste the whole message into the checker on the home page.',
