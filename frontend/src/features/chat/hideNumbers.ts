@@ -29,6 +29,16 @@ const PASSWORD_NEARBY = new RegExp(
   `(${PASSWORD_NAME}(?:[ \\t]+[\\p{L}\\d]+){0,6}?[ \\t]+)((?=\\S*\\p{L})(?=\\S*[\\d@#$%^&*_+])\\S{5,64})`,
   'giu',
 );
+/** "mật khẩu của tôi là hoahong": the word after "là", when it is no word that a sentence goes on with. */
+const PASSWORD_AS_WORD = new RegExp(
+  `(${PASSWORD_NAME}(?:[ \\t]+[\\p{L}\\d]+){0,5}?[ \\t]+(là|la|is|was)[ \\t]+)(\\p{L}{4,64})(?!\\p{L})`,
+  'giu',
+);
+/** One syllable without its accents. Vietnamese writes a space between them, so longer words stand out. */
+const SYLLABLE =
+  /^(?:ngh|ng|nh|ph|th|tr|ch|kh|gh|gi|qu|[bcdghklmnprstvx])?[aeiouy]{1,3}(?:ch|ng|nh|[cmnpt])?$/;
+const AFTER_IS =
+  /^(?:wrong|(?:in)?correct|required|needed|weak|strong|safe|leaked|stolen|compromised|exposed|expired|shared|saved|still|already|being|also|gone|used|reused|what|this|that|they|just|only|very|really|there|known|public|different)$/;
 /** "500k", "20tr", "8h30" and "24h" mix them too. */
 const AMOUNT_OR_TIME = /^\d[\d.,]*\p{L}{1,5}\d{0,2}[.,;!?)]*$/u;
 /** An account number shorter than the ones that {@link LONG_NUMBER} takes. */
@@ -51,6 +61,9 @@ export function hideNumbers(text: string): string {
       .normalize('NFKC')
       .replace(PASSWORD_AFTER_COLON, hidePassword)
       .replace(PASSWORD_NEARBY, hidePassword)
+      .replace(PASSWORD_AS_WORD, (whole, before: string, verb: string, word: string) =>
+        isOrdinaryWord(word, verb) ? whole : `${before}***`,
+      )
       .replace(SHORT_ACCOUNT, '$1$2***')
       .replace(NUMBER_WITH_DOTS, '***')
       .replace(AREA_CODE, '***')
@@ -64,6 +77,11 @@ export function hideNumbers(text: string): string {
       .replace(CODE_BEFORE_NAME, '***')
       .replace(CODE, '$1***')
   );
+}
+
+function isOrdinaryWord(word: string, verb: string): boolean {
+  const plain = word.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+  return /^l/i.test(verb) ? SYLLABLE.test(plain) : AFTER_IS.test(plain);
 }
 
 function hidePassword(whole: string, before: string, password: string): string {

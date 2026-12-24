@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { messageSigns } from '@/features/scanner/messageSigns';
+import { messageSigns, readMessage } from '@/features/scanner/messageSigns';
 
 describe('messageSigns', () => {
   it.each([
@@ -293,4 +293,34 @@ describe('newer tricks', () => {
     'Chụp cho mẹ hai mặt áo để mẹ xem vải thế nào',
     'Muốn xoá ảnh cũ thì vào cài đặt máy nhé mẹ',
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
+});
+
+describe('readMessage', () => {
+  it('quotes what each sign was seen in, as it was written', () => {
+    const { signs, quotes } = readMessage(
+      'Vietcombank: Tài khoản của quý khách bị tạm khoá. Truy cập vcb-xacthuc.top để xác minh, nhập mã O.T.P',
+    );
+    expect(signs).toEqual(['secret', 'login', 'threat']);
+    expect(quotes).toEqual({
+      secret: 'nhập mã O.T.P',
+      login: 'Truy cập (link) để xác minh',
+      threat: 'Tài khoản của quý khách bị tạm khoá',
+    });
+  });
+
+  it('cuts a long sentence around the words that matter', () => {
+    const filler = 'hôm nay trời đẹp nên cả nhà mình đi chơi rồi ăn cơm ở quán gần nhà bà ngoại';
+    const { quotes } = readMessage(
+      `${filler} ${filler} nhớ chuyển khoản gấp cho con nhé ${filler} ${filler}`,
+    );
+    expect(quotes.pay).toMatch(/^… .*chuyển khoản gấp cho con.* …$/);
+    expect(quotes.pay?.split(' ').length).toBeLessThanOrEqual(20);
+  });
+
+  it('quotes nothing for a sign of the link itself', () => {
+    expect(readMessage('https://vietcombank.com.vn@evil.top')).toEqual({
+      signs: ['nameBeforeHost'],
+      quotes: {},
+    });
+  });
 });
