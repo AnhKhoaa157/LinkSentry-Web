@@ -1,7 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from 'axios';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,6 +9,7 @@ import { adminApiClient } from '@/features/admin/api/adminClient';
 import { createQueryClient } from '@/lib/api/queryClient';
 import { ADMIN_UNAUTHORIZED_EVENT } from '@/features/admin/sessionStorage';
 import { ThemeProvider } from '@/lib/theme/ThemeProvider';
+import { failure } from '@/test/failure';
 
 function renderAdminApp(route: string) {
   const queryClient = createQueryClient();
@@ -61,18 +61,9 @@ describe('AdminApp routing and session handling', () => {
   });
 
   it('shows a safe error and never reveals whether the username exists on invalid login', async () => {
-    vi.spyOn(adminApiClient, 'post').mockImplementation(() => {
-      const config = { headers: new AxiosHeaders() } as InternalAxiosRequestConfig;
-      return Promise.reject(
-        new AxiosError('Unauthorized', 'ERR_BAD_REQUEST', config, null, {
-          status: 401,
-          statusText: 'Unauthorized',
-          headers: new AxiosHeaders(),
-          config,
-          data: { code: 'INVALID_CREDENTIALS', message: 'Username or password is incorrect.' },
-        }),
-      );
-    });
+    vi.spyOn(adminApiClient, 'post').mockRejectedValue(
+      failure(401, { code: 'INVALID_CREDENTIALS', message: 'Username or password is incorrect.' }),
+    );
     const user = userEvent.setup();
     renderAdminApp('/login');
 

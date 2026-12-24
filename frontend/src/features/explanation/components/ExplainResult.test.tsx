@@ -1,7 +1,6 @@
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders } from 'axios';
 import type { ReactElement, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,19 +15,9 @@ import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 import { ThemeProvider } from '@/lib/theme/ThemeProvider';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { failure } from '@/test/failure';
 
 const SCAN_ID = '2ce16fb9-d52d-4310-8d45-a4e48f31889e';
-
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
-}
 
 function structuredResponse(overrides?: {
   riskLevel?: string;
@@ -217,7 +206,7 @@ describe('ExplainResult', () => {
 
   it('shows a safe error message and lets the user retry when the feature is unavailable', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(503, {
+      failure(503, {
         code: 'AI_EXPLANATION_UNAVAILABLE',
         message: 'AI explanation is not available right now.',
         traceId: 'trace-1',
@@ -234,7 +223,7 @@ describe('ExplainResult', () => {
 
   it('never shows vendor or trace detail in the error state', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(500, {
+      failure(500, {
         code: 'INTERNAL_ERROR',
         message: 'The request could not be completed. Please try again later.',
         traceId: 'trace-2',
@@ -254,7 +243,7 @@ describe('ExplainResult', () => {
     const postSpy = vi
       .spyOn(apiClient, 'post')
       .mockRejectedValueOnce(
-        axiosErrorWithResponse(503, {
+        failure(503, {
           code: 'AI_EXPLANATION_UNAVAILABLE',
           message: 'AI explanation is not available right now.',
         }),
@@ -337,7 +326,7 @@ describe('ExplainResult', () => {
     const queryClient = createQueryClient();
     vi.spyOn(queryClient, 'removeQueries').mockImplementation(() => undefined);
     const postSpy = vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(503, {
+      failure(503, {
         code: 'AI_EXPLANATION_UNAVAILABLE',
         message: 'AI explanation is not available right now.',
       }),
@@ -374,7 +363,7 @@ describe('ExplainResult', () => {
     const postSpy = vi
       .spyOn(apiClient, 'post')
       .mockRejectedValueOnce(
-        axiosErrorWithResponse(503, {
+        failure(503, {
           code: 'AI_EXPLANATION_UNAVAILABLE',
           message: 'AI explanation is not available right now.',
         }),

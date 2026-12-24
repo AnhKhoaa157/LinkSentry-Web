@@ -1,9 +1,14 @@
-import axios, { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { apiClient } from '@/lib/api/client';
-import { markServerAnswered, markServerSilent } from '@/lib/api/serverWake';
+import { markServerAnswered, markServerSilent, probeClient } from '@/lib/api/serverWake';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
+
+const answer = (status: number, body: unknown) =>
+  new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
+const server = (respond: () => Response = () => answer(200, { ok: true })) =>
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async () => respond());
+const headersOf = (sent: ReturnType<typeof server>) => new Headers(sent.mock.calls[0]?.[1]?.headers);
 
 describe('apiClient device credential boundary', () => {
   beforeEach(() => {
@@ -14,51 +19,26 @@ describe('apiClient device credential boundary', () => {
 
   it('attaches the stored device credential as Authorization: Device <credential>', async () => {
     await deviceCredentialStorage.set('test-only-credential');
-    let observedAuthorization: string | undefined;
-    const adapter: AxiosAdapter = async (config) => {
-      const authorization = config.headers.get('Authorization');
-      observedAuthorization = typeof authorization === 'string' ? authorization : undefined;
-      return {
-        data: { ok: true },
-        status: 200,
-        statusText: 'OK',
-        headers: new AxiosHeaders(),
-        config,
-      };
-    };
+    const sent = server();
 
-    await apiClient.get('/api/v1/devices/me', { adapter });
+    await apiClient.get('/api/v1/devices/me');
 
-    expect(observedAuthorization).toBe('Device test-only-credential');
+    expect(headersOf(sent).get('Authorization')).toBe('Device test-only-credential');
   });
 
   it('sends no Authorization header at all when no credential is stored', async () => {
-    let observedAuthorization: string | undefined;
-    const adapter: AxiosAdapter = async (config) => {
-      observedAuthorization = config.headers.get('Authorization') as string | undefined;
-      return { data: {}, status: 200, statusText: 'OK', headers: new AxiosHeaders(), config };
-    };
+    const sent = server();
 
-    await apiClient.post('/api/v1/scans', { url: 'https://example.com/' }, { adapter });
+    await apiClient.post('/api/v1/scans', { url: 'https://example.com/' });
 
-    expect(observedAuthorization).toBeUndefined();
+    expect(headersOf(sent).has('Authorization')).toBe(false);
   });
 
   it('never clears the stored credential on a 401 — an unlicensed device is a normal, not an error, state', async () => {
     await deviceCredentialStorage.set('test-only-credential');
-    const adapter: AxiosAdapter = async (config) => {
-      throw new AxiosError('Unauthorized', 'ERR_BAD_REQUEST', config, null, {
-        status: 401,
-        statusText: 'Unauthorized',
-        headers: new AxiosHeaders(),
-        config,
-        data: { code: 'UNAUTHORIZED', message: 'Authentication is required.' },
-      });
-    };
+    server(() => answer(401, { code: 'UNAUTHORIZED', message: 'Authentication is required.' }));
 
-    await expect(
-      apiClient.get('/api/v1/scans/2ce16fb9-d52d-4310-8d45-a4e48f31889e', { adapter }),
-    ).rejects.toMatchObject({
+    await expect(apiClient.get('/api/v1/scans/2ce16fb9-d52d-4310-8d45-a4e48f31889e')).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
       isNetworkError: false,
     });
@@ -70,19 +50,11 @@ describe('apiClient device credential boundary', () => {
     const credential = 'test-only-credential';
     const rawUrl = 'https://user:password@example.com/account?token=query-sentinel#fragment-sentinel';
     await deviceCredentialStorage.set(credential);
-    const adapter: AxiosAdapter = async (config) => {
-      throw new AxiosError('Request failed', 'ERR_BAD_RESPONSE', config, null, {
-        status: 500,
-        statusText: 'Server Error',
-        headers: new AxiosHeaders(),
-        config,
-        data: { code: 'INTERNAL_ERROR', message: 'safe message' },
-      });
-    };
+    server(() => answer(500, { code: 'INTERNAL_ERROR', message: 'safe message' }));
 
     let caught: unknown;
     try {
-      await apiClient.post('/api/v1/scans', { url: rawUrl }, { adapter });
+      await apiClient.post('/api/v1/scans', { url: rawUrl });
     } catch (error) {
       caught = error;
     }
@@ -97,14 +69,6 @@ describe('apiClient device credential boundary', () => {
 });
 
 describe('apiClient and a sleeping server', () => {
-  const ok: AxiosAdapter = async (config) => ({
-    data: { ok: true },
-    status: 200,
-    statusText: 'OK',
-    headers: new AxiosHeaders(),
-    config,
-  });
-
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
@@ -113,44 +77,44 @@ describe('apiClient and a sleeping server', () => {
 
   it('sends a request once, only after the server is up, with the credential stored by then', async () => {
     let wake: (() => void) | undefined;
-    vi.spyOn(axios, 'get').mockReturnValue(
+    vi.spyOn(probeClient, 'get').mockReturnValue(
       new Promise((resolve) => {
         wake = () => resolve({ data: { status: 'UP' } });
       }),
     );
-    const adapter = vi.fn(ok);
+    const sent = server();
 
-    const request = apiClient.post('/api/v1/scans', { url: 'https://example.com/' }, { adapter });
+    const request = apiClient.post('/api/v1/scans', { url: 'https://example.com/' });
     await Promise.resolve();
-    expect(adapter).not.toHaveBeenCalled();
+    expect(sent).not.toHaveBeenCalled();
 
     await deviceCredentialStorage.set('credential-from-meanwhile');
     wake?.();
     await request;
-    expect(adapter).toHaveBeenCalledOnce();
-    expect(adapter.mock.calls[0]?.[0].headers.get('Authorization')).toBe('Device credential-from-meanwhile');
+    expect(sent).toHaveBeenCalledOnce();
+    expect(headersOf(sent).get('Authorization')).toBe('Device credential-from-meanwhile');
   });
 
   it.each([
-    ['no answer', undefined],
-    ['an answer from the host instead of the API', '<html>502 Bad Gateway</html>'],
-  ])('checks the server again after %s, and never repeats the failed request itself', async (_, body) => {
-    const health = vi.spyOn(axios, 'get').mockResolvedValue({ data: { status: 'UP' } });
-    const failing = vi.fn<AxiosAdapter>(async (config) => {
-      const response =
-        body === undefined
-          ? undefined
-          : { status: 502, statusText: 'Bad Gateway', headers: new AxiosHeaders(), config, data: body };
-      throw new AxiosError('Request failed', AxiosError.ERR_NETWORK, config, null, response);
-    });
+    [
+      'no answer',
+      () => {
+        throw new TypeError('Failed to fetch');
+      },
+    ],
+    ['an answer from the host instead of the API', () => answer(502, '<html>502 Bad Gateway</html>')],
+  ])('checks the server again after %s, and never repeats the failed request itself', async (_, respond) => {
+    const health = vi.spyOn(probeClient, 'get').mockResolvedValue({ data: { status: 'UP' } });
+    const sent = server(respond);
     markServerAnswered();
 
-    await expect(apiClient.post('/api/v1/scans', {}, { adapter: failing })).rejects.toBeDefined();
-    expect(failing).toHaveBeenCalledOnce();
+    await expect(apiClient.post('/api/v1/scans', {})).rejects.toBeDefined();
+    expect(sent).toHaveBeenCalledOnce();
     expect(health).not.toHaveBeenCalled();
 
-    await apiClient.get('/api/v1/devices/me', { adapter: ok });
-    await apiClient.get('/api/v1/devices/me', { adapter: ok });
+    server();
+    await apiClient.get('/api/v1/devices/me');
+    await apiClient.get('/api/v1/devices/me');
     expect(health).toHaveBeenCalledOnce();
   });
 });

@@ -1,13 +1,20 @@
 import { useState } from 'react';
 
 import { dialLink, HOTLINES } from '@/features/official/hotlines';
+import { OFFICIAL_SITES } from '@/features/official/officialSites';
 import { useLocale } from '@/lib/i18n/useLocale';
+
+const MONEY_IDS = new Set(
+  OFFICIAL_SITES.filter(({ group }) => group === 'bank' || group === 'pay').map(({ id }) => id),
+);
+/** The page is for someone who may have just lost money, so a parcel firm would only be in the way. */
+const BANKS_AND_WALLETS = HOTLINES.filter(({ id }) => MONEY_IDS.has(id));
 
 /** The first thing to do after a loss, without a search that could turn up a false hotline. */
 export function BankHotline() {
   const { t } = useLocale();
   const [chosen, setChosen] = useState('');
-  const hotline = HOTLINES.find(({ id }) => id === chosen);
+  const hotline = BANKS_AND_WALLETS.find(({ id }) => id === chosen);
 
   return (
     <section aria-labelledby="hotline-heading" className="surface-panel p-5 sm:p-6">
@@ -26,7 +33,7 @@ export function BankHotline() {
             className="ui-input mt-2 min-h-12 px-4 text-base"
           >
             <option value="">{t('hotline.none')}</option>
-            {HOTLINES.map(({ id, name }) => (
+            {BANKS_AND_WALLETS.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
               </option>

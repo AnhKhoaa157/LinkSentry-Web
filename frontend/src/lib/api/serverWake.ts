@@ -1,6 +1,6 @@
-import axios, { AxiosError } from 'axios';
 import { useSyncExternalStore } from 'react';
 
+import { createHttpClient, HttpError } from '@/lib/api/http';
 import { env } from '@/lib/config/env';
 
 /**
@@ -69,17 +69,19 @@ async function pollUntilAwake(): Promise<void> {
       // A phone can suspend the page for a long time; that is not time spent waiting.
       waited += Math.min(Date.now() - attemptAt, PROBE_TIMEOUT_MS + PROBE_PAUSE_MS);
     }
-    throw new AxiosError('Network Error', AxiosError.ERR_NETWORK);
+    throw new HttpError();
   } finally {
     clearTimeout(notice);
     setWakingSince(null);
   }
 }
 
-/** Uses bare Axios: the shared client would wait for the server before asking whether it is up. */
+/** Not the shared client, which would wait for the server before asking whether it is up. */
+export const probeClient = createHttpClient({ baseUrl: env.apiBaseUrl });
+
 async function isHealthy(): Promise<boolean> {
   try {
-    const { data } = await axios.get<{ status?: unknown } | null>(env.apiBaseUrl + '/api/v1/health', {
+    const { data } = await probeClient.get<{ status?: unknown } | null>('/api/v1/health', {
       timeout: PROBE_TIMEOUT_MS,
     });
     return data?.status === 'UP';

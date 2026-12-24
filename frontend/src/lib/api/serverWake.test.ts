@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import axios, { AxiosError } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -10,9 +9,11 @@ import {
   useServerWakingSince,
   waitForServer,
 } from '@/lib/api/serverWake';
+import { HttpError } from '@/lib/api/http';
+import { probeClient } from '@/lib/api/serverWake';
 
 const UP = { data: { status: 'UP', service: 'linksentry-api' } };
-const NO_ANSWER = new AxiosError('Network Error', AxiosError.ERR_NETWORK);
+const NO_ANSWER = new HttpError();
 
 describe('waitForServer', () => {
   beforeEach(() => {
@@ -26,7 +27,7 @@ describe('waitForServer', () => {
   });
 
   it('does not ask again while the server has answered recently', async () => {
-    const health = vi.spyOn(axios, 'get').mockResolvedValue(UP);
+    const health = vi.spyOn(probeClient, 'get').mockResolvedValue(UP);
 
     markServerAnswered();
     await waitForServer();
@@ -40,7 +41,7 @@ describe('waitForServer', () => {
 
   it('asks until the API itself answers, once for every caller, and shows since when it waits', async () => {
     const health = vi
-      .spyOn(axios, 'get')
+      .spyOn(probeClient, 'get')
       .mockRejectedValueOnce(NO_ANSWER)
       .mockResolvedValueOnce({ data: '<html>Starting…</html>' })
       .mockResolvedValue(UP);
@@ -62,7 +63,7 @@ describe('waitForServer', () => {
   });
 
   it('shows nothing for a server that is only a little slow', async () => {
-    vi.spyOn(axios, 'get').mockImplementation(
+    vi.spyOn(probeClient, 'get').mockImplementation(
       () => new Promise((resolve) => setTimeout(() => resolve(UP), NOTICE_AFTER_MS - 1)),
     );
     const { result } = renderHook(() => useServerWakingSince());
@@ -75,9 +76,9 @@ describe('waitForServer', () => {
   });
 
   it('fails like a network error once it has waited long enough, and a later call tries again', async () => {
-    const health = vi.spyOn(axios, 'get').mockRejectedValue(NO_ANSWER);
+    const health = vi.spyOn(probeClient, 'get').mockRejectedValue(NO_ANSWER);
 
-    const failed = expect(waitForServer()).rejects.toMatchObject({ code: AxiosError.ERR_NETWORK });
+    const failed = expect(waitForServer()).rejects.toBeInstanceOf(HttpError);
     await vi.advanceTimersByTimeAsync(GIVE_UP_AFTER_MS);
     await failed;
 
@@ -86,7 +87,7 @@ describe('waitForServer', () => {
   });
 
   it('does not count the time a phone kept the page suspended', async () => {
-    const health = vi.spyOn(axios, 'get').mockRejectedValue(NO_ANSWER);
+    const health = vi.spyOn(probeClient, 'get').mockRejectedValue(NO_ANSWER);
     const settled = vi.fn();
     void waitForServer().then(settled, settled);
 

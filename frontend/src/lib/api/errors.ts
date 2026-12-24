@@ -1,5 +1,6 @@
-import { AxiosError } from 'axios';
 import * as z from 'zod/mini';
+
+import { HttpError } from '@/lib/api/http';
 
 /** The backend's error envelope. Mirrors docs/API_CONTRACT.md. */
 export const apiErrorSchema = z.object({
@@ -46,7 +47,7 @@ export function fromApiError({ message, code, fieldErrors }: ApiError): Normaliz
 /**
  * Turns anything a failed request can throw into one predictable shape.
  *
- * Components should never inspect an `AxiosError` directly: doing so leaks HTTP
+ * Components should never inspect an `HttpError` directly: doing so leaks HTTP
  * detail into the view layer and makes every error branch a special case.
  */
 export function normalizeApiError(error: unknown): NormalizedApiError {
@@ -54,7 +55,7 @@ export function normalizeApiError(error: unknown): NormalizedApiError {
     return error;
   }
 
-  if (error instanceof AxiosError) {
+  if (error instanceof HttpError) {
     if (!error.response) {
       return {
         message: NETWORK_MESSAGE,

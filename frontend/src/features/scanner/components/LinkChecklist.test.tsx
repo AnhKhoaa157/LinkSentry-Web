@@ -1,12 +1,13 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { bootstrapDevice } from '@/features/license/api/device';
 import { apiClient } from '@/lib/api/client';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { HttpError } from '@/lib/api/http';
+import { failure } from '@/test/failure';
 
 function scanData(input: string) {
   return {
@@ -35,17 +36,6 @@ function batchResponse(results: unknown[]) {
 
 function completeItem(index: number, input: string) {
   return { index, status: 'COMPLETE', result: scanData(input) };
-}
-
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
 }
 
 const checkButton = () => screen.getByRole('button', { name: /^Check \d+ link/ });
@@ -182,7 +172,7 @@ describe('LinkChecklist', () => {
   });
 
   it('repeats a failed installation setup before it sends the links, then shows the results', async () => {
-    vi.mocked(bootstrapDevice).mockRejectedValueOnce(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    vi.mocked(bootstrapDevice).mockRejectedValueOnce(new HttpError());
     const postSpy = vi
       .spyOn(apiClient, 'post')
       .mockResolvedValueOnce({ data: batchResponse([completeItem(0, 'https://redacted.invalid/first')]) });
@@ -201,7 +191,7 @@ describe('LinkChecklist', () => {
 
   it('marks every link failed when the request itself fails, and lets it be repeated', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValueOnce(
-      axiosErrorWithResponse(503, {
+      failure(503, {
         code: 'TRIAL_QUOTA_UNAVAILABLE',
         message: 'The trial scan quota is temporarily unavailable. Please try again shortly.',
         traceId: 'trace-quota',
