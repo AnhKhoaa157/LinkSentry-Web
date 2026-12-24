@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { Card } from '@/components/ui/Card';
 import { ShareLink } from '@/components/ui/ShareLink';
+import { LossReport } from '@/features/help/LossReport';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -75,6 +76,7 @@ export function HelpPage() {
               <li key={step}>{t(step)}</li>
             ))}
           </ol>
+          {id === 'paid' ? <LossReport /> : null}
           <div className="mt-5">
             <ShareLink path={`/help#${id}`} title={t(`help.${id}.title`)} />
           </div>

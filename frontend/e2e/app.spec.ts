@@ -121,6 +121,12 @@ test('jumps to a part of the help page', async ({ page }) => {
   await page.getByRole('link', { name: 'Đã chuyển tiền' }).click();
   await expectBelowHeader(page, page.locator('#paid'));
 
+  // What was typed for the bank makes one text, and nothing of it is sent.
+  await page.getByText('Soạn sẵn nội dung báo ngân hàng và công an').click();
+  await page.getByLabel('Số tiền').fill('5.000.000đ');
+  await expect(page.getByText('Số tiền: 5.000.000đ')).toBeVisible();
+  await expectAccessible(page);
+
   // The address someone was sent opens the same part.
   await page.goto('about:blank');
   await page.goto('/help#installed');
