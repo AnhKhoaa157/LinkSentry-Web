@@ -327,8 +327,9 @@ export const vi: Record<TranslationKey, string> = {
     'Đừng chuyển tiền, vì họ sẽ đòi tiếp. Hãy giữ lại tin nhắn và báo công an.',
   'scanner.signs.login.what': 'Tin bảo bạn đăng nhập, xác minh, cập nhật hoặc hủy qua link.',
   'scanner.signs.login.advice': 'Hãy tự mở ứng dụng chính thức thay vì bấm link.',
-  'scanner.signs.app.what': 'Tin bảo bạn cài ứng dụng hoặc mở tệp.',
-  'scanner.signs.app.advice': 'Chỉ cài ứng dụng từ App Store hoặc Google Play.',
+  'scanner.signs.app.what': 'Tin bảo bạn cài ứng dụng, mở tệp hoặc chia sẻ màn hình.',
+  'scanner.signs.app.advice':
+    'Chỉ cài ứng dụng từ App Store hoặc Google Play, và đừng cho người lạ xem màn hình.',
   'scanner.signs.pay.what': 'Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.',
   'scanner.signs.pay.advice': 'Hãy gọi hỏi lại qua số bạn đã biết từ trước.',
   'scanner.signs.hide.what': 'Tin dặn bạn giấu gia đình hoặc ngân hàng.',

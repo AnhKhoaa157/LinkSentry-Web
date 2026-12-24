@@ -336,8 +336,9 @@ export const en = {
     'Do not pay, because they will ask again. Keep the messages and tell the police.',
   'scanner.signs.login.what': 'It tells you to sign in, verify, update or cancel something through a link.',
   'scanner.signs.login.advice': 'Open the official app yourself instead of using the link.',
-  'scanner.signs.app.what': 'It tells you to install an app or open a file.',
-  'scanner.signs.app.advice': 'Install apps only from the App Store or Google Play.',
+  'scanner.signs.app.what': 'It asks you to install an app, open a file or share your screen.',
+  'scanner.signs.app.advice':
+    'Install apps only from the App Store or Google Play, and never show a stranger your screen.',
   'scanner.signs.pay.what': 'It asks for a transfer, a deposit or a fee.',
   'scanner.signs.pay.advice': 'Call back on a number you already knew.',
   'scanner.signs.hide.what': 'It tells you to keep this from your family or your bank.',

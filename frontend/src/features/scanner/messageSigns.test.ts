@@ -198,3 +198,16 @@ describe('messageSigns', () => {
     expect(messageSigns('Hay viet thu cho mailto:lan@example.com?subject=a de hoi them')).toEqual([]);
   });
 });
+
+describe('newer tricks', () => {
+  it.each([
+    ['Anh đầu tư sàn này lãi lắm, em nạp thử 500k anh chỉ cho', 'easyMoney'],
+    ['Đơn hàng giao thất bại, vui lòng thanh toán phí giao lại để nhận hàng', 'pay'],
+    ['Chia sẻ màn hình điện thoại để nhân viên hướng dẫn bạn huỷ gói trừ tiền', 'app'],
+    ['Please share your phone screen so our agent can fix your account', 'app'],
+  ])('points out %s', (text, sign) => expect(messageSigns(text)).toContain(sign));
+
+  it('leaves a work meeting alone', () => {
+    expect(messageSigns('Lát họp em chia sẻ màn hình để cả nhóm cùng xem báo cáo nhé')).toEqual([]);
+  });
+});
