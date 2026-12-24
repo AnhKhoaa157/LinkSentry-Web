@@ -22,6 +22,7 @@ const manifest = JSON.parse(readFileSync(join(publicDir, 'manifest.webmanifest')
   display: string;
   icons: ManifestIcon[];
   share_target: unknown;
+  shortcuts: { url: string; icons: ManifestIcon[] }[];
 };
 
 describe('web app manifest', () => {
@@ -52,6 +53,16 @@ describe('web app manifest', () => {
         files: [{ name: 'image', accept: ['image/*'] }],
       },
     });
+  });
+
+  it('only offers shortcuts to pages the site lists, with icons that exist', () => {
+    const sitemap = readFileSync(join(publicDir, 'sitemap.xml'), 'utf-8');
+    for (const { url, icons } of manifest.shortcuts) {
+      expect(sitemap).toContain(`.app${url}</loc>`);
+      for (const icon of icons) {
+        expect(existsSync(join(publicDir, icon.src)), icon.src).toBe(true);
+      }
+    }
   });
 
   it('is linked from index.html', () => {
