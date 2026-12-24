@@ -33,6 +33,8 @@ const SECRET =
   '(?:otp|ma (?:xac (?:thuc|nhan|minh)|bao mat|pin|cvv)|mat khau|cvv|cvc|so the|thong tin (?:the(?! thao)|dang nhap|tai khoan)|(?:2|hai) mat the|password|passcode|pin|' +
   '(?:verification|security|login) code|card number)';
 
+const OFFICE = '(?:bao hiem xa hoi|co quan thue|chi cuc thue|cong an|toa an|uy ban|phuong|dien luc|tong dai)';
+
 /**
  * Patterns for lower-case text without accents and punctuation, because scam messages are written
  * both with and without Vietnamese accents. Each clause is read on its own.
@@ -69,6 +71,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   app: anyOf(
     '(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
     'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o) (?:duong )?link',
+    'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)',
     'chia se man hinh (?:dien thoai|ung dung ngan hang)|share your (?:phone )?screen',
     'apk',
     'teamviewer|anydesk|ultraviewer',
@@ -77,6 +80,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:dat|chuyen) coc|coc (?:truoc|giu (?:cho|phong|hang)|\\d+ ?(?:k|tr|trieu|giu))|lay coc|tam ung|ung truoc|thu phi truoc|lay lai tien',
     'dua truoc cho (?:toi|em|minh|ben)|(?:trieu|tien) (?:de )?(?:boi thuong|bao lanh)',
     '(?:nop|dong) (?:giup|ho) (?:[a-z]+ )?(?:phi|thue)|chuyen khoan (?:truoc )?\\d+ (?:de )?giu (?:cho|ve|phong)',
+    'gui (?:cho )?(?:con|chau) \\d+ ?(?:trieu|tr)|bat (?:nop|dong) \\d+',
     'chuyen (?:[a-z0-9]+ ){1,5}(?:vao|qua) so (?:cua )?(?:ban|nguoi)',
     '(?<!nguoi |di |len )(?:nop|dong) (?:phi|phat|tien(?! (?:hoc|quy|nha|dien|nuoc|com)\\b)|thue)|chuyen (?:tien )?vien phi',
     'ck (?:truoc|ngay|gap|vao|giup|ho)|chuyen (?:toan bo|het)(?: so)? tien (?:[a-z]+ ){0,2}(?:vao|sang|qua|den)',
@@ -100,8 +104,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:do not|dont|never) tell (?:anyone|your (?:family|bank))|keep (?:this|it) secret',
   ),
   relative: anyOf(
-    'doi so (?:moi|dien thoai)|so (?:dien thoai )?moi cua (?:con|em|anh|chi|minh|chau)',
-    '(?:mat|hong|hu) (?:dien thoai|dt)|dien thoai (?:[a-z]+ )?(?:hong|hu|mat)',
+    'doi so (?:moi|dien thoai|roi)|so (?:dien thoai )?moi cua (?:con|em|anh|chi|minh|chau)',
+    '(?:mat|hong|hu) (?:dien thoai|dt)|dien thoai (?:(?!nen )[a-z]+ )?(?:hong|hu|mat)',
     'dang (?:o )?cap cuu|bi tai nan',
     '(?:my|is a) new number|temporary number|(?:lost|dropped|broke) my phone|had an accident',
   ),
@@ -109,6 +113,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:toi|em|anh|chi|minh|day) la (?:can bo|cong an|(?:cuc )?canh sat|toa an|nhan vien|dieu tra vien|kiem sat vien|giao dich vien)',
     'can bo (?:phuong|xa|thue|cong an|dieu tra|phu trach|[a-z]+ [a-z]+ [a-z]+ qua)',
     '(?:lien he|gap|goi|zalo|so) (?:can bo|nhan vien(?! (?:bao hanh|giao|sua|phuc vu|bao ve))|dieu tra vien)|can bo huong dan|co quan dieu tra|vien kiem sat',
+    `(?:ben ${OFFICE} (?:[a-z]+ )?day|goi tu (?:ben )?${OFFICE})`,
     '(?:ho so|vneid|can cuoc|cccd) (?:[a-z0-9]+ ){0,6}(?:sai (?:thong tin|lech)|chua (?:duoc )?dong bo)',
     '(?:this is|i am|im) (?:[a-z]+ ){0,3}(?:officer|police|support team)',
   ),

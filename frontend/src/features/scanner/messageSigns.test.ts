@@ -116,6 +116,11 @@ describe('messageSigns', () => {
       'Bưu phẩm chưa nhận liên quan tới đường dây ma túy, giữ máy để gặp điều tra viên',
       ['official', 'threat'],
     ],
+    ['Bên bảo hiểm xã hội đây ạ, bác bị trùng sổ, bác đọc số căn cước để cháu tra', ['official']],
+    ['Ngân hàng gửi quý khách ứng dụng thu thập sinh trắc học ở link bên dưới', ['app']],
+    ['Em gọi từ công an phường, anh mở app để em hướng dẫn cập nhật dữ liệu dân cư', ['official']],
+    ['Bà ơi cháu Tuấn đây, cháu đổi số rồi, bà gửi cháu 5 triệu với', ['pay', 'relative']],
+    ['Anh yêu, em kẹt ở sân bay, hải quan bắt nộp 2000 đô, anh giúp em với', ['pay']],
     ['Anh ở chiến trường Syria muốn gửi em thùng tiền giữ hộ', ['easyMoney']],
   ])('names what stands out in %j', (message, signs) => {
     expect(messageSigns(message)).toEqual(signs);
@@ -176,6 +181,11 @@ describe('messageSigns', () => {
     'Phường thông báo lịch làm căn cước cho trẻ em từ 8h sáng thứ bảy tại nhà văn hóa',
     'Hải quan giữ hàng 3 ngày rồi mới thông quan, chắc tuần sau hàng về kho',
     'Bên em đã nhận được chuyển khoản, cuối tuần giao hàng cho chị ạ',
+    'Bên phường gọi mình lên lấy căn cước rồi đó, mai đi nha',
+    'Bạn thêm mình vào nhóm lớp với, mình đổi điện thoại nên mất nhóm',
+    'Em xin số thẻ thư viện của chị để mượn sách với',
+    'Cô gửi các em app học từ vựng cô hay dùng nè, tải trên App Store',
+    'Con xin mẹ 50k mua sách bài tập ạ',
     'Anh lên nộp phạt chưa, họ làm tới 5h chiều thôi',
   ])('stays silent for %j', (message) => {
     expect(messageSigns(message)).toEqual([]);
