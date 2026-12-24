@@ -25,7 +25,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Private scan history | Implemented | Devices under the same license share retained history; 30 days for Plus, 90 for Team |
 | Browser extension | Implemented | Chrome/Edge Manifest V3 popup, plus right-click items for a link or a selected text |
 | DeepSeek advisory | Optional, disabled by default | Available only for retained scans from licensed devices |
-| Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed and long numbers and codes hidden before text reaches DeepSeek |
+| Help chatbot | Optional, disabled by default | Corner chat about LinkSentry and an attached result; links are removed and long numbers, codes and passwords hidden before text reaches DeepSeek |
 | Public list of reported sites | Implemented | Phishing.Database, downloaded daily and looked up on the server; no link is sent to it |
 | Local ML toolkit | Implemented independently | Offline train/evaluate/predict; does not affect production scores |
 | Whole-message input | Implemented | Paste or share a full SMS; the browser finds the links in it and sends only those |

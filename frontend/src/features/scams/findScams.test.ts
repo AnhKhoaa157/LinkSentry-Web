@@ -13,7 +13,13 @@ describe('findScams', () => {
 
   it('needs every word typed, and takes the start of a word', () => {
     expect(ids('shipp')).toContain('delivery');
-    expect(ids('shipper zzz')).toEqual([]);
+    expect(ids('shipper zzz yyy')).toEqual([]);
+  });
+
+  it('gives the closest ones when no scam has every word', () => {
+    expect(ids('lừa đảo tình cảm')).toContain('romance');
+    expect(ids('trúng thưởng iphone')).toContain('prize');
+    expect(ids('zzz')).toEqual([]);
   });
 
   it('lists everything when nothing but punctuation is typed', () => {

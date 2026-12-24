@@ -70,6 +70,34 @@ describe('findLinks', () => {
     expect(findLinks(text)).toEqual(expected);
   });
 
+  it.each([
+    ['Vào vcb-xacthuc . top để nhận quà', 'https://vcb-xacthuc.top'],
+    ['Vào vcb-xacthuc .top để nhận quà', 'https://vcb-xacthuc.top'],
+    ['Vào vietcombank .com .vn nhé', 'https://vietcombank.com.vn'],
+    ['Vào congthuong . com nhé', 'https://congthuong.com'],
+    ['Vào vcb-xacthuc chấm top để nhận quà', 'https://vcb-xacthuc.top'],
+    ['Vào vietcombank chấm com chấm vn nhé', 'https://vietcombank.com.vn'],
+    ['Vào 𝘃𝗰𝗯-𝘅𝗮𝗰𝘁𝗵𝘂𝗰.𝘁𝗼𝗽 để nhận quà', 'https://vcb-xacthuc.top'],
+    ['Vào 203.0.113.5/login ngay nhé', 'http://203.0.113.5/login'],
+  ])('reads the link written past a filter in %j', (text, link) => {
+    expect(findLinks(text)).toEqual([link]);
+  });
+
+  it.each([
+    'Mai mình đi ăn . Live stream lúc 8h nha',
+    'Nha truong . Shop ban do an vat',
+    'Cô giáo chấm top 3 bài hay nhất',
+    'Phiên bản 1.2.3.4/5 của app',
+    'Hàng về lúc 8h . Link gửi sau nhé',
+    'Lấy hàng ở kho-2 . shop mở tới 9h',
+    'Còn size m-l . Shop giao nhanh',
+    'Bán iphone15 . Store ở quận 1',
+    'Hãng chuyenphat . top 1 cả nước',
+    'Combo2 . App giảm giá',
+  ])('finds no link in %j', (text) => {
+    expect(findLinks(text)).toEqual([]);
+  });
+
   it('gives the address inside a link that Facebook wrapped', () => {
     const wrapped = 'https://l.facebook.com/l.php?u=https%3A%2F%2Fvcb-xacthuc.top%2Fa&h=AT0abc';
 

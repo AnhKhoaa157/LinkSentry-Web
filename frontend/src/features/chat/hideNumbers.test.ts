@@ -24,6 +24,13 @@ describe('hideNumbers', () => {
     ['mật khẩu 6 số của tôi là 123456', 'mật khẩu 6 số của tôi là ***'],
     ['OTP của ngân hàng gửi về máy tôi là 482913', 'OTP của ngân hàng gửi về máy tôi là ***'],
     ['số ０９０１２３４５６７', 'số ***'],
+    ['mật khẩu của tôi là Khoa@2024 nha', 'mật khẩu của tôi là *** nha'],
+    ['Tôi lỡ nhập mật khẩu Khoa2024! vào web', 'Tôi lỡ nhập mật khẩu *** vào web'],
+    ['mk: hoahong', 'mk: ***'],
+    ['mật khẩu ngân hàng: meocon rồi sao', 'mật khẩu ngân hàng: *** rồi sao'],
+    ['My password is Sun_flower', 'My password is ***'],
+    ['Tôi chuyển vào stk 123456 rồi', 'Tôi chuyển vào stk *** rồi'],
+    ['số tài khoản: 1234567', 'số tài khoản: ***'],
   ])('hides the number in %j', (text, shown) => expect(hideNumbers(text)).toBe(shown));
 
   it.each([
@@ -38,6 +45,13 @@ describe('hideNumbers', () => {
     'Tôi đọc OTP rồi mất 500 nghìn',
     'Tôi đọc OTP rồi mất 5000000 đồng',
     'Đọc OTP xong bị trừ 1.250.000đ lúc 14:30',
+    'Lộ mật khẩu rồi thì làm gì?',
+    'Mật khẩu là gì mà họ hỏi',
+    'Lộ mật khẩu xong mất 500k',
+    'Lộ mật khẩu lúc 8h30 sáng',
+    'Đổi mật khẩu trong 24h được không',
+    'Có nên bật mật khẩu 2 lớp không?',
+    'I typed my password on a fake page',
     'Lộ OTP thì gọi 1900 545426 được không?',
   ])('leaves %j alone', (text) => expect(hideNumbers(text)).toBe(text));
 });

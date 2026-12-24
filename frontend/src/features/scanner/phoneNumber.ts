@@ -39,12 +39,20 @@ const NUMBER_ONLY = /^\+?[\d\s.()-]{3,24}$/;
 /** Digits written as an IP address or a date are something else. */
 const OTHER_NUMBERS = /^(?:\d{1,3}(?:\.\d{1,3}){3}|\d{1,2}[.-]\d{1,2}[.-]\d{2,4})$/;
 
+/** What a copied number may come with. "Gọi 0912345678" is a message rather than a number. */
+const LABEL =
+  /^(?:(?:tel|sms|sđt|sdt|đt|số điện thoại|điện thoại|di động|hotline|zalo|phone|mobile)\s*:|sđt|sdt|hotline)\s*/i;
+
 /** The phone number that is all of {@link text}, or `null` when the text is anything else. */
 export function readPhoneNumber(text: string): PhoneNumber | null {
   const trimmed = text
     .normalize('NFKC')
-    .replace(/^\s*(?:tel|sms):/i, '')
-    .trim();
+    .trim()
+    .replace(LABEL, '')
+    .replace(/\s*\((?:zalo|viber|telegram)\)$/i, '')
+    .replace(/^\((\+\d{1,3})\)/, '$1')
+    // The letter O next to digits stands for a zero.
+    .replace(/(?<=\d)o|o(?=\d)/gi, '0');
   if (!NUMBER_ONLY.test(trimmed) || OTHER_NUMBERS.test(trimmed)) {
     return null;
   }
