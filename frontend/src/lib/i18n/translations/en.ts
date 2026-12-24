@@ -407,6 +407,9 @@ export const en = {
     'Install apps only from the App Store or Google Play, and never show a stranger your screen.',
   'scanner.signs.pay.what': 'It asks for a transfer, a deposit or a fee.',
   'scanner.signs.pay.advice': 'Call back on a number you already knew.',
+  'scanner.signs.receipt.what': 'The sender says money was sent but is late, or wants an overpayment back.',
+  'scanner.signs.receipt.advice':
+    'A picture of a transfer is easy to fake. Send goods or money back only once your own banking app shows the money.',
   'scanner.signs.hide.what': 'It tells you to keep this from your family or your bank.',
   'scanner.signs.hide.advice': 'Ask someone you trust right away.',
   'scanner.signs.relative.what': 'It claims to be someone you know with a new number or an emergency.',

@@ -341,6 +341,60 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'slowBank',
+    scam: 'receipt',
+    copy: {
+      vi: {
+        text: 'Mình chuyển khoản rồi nha shop, ảnh đây. Ngân hàng đang chậm nên tiền về sau, shop giao cho xe ôm trước giúp mình.',
+        why: 'Ảnh chuyển khoản làm giả rất dễ. Chỉ giao hàng khi ứng dụng ngân hàng của bạn báo tiền đã vào.',
+      },
+      en: {
+        text: 'I have paid, here is the picture. My bank is slow so the money comes later, please hand the goods to my driver now.',
+        why: 'A picture of a transfer is easy to fake. Hand over goods only when your own banking app shows the money.',
+      },
+    },
+  },
+  {
+    id: 'doubleRefund',
+    scam: 'refund',
+    copy: {
+      vi: {
+        text: 'Em bên hỗ trợ của sàn, đơn hàng của chị bị lỗi nên được hoàn tiền. Chị đọc giúp em mã OTP vừa gửi về máy để nhận tiền.',
+        why: 'Tiền hoàn tự về, không cần mã OTP. Hãy tự mở ứng dụng của sàn để xem đơn.',
+      },
+      en: {
+        text: 'Marketplace support here, your order was faulty and will be refunded. Please read me the OTP you just got to receive the money.',
+        why: 'A refund arrives by itself and needs no OTP. Open the marketplace app yourself to look at the order.',
+      },
+    },
+  },
+  {
+    id: 'paidOrder',
+    copy: {
+      vi: {
+        text: 'Mình chuyển khoản 350k rồi nhé, nội dung là tên mình. Khi nào gửi hàng shop nhắn mình với.',
+        why: 'Khách không hối cũng không viện cớ tiền về chậm. Bạn vẫn nên xem tiền đã vào rồi mới gửi hàng.',
+      },
+      en: {
+        text: 'I have paid 35 dollars with my name in the message. Let me know when you send the order.',
+        why: 'The buyer does not hurry you or blame a slow bank. You should still see the money before you send the order.',
+      },
+    },
+  },
+  {
+    id: 'exchange',
+    copy: {
+      vi: {
+        text: 'Áo bạn đặt hết size M rồi, bạn muốn đổi size L hay để shop hủy đơn trên ứng dụng giúp bạn?',
+        why: 'Shop chỉ hỏi bạn muốn gì, và mọi việc làm ngay trong ứng dụng của sàn.',
+      },
+      en: {
+        text: 'The shirt you ordered is sold out in size M. Would you like size L, or shall we cancel the order in the app?',
+        why: 'The shop only asks what you want, and everything happens inside the marketplace app.',
+      },
+    },
+  },
+  {
     id: 'photos',
     copy: {
       vi: {

@@ -107,6 +107,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'refund',
+    sample:
+      'Em bên chăm sóc khách hàng của sàn. Đơn của chị bị lỗi nên được hoàn tiền gấp đôi. Chị kết bạn Zalo em rồi đọc mã OTP để em kích hoạt lệnh hoàn tiền.',
+    copy: {
+      vi: {
+        title: 'Giả nhân viên sàn báo hoàn tiền',
+        story:
+          'Người gọi biết đúng món bạn vừa mua, xưng là nhân viên sàn hoặc cửa hàng, báo đơn lỗi được hoàn tiền rồi kéo bạn sang Zalo hoặc một link khác.',
+        signs: [
+          'Hoàn nhiều hơn số bạn đã trả.',
+          'Phải đọc OTP, đăng nhập theo link hoặc đóng phí mới được hoàn.',
+          'Biết tên, địa chỉ, món hàng của bạn. Những thứ này có thể đã bị lộ.',
+        ],
+        advice:
+          'Tự mở ứng dụng của sàn, xem đơn và nhắn hỗ trợ ở đó. Tiền hoàn tự về, không cần OTP hay phí.',
+      },
+      en: {
+        title: 'Fake shop staff offering a refund',
+        story:
+          'The caller knows what you just bought, claims to work for the marketplace or shop, says a faulty order will be refunded, and moves you to Zalo or another link.',
+        signs: [
+          'The refund is more than you paid.',
+          'You must read out an OTP, sign in on a link or pay a fee to get it.',
+          'They know your name, address and order. These may have leaked.',
+        ],
+        advice:
+          'Open the marketplace app yourself, look at the order and ask support there. A refund arrives by itself, with no OTP or fee.',
+      },
+    },
+  },
+  {
     id: 'job',
     sample:
       'Shopee tuyển cộng tác viên làm việc tại nhà, việc nhẹ lương cao 500k/ngày. Kết bạn Zalo với quản lý để nhận nhiệm vụ đầu tiên.',
@@ -314,6 +345,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'shop',
+    sample:
+      'Xả kho cuối năm, nồi chiên chính hãng còn 199k, chỉ còn 5 suất. Đặt tại https://dien-may-xa-kho.top, chuyển khoản trước để giữ giá, không ship COD.',
+    copy: {
+      vi: {
+        title: 'Web, trang bán hàng giả',
+        story:
+          'Trang web hoặc trang mạng xã hội giống cửa hàng lớn, bán rẻ hơn hẳn nơi khác. Bạn chuyển tiền trước rồi không nhận được hàng, hoặc nhận hàng khác.',
+        signs: [
+          'Rẻ hơn nhiều so với cửa hàng quen, hối vì sắp hết.',
+          'Bắt chuyển khoản trước, không cho nhận hàng rồi trả tiền.',
+          'Tài khoản nhận tiền đứng tên cá nhân. Trang mới lập hoặc khóa bình luận.',
+        ],
+        advice:
+          'Mua trong ứng dụng của sàn hoặc trang chính hãng do bạn tự mở. Người lạ đòi cọc hay trả trước thì chọn nhận hàng, mở xem rồi trả.',
+      },
+      en: {
+        title: 'Fake online shops',
+        story:
+          'A website or social media page looks like a big store and is far cheaper than others. You pay first, then nothing arrives, or something else does.',
+        signs: [
+          'Much cheaper than shops you know, and about to sell out.',
+          'You must transfer the money first, with no payment on delivery.',
+          'The account is in a person’s name. The page is new or has comments turned off.',
+        ],
+        advice:
+          'Buy inside a marketplace app or on the brand’s own site, opened by yourself. When a stranger wants money first, ask to open the parcel and then pay.',
+      },
+    },
+  },
+  {
     id: 'ticket',
     sample:
       'Vé máy bay Tết giá rẻ, chỉ còn 3 suất. Anh chuyển khoản trước 50% giữ chỗ trong hôm nay, tối em gửi mã vé.',
@@ -401,6 +463,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
         ],
         advice:
           'Receiving money only needs your account number. Never enter a password or OTP on a buyer’s link.',
+      },
+    },
+  },
+  {
+    id: 'receipt',
+    sample:
+      'Em chuyển khoản 3 triệu rồi nha shop, bill đây ạ. Ngân hàng đang lỗi nên tiền về chậm, shop giao hàng cho xe ôm giúp em ngay, em đang gấp.',
+    copy: {
+      vi: {
+        title: 'Biên lai chuyển khoản giả',
+        story:
+          'Người mua đưa ảnh chuyển khoản thành công rồi hối lấy hàng, hoặc nói chuyển dư và xin trả lại. Ảnh đó làm giả rất dễ, còn tiền chưa hề vào.',
+        signs: [
+          'Có ảnh chuyển khoản nhưng số dư của bạn không đổi.',
+          'Đổ lỗi cho ngân hàng chậm và hối giao hàng.',
+          'Nói chuyển nhầm, chuyển dư rồi xin trả lại ngay.',
+        ],
+        advice:
+          'Chỉ giao hàng hoặc trả tiền dư khi tự mở ứng dụng ngân hàng và thấy tiền đã vào. Bán ở quầy thì thỉnh thoảng xem mã QR có bị dán đè không.',
+      },
+      en: {
+        title: 'Fake transfer receipts',
+        story:
+          'A buyer shows a picture of a finished transfer and hurries you to hand over the goods, or says they paid too much and wants some back. Such a picture is easy to fake, and no money has arrived.',
+        signs: [
+          'A picture of a transfer, but your balance has not changed.',
+          'They blame a slow bank and hurry you to send the goods.',
+          'They say they paid too much and want it back at once.',
+        ],
+        advice:
+          'Hand over goods or change only after you open your banking app and see the money. At a counter, check now and then that no one has stuck another QR code over yours.',
       },
     },
   },

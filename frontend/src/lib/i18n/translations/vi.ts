@@ -396,6 +396,10 @@ export const vi: Record<TranslationKey, string> = {
     'Chỉ cài ứng dụng từ App Store hoặc Google Play, và đừng cho người lạ xem màn hình.',
   'scanner.signs.pay.what': 'Tin đòi chuyển tiền, đặt cọc hoặc đóng phí.',
   'scanner.signs.pay.advice': 'Hãy gọi hỏi lại qua số bạn đã biết từ trước.',
+  'scanner.signs.receipt.what':
+    'Người gửi nói đã chuyển tiền, nhưng tiền về chậm, hoặc xin trả lại tiền chuyển dư.',
+  'scanner.signs.receipt.advice':
+    'Ảnh chuyển khoản làm giả rất dễ. Chỉ giao hàng hay trả lại tiền khi ứng dụng ngân hàng của bạn báo tiền đã vào.',
   'scanner.signs.hide.what': 'Tin dặn bạn giấu gia đình hoặc ngân hàng.',
   'scanner.signs.hide.advice': 'Hãy hỏi ngay một người bạn tin.',
   'scanner.signs.relative.what': 'Tin nói là người quen đổi số hoặc gặp chuyện gấp.',

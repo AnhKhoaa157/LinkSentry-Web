@@ -29,7 +29,12 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   hospital: 'benh vien cap cuu con tai nan nha truong hospital accident',
   ticket: 've may bay ve xe khach san tour du lich phong homestay ticket hotel travel',
   romance: 'tinh cam tinh yeu hen ho yeu qua mang ban trai ban gai tan tinh dating love',
-  buyer: 'ban hang nguoi mua cho dat coc bien lai chuyen khoan gia buyer seller',
+  buyer: 'ban hang nguoi mua cho dat coc link nhan tien buyer seller',
+  receipt:
+    'bill gia bien lai uy nhiem chi chuyen khoan nham chuyen du ma qr dan de shop ban hang receipt seller',
+  shop: 'mua hang online web ban hang fanpage livestream gia re sale xa kho dat coc khong giao hang phao hoa shop shopping store',
+  refund:
+    'hoan tien don hang loi cskh cham soc khach hang nhan vien san shopee lazada tiktok shop refund support',
   vote: 'binh chon cuoc thi vote mat facebook',
   sextortion: 'tong tien anh nong clip nong khoa than goi video ghep mat blackmail nude',
   account: 'cho thue ban tai khoan ngan hang rua tien rent account mule',

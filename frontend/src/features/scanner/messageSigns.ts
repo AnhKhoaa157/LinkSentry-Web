@@ -18,6 +18,7 @@ export const MESSAGE_SIGNS = [
   'login',
   'app',
   'pay',
+  'receipt',
   'hide',
   'relative',
   'official',
@@ -54,7 +55,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|sau the|tren the)',
     '(?:tra loi|gui|doc|cung cap) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
-    `(?:send|enter|give|tell|provide|share|confirm) (?:[a-z0-9]+ ){0,4}${SECRET}`,
+    `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
   ),
   papers: anyOf(
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
@@ -96,7 +97,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '(?:dat|chuyen) coc|coc (?:truoc|giu (?:cho|phong|hang)|\\d+ ?(?:k|tr|trieu|giu))|lay coc|tam ung|ung truoc|thu phi truoc|lay lai tien',
+    '(?:dat|chuyen) coc|coc (?:truoc|giu (?:cho|phong|hang)|\\d+ ?(?:k|tr|trieu|giu))|lay coc|tam ung|ung (?:truoc|giup)|thu phi truoc|lay lai tien',
     'dua truoc cho (?:toi|em|minh|ben)|(?:trieu|tien) (?:de )?(?:boi thuong|bao lanh)',
     '(?:nop|dong) (?:giup|ho) (?:[a-z]+ )?(?:phi|thue)|chuyen khoan (?:truoc )?(?:\\d+ )?(?:de )?giu (?:cho|ve|phong)',
     '(?:dong|nop|chuyen|thanh toan) truoc (?:phi|\\d+(?: ?(?:k|tr|trieu|ngan|nghin)|$))',
@@ -116,6 +117,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'chuyen (?:vao |qua )?(?:so tk|so tai khoan|stk) nay|vao tai khoan (?:an toan|tam giu)',
     '(?:nop|dong|nap|chuyen) \\d+ (?:[a-z]+ )?de (?:mo khoa|kich hoat|rut|nhan|giai ngan)|\\d+ ?(?:k|tr|trieu) giu (?:cho|ve|phong|suat)',
     'chuyen (?:khoan )?lai (?:lan nua|mot lan|de (?:duoc |nhan )?(?:hoan|lay))|(?:sai|thieu) noi dung (?:chuyen khoan|nen)',
+    '(?:thanh toan|chuyen khoan|ck) (?:online |full |du |\\d+ )?truoc (?:moi|khi (?:gui|giao|nhan|ship)|de giu)',
     'thanh toan (?:ngay )?(?:trong|truoc) \\d+ ?(?:h|gio|phut)|(?:co san |vay )\\d+ ?(?:k|tr|trieu) khong',
     '(?<!(?:minh|to|tui|em) )chuyen khoan luon|dat truoc \\d+ ?(?:k|tr|trieu)|(?:dong|nop) (?:gap|(?:giup|ho) (?:[a-z]+ ){0,2}\\d+)',
     '(?<!(?:minh|to|tui|em|con) )(?:chuyen khoan|ck) (?:full|het|xong (?:em|minh|toi|shop|ben)|(?:cho )?(?:em|minh|toi|shop)(?!(?: [a-z0-9]+)* roi$))',
@@ -125,6 +127,19 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'pay (?:a|the) (?:[a-z]+ ){0,2}fee|customs fee|pay now|(?:unpaid|outstanding) (?:toll|duty|fee|balance)|pay (?:a|my) bill for me',
     'pay [\\d ]+(?:usd |dollars |eur )?to (?:release|unlock|receive|claim|unblock)',
     '(?:pay|send|transfer|buy|get|gui|chuyen|nap) (?:[a-z0-9]+ ){0,4}(?:bitcoin|btc|usdt|gift cards?)',
+  ),
+  receipt: anyOf(
+    // The money is late: "tiền về trễ", "mai mới nhận được", "chưa nổ loa".
+    'tien (?:[a-z0-9]+ ){0,5}(?:cham|tre)\\b|tien treo(?! tren)',
+    '(?:tien|tieng|phut|mai|lat|chut|ngay|hom|\\d+ ?p) (?:[a-z0-9]+ ){0,5}(?:moi|se|sau) (?:[a-z0-9]+ ){0,2}(?:ve (?:tai khoan|tk)|vao (?:tai khoan|tk)|len|noi|nhay|bao(?! (?:nhieu|lau))|nhan duoc tien)',
+    'tien (?:[a-z0-9]+ ){0,5}(?:moi|se|sau) (?:[a-z0-9]+ ){0,2}(?:ve|vao)|(?:ban|shop|chi|anh) moi nhan duoc(?! hang)',
+    'chua (?:kip |thay )?(?:noi|nhay|no loa|cap nhat|bao(?! (?:gio|cao|hiem|lau)))|(?:tien|thong bao) (?:[a-z]+ ){0,2}chua (?:ve|vao|len)|khong (?:thay )?bao (?:co|tien)',
+    '(?:ngan hang|bank|he thong|mang) (?:[a-z]+ ){0,3}(?:loi|bao tri|nghen|cham|tre|dang xu ly|(?:khong|nghi) lam viec)|loi lien ngan hang|app (?:[a-z]+ ){0,2}(?:loi|nghen) (?:[a-z]+ ){0,3}(?:khong|chua) (?:thay )?bao',
+    // The goods come first: "cho em nhận hàng trước".
+    '(?:giao|xuat|ship|(?:nhan|lay|gui|dua) (?:hang|do|may|xe)) (?:[a-z]+ ){0,2}truoc(?! (?:\\d|tet|ngay|gio|khi|thu))',
+    // Too much was sent, or to the wrong account.
+    '(?:chuyen|ck|ban|bam|gui)(?: khoan| tien)? (?:[a-z]+ ){0,2}(?:du|thua|nham)\\b',
+    'ben (?:ban|shop|anh|chi|em) (?:chua|khong) (?:thay|nhan|co)|(?:show|arrive|release)(?:d|s)? (?:[a-z]+ ){0,3}(?:after|once) you ship|(?:payment|transfer|money) (?:[a-z]+ ){0,3}(?:pending|delayed|on hold)|(?:paid|sent) (?:[a-z]+ ){0,2}too much|send (?:me )?back the (?:extra|difference)',
   ),
   hide: anyOf(
     '(?:khong|dung)(?: duoc)? (?:noi|ke|tiet lo|bao|cho) (?:[a-z0-9]+ ){0,3}(?:ai|gia dinh|nguoi than|nguoi nha|nguoi khac|ngan hang|con cai|con chau)|(?:khong|dung)(?: duoc)? (?:cup|ngat) may(?! lanh)',
@@ -180,9 +195,9 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   prize: anyOf(
     '(?:thue bao|khach hang|so) may man|may man trung',
-    've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
+    've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|(?<!hoac )hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
     'nhan lai \\d+ (?:phi|tien)|diem thuong(?! (?:o|cua) (?:lop|truong))|tro cap|tang (?:ban|quy khach|ngay|mien phi)',
-    'you(?: have|ve)? won|prize|free gift|refund|reward(?:s| points)?',
+    'you(?: have|ve)? won|prize|free gift|refund(?:ed)?|reward(?:s| points)?',
   ),
   stranger: anyOf(
     '(?:muon|duoc|cho|minh|ket ban) (?:[a-z]+ ){0,2}lam quen(?! (?:voi )?(?:cong|viec|moi|lop|truong|may|cach))|lam quen (?:nhe|nha|voi (?:ban|em|anh|chi))',
@@ -229,6 +244,14 @@ const PATTERNS_WITH_LINK: Partial<Record<MessageSign, RegExp>> = {
   ),
 };
 
+/** An excuse about the bank only matters from someone who has paid and wants the goods now. */
+const PATTERNS_WITH_GOODS: Partial<Record<MessageSign, RegExp>> = {
+  receipt: anyOf(
+    '(?:lien )?ngan hang|napas|bank|cho duyet|dang xu ly|khong keu|(?:chua|khong|k|ko|chang) (?:thay|co|nhan)(?: duoc)?(?: tien| thong bao)?(?! (?:shop|hang|tra|ai|gi)\\b)',
+    '(?:mai|lat|chut|toi|chieu|sang|dau tuan) (?:[a-z0-9]+ ){0,2}tien (?:[a-z]+ )?(?:vao|ve|toi|co|len)',
+  ),
+};
+
 /** Before a request, these turn it into the usual advice of a bank: "KHONG cung cap OTP cho bat ky ai". */
 const ADVICE_NOT_TO =
   /(?:(?<!\bneu )\bkhong(?! phai)|\bchua bao gio|\bnever|\bdo not|\bdont|\bnot)(?: [a-z]+){0,8} ?$|\bdung ?$/;
@@ -242,6 +265,15 @@ const BALANCE_NOTE = /(?:^|\s|:)[+-] ?\d{1,3}(?:[.,]\d{3})+ ?(?:vnd|đ|d)/i;
 /** Public advice about scams describes the very things looked for here. */
 const PUBLIC_ADVICE = anyOf(
   'canh giac|khuyen cao|nhieu doi tuong|(?:ba con|moi nguoi) (?:[a-z]+ )?(?:can than|de phong)|beware',
+);
+
+/** Whoever says that money is late says first that it was sent. */
+const SAYS_PAID = anyOf(
+  'bill|bien lai|uy nhiem chi|receipt|(?:have|already|has) paid|payment (?:has been )?sent|(?:paid|sent) (?:you )?too much|(?:da|vua|lo(?: tay)?) (?:chuyen|bam nham|quet|ck|thanh toan|ban tien)|(?:chuyen(?: khoan)?|ck|thanh toan|ban tien|gui tien|tra(?: tien)? qua|quet ma) (?:[a-z0-9]+ ){0,5}(?:roi|xong)|chuyen (?:khoan |tien )?(?:du|thua|nham) (?:[a-z0-9]+ ){0,4}\\d+ ?(?:k|tr|trieu)|ck r',
+);
+
+const WANTS_GOODS = anyOf(
+  '(?:giao|ship)(?! (?:dich|luu|thong|vien|xe))|(?:gui|nhan|lay|xuat|dua|cho|giu) (?:[a-z]+ ){0,1}(?:hang|do|may|xe|phong)|lay (?:[a-z]+ ){0,3}(?:luon|di)|di truoc|(?:lam|may|cho) (?:[a-z]+ )?luon|(?:hand|release|collect|pick up|send) (?:[a-z]+ ){0,2}(?:goods|items?|parcel)',
 );
 
 const PLANNED_WORK = anyOf(
@@ -313,6 +345,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
     secret: CARRIES_CODE.test(whole),
     login: !leadsSomewhere,
     pay: BALANCE_NOTE.test(rest),
+    receipt: !SAYS_PAID.test(whole),
     app: OFFICIAL_STORE.test(whole),
     threat: PLANNED_WORK.test(whole),
   };
@@ -338,12 +371,14 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
     return undefined;
   };
   const asksForMoney = quoteOf('pay', PATTERNS.pay) !== undefined;
+  const wantsGoods = WANTS_GOODS.test(whole);
   const quotes: SignQuotes = {};
   for (const sign of MESSAGE_SIGNS) {
     const quote =
       quoteOf(sign, PATTERNS[sign]) ??
       (asksForMoney ? quoteOf(sign, PATTERNS_WITH_MONEY[sign]) : undefined) ??
-      (leadsSomewhere ? quoteOf(sign, PATTERNS_WITH_LINK[sign]) : undefined);
+      (leadsSomewhere ? quoteOf(sign, PATTERNS_WITH_LINK[sign]) : undefined) ??
+      (wantsGoods ? quoteOf(sign, PATTERNS_WITH_GOODS[sign]) : undefined);
     if (quote !== undefined) {
       quotes[sign] = quote;
     }
