@@ -63,7 +63,7 @@ export function parseOfficialWebAppUrl(value: string | null | undefined): string
  */
 export function buildOfficialWebAppUrl(
   baseUrl: string | null | undefined,
-  pathname: '' | '/history' | '/help' | `/scams#${RelatedScamId}`,
+  pathname: '' | '/history' | '/help' | '/pay' | `/scams#${RelatedScamId}`,
 ): string | null {
   const safeBaseUrl = parseOfficialWebAppUrl(baseUrl);
   return safeBaseUrl === null ? null : `${safeBaseUrl}${pathname}`;

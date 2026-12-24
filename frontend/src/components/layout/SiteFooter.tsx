@@ -6,6 +6,7 @@ import { useLocale } from '@/lib/i18n/useLocale';
 const pages = [
   ['/official', 'nav.official'],
   ['/scams', 'nav.scams'],
+  ['/pay', 'nav.pay'],
   ['/quiz', 'nav.quiz'],
   ['/methodology', 'nav.methodology'],
   ['/license', 'nav.license'],

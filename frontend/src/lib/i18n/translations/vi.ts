@@ -441,6 +441,26 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.mistake.link': 'Kết quả này sai?',
   'scanner.mistake.note':
     'Báo trên GitHub: cần tài khoản, ai cũng đọc được. Chỉ điểm và tên quy tắc được điền sẵn, không có link.',
+  'pay.title': 'Sắp chuyển tiền?',
+  'pay.intro':
+    'Tiền đã chuyển rất khó lấy lại. Dành một phút đọc tám câu dưới đây. Những gì bạn chọn chỉ nằm trên trang này, không gửi đi đâu.',
+  'pay.question': 'Câu nào đúng với bạn lúc này?',
+  'pay.todo': 'Nên làm:',
+  'pay.more': 'Đọc thêm',
+  'pay.moreNamed': 'Đọc thêm: {text}',
+  'pay.none': 'Bạn chưa chọn câu nào',
+  'pay.noneBody':
+    'Không câu nào đúng cũng chưa nói được người nhận là ai. Nếu vẫn chuyển, hãy làm ba việc này:',
+  'pay.some': 'Có {count} điều cần hỏi lại trước khi chuyển',
+  'pay.someBody': 'Khoan chuyển cho tới khi bạn đã tự gọi hỏi lại. Sau đó, nếu vẫn chuyển:',
+  'pay.rule.1': 'Đọc to tên chủ tài khoản mà ứng dụng ngân hàng hiện ra, rồi so với người bạn định trả.',
+  'pay.rule.2':
+    'Xem lại số tiền và nội dung. Muốn nhận tiền thì không bao giờ phải quét mã, nhập OTP hay chuyển trước.',
+  'pay.rule.3': 'Giữ lại tin nhắn, số điện thoại và biên lai cho tới khi nhận được thứ đã trả tiền.',
+  'pay.already': 'Đã chuyển rồi mà thấy không ổn? Xem việc cần làm ngay',
+  'pay.link': 'Sắp chuyển tiền? Tự hỏi tám câu này trước',
+  'nav.pay': 'Sắp chuyển tiền?',
+  'home.payDescription': 'Tám câu tự hỏi trong một phút. Câu nào đúng thì có việc nên làm ngay bên dưới.',
   'tips.intro':
     'Một trang chữ to để in ra, đặt cạnh điện thoại cho ông bà, cha mẹ. Phần cuối có chỗ ghi số của ngân hàng và người nhà.',
   'tips.print': 'In trang này',

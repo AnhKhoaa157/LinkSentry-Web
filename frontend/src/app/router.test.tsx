@@ -55,6 +55,7 @@ describe('application shell', () => {
     // Phones hide the last pages of the navigation, so the footer has them too.
     const footer = screen.getByRole('navigation', { name: 'More pages' });
     for (const [name, path] of [
+      ['Before you pay', '/pay'],
       ['Methodology', '/methodology'],
       ['License', '/license'],
       ['Admin', '/admin'],

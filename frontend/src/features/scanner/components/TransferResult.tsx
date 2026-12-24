@@ -7,10 +7,12 @@ interface Props {
   readonly transfer: Transfer;
   /** The level that follows the title above it on the page. */
   readonly titleAs?: 'h2' | 'h3';
+  /** Leads to the questions before a payment: a route on the website, a new tab from the extension. */
+  readonly payLink: ReactNode;
 }
 
 /** Where a VietQR code sends the money, and what to compare. Never a verdict on who gets it. */
-export function TransferResult({ transfer, titleAs: Title = 'h3' }: Props) {
+export function TransferResult({ transfer, titleAs: Title = 'h3', payLink }: Props) {
   const { locale, t } = useLocale();
   const { bank, account, amount, note, isCard } = transfer;
   const money = new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
@@ -38,6 +40,9 @@ export function TransferResult({ transfer, titleAs: Title = 'h3' }: Props) {
         <li>{t('scanner.transfer.receive')}</li>
         <li>{t('scanner.transfer.sticker')}</li>
       </ul>
+      <div className="text-accent-strong mt-3 text-sm font-bold *:text-left *:underline *:underline-offset-4">
+        {payLink}
+      </div>
       <p className="body-muted mt-3 text-xs leading-5">{t('scanner.transfer.private')}</p>
     </section>
   );

@@ -212,6 +212,11 @@ export function Popup() {
     void chrome.tabs.create({ url });
   }
 
+  const payLink = (
+    <button type="button" onClick={() => openWebApp('/pay')}>
+      {t('pay.link')}
+    </button>
+  );
   const canScan = tabPhase === 'ready' && !isPending;
   const choice =
     scanSource === 'selection' || (scanSource !== 'tab' && (isPending || scanResponse !== null))
@@ -328,6 +333,7 @@ export function Popup() {
                 </button>
               );
             }}
+            payLink={payLink}
             helpLink={
               <button type="button" onClick={() => openWebApp('/help')}>
                 {t('help.link')}
@@ -339,7 +345,7 @@ export function Popup() {
         <MessagePhones phones={phones} />
 
         {transfer !== null ? (
-          <TransferResult transfer={transfer} titleAs="h2" />
+          <TransferResult transfer={transfer} titleAs="h2" payLink={payLink} />
         ) : paymentCode !== null ? (
           <p className="surface-inset mt-5 p-4 text-sm leading-6">{t('scanner.qr.transfer')}</p>
         ) : null}

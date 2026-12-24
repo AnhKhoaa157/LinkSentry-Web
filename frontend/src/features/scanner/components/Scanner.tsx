@@ -276,6 +276,7 @@ export function Scanner() {
     clientError !== null ? CLIENT_ERROR_ID : serverFieldError !== null ? SERVER_FIELD_ERROR_ID : null;
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
   const helpLink = <Link to="/help">{t('help.link')}</Link>;
+  const payLink = <Link to="/pay">{t('pay.link')}</Link>;
   const storyLink = (sign: MessageSign, name: string) => {
     const story = relatedScam(sign);
     return story === undefined ? null : (
@@ -292,7 +293,13 @@ export function Scanner() {
   const signsPanel =
     signs.length + messagePhones.length > 0 ? (
       <>
-        <MessageSigns signs={signs} quotes={quotes} helpLink={helpLink} storyLink={storyLink} />
+        <MessageSigns
+          signs={signs}
+          quotes={quotes}
+          helpLink={helpLink}
+          payLink={payLink}
+          storyLink={storyLink}
+        />
         <MessagePhones phones={messagePhones} />
       </>
     ) : null;
@@ -384,7 +391,7 @@ export function Scanner() {
       {phone !== null || transfer !== null || freeMailbox !== null ? (
         <div ref={explainedRef} role="status" className="scroll-mb-24">
           {phone !== null ? <PhoneResult phone={phone} /> : null}
-          {transfer !== null ? <TransferResult transfer={transfer} /> : null}
+          {transfer !== null ? <TransferResult transfer={transfer} payLink={payLink} /> : null}
           {freeMailbox !== null ? <FreeMailboxResult domain={freeMailbox} /> : null}
         </div>
       ) : null}

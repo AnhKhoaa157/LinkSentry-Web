@@ -16,6 +16,7 @@ const boundaryKeys = [
 
 const shortcuts = [
   ['/help', 'home.helpTitle', 'home.helpDescription'],
+  ['/pay', 'pay.title', 'home.payDescription'],
   ['/official', 'home.officialTitle', 'home.officialDescription'],
   ['/scams', 'home.scamsTitle', 'home.scamsDescription'],
   ['/quiz', 'home.quizTitle', 'home.quizDescription'],
@@ -42,7 +43,10 @@ export function HomePage() {
 
       <div className="grid gap-3 md:grid-cols-2 md:gap-4">
         {shortcuts.map(([path, titleKey, bodyKey]) => (
-          <section key={path} className="surface-panel home-shortcut relative p-4 sm:p-6">
+          <section
+            key={path}
+            className="surface-panel home-shortcut relative p-4 sm:p-6 md:last:odd:col-span-2"
+          >
             <h2 className="text-content-primary text-base font-bold tracking-tight">
               {/* The link covers the whole card. */}
               <Link

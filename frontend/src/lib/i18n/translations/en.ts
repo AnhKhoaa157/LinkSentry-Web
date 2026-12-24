@@ -453,6 +453,28 @@ export const en = {
   'scanner.mistake.link': 'Is this result wrong?',
   'scanner.mistake.note':
     'Report it on GitHub: you need an account, and everyone can read it. Only the score and the rule names are filled in, never the link.',
+  'pay.title': 'About to send money?',
+  'pay.intro':
+    'Money that was sent is very hard to get back. Take a minute for the eight lines below. What you tick stays on this page and is sent nowhere.',
+  'pay.question': 'Which of these are true right now?',
+  'pay.todo': 'What to do:',
+  'pay.more': 'Read more',
+  'pay.moreNamed': 'Read more: {text}',
+  'pay.none': 'You ticked nothing yet',
+  'pay.noneBody':
+    'Even if none is true, that does not say who gets the money. If you still send it, do these three things:',
+  'pay.some': 'Ask again before you pay. Lines ticked: {count}',
+  'pay.someBody':
+    'Do not send anything until you have called and checked yourself. After that, if you still pay:',
+  'pay.rule.1':
+    'Read out the account name that your banking app shows, and compare it with who you mean to pay.',
+  'pay.rule.2':
+    'Look at the amount and the message again. To receive money you never scan a code, type an OTP or pay first.',
+  'pay.rule.3': 'Keep the messages, the phone number and the receipt until you have what you paid for.',
+  'pay.already': 'Already sent it and something feels wrong? See what to do now',
+  'pay.link': 'About to send money? Ask yourself these eight things first',
+  'nav.pay': 'Before you pay',
+  'home.payDescription': 'Eight things to ask yourself in a minute, with what to do about each that is true.',
   'tips.intro':
     'One page in large print to keep next to the phone of your parents or grandparents. At the end is room for the numbers of their bank and family.',
   'tips.print': 'Print this page',
