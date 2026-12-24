@@ -1,4 +1,4 @@
-import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import encodeQR from 'qr';
 
 import { expectAccessible, OFFICIAL, SUSPICIOUS, test } from './support.ts';
@@ -105,6 +105,23 @@ test('points out the signs of a message without a link, and sends nothing', asyn
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+/** What a link leads to stops just below the sticky header: neither under it nor far down the screen. */
+async function expectBelowHeader(page: Page, target: Locator) {
+  const gap = async () => {
+    const header = await page.locator('header').first().boundingBox();
+    const box = await target.boundingBox();
+    return (box?.y ?? 0) - ((header?.y ?? 0) + (header?.height ?? 0));
+  };
+  await expect.poll(gap).toBeGreaterThanOrEqual(0);
+  await expect.poll(gap).toBeLessThan(80);
+}
+
+test('jumps to a part of the help page', async ({ page }) => {
+  await page.goto('/help');
+  await page.getByRole('link', { name: 'Đã chuyển tiền' }).click();
+  await expectBelowHeader(page, page.locator('#paid'));
+});
+
 test('opens the story of the scam that a sign belongs to, and keeps the message', async ({ page }) => {
   await page.goto('/');
   await submit(page, 'Mẹ ơi con đổi số mới, mẹ chuyển khoản gấp cho con 5 triệu nhé');
@@ -114,6 +131,7 @@ test('opens the story of the scam that a sign belongs to, and keeps the message'
   const story = page.locator('details#relative');
   await expect(story).toHaveAttribute('open', '');
   await expect(story.locator('summary')).toBeInViewport();
+  await expectBelowHeader(page, story);
   await expectAccessible(page);
   await page.goBack();
   await expect(page.getByRole('link', { name: /Đọc về kiểu lừa này/ })).toBeVisible();
