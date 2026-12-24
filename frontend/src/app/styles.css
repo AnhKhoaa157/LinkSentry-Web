@@ -796,6 +796,19 @@
       transform var(--motion-fast) ease;
   }
 
+  /* A finger needs more room than the buttons show. */
+  .language-switcher button,
+  .theme-switcher {
+    position: relative;
+  }
+
+  .language-switcher button::after,
+  .theme-switcher::after {
+    position: absolute;
+    inset: -0.4rem 0;
+    content: '';
+  }
+
   .theme-switcher:hover {
     border-color: var(--border-strong);
     color: var(--content-primary);
