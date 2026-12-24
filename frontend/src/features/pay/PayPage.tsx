@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
+import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
 import { PAY_QUESTIONS } from '@/features/pay/questions';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -26,6 +27,10 @@ export function PayPage() {
       <header className="page-intro space-y-4">
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('pay.title')}</h1>
         <p className="body-secondary text-base leading-7">{t('pay.intro')}</p>
+        <ReadAloud
+          title={t('pay.title')}
+          lines={[t('pay.question'), ...PAY_QUESTIONS.map(({ copy }) => copy[locale].text)]}
+        />
       </header>
 
       <fieldset>

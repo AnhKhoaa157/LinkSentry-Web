@@ -110,7 +110,6 @@ export function QuizPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8">
       <header className="page-intro space-y-4">
-        <p className="eyebrow">{t('quiz.eyebrow')}</p>
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">
           {t(isAboutMessages ? 'quiz.messages.title' : 'quiz.title')}
         </h1>

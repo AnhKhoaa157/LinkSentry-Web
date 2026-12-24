@@ -11,7 +11,7 @@ export function RecentChecks() {
 
   return checks.length > 0 ? (
     <details className="surface-panel">
-      <summary className="text-content-primary cursor-pointer p-4 text-base font-bold sm:px-6">
+      <summary className="chevron text-content-primary cursor-pointer p-4 text-base font-bold sm:px-6">
         {t('recent.heading', { count: checks.length })}
       </summary>
       <div className="px-4 pb-4 sm:px-6 sm:pb-5">

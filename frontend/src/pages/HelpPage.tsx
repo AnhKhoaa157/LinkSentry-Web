@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router';
 
 import { Card } from '@/components/ui/Card';
+import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
 import { BankHotline } from '@/features/help/BankHotline';
 import { LossReport } from '@/features/help/LossReport';
@@ -44,7 +45,6 @@ export function HelpPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-10">
       <header className="page-intro space-y-4">
-        <p className="eyebrow">{t('help.eyebrow')}</p>
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('help.title')}</h1>
         <p className="body-secondary text-base leading-7">{t('help.intro')}</p>
       </header>
@@ -79,7 +79,8 @@ export function HelpPage() {
             ))}
           </ol>
           {id === 'paid' ? <LossReport /> : null}
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-start gap-3">
+            <ReadAloud title={t(`help.${id}.title`)} lines={steps.map((step) => t(step))} />
             <ShareLink path={`/help#${id}`} title={t(`help.${id}.title`)} />
           </div>
         </section>

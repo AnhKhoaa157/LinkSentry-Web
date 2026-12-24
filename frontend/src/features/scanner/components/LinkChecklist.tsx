@@ -288,7 +288,7 @@ function CheckedLink({ result }: { readonly result: ScanData }) {
       <p className="body-secondary mt-2 text-sm leading-6">{t(RECOMMENDED_ACTION_KEY[result.riskLevel])}</p>
       {result.findings.length > 0 ? (
         <details className="mt-1">
-          <summary className="text-accent-strong cursor-pointer py-3 text-sm font-bold">
+          <summary className="chevron text-accent-strong w-fit cursor-pointer py-3 text-sm font-bold">
             {t('scanner.batch.reasons', { count: result.findings.length })}
           </summary>
           <FindingsList findings={result.findings} titleAs="h3" />

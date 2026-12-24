@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
+import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
 import { findScams } from '@/features/scams/findScams';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -25,7 +26,6 @@ export function ScamsPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-10">
       <header className="page-intro space-y-4">
-        <p className="eyebrow">{t('scams.eyebrow')}</p>
         <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('scams.title')}</h1>
         <p className="body-secondary text-base leading-7">{t('scams.intro')}</p>
       </header>
@@ -53,22 +53,10 @@ export function ScamsPage() {
         {found.map(({ id, sample, copy }) => {
           const { title, story, signs, advice } = copy[locale];
           return (
-            <details key={id} id={id} className="surface-panel group scroll-mt-4">
-              <summary className="cursor-pointer list-none rounded-[inherit] p-5 -outline-offset-4 sm:p-6 [&::-webkit-details-marker]:hidden">
-                <div className="flex items-center justify-between gap-4">
+            <details key={id} id={id} className="surface-panel scroll-mt-4">
+              <summary className="cursor-pointer rounded-[inherit] p-5 -outline-offset-4 sm:p-6">
+                <div className="chevron">
                   <h2 className="text-content-primary text-lg font-bold tracking-tight">{title}</h2>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    className="text-accent-strong size-5 flex-none transition-transform group-open:rotate-180"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m5 7.5 5 5 5-5" />
-                  </svg>
                 </div>
                 <p className="body-secondary mt-1 text-base leading-7">{story}</p>
               </summary>
@@ -82,7 +70,10 @@ export function ScamsPage() {
                 <p className="text-content-primary text-base leading-7">
                   <strong>{t('scams.advice')}</strong> {advice}
                 </p>
-                <ShareLink path={`/scams#${id}`} title={title} />
+                <div className="flex flex-wrap items-start gap-3">
+                  <ReadAloud title={title} lines={[story, t('scams.signs'), ...signs, advice]} />
+                  <ShareLink path={`/scams#${id}`} title={title} />
+                </div>
                 <figure className="surface-inset p-4">
                   <figcaption className="text-content-primary text-sm font-bold">
                     {t('scams.sample')}

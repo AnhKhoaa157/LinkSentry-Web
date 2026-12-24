@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { ReadAloud } from '@/components/ui/ReadAloud';
 import { TIPS } from '@/features/tips/tips';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -12,9 +13,15 @@ export function TipsPage() {
     <div className="mx-auto w-full max-w-4xl space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <p className="body-secondary max-w-xl text-base leading-7">{t('tips.intro')}</p>
-        <button type="button" className="ui-button ui-button-primary" onClick={() => window.print()}>
-          {t('tips.print')}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" className="ui-button ui-button-primary" onClick={() => window.print()}>
+            {t('tips.print')}
+          </button>
+          <ReadAloud
+            title={t('tips.title')}
+            lines={[...rules.map((rule) => rule.join(' ')), ifItHappened, ...steps, police]}
+          />
+        </div>
       </div>
 
       <article className="tips-sheet surface-panel text-content-primary p-6 sm:p-10">
@@ -38,9 +45,9 @@ export function TipsPage() {
         <ul className="mt-3 space-y-4 text-xl leading-snug sm:text-2xl">
           <li>{police}</li>
           {[bank, family].map((name) => (
-            <li key={name} className="flex items-end gap-3">
+            <li key={name} className="flex flex-wrap items-end gap-3">
               {name}
-              <span aria-hidden="true" className="min-w-12 flex-1 border-b-2 border-dotted border-current" />
+              <span aria-hidden="true" className="min-w-40 flex-1 border-b-2 border-dotted border-current" />
             </li>
           ))}
         </ul>

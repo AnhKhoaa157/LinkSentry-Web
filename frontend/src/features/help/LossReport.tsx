@@ -41,7 +41,7 @@ export function LossReport() {
 
   return (
     <details className="surface-inset mt-5 p-4 sm:p-5">
-      <summary className="text-content-primary cursor-pointer text-base font-bold">
+      <summary className="chevron text-content-primary cursor-pointer text-base font-bold">
         {t('lossReport.title')}
       </summary>
       <p className="body-secondary mt-3 text-sm leading-6">{t('lossReport.intro')}</p>

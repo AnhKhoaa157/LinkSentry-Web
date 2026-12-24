@@ -567,6 +567,40 @@
     background: color-mix(in srgb, var(--surface-inset) 88%, var(--surface-panel));
   }
 
+  /* What opens and closes a part of the page shows an arrow at its end instead of the browser's triangle. */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .chevron {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .chevron::after {
+    content: '';
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin: -0.25rem 0.25rem 0;
+    border: solid var(--accent-strong);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    transition: rotate 150ms;
+  }
+
+  details[open] > .chevron::after,
+  details[open] > summary > .chevron::after {
+    margin-top: 0.25rem;
+    rotate: 225deg;
+  }
+
   .eyebrow {
     color: var(--accent-strong);
     font-family: var(--font-display);
