@@ -13,6 +13,17 @@ describe('hideNumbers', () => {
     ['Tôi lỡ đọc mã OTP là 482913 rồi', 'Tôi lỡ đọc mã OTP là *** rồi'],
     ['mật khẩu của tôi: 1234', 'mật khẩu của tôi: ***'],
     ['My CVV is 123', 'My CVV is ***'],
+    ['OTP là 482 913 nha', 'OTP là *** nha'],
+    ['mã OTP 48-29-13', 'mã OTP ***'],
+    ['Thẻ 9704.0512.3456.7890', 'Thẻ ***'],
+    ['482913 là mã OTP của tôi', '*** là mã OTP của tôi'],
+    ['+84.901.234.567 gọi', '*** gọi'],
+    ['(090) 1234567 gọi', '*** gọi'],
+    ['Số 090\u00a01234567 gọi', 'Số *** gọi'],
+    ['mã xác nhận là 482913'.normalize('NFD'), 'mã xác nhận là ***'],
+    ['mật khẩu 6 số của tôi là 123456', 'mật khẩu 6 số của tôi là ***'],
+    ['OTP của ngân hàng gửi về máy tôi là 482913', 'OTP của ngân hàng gửi về máy tôi là ***'],
+    ['số ０９０１２３４５６７', 'số ***'],
   ])('hides the number in %j', (text, shown) => expect(hideNumbers(text)).toBe(shown));
 
   it.each([
@@ -22,5 +33,11 @@ describe('hideNumbers', () => {
     'Tổng đài 1900 545426 có thật không?',
     'Gọi 113 hay 156?',
     'OTP là gì? Có 15 kiểu lừa à',
+    'Tôi mất 50000000đ hôm qua',
+    'Tôi chuyển 20000000 vnd rồi',
+    'Tôi đọc OTP rồi mất 500 nghìn',
+    'Tôi đọc OTP rồi mất 5000000 đồng',
+    'Đọc OTP xong bị trừ 1.250.000đ lúc 14:30',
+    'Lộ OTP thì gọi 1900 545426 được không?',
   ])('leaves %j alone', (text) => expect(hideNumbers(text)).toBe(text));
 });

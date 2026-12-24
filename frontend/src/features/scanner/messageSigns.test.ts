@@ -191,6 +191,17 @@ describe('messageSigns', () => {
     expect(messageSigns(message)).toEqual([]);
   });
 
+  it.each([
+    'Vui lòng gửi mã O T P cho em để hủy',
+    'Vui lòng gửi mã 0TP cho em để hủy',
+    'Vui lòng gửi mã O.T.P cho em để hủy',
+    'Vui lòng gửi mã ОТР cho em để hủy',
+    'Vui lòng gửi mã 𝗢𝗧𝗣 cho em để hủy',
+    'Để hủy giao dịch, quý khách vui lòng cung cấp\nmã OTP vừa nhận được',
+  ])('is not misled by the spelling of %j', (message) => {
+    expect(messageSigns(message)).toEqual(['secret']);
+  });
+
   it('reads a request that starts with "if it was not you"', () => {
     expect(messageSigns('Neu khong phai ban dang nhap vui long nhap ma OTP de huy giao dich nay')).toContain(
       'secret',

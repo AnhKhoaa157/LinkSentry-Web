@@ -223,6 +223,8 @@ function wordSigns(text: string, links: readonly string[]): MessageSign[] {
     rest = rest.replaceAll(link, ' ').replaceAll(link.replace(/^https:\/\//, ''), ' ');
   }
   const clauses = rest
+    // A mail breaks its lines in the middle of a sentence.
+    .replace(/(?<![.!?;:,…\s])[^\S\n]*\n(?=\p{Ll})/gu, ' ')
     .split(/[\n!?;,…]+|\.(?!\w)|[.:](?=\s)/)
     .map(plainWords)
     .filter((clause) => clause !== '');
@@ -266,13 +268,40 @@ function anyOf(...patterns: string[]): RegExp {
   return new RegExp(`\\b(?:${patterns.join('|')})\\b`);
 }
 
-/** Lower case, no accents, single spaces: "Cung cấp mã OTP!" becomes "cung cap ma otp". */
+/** Letters of other alphabets that look like Latin ones, in lower case. */
+const LOOK_ALIKES: Readonly<Record<string, string>> = {
+  ...{
+    а: 'a',
+    в: 'b',
+    е: 'e',
+    і: 'i',
+    к: 'k',
+    м: 'm',
+    н: 'h',
+    о: 'o',
+    р: 'p',
+    с: 'c',
+    т: 't',
+    у: 'y',
+    х: 'x',
+  },
+  ...{ α: 'a', ο: 'o', ρ: 'p', τ: 't' },
+};
+
+/**
+ * Lower case, no accents, single spaces: "Cung cấp mã OTP!" becomes "cung cap ma otp". So do the ways
+ * around a filter: "O.T.P", "0TP", and letters of a decorative font or another alphabet.
+ */
 function plainWords(text: string): string {
   return text
+    .normalize('NFKD')
     .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}|['’]/gu, '')
+    .replace(/[\p{M}'’]/gu, '')
     .replace(/đ/g, 'd')
+    .replace(/[α-ωа-яі]/gu, (letter) => LOOK_ALIKES[letter] ?? letter)
     .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+    .trim()
+    .replace(/\b(?:[a-z0] ){2,}[a-z]\b/g, (letters) => letters.replaceAll(' ', ''))
+    .replace(/\b0tp\b/g, 'otp')
+    .replace(/\bza lo\b/g, 'zalo');
 }
