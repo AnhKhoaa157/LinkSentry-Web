@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { SCAM_TYPES } from '@/features/scams/scamTypes';
+import { findScams } from '@/features/scams/findScams';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** The usual scams: how each one goes, what gives it away, and a made-up message to try. */
 export function ScamsPage() {
   const { locale, t } = useLocale();
+  const [query, setQuery] = useState('');
+  const found = findScams(query, locale);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-10">
@@ -15,8 +18,27 @@ export function ScamsPage() {
         <p className="body-secondary text-base leading-7">{t('scams.intro')}</p>
       </header>
 
+      <div>
+        <label htmlFor="scam-search" className="ui-label">
+          {t('scams.search')}
+        </label>
+        <input
+          id="scam-search"
+          type="search"
+          autoComplete="off"
+          spellCheck={false}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('scams.placeholder')}
+          className="ui-input mt-2 min-h-12 px-4 text-base"
+        />
+        <p role="status" className="body-secondary mt-2 text-sm leading-6">
+          {found.length > 0 ? t('scams.count', { count: found.length }) : t('scams.none')}
+        </p>
+      </div>
+
       <div className="space-y-3">
-        {SCAM_TYPES.map(({ id, sample, copy }) => {
+        {found.map(({ id, sample, copy }) => {
           const { title, story, signs, advice } = copy[locale];
           return (
             <details key={id} className="surface-panel group">

@@ -31,6 +31,11 @@ export const en = {
   'scams.title': 'Common scams',
   'scams.intro':
     'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
+  'scams.search': 'Search by a word in your message',
+  'scams.placeholder': 'For example: shipper, vote, prize',
+  'scams.count': '{count} scams.',
+  'scams.none':
+    'Nothing matches. Try another word, or paste the whole message into the checker on the home page.',
   'scams.signs': 'What gives it away',
   'scams.advice': 'What to do:',
   'scams.sample': 'Sample message (in Vietnamese)',
