@@ -90,7 +90,8 @@ describe('share-target contract', () => {
         (match) => match[1],
       );
 
-    expect(imports('serviceWorker.ts')).toEqual(['@/pwa/shareTarget']);
+    expect(imports('serviceWorker.ts')).toEqual(['@/pwa/offline', '@/pwa/shareTarget']);
     expect(imports('shareTarget.ts')).toEqual([]);
+    expect(imports('offline.ts')).toEqual([]);
   });
 });

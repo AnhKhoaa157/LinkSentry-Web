@@ -37,7 +37,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent |
-| Common scams | Implemented | Twelve usual scams at `/scams`, each with a sample message to try |
+| Common scams | Implemented | Fifteen usual scams at `/scams`, with a search box, each with a sample message to try and a link to send |
 | Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains, searchable in the browser; typing only a name into the scanner shows its domain |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
@@ -844,7 +844,7 @@ What was shared never reaches a server log or the browser history:
 2. The service worker (`/sw.js`, built from `src/pwa/serviceWorker.ts`) answers that POST itself; it never reaches Vercel. It keeps the `url`, `text`, `title` and `image` fields in memory for at most 60 seconds and redirects to `/?shared=1`, a marker that carries no data.
 3. The page removes the marker from the address bar, takes the fields from the service worker over a `MessageChannel`, exactly once, and uses the first text that contains a link, or else the picture, or else the text.
 
-The service worker caches nothing and handles no other request.
+The same service worker lets the app open without a network (`src/pwa/offline.ts`), for what it does on the device: the signs in a message, the help page and the usual scams. The network always comes first. Only the app's own files are kept, never the address that was opened, an API answer or anything a visitor typed. An installed app also keeps the help, scams and official pages before they are opened.
 
 ### Extension
 

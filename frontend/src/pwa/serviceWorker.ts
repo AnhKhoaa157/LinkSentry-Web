@@ -1,10 +1,11 @@
 /**
  * The web app's service worker, built to /sw.js (see vite.config.ts).
  *
- * Its only job is the Web Share Target: it answers the share POST without the
- * network and hands the shared text or picture to the page (see shareTarget.ts). It caches
- * nothing and leaves every other request to the network as usual.
+ * It answers the share POST of the Web Share Target without the network and hands the shared text or
+ * picture to the page (see shareTarget.ts), and it lets the app open offline (see offline.ts). Every
+ * other request, such as those to the API, goes to the network as usual.
  */
+import { isKeptOffline, keepStart, respond } from '@/pwa/offline';
 import { createShareInbox, handleShareRequest, SHARE_TARGET_PATH, TAKE_SHARED_LINK } from '@/pwa/shareTarget';
 
 // Minimal service-worker types. The app's tsconfig uses the DOM library, and the
@@ -31,7 +32,8 @@ const worker = self as unknown as ServiceWorkerScope;
 const inbox = createShareInbox();
 
 worker.addEventListener('install', (event) => {
-  event.waitUntil(worker.skipWaiting());
+  // Without a copy for later the worker still serves its other purpose.
+  event.waitUntil(Promise.all([worker.skipWaiting(), keepStart().catch(() => undefined)]));
 });
 
 worker.addEventListener('activate', (event) => {
@@ -40,6 +42,10 @@ worker.addEventListener('activate', (event) => {
 
 worker.addEventListener('fetch', (event) => {
   const { request } = event;
+  if (isKeptOffline(request, worker.location.origin)) {
+    event.respondWith(respond(request, (work) => event.waitUntil(work)));
+    return;
+  }
   if (request.method !== 'POST') {
     return;
   }

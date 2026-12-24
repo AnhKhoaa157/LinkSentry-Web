@@ -565,3 +565,47 @@ test('says so when the app cannot be loaded', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Kiểm tra', exact: true })).toBeVisible();
   await expect(message).toHaveCount(0);
 });
+
+/** Opens the site and waits until the worker kept what it needs to open without a network. */
+async function openAndKeep(page: Page, path: string) {
+  await page.goto(path);
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.reload();
+  await page.waitForFunction(async () => {
+    const kept = (await (await caches.open('linksentry-offline')).keys()).map(({ url }) => url);
+    return kept.some((url) => /index-.*\.js$/.test(url)) && kept.some((url) => /HelpPage-.*\.js$/.test(url));
+  });
+}
+
+test('opens without a network, and still points out what a message does', async ({ page, api, context }) => {
+  await openAndKeep(page, '/help?from=private');
+  await context.setOffline(true);
+
+  await page.goto('/');
+  await submit(page, 'Mẹ ơi con đổi số mới, mẹ chuyển khoản gấp cho con 5 triệu');
+  await expect(page.getByText(/^Tin đòi chuyển tiền/)).toBeVisible();
+  await page.goto('/help#paid');
+  await expect(page.getByRole('heading', { name: 'Đã chuyển tiền' })).toBeVisible();
+  expect(api.postsTo('/scans')).toEqual([]);
+
+  const kept = await page.evaluate(async () => {
+    const cache = await caches.open('linksentry-offline');
+    const requests = await cache.keys();
+    const responses = await cache.matchAll();
+    return [...requests, ...responses].map(({ url }) => url).join('\n');
+  });
+  expect(kept).not.toMatch(/private|\/help/);
+});
+
+test('shows the page of the network, not the kept one, when there is a network', async ({ page }) => {
+  await openAndKeep(page, '/help');
+  await page.evaluate(async () => {
+    const old = new Response('<h1>old version</h1>', { headers: { 'content-type': 'text/html' } });
+    await (await caches.open('linksentry-offline')).put('/', old);
+  });
+
+  await page.goto('/');
+
+  await expect(page.getByRole('button', { name: 'Kiểm tra', exact: true })).toBeVisible();
+  await expect(page.getByText('old version')).toHaveCount(0);
+});
