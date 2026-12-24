@@ -32,6 +32,12 @@ export const en = {
     'How each one works, what gives it away, what to do, and a sample message to try. LinkSentry wrote the samples; they come from nobody.',
   'scams.search': 'Search by a word in your message',
   'scams.placeholder': 'For example: shipper, vote, prize',
+  'scams.group': 'Kinds of scams',
+  'scams.group.all': 'All',
+  'scams.group.posing': 'Posing as someone',
+  'scams.group.money': 'Easy money, loans',
+  'scams.group.trade': 'Buying, selling',
+  'scams.group.online': 'Chats, accounts',
   'scams.count': '{count} scams.',
   'scams.none':
     'Nothing matches. Try another word, or paste the whole message into the checker on the home page.',
@@ -458,6 +464,9 @@ export const en = {
     'Do not pay, because they will ask again. Keep the messages and tell the police.',
   'scanner.signs.login.what': 'It tells you to sign in, verify, update or cancel something through a link.',
   'scanner.signs.login.advice': 'Open the official app yourself instead of using the link.',
+  'scanner.signs.bait.what': 'It stirs your curiosity to get a click, as in “is this you in the video?”.',
+  'scanner.signs.bait.advice':
+    'Do not tap it. Call the sender and ask, because their account may have been taken over.',
   'scanner.signs.app.what': 'It asks you to install an app, open a file or share your screen.',
   'scanner.signs.app.advice':
     'Install apps only from the App Store or Google Play, and never show a stranger your screen.',

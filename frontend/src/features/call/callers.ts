@@ -106,15 +106,15 @@ export const CALLERS: readonly Caller[] = [
     copy: {
       vi: {
         name: 'Nhà mạng dọa khóa SIM',
-        real: 'Nhà mạng không hỏi mã OTP. Đừng bấm dãy số bắt đầu bằng *21*: nó chuyển cuộc gọi của bạn, cả cuộc gọi đọc mã OTP, sang máy của họ.',
+        real: 'Nhà mạng không hỏi mã OTP. Đừng bấm dãy số bắt đầu bằng *21* hay nhắn “DS…” gửi 901: chúng chuyển cuộc gọi hoặc số của bạn, cả mã OTP, sang máy của họ.',
         check:
-          'Xem trong ứng dụng của nhà mạng, ra cửa hàng hoặc tự gọi tổng đài. Đã lỡ bấm *21* thì bấm ##21# rồi nút gọi để tắt.',
+          'Xem trong ứng dụng của nhà mạng, ra cửa hàng hoặc tự gọi tổng đài. Đã lỡ bấm *21* thì bấm ##21# rồi nút gọi để tắt. Đã nhắn 901 thì gọi nhà mạng khóa SIM ngay.',
       },
       en: {
         name: 'A phone company about your SIM',
-        real: 'Carriers do not ask for an OTP. Never dial a code that starts with *21*: it sends your calls, also those that read out an OTP, to their phone.',
+        real: 'Carriers do not ask for an OTP. Never dial a code that starts with *21* or text “DS…” to 901: they move your calls or your number, and so your OTPs, to their phone.',
         check:
-          'Look in the app of your carrier, visit a shop or call the hotline yourself. If you dialled *21* already, dial ##21# and press call to turn it off.',
+          'Look in the app of your carrier, visit a shop or call the hotline yourself. If you dialled *21* already, dial ##21# and press call to turn it off. If you texted 901, ask your carrier to lock the SIM now.',
       },
     },
   },
@@ -142,13 +142,13 @@ export const CALLERS: readonly Caller[] = [
     copy: {
       vi: {
         name: 'Người giao hàng',
-        real: 'Đơn thật có trong ứng dụng nơi bạn mua. Không nhớ mình đặt gì thì không cần trả tiền.',
+        real: 'Đơn thật có trong ứng dụng nơi bạn mua. Không nhớ mình đặt gì thì không cần trả tiền. Chuyển nhầm tiền không làm ai thành “hội viên” bị trừ tiền hằng tháng.',
         check:
           'Mở ứng dụng mua hàng xem đơn, hoặc hỏi người nhà. Chỉ trả khi đã cầm hàng, và đừng bấm link “hủy đơn” hay “hoàn tiền” họ gửi.',
       },
       en: {
         name: 'A delivery driver',
-        real: 'A real order shows in the app where you bought it. If you do not remember ordering, you owe nothing.',
+        real: 'A real order shows in the app where you bought it. If you do not remember ordering, you owe nothing. A mistaken transfer never makes you a “member” who pays every month.',
         check:
           'Look up the order in the shopping app, or ask your family. Pay only with the parcel in your hands, and do not tap a “cancel” or “refund” link they send.',
       },

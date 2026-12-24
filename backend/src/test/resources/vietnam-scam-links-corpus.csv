@@ -1,6 +1,6 @@
 id|url|expectedRuleIds
 vcb-digibank|https://vcb-digibank.vip/login|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;IMPERSONATION_WITH_LURE
-vietcombank-abused-tld|https://vietcombank-xacthuc.top/dang-nhap|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;IMPERSONATION_WITH_LURE
+vietcombank-abused-tld|https://vietcombank-xacthuc.top/dang-nhap|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 shopee-gift|https://nhanqua-shopee.xyz/trung-thuong|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 garena-topup|https://garena-napthe.club/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 fake-gov-hyphen|https://dichvucong-gov.vn.com/dang-ky|BRAND_DOMAIN_MISMATCH;FAKE_GOVERNMENT_DOMAIN
@@ -74,7 +74,7 @@ reported-vietcom-priority|https://diem-vietcom-priority.com/|BRAND_DOMAIN_MISMAT
 reported-vietcom-abused-tld|https://vietcom.top/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD
 reported-techcom-rewards|https://techcom-rewards-vn.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 reported-vib-fake-vn-ending|https://vib.vn-ms.top/|BRAND_DOMAIN_MISMATCH;FAKE_VN_DOMAIN_ENDING;OFTEN_ABUSED_TLD
-reported-viettel-verify|https://viettel-xacthuc.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+reported-viettel-verify|https://viettel-xacthuc.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 reported-viettelpay-on-web-builder|https://viettelpay.jweb.vn/|BRAND_DOMAIN_MISMATCH
 tcb-with-bait-word|https://tcb-otp.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 hdb-on-abused-tld|https://hdb-online.top/|BRAND_DOMAIN_MISMATCH;OFTEN_ABUSED_TLD
@@ -272,3 +272,12 @@ instagram-inside|https://getinstagramhelp.com/|BRAND_DOMAIN_MISMATCH
 instagram-pictures|https://scontent.cdninstagram.com/|
 alicloud-inside|https://alicloud.com/|
 instagrammers|https://instagrammers-gourmet.com/|
+limit-raise|https://nanghanmuc-thetindung.com/|SUSPICIOUS_KEYWORDS
+fake-membership|https://huyhoivien-shipper.com/|SUSPICIOUS_KEYWORDS
+tet-money|https://nhan-li-xi-2027.com/|SUSPICIOUS_KEYWORDS
+plain-verify|https://xacthuc-khuonmat.com/|SUSPICIOUS_KEYWORDS
+government-verify|https://xacthuc.dichvucong.gov.vn/|
+toll-debt|https://epass-nophi.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+tax-app-update|https://etax-capnhat.online/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+foreign-tax-site|https://etaxnbr.gov.bd/|
+tax-word-alone|https://etax-consulting.example.com/|

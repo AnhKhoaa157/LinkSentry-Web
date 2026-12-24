@@ -116,7 +116,7 @@ describe('messageSigns', () => {
       'Bưu phẩm chưa nhận liên quan tới đường dây ma túy, giữ máy để gặp điều tra viên',
       ['official', 'threat'],
     ],
-    ['Bên bảo hiểm xã hội đây ạ, bác bị trùng sổ, bác đọc số căn cước để cháu tra', ['official']],
+    ['Bên bảo hiểm xã hội đây ạ, bác bị trùng sổ, bác đọc số căn cước để cháu tra', ['papers', 'official']],
     ['Ngân hàng gửi quý khách ứng dụng thu thập sinh trắc học ở link bên dưới', ['app']],
     ['Em gọi từ công an phường, anh mở app để em hướng dẫn cập nhật dữ liệu dân cư', ['official']],
     ['Bà ơi cháu Tuấn đây, cháu đổi số rồi, bà gửi cháu 5 triệu với', ['pay', 'relative']],
@@ -484,5 +484,33 @@ describe('readMessage', () => {
       signs: ['nameBeforeHost'],
       quotes: {},
     });
+  });
+});
+
+describe('curiosity and other tricks met late', () => {
+  it.each([
+    ['Chào bạn, video này có phải bạn không? https://fb-video.click/xem', 'bait'],
+    ['Ai đăng clip này vậy, nhìn giống bạn quá https://xem-clip.top/1', 'bait'],
+    ['Muốn biết ai hay xem trang cá nhân của bạn thì vào đây https://ai-xem.site', 'bait'],
+    ['OMG is this you in this video? https://bit.ly/abc', 'bait'],
+    ['Kết nối ví và nhập 12 từ khôi phục để nhận 500 USDT', 'secret'],
+    ['Cho mình mượn số nhận hộ cái mã đăng ký thi online, có 6 số thôi', 'secret'],
+    ['Bác chỉ cần đọc số căn cước và số tài khoản để nhận hỗ trợ đi lại', 'papers'],
+    ['Anh nhận giúp em 200 triệu vào tài khoản rồi chuyển lại cho em', 'easyMoney'],
+    ['Vui lòng cài eTax phiên bản mới tại link em gửi để tránh bị xử phạt', 'app'],
+  ] as const)('sees one in "%s"', (text, sign) => {
+    expect(messageSigns(text)).toContain(sign);
+  });
+
+  it.each([
+    'Ảnh kỷ yếu lớp mình đây nha cả nhà https://photos.google.com/share/abc',
+    'Em ơi trong video này anh Nam nhảy đẹp quá https://youtube.com/watch?v=abc',
+    'Video này có phải bạn không, sao lâu quá không gặp',
+    'Bạn xem bài này nói về cách trồng hoa hồng https://vnexpress.net/trong-hoa',
+    'Phường thông báo cấp căn cước lưu động tại nhà văn hóa sáng chủ nhật',
+    'Cho em nhận giúp mã đơn GHN này với https://ghn.vn',
+    'Anh đọc giúp em số căn cước ghi trong hợp đồng nha, em nhìn không rõ',
+  ])('leaves "%s" alone', (text) => {
+    expect(messageSigns(text)).toEqual([]);
   });
 });

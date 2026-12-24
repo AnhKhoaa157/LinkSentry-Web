@@ -4,13 +4,15 @@ import { Link, useLocation } from 'react-router';
 import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
 import { findScams } from '@/features/scams/findScams';
+import { SCAM_GROUPS } from '@/features/scams/scamTypes';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** The usual scams: how each one goes, what gives it away, and a made-up message to try. */
 export function ScamsPage() {
   const { locale, t } = useLocale();
   const [query, setQuery] = useState('');
-  const found = findScams(query, locale);
+  const [group, setGroup] = useState<'all' | (typeof SCAM_GROUPS)[number]>('all');
+  const found = findScams(query, locale).filter((scam) => group === 'all' || scam.group === group);
   const { hash } = useLocation();
 
   // A link from a pasted message names one story: it opens, at the top of the screen.
@@ -40,10 +42,30 @@ export function ScamsPage() {
           autoComplete="off"
           spellCheck={false}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            // A search is over every story, whichever group was open.
+            setGroup('all');
+          }}
           placeholder={t('scams.placeholder')}
           className="ui-input mt-2 min-h-12 px-4 text-base"
         />
+        <div role="group" aria-label={t('scams.group')} className="mt-4 flex flex-wrap gap-2">
+          {(['all', ...SCAM_GROUPS] as const).map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={group === name}
+              onClick={() => {
+                setGroup(name);
+                setQuery('');
+              }}
+              className={`ui-button ${group === name ? 'ui-button-primary' : 'ui-button-secondary'}`}
+            >
+              {t(`scams.group.${name}`)}
+            </button>
+          ))}
+        </div>
         <p role="status" className="body-secondary mt-2 text-sm leading-6">
           {found.length > 0 ? t('scams.count', { count: found.length }) : t('scams.none')}
         </p>
