@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 export const licenseTierSchema = z.enum(['PLUS', 'TEAM']);
 export type LicenseTier = z.infer<typeof licenseTierSchema>;

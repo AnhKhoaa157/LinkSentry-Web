@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 /**
  * Validated access to build-time environment variables.
@@ -9,15 +9,15 @@ import { z } from 'zod';
  * an extension without an official destination fails closed at the click site.
  */
 const apiBaseUrlSchema = z
-  .string()
   .url('VITE_API_BASE_URL must be an absolute URL, e.g. http://localhost:8080')
-  .refine((value) => !value.endsWith('/'), 'VITE_API_BASE_URL must not end with a trailing slash');
+  .check(z.refine((value) => !value.endsWith('/'), 'VITE_API_BASE_URL must not end with a trailing slash'));
 
 const officialWebAppUrlSchema = z
-  .string()
   .url('VITE_WEB_APP_URL must be an absolute URL, e.g. https://link-sentry-web.vercel.app')
-  .refine((value) => /^https?:\/\//i.test(value), 'VITE_WEB_APP_URL must use HTTP or HTTPS')
-  .refine((value) => !value.endsWith('/'), 'VITE_WEB_APP_URL must not end with a trailing slash');
+  .check(
+    z.refine((value) => /^https?:\/\//i.test(value), 'VITE_WEB_APP_URL must use HTTP or HTTPS'),
+    z.refine((value) => !value.endsWith('/'), 'VITE_WEB_APP_URL must not end with a trailing slash'),
+  );
 
 const parsedApiBaseUrl = apiBaseUrlSchema.safeParse(
   import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080',

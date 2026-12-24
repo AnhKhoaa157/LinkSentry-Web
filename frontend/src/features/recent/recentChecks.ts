@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import { riskLevelSchema, type ScanData } from '@/features/scanner/schemas/scanResponse';
 
@@ -8,7 +8,7 @@ const LIMIT = 10;
 
 const recentCheckSchema = z.object({
   /** With the subdomains: on a site such as sites.google.com the pages belong to strangers. */
-  domain: z.string().max(253),
+  domain: z.string().check(z.maxLength(253)),
   score: z.number(),
   riskLevel: riskLevelSchema,
   checkedAt: z.iso.datetime({ offset: true }),
@@ -32,7 +32,7 @@ function read(): readonly RecentCheck[] {
   if (lastRead?.raw !== raw) {
     let checks = NONE;
     try {
-      checks = recentCheckSchema.array().parse(JSON.parse(raw ?? '[]'));
+      checks = z.array(recentCheckSchema).parse(JSON.parse(raw ?? '[]'));
     } catch {
       // Written by hand or by another version: as good as empty.
     }

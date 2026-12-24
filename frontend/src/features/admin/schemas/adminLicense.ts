@@ -1,52 +1,54 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import { licenseTierSchema } from '@/features/license/tiers';
 
-const instantSchema = z.string().min(1);
+const instantSchema = z.string().check(z.minLength(1));
 
 export const createLicenseRequestSchema = z.object({
-  label: z.string().trim().min(1, 'validation.license.label').max(200),
-  expiresAt: instantSchema.nullable(),
-  maxDevices: z
-    .number('validation.license.maxDevices')
-    .int('validation.license.maxDevices')
-    .min(1, 'validation.license.maxDevices')
-    .optional(),
+  label: z.string().check(z.trim(), z.minLength(1, 'validation.license.label'), z.maxLength(200)),
+  expiresAt: z.nullable(instantSchema),
+  maxDevices: z.optional(
+    z
+      .number('validation.license.maxDevices')
+      .check(z.int('validation.license.maxDevices'), z.gte(1, 'validation.license.maxDevices')),
+  ),
   tier: licenseTierSchema,
 });
 
 export const grantDeviceRequestSchema = z.object({
-  activationCode: z.string().trim().min(1, 'validation.activationCode.required').max(32),
+  activationCode: z
+    .string()
+    .check(z.trim(), z.minLength(1, 'validation.activationCode.required'), z.maxLength(32)),
 });
 
 export const extendLicenseRequestSchema = z.object({
-  expiresAt: instantSchema.nullable(),
+  expiresAt: z.nullable(instantSchema),
 });
 
 const deviceSummarySchema = z.object({
-  deviceId: z.string().min(1),
-  activationCode: z.string().min(1),
-  clientLabel: z.string().nullable(),
+  deviceId: z.string().check(z.minLength(1)),
+  activationCode: z.string().check(z.minLength(1)),
+  clientLabel: z.nullable(z.string()),
   grantedAt: instantSchema,
 });
 
 export const licenseSummarySchema = z.object({
-  licenseId: z.string().min(1),
+  licenseId: z.string().check(z.minLength(1)),
   label: z.string(),
-  expiresAt: instantSchema.nullable(),
+  expiresAt: z.nullable(instantSchema),
   tier: licenseTierSchema,
-  maxDevices: z.number().int().min(1),
+  maxDevices: z.int().check(z.gte(1)),
   revoked: z.boolean(),
   createdAt: instantSchema,
-  activeDeviceCount: z.number().int().min(0),
+  activeDeviceCount: z.int().check(z.gte(0)),
 });
 
 export const licenseResponseSchema = z.object({
-  licenseId: z.string().min(1),
+  licenseId: z.string().check(z.minLength(1)),
   label: z.string(),
-  expiresAt: instantSchema.nullable(),
+  expiresAt: z.nullable(instantSchema),
   tier: licenseTierSchema,
-  maxDevices: z.number().int().min(1),
+  maxDevices: z.int().check(z.gte(1)),
   revoked: z.boolean(),
   createdAt: instantSchema,
   devices: z.array(deviceSummarySchema),
@@ -55,11 +57,11 @@ export const licenseResponseSchema = z.object({
 const deviceStateSchema = z.enum(['PENDING', 'LICENSED', 'EXPIRED', 'REVOKED']);
 
 export const deviceLookupResponseSchema = z.object({
-  deviceId: z.string().min(1),
-  activationCode: z.string().min(1),
-  clientLabel: z.string().nullable(),
+  deviceId: z.string().check(z.minLength(1)),
+  activationCode: z.string().check(z.minLength(1)),
+  clientLabel: z.nullable(z.string()),
   state: deviceStateSchema,
-  licenseId: z.string().min(1).nullable(),
+  licenseId: z.nullable(z.string().check(z.minLength(1))),
   createdAt: instantSchema,
 });
 

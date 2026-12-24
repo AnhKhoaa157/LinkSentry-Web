@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 /**
  * Response of `GET /api/v1/health`. Mirrors docs/API_CONTRACT.md.

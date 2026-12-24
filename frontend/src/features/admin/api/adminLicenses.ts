@@ -1,3 +1,4 @@
+import * as z from 'zod/mini';
 import { adminApiClient } from '@/features/admin/api/adminClient';
 import {
   createLicenseRequestSchema,
@@ -22,7 +23,7 @@ const ADMIN_DEVICES_ENDPOINT = '/api/v1/admin/devices';
 /** Fetches and validates the administrator's license summaries. */
 export async function listAdminLicenses(signal?: AbortSignal): Promise<LicenseSummary[]> {
   const response = await adminApiClient.get<unknown>(ADMIN_LICENSES_ENDPOINT, signal ? { signal } : {});
-  return licenseSummarySchema.array().parse(response.data);
+  return z.array(licenseSummarySchema).parse(response.data);
 }
 
 /** Fetches one license with its currently active device assignments. */

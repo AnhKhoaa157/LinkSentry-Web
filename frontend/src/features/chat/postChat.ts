@@ -1,10 +1,10 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import type { RiskLevel } from '@/features/scanner/schemas/scanResponse';
 import { apiClient } from '@/lib/api/client';
 import { localeRequestConfig, type LocaleRequestOptions } from '@/lib/api/localeRequestConfig';
 
-const chatResponseSchema = z.object({ data: z.object({ reply: z.string().min(1) }) });
+const chatResponseSchema = z.object({ data: z.object({ reply: z.string().check(z.minLength(1)) }) });
 
 export interface ChatTurn {
   readonly role: 'USER' | 'ASSISTANT';

@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import { adminApiClient } from '@/features/admin/api/adminClient';
 
-const adminIdentitySchema = z.object({ username: z.string().min(1) });
+const adminIdentitySchema = z.object({ username: z.string().check(z.minLength(1)) });
 
 const adminAuthResponseSchema = z.object({
-  accessToken: z.string().min(1),
+  accessToken: z.string().check(z.minLength(1)),
   tokenType: z.literal('Bearer'),
   expiresAt: z.string(),
   admin: adminIdentitySchema,

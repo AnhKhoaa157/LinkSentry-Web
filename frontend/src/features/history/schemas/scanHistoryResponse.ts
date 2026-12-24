@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import { riskLevelSchema } from '@/features/scanner/schemas/scanResponse';
 import type { TranslationKey } from '@/lib/i18n/translations';
@@ -9,33 +9,25 @@ import type { TranslationKey } from '@/lib/i18n/translations';
  * Every object is strict so additive or breaking contract drift is surfaced at
  * the network boundary instead of being silently ignored by the history UI.
  */
-const scanHistoryItemSchema = z
-  .object({
-    scanId: z.string().uuid(),
-    displayValue: z.string().min(1),
-    registrableDomain: z.string().min(1).nullable(),
-    score: z.number().int().min(0).max(100),
-    riskLevel: riskLevelSchema,
-    findingCount: z.number().int().nonnegative(),
-    analyzedAt: z.string().datetime({ offset: true }),
-  })
-  .strict();
+const scanHistoryItemSchema = z.strictObject({
+  scanId: z.uuid(),
+  displayValue: z.string().check(z.minLength(1)),
+  registrableDomain: z.nullable(z.string().check(z.minLength(1))),
+  score: z.int().check(z.gte(0), z.lte(100)),
+  riskLevel: riskLevelSchema,
+  findingCount: z.int().check(z.nonnegative()),
+  analyzedAt: z.iso.datetime({ offset: true }),
+});
 
-export const scanHistoryResponseSchema = z
-  .object({
-    data: z
-      .object({
-        items: z.array(scanHistoryItemSchema),
-        nextCursor: z.string().min(1).nullable(),
-      })
-      .strict(),
-    meta: z
-      .object({
-        retentionDays: z.number().int().positive(),
-      })
-      .strict(),
-  })
-  .strict();
+export const scanHistoryResponseSchema = z.strictObject({
+  data: z.strictObject({
+    items: z.array(scanHistoryItemSchema),
+    nextCursor: z.nullable(z.string().check(z.minLength(1))),
+  }),
+  meta: z.strictObject({
+    retentionDays: z.int().check(z.positive()),
+  }),
+});
 
 /** Server-owned rule identifiers exposed as exact history filter values. */
 export const historyRuleIds = [
@@ -91,12 +83,10 @@ export const historyRuleLabelKeys = {
   IMPERSONATION_WITH_LURE: 'history.rule.impersonationWithLure',
 } as const satisfies Record<(typeof historyRuleIds)[number], TranslationKey>;
 
-export const scanHistoryFiltersSchema = z
-  .object({
-    riskLevel: riskLevelSchema.nullable(),
-    ruleId: historyRuleIdSchema.nullable(),
-  })
-  .strict();
+export const scanHistoryFiltersSchema = z.strictObject({
+  riskLevel: z.nullable(riskLevelSchema),
+  ruleId: z.nullable(historyRuleIdSchema),
+});
 
 export const DEFAULT_SCAN_HISTORY_FILTERS = {
   riskLevel: null,
@@ -105,52 +95,40 @@ export const DEFAULT_SCAN_HISTORY_FILTERS = {
 
 export const scanInsightsWindowDaysSchema = z.union([z.literal(7), z.literal(30)]);
 
-const scanInsightsTopFindingSchema = z
-  .object({
-    ruleId: historyRuleIdSchema,
-    title: z.string().trim().min(1).max(255),
-    count: z.number().int().positive(),
-  })
-  .strict();
+const scanInsightsTopFindingSchema = z.strictObject({
+  ruleId: historyRuleIdSchema,
+  title: z.string().check(z.trim(), z.minLength(1), z.maxLength(255)),
+  count: z.int().check(z.positive()),
+});
 
 const scanInsightsDataSchema = z
-  .object({
+  .strictObject({
     windowDays: scanInsightsWindowDaysSchema,
-    totalScans: z.number().int().nonnegative(),
-    scansLast7Days: z.number().int().nonnegative(),
-    previous7Days: z.number().int().nonnegative(),
-    riskDistribution: z
-      .object({
-        LOW: z.number().int().nonnegative(),
-        MODERATE: z.number().int().nonnegative(),
-        HIGH: z.number().int().nonnegative(),
-        CRITICAL: z.number().int().nonnegative(),
-      })
-      .strict(),
-    topFindings: z.array(scanInsightsTopFindingSchema).max(5),
+    totalScans: z.int().check(z.nonnegative()),
+    scansLast7Days: z.int().check(z.nonnegative()),
+    previous7Days: z.int().check(z.nonnegative()),
+    riskDistribution: z.strictObject({
+      LOW: z.int().check(z.nonnegative()),
+      MODERATE: z.int().check(z.nonnegative()),
+      HIGH: z.int().check(z.nonnegative()),
+      CRITICAL: z.int().check(z.nonnegative()),
+    }),
+    topFindings: z.array(scanInsightsTopFindingSchema).check(z.maxLength(5)),
   })
-  .strict()
-  .superRefine((data, context) => {
-    const distributionTotal = Object.values(data.riskDistribution).reduce((sum, count) => sum + count, 0);
-    if (distributionTotal !== data.totalScans) {
-      context.addIssue({
-        code: 'custom',
-        path: ['riskDistribution'],
-        message: 'Risk distribution must equal total scans.',
-      });
-    }
-  });
+  .check(
+    z.refine(
+      (data) =>
+        Object.values(data.riskDistribution).reduce((sum, count) => sum + count, 0) === data.totalScans,
+      { path: ['riskDistribution'], message: 'Risk distribution must equal total scans.' },
+    ),
+  );
 
-export const scanInsightsResponseSchema = z
-  .object({
-    data: scanInsightsDataSchema,
-    meta: z
-      .object({
-        retentionDays: z.number().int().positive(),
-      })
-      .strict(),
-  })
-  .strict();
+export const scanInsightsResponseSchema = z.strictObject({
+  data: scanInsightsDataSchema,
+  meta: z.strictObject({
+    retentionDays: z.int().check(z.positive()),
+  }),
+});
 
 export type ScanHistoryItem = z.infer<typeof scanHistoryItemSchema>;
 export type ScanHistoryResponse = z.infer<typeof scanHistoryResponseSchema>;
