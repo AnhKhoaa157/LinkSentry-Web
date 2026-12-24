@@ -31,6 +31,9 @@ import java.util.stream.Collectors;
  * {@code pagereviewer-no13569745.io.vn}, counts as well: these are made by the dozen. Only below an
  * ordinary ending, because cloud services number their machines the same way.
  *
+ * <p>Some phrases, such as {@code binh-chon} for a vote, name an ordinary subdomain of a genuine
+ * organisation. They count only in the registered name: {@code binhchon-anhdep.com}.
+ *
  * <p>Deliberately restricted to the hostname, never the path: a word like
  * {@code login} in a subdomain is attacker-controlled and a real signal, but the
  * same word in a path is routine — {@code github.com/login} is a legitimate page.
@@ -62,6 +65,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
     private final List<String> freeHosts;
     private final LureWords freePageWords;
     private final List<String> numberedNameWords;
+    private final List<Pattern> namePhrases;
 
     /**
      * @param keywords       words to match, case-insensitively, against subdomain
@@ -72,13 +76,14 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
      *                       {@code edu.vn}, this rule never reports
      */
     public SuspiciousKeywordsRule(List<String> keywords, List<String> phrases, List<String> trustedDomains) {
-        this(keywords, phrases, trustedDomains, List.of(), List.of(), List.of());
+        this(keywords, phrases, trustedDomains, List.of(), List.of(), List.of(), List.of());
     }
 
     /**
      * @param freeHosts     hosts that give each site its own subdomain
      * @param freePageWords words or hyphenated phrases to match whole in the page name on those hosts
      * @param numberedNameWords parts of words to look for in a registered name with a long number
+     * @param namePhrases   hyphenated phrases to match, like {@code phrases}, in the registered name only
      */
     public SuspiciousKeywordsRule(
             List<String> keywords,
@@ -86,7 +91,8 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
             List<String> trustedDomains,
             List<String> freeHosts,
             List<String> freePageWords,
-            List<String> numberedNameWords) {
+            List<String> numberedNameWords,
+            List<String> namePhrases) {
         Objects.requireNonNull(keywords, "keywords");
         if (keywords.isEmpty()) {
             throw new IllegalArgumentException("keywords must not be empty");
@@ -103,6 +109,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
         this.freeHosts = freeHosts.stream().map(host -> "." + host).toList();
         this.freePageWords = new LureWords(freePageWords);
         this.numberedNameWords = List.copyOf(numberedNameWords);
+        this.namePhrases = namePhrases.stream().map(SuspiciousKeywordsRule::phrasePattern).toList();
     }
 
     private boolean freePageNameMatches(String host) {
@@ -120,6 +127,14 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
         return LONG_NUMBER.matcher(name).find()
                 && ORDINARY_ENDING.matcher(registrableDomain.substring(dot + 1)).matches()
                 && numberedNameWords.stream().anyMatch(name::contains);
+    }
+
+    private boolean namePhraseMatches(String registrableDomain) {
+        if (registrableDomain == null) {
+            return false;
+        }
+        String name = registrableDomain.substring(0, registrableDomain.indexOf('.'));
+        return namePhrases.stream().anyMatch(phrase -> phrase.matcher(name).find());
     }
 
     private static Pattern phrasePattern(String phrase) {
@@ -154,7 +169,8 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
         if (!keywordMatches
                 && !phraseMatches
                 && !freePageNameMatches(url.asciiHost())
-                && !isNumberedName(url.registrableDomain())) {
+                && !isNumberedName(url.registrableDomain())
+                && !namePhraseMatches(url.registrableDomain())) {
             return Optional.empty();
         }
         return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION));

@@ -58,7 +58,8 @@ tiki-hyphen-negative|short-token-hyphen-negative|https://ti-ki.lookalike-check.n
 vietcombank-hyphen-positive|hyphen-positive|https://viet-com-bank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Vietcombank;hyphen-separated obfuscation
 techcombank-hyphen-positive|hyphen-positive|https://tech-com-bank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Techcombank;hyphen-separated obfuscation
 vietcombank-hyphen-nearmiss|hyphen-negative|https://viet-combankz.lookalike-check.net/|false||0|LOW||
-sacombank-hyphen-nearmiss|hyphen-negative|https://sacom-bank-x.lookalike-check.net/|false||0|LOW||
+sacombank-hyphen-beside-other|hyphen-positive|https://sacom-bank-x.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME|20|MODERATE||Sacombank;hyphen-separated obfuscation
+sacombank-hyphen-nearmiss|hyphen-negative|https://sacom-bankz-x.lookalike-check.net/|false||0|LOW||
 vietcombank-confusable-cyrillic|confusable-positive|https://vietcоmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|45|HIGH||Vietcombank;accented or foreign letter
 techcombank-confusable-greek|confusable-positive|https://techcοmbank.lookalike-check.net/|false|BRAND_LOOKALIKE_HOSTNAME;PUNYCODE_HOST|45|HIGH||Techcombank;accented or foreign letter
 munich-idn-negative|confusable-negative|https://münchen.lookalike-check.info/|false|PUNYCODE_HOST|15|MODERATE||
@@ -479,3 +480,47 @@ vingroup-apex|official-apex|https://vingroup.net/|false||0|LOW||
 vingroup-subdomain|official-subdomain|https://www.vingroup.net/|false||0|LOW||
 vingroup-exact-mismatch|exact-mismatch|https://vingroup.evil-vingroup.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vingroup;vingroup.net
 vingroup-path-query-fragment|path-query-fragment-noop|https://example.com/vingroup-info?ref=vingroup#vingroupsection|false||0|LOW||
+bookingcom-apex|official-apex|https://booking.com/|false||0|LOW||
+bookingcom-subdomain|official-subdomain|https://www.booking.com/|false||0|LOW||
+bookingcom-exact-mismatch|exact-mismatch|https://bookingvn.evil-bookingvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Booking.com;booking.com;booking.cn
+bookingcom-path-query-fragment|path-query-fragment-noop|https://example.com/bookingvn-info?ref=bookingvn#bookingvnsection|false||0|LOW||
+agoda-apex|official-apex|https://agoda.com/|false||0|LOW||
+agoda-subdomain|official-subdomain|https://www.agoda.com/|false||0|LOW||
+agoda-exact-mismatch|exact-mismatch|https://agoda.evil-agoda.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Agoda;agoda.com;agoda.net
+agoda-path-query-fragment|path-query-fragment-noop|https://example.com/agoda-info?ref=agoda#agodasection|false||0|LOW||
+traveloka-apex|official-apex|https://traveloka.com/|false||0|LOW||
+traveloka-subdomain|official-subdomain|https://www.traveloka.com/|false||0|LOW||
+traveloka-exact-mismatch|exact-mismatch|https://traveloka.evil-traveloka.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Traveloka;traveloka.com
+traveloka-path-query-fragment|path-query-fragment-noop|https://example.com/traveloka-info?ref=traveloka#travelokasection|false||0|LOW||
+vexere-apex|official-apex|https://vexere.com/|false||0|LOW||
+vexere-subdomain|official-subdomain|https://www.vexere.com/|false||0|LOW||
+vexere-exact-mismatch|exact-mismatch|https://vexere.evil-vexere.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vexere;vexere.com
+vexere-path-query-fragment|path-query-fragment-noop|https://example.com/vexere-info?ref=vexere#vexeresection|false||0|LOW||
+futabus-apex|official-apex|https://futabus.vn/|false||0|LOW||
+futabus-subdomain|official-subdomain|https://www.futabus.vn/|false||0|LOW||
+futabus-exact-mismatch|exact-mismatch|https://futabus.evil-futabus.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FUTA Phương Trang;futabus.vn;futa.vn
+futabus-path-query-fragment|path-query-fragment-noop|https://example.com/futabus-info?ref=futabus#futabussection|false||0|LOW||
+dhl-apex|official-apex|https://dhl.com/|false||0|LOW||
+dhl-subdomain|official-subdomain|https://www.dhl.com/|false||0|LOW||
+dhl-exact-mismatch|exact-mismatch|https://dhl.evil-dhl.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||DHL;dhl.com;dpdhl.com;dhl-news.com
+dhl-path-query-fragment|path-query-fragment-noop|https://example.com/dhl-info?ref=dhl#dhlsection|false||0|LOW||
+cellphones-apex|official-apex|https://cellphones.com.vn/|false||0|LOW||
+cellphones-subdomain|official-subdomain|https://www.cellphones.com.vn/|false||0|LOW||
+cellphones-exact-mismatch|exact-mismatch|https://cellphonesvn.evil-cellphonesvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||CellphoneS;cellphones.com.vn
+cellphones-path-query-fragment|path-query-fragment-noop|https://example.com/cellphonesvn-info?ref=cellphonesvn#cellphonesvnsection|false||0|LOW||
+hoanghamobile-apex|official-apex|https://hoanghamobile.com/|false||0|LOW||
+hoanghamobile-subdomain|official-subdomain|https://www.hoanghamobile.com/|false||0|LOW||
+hoanghamobile-exact-mismatch|exact-mismatch|https://hoanghamobile.evil-hoanghamobile.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Hoàng Hà Mobile;hoanghamobile.com
+hoanghamobile-path-query-fragment|path-query-fragment-noop|https://example.com/hoanghamobile-info?ref=hoanghamobile#hoanghamobilesection|false||0|LOW||
+vinfast-apex|official-apex|https://vinfastauto.com/|false||0|LOW||
+vinfast-subdomain|official-subdomain|https://www.vinfastauto.com/|false||0|LOW||
+vinfast-exact-mismatch|exact-mismatch|https://vinfast.evil-vinfast.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VinFast;vinfastauto.com;vinfast.vn;vinfast.com
+vinfast-path-query-fragment|path-query-fragment-noop|https://example.com/vinfast-info?ref=vinfast#vinfastsection|false||0|LOW||
+f88-apex|official-apex|https://f88.vn/|false||0|LOW||
+f88-subdomain|official-subdomain|https://www.f88.vn/|false||0|LOW||
+f88-exact-mismatch|exact-mismatch|https://f88.evil-f88.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||F88;f88.vn
+f88-path-query-fragment|path-query-fragment-noop|https://example.com/f88-info?ref=f88#f88section|false||0|LOW||
+spotify-apex|official-apex|https://spotify.com/|false||0|LOW||
+spotify-subdomain|official-subdomain|https://www.spotify.com/|false||0|LOW||
+spotify-exact-mismatch|exact-mismatch|https://spotify.evil-spotify.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Spotify;spotify.com;spotify.net;spotify.dev
+spotify-path-query-fragment|path-query-fragment-noop|https://example.com/spotify-info?ref=spotify#spotifysection|false||0|LOW||

@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.20.0}
+    version: ${ENGINE_VERSION:0.21.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -220,6 +220,9 @@ linksentry:
       # Read whole in the page name on a free website host, where nobody runs a real sign-in
       # or an appeal. Words that hobby projects use too (auth, wallet, password) are left out.
       free-page-words: login,logins,signin,sign-in,logon,verify,verified,verification,account,accounts,secure,confirm,appeal,appeals,violation,violations,restriction,restrictions,restricted,copyright,blue-badge,webmail,mailbox,recovery,suspended,suspension,unlock,refund,airdrop,giveaway,billing,banking,claim
+      # Phrases that genuine organisations use too, but in a subdomain, as in
+      # binhchon.example.vn. In the registered name itself they are bait.
+      name-phrases: nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship
       # Read anywhere in a registered name that also has five digits in a row.
       numbered-name-words: support,help,review,protec,safety,secur,account,business,confirm,verif,complian,appeal,recover,information,invoice,payment,page,login,market,item,offer,delivery,booking,checkin,transaction,refund,identity,copyright,contact,violation,update,case,ticket,order,hotro,xacnhan,xacminh,kiemtra,thongbao,khieunai,xetduyet,dinhdanh
     known-url-shorteners:
@@ -244,7 +247,7 @@ linksentry:
     impersonation-lures:
       # Read in the hostname and path, but only for a link that already imitates a
       # brand or government body. Also the second sign for a brand's short-names below.
-      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam,su-kien,vong-quay,kim-cuong,sinh-trac-hoc,dinh-danh,hoan-thue,truy-linh,tro-cap,nhan-tien,nhan-thuong,thanh-vien,member,membership,event,redeem,giveaway,diamond,no-phi,dong-phi,li-xi,qua-tet,tri-an,uu-dai,han-muc,doi-sim,ve-tet,tang-qua,giao-hang,giao-lai,the-tin-dung
+      words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam,su-kien,vong-quay,kim-cuong,sinh-trac-hoc,dinh-danh,hoan-thue,truy-linh,tro-cap,nhan-tien,nhan-thuong,thanh-vien,member,membership,event,redeem,giveaway,diamond,no-phi,dong-phi,li-xi,qua-tet,tri-an,uu-dai,han-muc,doi-sim,ve-tet,tang-qua,giao-hang,giao-lai,the-tin-dung,xac-nhan,refund,khuyen-mai,gia-re,vay-tien,dat-ve,ve-xe,free-robux
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
       fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,dau-tu,tang-truong,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet,freefire,lien-quan,mall,seller,wholesale,suite,update,security,secure,support,account,check,vip
@@ -870,6 +873,61 @@ linksentry:
         display-name: Vingroup
         tokens: vingroup
         official-domains: vingroup.net
+        typo-edits: 0
+      - id: bookingcom
+        display-name: Booking.com
+        tokens: bookingvn,bookingvietnam,bookingcom
+        short-names: booking
+        official-domains: booking.com,booking.cn
+        typo-edits: 0
+      - id: agoda
+        display-name: Agoda
+        tokens: agoda
+        official-domains: agoda.com,agoda.net,agoda.cn
+        typo-edits: 0
+      - id: traveloka
+        display-name: Traveloka
+        tokens: traveloka
+        official-domains: traveloka.com
+        typo-edits: 0
+      - id: vexere
+        display-name: Vexere
+        tokens: vexere
+        official-domains: vexere.com
+        typo-edits: 0
+      - id: futabus
+        display-name: FUTA Phương Trang
+        tokens: futabus,futabuslines,xephuongtrang
+        short-names: phuongtrang
+        official-domains: futabus.vn,futa.vn
+      - id: dhl
+        display-name: DHL
+        tokens: dhl,dhlexpress,dhltracking
+        official-domains: dhl.com,dhl.*,*.dhl,dpdhl.com,dhl-news.com,dhlexpress.nl,dhl24.com.pl
+      - id: cellphones
+        display-name: CellphoneS
+        tokens: cellphonesvn
+        short-names: cellphones
+        official-domains: cellphones.com.vn
+        typo-edits: 0
+      - id: hoanghamobile
+        display-name: Hoàng Hà Mobile
+        tokens: hoanghamobile
+        official-domains: hoanghamobile.com
+      - id: vinfast
+        display-name: VinFast
+        tokens: vinfast,vinfastauto
+        official-domains: vinfastauto.com,vinfast.vn,vinfast.com,vinfastauto.*
+        typo-edits: 0
+      - id: f88
+        display-name: F88
+        tokens: f88
+        official-domains: f88.vn
+        typo-edits: 0
+      - id: spotify
+        display-name: Spotify
+        tokens: spotify
+        official-domains: spotify.com,spotify.*,spotify.net,spotify.dev,spotifycdn.com,spotifymail.com,spotify.link,spotify-landmark.com,byspotify.com,atspotify.com
         typo-edits: 0
 
 logging:

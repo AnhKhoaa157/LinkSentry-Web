@@ -74,6 +74,11 @@ final class AnalyzerFixture {
             "case", "ticket", "order", "hotro", "xacnhan", "xacminh", "kiemtra", "thongbao",
             "khieunai", "xetduyet", "dinhdanh");
 
+    private static final List<String> NAME_PHRASES = List.of(
+            ("nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,"
+                    + "rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship")
+                    .split(","));
+
     private static final List<String> FREE_PAGE_WORDS = List.of(
             "login", "logins", "signin", "sign-in", "logon", "verify", "verified", "verification",
             "account", "accounts", "secure", "confirm", "appeal", "appeals", "violation",
@@ -256,7 +261,18 @@ final class AnalyzerFixture {
             new Brand("dsvn", "Đường sắt Việt Nam", List.of("dsvn", "duongsatvietnam"), List.of(), List.of("dsvn.vn"), 0),
             new Brand("bachhoaxanh", "Bách Hóa Xanh", List.of("bachhoaxanh"), List.of(), List.of("bachhoaxanh.com"), 0),
             new Brand("petrolimex", "Petrolimex", List.of("petrolimex"), List.of(), List.of("petrolimex.com.vn"), 0),
-            new Brand("vingroup", "Vingroup", List.of("vingroup"), List.of(), List.of("vingroup.net"), 0));
+            new Brand("vingroup", "Vingroup", List.of("vingroup"), List.of(), List.of("vingroup.net"), 0),
+            new Brand("bookingcom", "Booking.com", List.of("bookingvn", "bookingvietnam", "bookingcom"), List.of("booking"), List.of("booking.com", "booking.cn"), 0),
+            new Brand("agoda", "Agoda", List.of("agoda"), List.of(), List.of("agoda.com", "agoda.net", "agoda.cn"), 0),
+            new Brand("traveloka", "Traveloka", List.of("traveloka"), List.of(), List.of("traveloka.com"), 0),
+            new Brand("vexere", "Vexere", List.of("vexere"), List.of(), List.of("vexere.com"), 0),
+            new Brand("futabus", "FUTA Phương Trang", List.of("futabus", "futabuslines", "xephuongtrang"), List.of("phuongtrang"), List.of("futabus.vn", "futa.vn"), 1),
+            new Brand("dhl", "DHL", List.of("dhl", "dhlexpress", "dhltracking"), List.of(), List.of("dhl.com", "dhl.*", "*.dhl", "dpdhl.com", "dhl-news.com", "dhlexpress.nl", "dhl24.com.pl"), 1),
+            new Brand("cellphones", "CellphoneS", List.of("cellphonesvn"), List.of("cellphones"), List.of("cellphones.com.vn"), 0),
+            new Brand("hoanghamobile", "Hoàng Hà Mobile", List.of("hoanghamobile"), List.of(), List.of("hoanghamobile.com"), 1),
+            new Brand("vinfast", "VinFast", List.of("vinfast", "vinfastauto"), List.of(), List.of("vinfastauto.com", "vinfast.vn", "vinfast.com", "vinfastauto.*"), 0),
+            new Brand("f88", "F88", List.of("f88"), List.of(), List.of("f88.vn"), 0),
+            new Brand("spotify", "Spotify", List.of("spotify"), List.of(), List.of("spotify.com", "spotify.*", "spotify.net", "spotify.dev", "spotifycdn.com", "spotifymail.com", "spotify.link", "spotify-landmark.com", "byspotify.com", "atspotify.com"), 0));
 
     private AnalyzerFixture() {
     }
@@ -302,7 +318,8 @@ final class AnalyzerFixture {
                                 .toList(),
                         FREE_HOSTS,
                         FREE_PAGE_WORDS,
-                        NUMBERED_NAME_WORDS),
+                        NUMBERED_NAME_WORDS,
+                        NAME_PHRASES),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

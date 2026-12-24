@@ -57,6 +57,8 @@ const ACCENTED: Readonly<Record<string, string>> = {
   buudien: 'bưu điện',
   vetau: 'vé tàu',
 };
+/** Two or more ordinary words side by side spell these: "vé xe rẻ" is no "Vexere". */
+const ONE_WORD = new Set(['vexere']);
 
 /** The organisations that a message names, for someone who wants to ask them. Links are left out. */
 export function mentionedSites(message: string): readonly OfficialSite[] {
@@ -73,7 +75,8 @@ export function mentionedSites(message: string): readonly OfficialSite[] {
       const name = words.slice(at, at + length).join('');
       const spelled = written.slice(at, at + length).join(' ');
       const isOtherWords =
-        ACCENTED[name] !== undefined && spelled !== ACCENTED[name] && /[^a-z\d ]/.test(spelled);
+        (ACCENTED[name] !== undefined && spelled !== ACCENTED[name] && /[^a-z\d ]/.test(spelled)) ||
+        (ONE_WORD.has(name) && spelled !== name);
       const around = [...before, ...words.slice(at + length, at + length + 3)];
       if (!isOtherWords && !PAID_WITH.test(before.join(' ')) && !around.some((word) => ACCOUNT.test(word))) {
         MENTIONED.filter(({ names }) => names.includes(name)).forEach(({ site }) => found.add(site));

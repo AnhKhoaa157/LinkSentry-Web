@@ -41,7 +41,8 @@ import java.util.stream.Stream;
  *       combined with the typo signal. The same length floor as the typo signal
  *       applies for the same reason: a short token (e.g. {@code acb}) collapses out
  *       of too many unrelated hyphenated labels (e.g. {@code a-c-b}) to be a
- *       reliable signal.
+ *       reliable signal. The split name may stand beside other parts, as in
+ *       {@code apple-id-findmy}: no such label is among a million popular hosts.
  *   <li><strong>Accented and foreign letters.</strong> A Punycode label ({@code xn--...})
  *       is decoded locally into {@link DomainFeatures} — no network call, no external
  *       service — and read the way a hurried eye reads it: without accents, and with every
@@ -198,7 +199,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
             if (label.value().indexOf('-') >= 0) {
                 for (String token : brand.tokens()) {
                     if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
-                            && label.hyphenCollapsed().equals(token)) {
+                            && (label.hyphenCollapsed().equals(token) || isSplitInside(label.value(), token))) {
                         return Optional.of(Signal.HYPHEN_OBFUSCATION);
                     }
                 }
@@ -221,6 +222,21 @@ public final class BrandLookalikeRule implements AnalysisRule {
             }
         }
         return Optional.empty();
+    }
+
+    /** Whether parts that stand side by side spell the token: {@code apple-id} in {@code apple-id-findmy}. */
+    private static boolean isSplitInside(String label, String token) {
+        List<String> parts = Arrays.stream(label.split("-")).filter(part -> !part.isEmpty()).toList();
+        for (int from = 0; from < parts.size() - 1; from++) {
+            StringBuilder joined = new StringBuilder(parts.get(from));
+            for (int at = from + 1; at < parts.size() && joined.length() < token.length(); at++) {
+                joined.append(parts.get(at));
+                if (token.contentEquals(joined)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**
