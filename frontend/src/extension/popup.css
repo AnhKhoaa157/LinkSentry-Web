@@ -100,11 +100,11 @@ html.dark .popup-brand-mark {
 .popup-section-label {
   margin: 0 0 3px;
   color: var(--accent-strong);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 9px;
   font-weight: 800;
   line-height: 1.4;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
