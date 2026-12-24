@@ -15,8 +15,18 @@ export interface Sender {
   readonly isFreeMailbox: boolean;
 }
 
-/** The sender when {@link text} is nothing but an e-mail address, or `null`. */
+/** The line of a copied mail that names its sender. */
+const SENDER_LINE = /^[^\S\n]*(?:from|sender|từ|người gửi)[^\S\n]*:.*$/imu;
+
+/**
+ * The sender when {@link text} is nothing but an e-mail address, or a mail copied with the lines above
+ * it. `null` for an address in the middle of a message, which need not be the sender's.
+ */
 export function readSender(text: string): Sender | null {
-  const domain = SENDER.exec(text.normalize('NFKC').trim())?.[1]?.toLowerCase();
+  const trimmed = text.normalize('NFKC').trim();
+  const [firstLine = ''] = trimmed.split('\n', 1);
+  // Mail sites show the sender without a label, above everything else.
+  const line = SENDER_LINE.exec(trimmed)?.[0] ?? (firstLine.trimEnd().endsWith('>') ? firstLine : trimmed);
+  const domain = SENDER.exec(line.trim())?.[1]?.toLowerCase();
   return domain === undefined ? null : { domain, isFreeMailbox: FREE_MAILBOXES.test(domain) };
 }

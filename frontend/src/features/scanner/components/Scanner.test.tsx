@@ -275,6 +275,22 @@ describe('Scanner', () => {
     expect(postSpy).not.toHaveBeenCalled();
   });
 
+  it('scores the sender of a copied mail that holds no link, beside its signs', async () => {
+    const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
+    renderWithProviders(<Scanner />);
+    fireEvent.change(urlInput(), {
+      target: {
+        value:
+          'From: Bank <a@vcb-xt.example>\nTo: lan@gmail.com\nVui long gui ma OTP cho nhan vien de xac minh',
+      },
+    });
+    fireEvent.click(analyzeButton());
+
+    await waitFor(() => expect(postSpy).toHaveBeenCalled());
+    expect(postSpy.mock.calls[0]?.[1]).toEqual({ url: 'https://vcb-xt.example' });
+    expect(await screen.findByText(/it asks for an OTP/i)).toBeInTheDocument();
+  });
+
   it('does not take the name in a mailto link for a trick', async () => {
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validScanResponse });
     const user = userEvent.setup();

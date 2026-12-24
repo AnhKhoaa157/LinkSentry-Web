@@ -289,7 +289,7 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.noLink':
     'Không tìm thấy link nào. Hãy dán link, ví dụ https://example.com, cả tin nhắn có link, một số điện thoại, hoặc địa chỉ email.',
   'scanner.sender.scanned':
-    'Đây là địa chỉ email, nên LinkSentry chỉ gửi và chấm điểm phần sau @. Kẻ gian giả được cả địa chỉ người gửi, nên tên miền đúng chưa có nghĩa là thư thật.',
+    'LinkSentry chỉ gửi và chấm điểm phần sau @ của email người gửi. Kẻ gian giả được cả địa chỉ người gửi, nên tên miền đúng chưa có nghĩa là thư thật.',
   'scanner.sender.free.what': '{domain} là dịch vụ thư miễn phí, ai cũng tự lập được địa chỉ.',
   'scanner.sender.free.advice':
     'Nếu người gửi xưng là ngân hàng, cơ quan nhà nước hoặc công ty lớn thì rất đáng ngờ: họ dùng tên miền riêng. Đừng bấm link hay trả lời, hãy gọi số trên trang chính thức.',
