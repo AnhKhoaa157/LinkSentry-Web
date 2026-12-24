@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 // Zod compiles object schemas with `new Function` unless told otherwise, and it
 // probes for that ability on first use. The web app's Content-Security-Policy

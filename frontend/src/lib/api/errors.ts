@@ -1,13 +1,13 @@
 import { AxiosError } from 'axios';
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 /** The backend's error envelope. Mirrors docs/API_CONTRACT.md. */
 export const apiErrorSchema = z.object({
   code: z.string(),
   message: z.string(),
-  fieldErrors: z.record(z.string(), z.string()).optional(),
-  traceId: z.string().optional(),
-  timestamp: z.string().optional(),
+  fieldErrors: z.optional(z.record(z.string(), z.string())),
+  traceId: z.optional(z.string()),
+  timestamp: z.optional(z.string()),
 });
 
 export type ApiError = z.infer<typeof apiErrorSchema>;

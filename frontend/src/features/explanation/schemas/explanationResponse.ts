@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 import { riskLevelSchema, severitySchema } from '@/features/scanner/schemas/scanResponse';
 
@@ -16,7 +16,7 @@ const explanationKeyFindingSchema = z.object({
   title: z.string(),
   explanation: z.string(),
   severity: severitySchema,
-  points: z.number().int().nonnegative(),
+  points: z.int().check(z.nonnegative()),
 });
 
 const explanationDataSchema = z.object({

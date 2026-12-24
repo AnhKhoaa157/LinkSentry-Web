@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import * as z from 'zod/mini';
 
 import {
   DEFAULT_SCAN_HISTORY_FILTERS,
@@ -24,7 +25,7 @@ export function HistoryFilters({ filters, onChange, t }: HistoryFiltersProps) {
   const hasActiveFilters = filters.riskLevel !== null || filters.ruleId !== null;
 
   function handleRiskChange(value: string) {
-    const nextValue = value === '' ? null : riskLevelSchema.nullable().safeParse(value);
+    const nextValue = value === '' ? null : z.nullable(riskLevelSchema).safeParse(value);
     if (nextValue === null) {
       onChange({ ...filters, riskLevel: null });
       return;
@@ -35,7 +36,7 @@ export function HistoryFilters({ filters, onChange, t }: HistoryFiltersProps) {
   }
 
   function handleRuleChange(value: string) {
-    const nextValue = value === '' ? null : historyRuleIdSchema.nullable().safeParse(value);
+    const nextValue = value === '' ? null : z.nullable(historyRuleIdSchema).safeParse(value);
     if (nextValue === null) {
       onChange({ ...filters, ruleId: null });
       return;
