@@ -160,6 +160,7 @@ public final class FindingCopyLocalizer {
 
     private static final Map<String, String> VIETNAMESE_SIGNALS = Map.of(
             "mistyped name", "tên bị viết sai",
+            "jumbled letters", "các chữ trong tên bị đảo hoặc lặp",
             "hyphen-separated obfuscation", "tên bị ngắt bằng dấu gạch nối",
             "lookalike character", "có chữ trông giống chữ khác",
             "accented or foreign letter", "có chữ có dấu hoặc chữ nước ngoài",

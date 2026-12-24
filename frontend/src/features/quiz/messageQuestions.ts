@@ -300,6 +300,47 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'simLock',
+    scam: 'sim',
+    copy: {
+      vi: {
+        text: 'Em gọi từ nhà mạng, SIM của chị chưa chính chủ nên sẽ bị khóa sau 2 giờ. Em gửi mã về máy, chị đọc giúp em để xác thực nhé.',
+        why: 'Hạn hai giờ là để bạn không kịp nghĩ. Mã gửi về máy là thứ họ cần. Hãy cúp máy và tự xem trong VNeID hoặc ứng dụng của nhà mạng.',
+      },
+      en: {
+        text: 'I am calling from your carrier. Your SIM is not registered to you and will be blocked in 2 hours. Please read me the code I just sent you.',
+        why: 'Two hours leave no time to think, and the code is what they are after. Hang up and check in the app of the carrier yourself.',
+      },
+    },
+  },
+  {
+    id: 'tetBonus',
+    scam: 'benefit',
+    copy: {
+      vi: {
+        text: 'Công đoàn hỗ trợ Tết mỗi đoàn viên 1.500.000đ. Đăng nhập ngân hàng tại https://ho-tro-tet-cong-doan.top để nhận trước 17h hôm nay.',
+        why: 'Muốn nhận tiền chỉ cần số tài khoản, không cần đăng nhập ngân hàng qua link. Hãy hỏi thẳng công đoàn.',
+      },
+      en: {
+        text: 'The union pays every member a holiday allowance. Sign in to your bank at https://union-holiday-allowance.top to receive it before 5 pm today.',
+        why: 'Receiving money takes an account number, never a bank sign-in behind a link. Ask the union directly.',
+      },
+    },
+  },
+  {
+    id: 'realBonus',
+    copy: {
+      vi: {
+        text: 'Thưởng Tết đã chuyển vào tài khoản nhận lương của anh chị. Ai chưa thấy thì ghé phòng nhân sự hỏi nhé.',
+        why: 'Tin chỉ báo việc đã xong và mời bạn hỏi trực tiếp: không link, không mã, không hối.',
+      },
+      en: {
+        text: 'The holiday bonus has gone to your salary accounts. If yours is missing, please drop by the HR office.',
+        why: 'It reports something already done and invites you to ask in person: no link, no code and no rush.',
+      },
+    },
+  },
+  {
     id: 'photos',
     copy: {
       vi: {

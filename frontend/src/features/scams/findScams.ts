@@ -33,6 +33,9 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   vote: 'binh chon cuoc thi vote mat facebook',
   sextortion: 'tong tien anh nong clip nong khoa than goi video ghep mat blackmail nude',
   account: 'cho thue ban tai khoan ngan hang rua tien rent account mule',
+  sim: 'khoa sim thue bao chinh chu nha mang viettel vinaphone mobifone sinh trac hoc sim card carrier',
+  benefit:
+    'thuong tet ho tro tet cong doan nhan su luong tro cap an sinh li xi doi tien bonus union allowance',
   recovery: 'lay lai tien thu hoi tien bi lua luat su recover refund',
 };
 

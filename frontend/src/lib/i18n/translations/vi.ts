@@ -382,6 +382,9 @@ export const vi: Record<TranslationKey, string> = {
     'Tên đó không phải nơi link dẫn tới. LinkSentry đã bỏ nó và chỉ kiểm tra địa chỉ thật ở phía sau.',
   'scanner.signs.secret.what': 'Tin đòi mã OTP, mật khẩu hoặc số thẻ.',
   'scanner.signs.secret.advice': 'Ngân hàng không hỏi những thứ này qua tin nhắn hay điện thoại.',
+  'scanner.signs.papers.what': 'Tin xin ảnh giấy tờ, khuôn mặt, sổ tiết kiệm hoặc mã QR trong VNeID.',
+  'scanner.signs.papers.advice':
+    'Người khác có thể dùng chúng để vay tiền hay mở tài khoản đứng tên bạn. Chỉ nộp tận nơi hoặc trong ứng dụng chính thức.',
   'scanner.signs.blackmail.what': 'Tin dọa tung ảnh hoặc clip riêng tư.',
   'scanner.signs.blackmail.advice':
     'Đừng chuyển tiền, vì họ sẽ đòi tiếp. Hãy giữ lại tin nhắn và báo công an.',
@@ -406,6 +409,8 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.signs.prize.advice': 'Hãy tự kiểm tra trong ứng dụng hoặc trang chính thức.',
   'scanner.signs.moveChat.what': 'Tin rủ bạn sang Zalo, Telegram hoặc một nhóm riêng.',
   'scanner.signs.moveChat.advice': 'Người lạ ở đó rất khó xác minh.',
+  'scanner.signs.stranger.what': 'Người lạ muốn làm quen, có khi nói là nhắn nhầm.',
+  'scanner.signs.stranger.advice': 'Đừng chuyển tiền hay đầu tư theo lời người bạn chưa gặp.',
   'scanner.signs.hurry.what': 'Tin hối bạn làm ngay.',
   'scanner.signs.hurry.advice': 'Cứ dừng lại vài phút để kiểm tra.',
   'scanner.qr.label': 'Có ảnh hoặc mã QR?',

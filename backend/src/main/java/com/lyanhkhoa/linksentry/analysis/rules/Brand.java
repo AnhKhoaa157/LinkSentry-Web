@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import java.util.stream.Collectors;
 
 /**
@@ -39,9 +40,10 @@ import java.util.stream.Collectors;
  * @param readInsideNames whether a token of five letters or more also counts in the middle of a
  *                         registered name, as in {@code helpmetamaskteam.com}. Only for invented
  *                         names that no ordinary word or genuine address contains
- * @param wholeNames      the {@code shortNames} that no other organisation registers as its whole
- *                         name, so that {@code roblox.mk} and {@code www-roblox.com} count without
- *                         another warning sign, while {@code roblox-codes.com} does not; may be empty
+ * @param wholeNames      the {@code tokens} or {@code shortNames} that no other organisation registers
+ *                         as its whole name, so that {@code roblox.mk} and {@code www-roblox.com} count
+ *                         without another warning sign, while {@code roblox-codes.com} does not. One of
+ *                         8 or more letters counts anywhere in the registered name; may be empty
  */
 public record Brand(
         String id,
@@ -128,8 +130,8 @@ public record Brand(
         officialDomains = List.copyOf(dedupOrThrow(id, "official domain", officialDomains, DOMAIN_PATTERN));
 
         wholeNames = List.copyOf(wholeNames);
-        if (!shortNames.containsAll(wholeNames)) {
-            throw new IllegalArgumentException("brand '" + id + "' whole names must be short names too");
+        if (!Stream.concat(tokens.stream(), shortNames.stream()).toList().containsAll(wholeNames)) {
+            throw new IllegalArgumentException("brand '" + id + "' whole names must be tokens or short names too");
         }
 
         for (String token : tokens) {

@@ -46,12 +46,14 @@ public record RulesProperties(
      * @param phrases        hyphenated phrases that are suspicious anywhere in the hostname
      * @param trustedDomains registrable domains or reserved suffixes the keyword rule never reports
      * @param freePageWords  words that are suspicious in the page name on a free website host
+     * @param numberedNameWords parts of words that are suspicious in a registered name with a long number
      */
     public record SuspiciousKeywords(
             @NotEmpty List<@NotEmpty String> keywords,
             @NotEmpty List<@NotEmpty String> phrases,
             @NotEmpty List<@NotEmpty String> trustedDomains,
-            @NotEmpty List<@NotEmpty String> freePageWords) {}
+            @NotEmpty List<@NotEmpty String> freePageWords,
+            @NotEmpty List<@NotEmpty String> numberedNameWords) {}
 
     /** @param domains lowercase registrable domains of known URL-shortening services */
     public record KnownUrlShorteners(@NotEmpty List<@NotEmpty String> domains) {}

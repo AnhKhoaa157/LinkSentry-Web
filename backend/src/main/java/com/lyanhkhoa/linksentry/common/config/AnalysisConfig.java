@@ -103,7 +103,9 @@ class AnalysisConfig {
                 abusedTld,
                 Stream.concat(lures.stream(), rulesProperties.impersonationLures().fusedWords().stream())
                         .toList());
-        AnalysisRule brandMismatch = new BrandDomainMismatchRule(brandRegistry, abusedTld, lures, fusedNames);
+        AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
+        AnalysisRule brandMismatch =
+                new BrandDomainMismatchRule(brandRegistry, abusedTld, lures, fusedNames, freeHostingPage);
         AnalysisRule brandLookalike = new BrandLookalikeRule(brandRegistry, fusedNames);
         AnalysisRule punycode = new PunycodeHostRule();
         AnalysisRule shortener = new KnownUrlShortenerRule(rulesProperties.knownUrlShorteners().domains());
@@ -115,7 +117,6 @@ class AnalysisConfig {
         // A brand joined to other letters in the hostname may be a fan's blog, where a word such
         // as "login" in the path is only the subject of a post.
         AnalysisRule brandInFreePagePath = new BrandOnFreeHostingRule(brandRegistry, freeHosting.pathHosts());
-        AnalysisRule freeHostingPage = new FreeHostingPageRule(freeHosting.domains(), freeHosting.pathHosts());
         AnalysisRule randomDomain = new RandomLookingDomainRule();
         List<AnalysisRule> impersonation =
                 List.of(brandMismatch, brandLookalike, fakeGovernment, fakeVnEnding, brandInFreePagePath);
@@ -131,7 +132,8 @@ class AnalysisConfig {
                         rulesProperties.suspiciousKeywords().phrases(),
                         trustedSignInDomains(rulesProperties, brandRegistry),
                         freeHosting.domains(),
-                        rulesProperties.suspiciousKeywords().freePageWords()),
+                        rulesProperties.suspiciousKeywords().freePageWords(),
+                        rulesProperties.suspiciousKeywords().numberedNameWords()),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

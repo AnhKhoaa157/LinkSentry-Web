@@ -6,6 +6,7 @@ import com.lyanhkhoa.linksentry.analysis.domain.DomainFeatures;
 import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import com.lyanhkhoa.linksentry.analysis.domain.RuleFinding;
 import com.lyanhkhoa.linksentry.analysis.domain.Severity;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -20,7 +21,7 @@ import java.util.stream.Stream;
  *
  * <p>This rule is deliberately narrower and weaker-signalled than
  * {@link BrandDomainMismatchRule}: it never runs for a brand that rule already
- * identified via an exact token match, and it only fires on four bounded,
+ * identified via an exact token match, and it only fires on five bounded,
  * explainable obfuscation techniques — never a broad fuzzy-match or a stripped
  * "non-ASCII" heuristic:
  *
@@ -52,6 +53,11 @@ import java.util.stream.Stream;
  *       hyphen-separated parts, equals a token of length 4 or more once {@code rn}
  *       is read as {@code m}, {@code vv} as {@code w}, and {@code 0 1 3 4 5} as
  *       {@code o l/i e a s} (e.g. {@code faceb00k-support}).
+ *   <li><strong>Jumbled letters.</strong> A label, or one of its hyphen-separated parts, has the
+ *       letters of a token of length 6 or more in another order after the same first one
+ *       ({@code kucion}, {@code ganera}), or keeps the first and the last and repeats one of
+ *       them ({@code trezoor}). Off for a six-letter bank such as {@code abbank}: only its two
+ *       first letters differ from {@code ababank.com}, a real bank.
  * </ol>
  *
  * <p>Only {@link NormalizedUrl#asciiHost()} is inspected. The path, query,
@@ -85,15 +91,20 @@ public final class BrandLookalikeRule implements AnalysisRule {
 
     private static final int MIN_TOKEN_LENGTH_FOR_TWO_EDITS = 11;
 
+    private static final int MIN_TOKEN_LENGTH_FOR_JUMBLED_LETTERS = 6;
+
     /** Lower floor than the typo signal: the folded spelling must equal the token exactly. */
     private static final int MIN_TOKEN_LENGTH_FOR_LOOKALIKE_SPELLING = 4;
 
     /**
      * Ordinary names one edit from a token: "OneID" names many sign-on pages, "SSID" a Wi-Fi network.
-     * The others are words and names beside Garena, as in arena.net and gardena.com.
+     * "Applied" has the letters of "appleid", "freedict" those of "fecredit" and
+     * "sealmobile", a server of a Turkish bank, those of "seamobile". The slips for Google are busy names
+     * of their own. The others are words and names beside Garena, as in arena.net and gardena.com.
      */
     private static final Set<String> ORDINARY_NAMES = Set.of(
-            "oneid", "ssid", "arena", "gardena", "garna", "gerena", "grena", "earena", "larena", "karena", "marena");
+            "oneid", "ssid", "applied", "freedict", "sealmobile", "googel", "gooogle", "googlee",
+            "arena", "gardena", "garna", "gerena", "grena", "earena", "larena", "karena", "marena");
 
     private static final String TITLE = "Hostname closely resembles a known brand";
 
@@ -109,6 +120,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
     /** How the name is disguised, which decides how much the finding weighs. */
     private enum Signal {
         TYPO("mistyped name", Severity.MEDIUM, 20),
+        JUMBLED_LETTERS("jumbled letters", Severity.MEDIUM, 20),
         HYPHEN_OBFUSCATION("hyphen-separated obfuscation", Severity.MEDIUM, 20),
         LOOKALIKE_SPELLING("lookalike character", Severity.MEDIUM, 20),
         /** As strong as naming the brand outright: no one writes a brand's name this way by accident. */
@@ -196,6 +208,10 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 return Optional.of(Signal.TYPO);
             }
 
+            if (isJumbled(label.value(), brand)) {
+                return Optional.of(Signal.JUMBLED_LETTERS);
+            }
+
             if (hasLookalikeSpelling(label, brand)) {
                 return Optional.of(Signal.LOOKALIKE_SPELLING);
             }
@@ -227,6 +243,33 @@ public final class BrandLookalikeRule implements AnalysisRule {
                                     .filter(part -> !ORDINARY_NAMES.contains(part))
                                     .anyMatch(part -> isWithin(1, part, token));
         });
+    }
+
+    private boolean isJumbled(String label, Brand brand) {
+        return Arrays.stream(label.split("-"))
+                .filter(part -> part.length() >= MIN_TOKEN_LENGTH_FOR_JUMBLED_LETTERS && !ORDINARY_NAMES.contains(part))
+                .filter(part -> registry.brands().stream().noneMatch(other -> other.tokens().contains(part)))
+                .anyMatch(part -> brand.tokens().stream()
+                        .filter(token -> token.length() >= MIN_TOKEN_LENGTH_FOR_JUMBLED_LETTERS && !isSixLetterBank(token))
+                        .anyMatch(token -> hasTheLettersOf(part, token)));
+    }
+
+    private static boolean isSixLetterBank(String token) {
+        return token.length() == MIN_TOKEN_LENGTH_FOR_JUMBLED_LETTERS && token.endsWith("bank");
+    }
+
+    /** Whether the text is the name with its letters moved, or with one of them written once more. */
+    private static boolean hasTheLettersOf(String text, String token) {
+        int more = text.length() - token.length();
+        if (text.equals(token) || more < 0 || more > 1 || text.charAt(0) != token.charAt(0)) {
+            return false;
+        }
+        List<Integer> left = new ArrayList<>(text.chars().boxed().toList());
+        token.chars().boxed().forEach(left::remove);
+        return left.size() == more
+                && (more == 0
+                        || token.indexOf(left.getFirst()) >= 0
+                                && text.charAt(text.length() - 1) == token.charAt(token.length() - 1));
     }
 
     private static boolean isWithin(int allowed, String text, String token) {

@@ -496,6 +496,68 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'sim',
+    sample:
+      'Em gọi từ nhà mạng, thuê bao của anh chưa chính chủ, sẽ bị khóa hai chiều sau 2 giờ. Anh làm theo em hướng dẫn để xác thực khuôn mặt ngay nhé.',
+    copy: {
+      vi: {
+        title: 'Dọa khóa SIM, đòi xác thực thuê bao',
+        story:
+          'Người gọi xưng là nhân viên nhà mạng, nói SIM chưa chính chủ và sắp bị khóa, rồi hướng dẫn bạn bấm link, cài ứng dụng hoặc đọc mã. Họ nhắm tới số điện thoại của bạn, vì mã OTP ngân hàng gửi về đó.',
+        signs: [
+          'Hạn rất ngắn, như sau 2 giờ hoặc ngay trong ngày.',
+          'Đòi mã OTP, ảnh căn cước hoặc quay khuôn mặt qua cuộc gọi.',
+          'Gửi link hoặc ứng dụng ngoài kho chính thức.',
+        ],
+        advice:
+          'Hãy cúp máy rồi tự xem trong VNeID, ứng dụng của nhà mạng hoặc ra cửa hàng. SIM bỗng mất sóng thì gọi ngay nhà mạng và ngân hàng bằng máy khác.',
+      },
+      en: {
+        title: 'Threats to block your SIM',
+        story:
+          'A caller posing as your carrier says the SIM is not registered to you and will be blocked, then walks you through a link, an app or a code. They are after your number, because the bank sends its OTP there.',
+        signs: [
+          'A very short deadline, such as two hours or today.',
+          'Requests for an OTP, a picture of your ID or a scan of your face during the call.',
+          'A link or an app from outside the official store.',
+        ],
+        advice:
+          'Hang up and check in VNeID, in the app of the carrier or at one of its shops. If the SIM suddenly loses its signal, call the carrier and your bank from another phone at once.',
+      },
+    },
+  },
+  {
+    id: 'benefit',
+    sample:
+      'Công đoàn thông báo: đoàn viên đăng ký nhận hỗ trợ Tết 1.500.000đ tại link sau, đăng nhập tài khoản ngân hàng để nhận tiền. Hạn cuối hôm nay.',
+    copy: {
+      vi: {
+        title: 'Thưởng Tết, hỗ trợ Tết giả',
+        story:
+          'Tin mượn tên phòng nhân sự, công đoàn, phường hoặc bảo hiểm xã hội, báo có tiền thưởng, quà hay trợ cấp cuối năm và gửi link để tra cứu hoặc đăng ký.',
+        signs: [
+          'Gửi từ tài khoản cá nhân, không phải kênh quen của công ty hay phường.',
+          'Phải đăng nhập ngân hàng, nhập OTP hoặc đóng phí mới được nhận.',
+          'Hối làm ngay, nếu không sẽ mất phần.',
+        ],
+        advice:
+          'Hãy hỏi thẳng phòng nhân sự, công đoàn hoặc phường. Nhận tiền chỉ cần số tài khoản, không bao giờ cần mật khẩu hay OTP.',
+      },
+      en: {
+        title: 'Fake Tet bonuses and allowances',
+        story:
+          'A message in the name of the HR office, the union, the ward or social insurance says a year-end bonus, gift or allowance is waiting, with a link to look it up or register.',
+        signs: [
+          'It comes from a personal account, not from a channel your company or ward uses.',
+          'You must sign in to your bank, enter an OTP or pay a fee to receive it.',
+          'You will lose your share unless you act now.',
+        ],
+        advice:
+          'Ask the HR office, the union or the ward directly. Receiving money takes an account number only, never a password or an OTP.',
+      },
+    },
+  },
+  {
     id: 'recovery',
     sample:
       'Văn phòng luật nhận lấy lại tiền bị lừa đảo qua mạng, cam kết thu hồi 100%. Anh đóng phí hồ sơ 2 triệu trước để bên em làm việc với ngân hàng.',

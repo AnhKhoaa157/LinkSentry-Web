@@ -8,6 +8,8 @@ import com.lyanhkhoa.linksentry.analysis.domain.NormalizedUrl;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class SuspiciousKeywordsRuleTest {
 
@@ -57,11 +59,30 @@ class SuspiciousKeywordsRuleTest {
     @DisplayName("on a free host the page name is read, for whole words only")
     void readsThePageNameOnAFreeHost() {
         SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
-                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"));
+                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"), List.of());
 
         assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("account-appeal-c2c4e"), "/"))).isPresent();
         assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("appealing-photos"), "/"))).isEmpty();
         assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of(), "/"))).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "pagereviewer-no13569745.io.vn, io.vn, true",
+        "support-10284756.com, com, true",
+        "support-1028.com, com, false",
+        "shop10284756.com, com, false",
+        "support-10284756.us-east1.run.app, us-east1.run.app, false",
+    })
+    @DisplayName("a registered name with a long number and an official-sounding word fires on an ordinary ending only")
+    void numberedName(String domain, String ending, boolean fires) {
+        SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
+                List.of("login"), List.of(), List.of(), List.of(), List.of(), List.of("support", "review"));
+        NormalizedUrl url = new NormalizedUrl(
+                "https://" + domain + "/", "https://" + domain + "/", "https", domain, domain,
+                DomainFeatures.fromAsciiHost(domain), domain, List.of(), null, "/", false, false, false);
+
+        assertThat(rule.analyze(url).isPresent()).as(ending).isEqualTo(fires);
     }
 
     private static NormalizedUrl urlWithSubdomainsAndPath(List<String> subdomains, String path) {

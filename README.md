@@ -374,9 +374,9 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `SPECIAL_USE_OR_PRIVATE_HOST` | Private, loopback, link-local, documentation, or other special-use IP | MEDIUM | 15 | Uses the local address table; does not check reachability |
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
-| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. In the page name on a free host, whole words such as `login`, `account`, `verified`, `appeal`, `violation`, `restricted`, `copyright` and `blue-badge` count too, as in `account-appeal-c2c4e.firebaseapp.com`. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped |
+| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan` with or without hyphens. In the page name on a free host, whole words such as `login`, `account`, `verified`, `appeal`, `violation`, `restricted`, `copyright` and `blue-badge` count too, as in `account-appeal-c2c4e.firebaseapp.com`. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped. A registered name with a word such as `support`, `review` or `invoice` and a number of five or more digits counts too, as in `pagereviewer-no13569745.io.vn` |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup. Abbreviations that other organisations share need a second sign, see 5.2 |
-| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM or HIGH | 20 or 30 | A mistyped name, hyphen collapse, ASCII lookalike spelling, or accented and foreign letters (HIGH, 30) |
+| `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM or HIGH | 20 or 30 | A mistyped name, jumbled letters, hyphen collapse, ASCII lookalike spelling, or accented and foreign letters (HIGH, 30) |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
 | `PUNYCODE_HOST` | A hostname label starts with `xn--` | MEDIUM | 15 | Punycode can be legitimate; this is only a review signal |
 | `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
@@ -503,7 +503,7 @@ The current registry is manually curated local data containing:
 | VETC | `vetc.com.vn` |
 | ePass | `giaothongso.com.vn`, `epass-vdtc.com.vn` |
 | Grab | `grab.com` |
-| WhatsApp | `whatsapp.com`, `whatsapp.net`, `wa.me` |
+| WhatsApp | `whatsapp.com`, `whatsapp.net`, `wa.me`, `whatsappbusiness.com` |
 | Uniswap | `uniswap.org` |
 | PancakeSwap | `pancakeswap.finance` |
 | Ledger | `ledger.com`, `ledgerwallet.com`, `ledger.fr` |
@@ -532,16 +532,17 @@ A brand name joined to other characters counts only when it starts or ends a par
 - two more letters after a brand name of at least ten, unless its mistyped names are switched off below: `dichvuconghs.com`
 - three or more letters that end in a garbled "bank": `vcbdlgrcbonk.com`
 
-The names of brands with `read-inside-names` (VNeID, Giao Hàng Tiết Kiệm, MetaMask, Trust Wallet, MyEtherWallet, Coinbase, Uniswap, PancakeSwap, WalletConnect and KuCoin) count anywhere in the registered name when they have at least five letters: `helpmetamaskteam.com`, `bcavneid.com`. No other name among a million popular hosts contains one.
+The names of brands with `read-inside-names` (VNeID, Giao Hàng Tiết Kiệm, MetaMask, Trust Wallet, MyEtherWallet, Coinbase, Uniswap, PancakeSwap, WalletConnect, KuCoin, Apple ID, Trezor, Ledger and Steam) count anywhere in the registered name when they have at least five letters: `helpmetamaskteam.com`, `bcavneid.com`. No other name among a million popular hosts contains one. `instagram`, `whatsapp` and `tiktokshop` count anywhere too, except in `instagrammer` and on a free host. The popular list has three such names (`sssinstagram.com`, `bmwhatsapp.com` and `whatsapphattim.com`); no page of the brand names them as its own.
 
 Other joined names are left alone, because most belong to the brand itself or to unrelated words: `tiktokcdn-us.com`, `vibe.com`.
 
-`BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses four bounded signals:
+`BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses five bounded signals:
 
 1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`, and a token of six or seven beside a bait word, as in `ff-member-garenaa.com`. Ordinary words near a name, such as `arena` near Garena, are left alone. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp, Kraken, Google, Amazon and KuCoin, whose names others share, and for the short names VCBNeo, Mcredit, TCBS and VETC.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token.
 3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
-4. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
+4. Jumbled letters: a label or hyphen-separated part has the letters of a token of at least six characters in another order after the same first letter (`kucion`, `ganera`), or keeps the first and last letter and repeats one of them (`trezoor`). This is on for every brand except six-letter banks, because `ababank.com` is a real bank beside ABBANK. A few ordinary words such as `applied` are left alone. It finds about 440 more names on the phishing list.
+5. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
 
 `BRAND_DOMAIN_MISMATCH` and `BRAND_LOOKALIKE_HOSTNAME` do not read the path, query, fragment, credentials, DNS, or page content; `BRAND_IMPERSONATION_APK` reads only whether the path's final segment ends in `.apk`. Evidence names only the brand display name, official domain, and general signal type; it does not echo attacker-controlled hostnames or labels.
 
@@ -715,7 +716,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.18.0"
+    "engineVersion": "0.19.0"
   }
 }
 ```
@@ -797,10 +798,10 @@ Facebook, Google and other sites replace the links on their pages with one of th
 - A name before `@`, as in `vietcombank.com.vn@evil.top`, only makes a link look like another site, and it may hold a password. `nameBeforeHost.ts` leaves it out in the browser, the page points it out, and only the real address `evil.top` is sent. The API itself refuses links that carry such a name.
 - One link is filled in and scanned. With several links, the page lists them all to be ticked, because a scam message can put a genuine link before the fake one. Each round takes as many as the license allows and ticks the rest for the next one.
 
-`messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, or claiming to be a relative with a new number. This also works for a message without a link.
+`messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, asking for a picture of your ID, or claiming to be a relative with a new number. This also works for a message without a link.
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
-- News such as a relative in hospital or a private video counts only when the message also asks for money.
+- News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus or lucky money counts only when the message also points to a link.
 - It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out it stays silent, because "no signs" would read as proof.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
@@ -1032,7 +1033,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.18.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.19.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

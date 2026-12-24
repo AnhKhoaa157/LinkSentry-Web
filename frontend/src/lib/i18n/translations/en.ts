@@ -392,6 +392,10 @@ export const en = {
     'That name is not where the link leads. LinkSentry left it out and checks only the real address after it.',
   'scanner.signs.secret.what': 'It asks for an OTP, a password or a card number.',
   'scanner.signs.secret.advice': 'Banks do not ask for these by message or phone.',
+  'scanner.signs.papers.what':
+    'It asks for a picture of your papers, face or savings book, or the QR code in VNeID.',
+  'scanner.signs.papers.advice':
+    'Others can use them to borrow money or open an account in your name. Hand them in only in person or in the official app.',
   'scanner.signs.blackmail.what': 'It threatens to share private photos or videos.',
   'scanner.signs.blackmail.advice':
     'Do not pay, because they will ask again. Keep the messages and tell the police.',
@@ -416,6 +420,8 @@ export const en = {
   'scanner.signs.prize.advice': 'Check in the official app or website yourself.',
   'scanner.signs.moveChat.what': 'It wants you to move to Zalo, Telegram or a private group.',
   'scanner.signs.moveChat.advice': 'A stranger there is very hard to verify.',
+  'scanner.signs.stranger.what': 'A stranger wants to get to know you, perhaps after a wrong number.',
+  'scanner.signs.stranger.advice': 'Do not send money or invest on the word of someone you have never met.',
   'scanner.signs.hurry.what': 'It rushes you.',
   'scanner.signs.hurry.advice': 'Stop for a few minutes and check first.',
   'scanner.qr.label': 'Have a picture or a QR code?',

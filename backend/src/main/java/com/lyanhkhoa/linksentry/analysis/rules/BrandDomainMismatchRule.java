@@ -32,7 +32,9 @@ import java.util.stream.Stream;
  * <p>A brand's {@link Brand#shortNames()} belong to other organisations too, so one
  * counts only on an often-abused domain ending or beside a bait word in its own label:
  * {@code tcb-otp.com} names Techcombank, {@code tcb-bank.com.tw} does not. Those that nobody else
- * registers, {@link Brand#wholeNames()}, also count when they are the whole registered name.
+ * registers, {@link Brand#wholeNames()}, also count when they are the whole registered name, and the
+ * long ones anywhere in it: {@code getinstagramhelp.com}. On a free host {@link BrandOnFreeHostingRule}
+ * reads those.
  *
  * <p>A brand name joined to other characters, as in {@code vnpay01.com}, is read by
  * {@link FusedBrandName}.
@@ -58,9 +60,23 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
 
     /**
      * Busy names that look like the brand's own, though no page of the brand says so: they are neither
-     * called official nor counted against. The servers under roblox.vn are named as Roblox names its own.
+     * called official nor counted against. The servers under roblox.vn are named as Roblox names its own,
+     * and cdninstagram.com serves the pictures on instagram.com.
      */
-    private static final Set<String> UNCONFIRMED = Set.of("roblox.vn", "roblox.net");
+    private static final Set<String> UNCONFIRMED =
+            Set.of(
+                    "roblox.vn",
+                    "roblox.net",
+                    "cdninstagram.com",
+                    "tiktokshopglobalselling.com",
+                    "tiktokshops.eu",
+                    "tiktokshops.us");
+
+    /** Shorter whole names are part of others, as "icloud" is of "alicloud". */
+    private static final int MIN_LENGTH_INSIDE_A_NAME = 8;
+
+    /** A word for a person, as in "instagrammers-gourmet.com". */
+    private static final String INSTAGRAMMER = "instagrammer";
 
     /** A page here belongs to the GitHub account of the same name, and the brands hold theirs. */
     private static final String GITHUB_PAGES = ".github.io";
@@ -79,18 +95,25 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     private final AnalysisRule abusedTld;
     private final LureWords lures;
     private final FusedBrandName fusedNames;
+    private final AnalysisRule freeHosting;
 
     /**
      * @param abusedTld reports a domain ending that is cheap to register
      * @param lures     words that ask for something sensitive, see {@link LureWords}
      * @param fusedNames finds a brand name joined to other characters
+     * @param freeHosting reports a page whose name anyone picks for free
      */
     public BrandDomainMismatchRule(
-            BrandRegistry registry, AnalysisRule abusedTld, List<String> lures, FusedBrandName fusedNames) {
+            BrandRegistry registry,
+            AnalysisRule abusedTld,
+            List<String> lures,
+            FusedBrandName fusedNames,
+            AnalysisRule freeHosting) {
         this.registry = Objects.requireNonNull(registry, "registry");
         this.abusedTld = Objects.requireNonNull(abusedTld, "abusedTld");
         this.lures = new LureWords(lures);
         this.fusedNames = Objects.requireNonNull(fusedNames, "fusedNames");
+        this.freeHosting = Objects.requireNonNull(freeHosting, "freeHosting");
     }
 
     @Override
@@ -103,7 +126,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         Objects.requireNonNull(url, "url");
 
         String registrableDomain = url.registrableDomain();
-        if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)) {
+        if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)
+                || UNCONFIRMED.contains(registrableDomain)) {
             return Optional.empty();
         }
 
@@ -124,13 +148,19 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         return part.replaceFirst("[0-9]+$", "");
     }
 
-    private static boolean isWholeName(String registrableDomain, Brand brand) {
-        if (brand.wholeNames().isEmpty()
-                || UNCONFIRMED.contains(registrableDomain)
-                || registrableDomain.endsWith(GITHUB_PAGES)) {
+    private boolean isWholeName(NormalizedUrl url, Brand brand) {
+        String registrableDomain = url.registrableDomain();
+        if (brand.wholeNames().isEmpty() || registrableDomain.endsWith(GITHUB_PAGES)) {
             return false;
         }
         String name = registrableDomain.substring(0, registrableDomain.indexOf('.'));
+        String withoutOrdinaryWord = name.replace(INSTAGRAMMER, "");
+        if (brand.wholeNames().stream()
+                        .anyMatch(whole ->
+                                whole.length() >= MIN_LENGTH_INSIDE_A_NAME && withoutOrdinaryWord.contains(whole))
+                && freeHosting.analyze(url).isEmpty()) {
+            return true;
+        }
         String withoutPrefix = ADDRESS_PREFIX.matcher(name).replaceFirst("");
         return Stream.of(name, withoutPrefix)
                 .flatMap(text -> Stream.of(text, ADDRESS_SUFFIX.matcher(text).replaceFirst("")))
@@ -141,7 +171,7 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         DomainFeatures host = url.domainFeatures();
         if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)
                 || fusedNames.isIn(url, brand)
-                || isWholeName(url.registrableDomain(), brand)) {
+                || isWholeName(url, brand)) {
             return true;
         }
         return host.labels().stream()
