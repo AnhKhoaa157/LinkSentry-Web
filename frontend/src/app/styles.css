@@ -1450,6 +1450,16 @@
     bottom: 1rem;
   }
 
+  /* The box to type in would not fit below the messages, so the whole panel scrolls. */
+  .chat-panel {
+    overflow-y: auto;
+  }
+
+  .chat-log {
+    max-height: 60dvh;
+    flex: none;
+  }
+
   .site-header__controls {
     justify-content: flex-start;
   }

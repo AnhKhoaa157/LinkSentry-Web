@@ -150,8 +150,8 @@ function vietnameseKind(number: string): PhoneKind {
   if (/^[2-9]\d{15}(?:\d{3})?$/.test(number) && (number.startsWith('9704') || hasCardChecksum(number))) {
     return 'card';
   }
-  // Ten or eleven digits from zero on are a phone number with a mistake in it.
-  return /^(?:[1-9]\d{8,18}|0\d{11,18})$/.test(number) ? 'account' : 'unknown';
+  // Nine digits, or ten or eleven from zero on, are a phone number with a mistake in it.
+  return /^(?:[1-9]\d{9,18}|0\d{11,18})$/.test(number) ? 'account' : 'unknown';
 }
 
 /** The digits of a card add up to a multiple of ten when every second one is doubled (Luhn). */
