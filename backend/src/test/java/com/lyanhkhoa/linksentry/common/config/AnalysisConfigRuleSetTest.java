@@ -20,7 +20,7 @@ class AnalysisConfigRuleSetTest {
                 new RulesProperties.ExcessiveUrlLength(100),
                 new RulesProperties.ExcessiveSubdomains(3),
                 new RulesProperties.SuspiciousKeywords(
-                        List.of("login"), List.of("nap-the"), List.of("gov.vn"), List.of("appeal"), List.of("review")),
+                        List.of("login"), List.of("nap-the"), List.of("gov.vn"), List.of("appeal"), List.of("review"), List.of("binh-chon")),
                 new RulesProperties.KnownUrlShorteners(List.of("bit.ly")),
                 new RulesProperties.FakeGovernmentDomain(List.of("vneid")),
                 new RulesProperties.OftenAbusedTld(List.of("top")),
