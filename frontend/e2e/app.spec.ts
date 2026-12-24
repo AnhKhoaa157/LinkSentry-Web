@@ -458,6 +458,7 @@ test('gives chat apps a title and a picture for each page people share', async (
     ['/help.html', 'Lỡ bấm rồi thì làm gì?'],
     ['/call.html', 'Có người lạ đang gọi?'],
     ['/pay.html', 'Sắp chuyển tiền?'],
+    ['/prepare.html', 'Cài sẵn để khó bị lừa hơn'],
     ['/scams.html', 'Các kiểu lừa hay gặp'],
     ['/official.html', 'Tên miền chính thức'],
     ['/quiz.html', 'Link thật hay giả?'],
@@ -481,12 +482,23 @@ test('tells search engines which pages to list', async ({ page, request }) => {
   const paths = [...sitemap.matchAll(/<loc>https:\/\/link-sentry-web\.vercel\.app(\/\w*)<\/loc>/g)].map(
     ([, path]) => path ?? '',
   );
-  expect(paths).toHaveLength(9);
+  expect(paths).toHaveLength(10);
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByText('Không tìm thấy trang')).toHaveCount(0);
   }
+});
+
+test('keeps what was ticked on the page that prepares a phone, after a reload', async ({ page, api }) => {
+  await page.goto('/prepare');
+  await page.getByRole('checkbox', { name: /Hạ hạn mức chuyển tiền/ }).check();
+  await expect(page.getByText('Đã làm 1/10 việc')).toBeVisible();
+  await expectAccessible(page);
+  await page.reload();
+
+  await expect(page.getByRole('checkbox', { name: /Hạ hạn mức chuyển tiền/ })).toBeChecked();
+  expect(api.postsTo('/scans')).toEqual([]);
 });
 
 test('finds the official domain of a name, in the menu and from the scanner', async ({ page, api }) => {

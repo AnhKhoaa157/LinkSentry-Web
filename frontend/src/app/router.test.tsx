@@ -56,6 +56,7 @@ describe('application shell', () => {
     const footer = screen.getByRole('navigation', { name: 'More pages' });
     for (const [name, path] of [
       ['Before you pay', '/pay'],
+      ['Be ready', '/prepare'],
       ['Methodology', '/methodology'],
       ['License', '/license'],
       ['Admin', '/admin'],

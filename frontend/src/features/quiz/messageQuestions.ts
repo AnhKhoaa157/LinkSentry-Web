@@ -195,6 +195,20 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'isThisYou',
+    scam: 'vote',
+    copy: {
+      vi: {
+        text: 'Trời ơi, video này có phải bạn không? Ai đăng lên kìa: https://xem-clip-nhanh.top',
+        why: 'Câu hỏi làm bạn giật mình mà bấm ngay. Trang mở ra thường đòi đăng nhập để lấy tài khoản. Hãy gọi hỏi người gửi.',
+      },
+      en: {
+        text: 'OMG, is this you in this video? Someone posted it here: https://watch-clip-now.top',
+        why: 'The question startles you into a quick tap. The page then asks you to sign in, to take your account. Call the sender and ask.',
+      },
+    },
+  },
+  {
     id: 'ticketDeposit',
     scam: 'ticket',
     copy: {

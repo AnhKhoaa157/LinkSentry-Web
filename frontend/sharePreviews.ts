@@ -23,6 +23,11 @@ const PAGES = {
     description: 'Tám câu tự hỏi trong một phút trước khi bấm chuyển, và việc nên làm với từng câu.',
     image: 'share-home.jpg',
   },
+  prepare: {
+    title: 'Cài sẵn để khó bị lừa hơn',
+    description: 'Mười việc làm trước trên điện thoại: hạn mức chuyển tiền, Zalo, ứng dụng lạ, người nhà.',
+    image: 'share-home.jpg',
+  },
   scams: {
     title: 'Các kiểu lừa hay gặp',
     description: 'Giả công an, giả ngân hàng, việc nhẹ lương cao… Dấu hiệu nhận ra và việc nên làm.',

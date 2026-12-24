@@ -20,6 +20,7 @@ const shortcuts = [
   ['/pay', 'pay.title', 'home.payDescription'],
   ['/official', 'home.officialTitle', 'home.officialDescription'],
   ['/scams', 'home.scamsTitle', 'home.scamsDescription'],
+  ['/prepare', 'prepare.title', 'home.prepareDescription'],
   ['/quiz', 'home.quizTitle', 'home.quizDescription'],
 ] as const satisfies ReadonlyArray<readonly [string, TranslationKey, TranslationKey]>;
 

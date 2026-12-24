@@ -581,6 +581,20 @@ export const vi: Record<TranslationKey, string> = {
   'home.callDescription': 'Một câu để nói rồi cúp máy, và cách tự kiểm tra người gọi xưng là ai.',
   'nav.pay': 'Sắp chuyển tiền?',
   'home.payDescription': 'Tám câu tự hỏi trong một phút. Câu nào đúng thì có việc nên làm ngay bên dưới.',
+  'prepare.title': 'Cài sẵn để khó bị lừa hơn',
+  'prepare.intro':
+    'Mười việc làm trước trên điện thoại, mỗi việc vài phút. Làm dần cũng được: dấu tích chỉ lưu trên máy này, không gửi đi đâu.',
+  'prepare.progress': 'Đã làm {count}/{total} việc',
+  'prepare.bank': 'Ngân hàng',
+  'prepare.phone': 'Điện thoại',
+  'prepare.accounts': 'Tài khoản',
+  'prepare.family': 'Người nhà',
+  'prepare.note':
+    'Tên mục trong Cài đặt có thể khác tùy máy và phiên bản. Làm hết danh sách này vẫn cần dừng lại kiểm tra khi có người giục chuyển tiền hoặc đọc mã.',
+  'prepare.link': 'Cài sẵn vài thứ để khó bị lừa hơn',
+  'nav.prepare': 'Cài sẵn phòng lừa',
+  'home.prepareDescription':
+    'Mười việc làm trước trên điện thoại, từ hạn mức chuyển tiền tới Zalo và ứng dụng lạ.',
   'tips.intro':
     'Một trang chữ to để in ra, đặt cạnh điện thoại cho ông bà, cha mẹ. Phần cuối có chỗ ghi số của ngân hàng và người nhà.',
   'tips.print': 'In trang này',

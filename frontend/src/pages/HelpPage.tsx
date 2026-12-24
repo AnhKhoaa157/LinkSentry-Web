@@ -101,11 +101,18 @@ export function HelpPage() {
         <p className="body-muted mt-5 text-sm leading-6">{t('help.note')}</p>
       </Card>
 
-      <p className="text-base leading-7">
-        <Link to="/tips" className="text-accent-strong font-bold underline underline-offset-4">
-          {t('tips.link')}
-        </Link>
-      </p>
+      <ul className="space-y-2 text-base leading-7">
+        <li>
+          <Link to="/prepare" className="text-accent-strong font-bold underline underline-offset-4">
+            {t('prepare.link')}
+          </Link>
+        </li>
+        <li>
+          <Link to="/tips" className="text-accent-strong font-bold underline underline-offset-4">
+            {t('tips.link')}
+          </Link>
+        </li>
+      </ul>
 
       <Link to="/" className="ui-button ui-button-secondary">
         {t('common.backToScanner')}

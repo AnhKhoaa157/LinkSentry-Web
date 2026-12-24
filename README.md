@@ -37,15 +37,16 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
-| Common scams | Implemented | Over twenty usual scams at `/scams`, with a search box, each with a sample message to try and a link to send |
+| Common scams | Implemented | Over twenty usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
 | Official domains | Implemented | `/official`: the 107 names of the brand registry with their real domains and, for 31 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for nine kinds of caller what the real one does not do and how to check; works offline once installed |
 | Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
+| Getting ready | Implemented | `/prepare`: ten things to set up on a phone before a scam comes, such as a lower transfer limit; the ticks stay on the device; works offline once installed |
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
-| Read aloud | Implemented | The help, call, payment, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
+| Read aloud | Implemented | The help, call, payment, getting ready, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 28, with a link to the story of the scam); runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 36, with a link to the story of the scam); runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -779,7 +780,8 @@ Main routes:
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
 - `/call` - for someone with a stranger on the phone: one sentence to say before hanging up, then, for nine kinds of caller, what the real one does not do, how to check it, and the hotlines of `hotlines.ts`. Opened from the home page and from a pasted phone number. The choice is neither sent nor saved.
 - `/pay` - eight lines to tick before sending money, each with what to do. A transfer code and a message that asks for money lead to it. The ticks are neither sent nor saved.
-- `/help`, `/call`, `/pay`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
+- `/prepare` - ten things to set up on a phone in advance (`frontend/src/features/prepare/steps.ts`). The ticks are kept in the browser under `linksentry.prepared` and never sent.
+- `/help`, `/call`, `/pay`, `/prepare`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 34, or ten made-up messages (`/quiz#messages`). Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
 - `/history` - retained scans and private insights for a licensed installation.
@@ -804,8 +806,8 @@ Facebook, Google and other sites replace the links on their pages with one of th
 `messageSigns.ts` then points out what else scam messages often do, such as asking for an OTP, threatening to lock an account, asking for a picture of your ID, or claiming to be a relative with a new number. This also works for a message without a link.
 
 - It runs in the browser on hand-written word patterns, with or without Vietnamese accents. The message is never sent, stored, or shown to the AI.
-- News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus or lucky money counts only when the message also points to a link.
-- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out next to a link it stays silent, because "no signs" would read as proof. A message without a link gets three questions to ask oneself instead (`MessageQuestions.tsx`). That matters: on made-up scam messages it had never seen, it pointed something out in four to seven of ten, and in almost none of the everyday ones. When adding wording, write new messages first and measure on those, not on the ones the wording was made for.
+- News such as a relative in hospital or a private video counts only when the message also asks for money. A Tet bonus, lucky money or a teasing question ("is this you in the video?") counts only when the message also points to a link.
+- It is advice, not a finding: it adds nothing to the score, and says that genuine messages can do the same. When nothing stands out next to a link it stays silent, because "no signs" would read as proof. A message without a link gets three questions to ask oneself instead (`MessageQuestions.tsx`). That matters: on made-up scam messages it had never seen, it pointed something out in four to eight of ten, and in almost none of the everyday ones. When adding wording, write new messages first and measure on those, not on the ones the wording was made for.
 - The usual advice of a bank, such as `KHONG cung cap OTP cho bat ky ai`, is not mistaken for a request.
 
 #### Checking who sent an e-mail

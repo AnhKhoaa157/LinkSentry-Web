@@ -298,8 +298,8 @@ const PATTERNS_WITH_LINK: Partial<Record<MessageSign, RegExp>> = {
     '(?:video|clip|anh|hinh|bai viet) (?:[a-z]+ ){0,3}(?:co phai|phai|la|giong) (?:la )?(?:ban|cau|may|ong|ba|chi|anh|em)(?: phai)? (?:khong|ko|k|ha|a|vay|qua)\\b',
     '(?:nhin|trong) giong (?:ban|cau|may)\\b|(?:ban|cau|may) (?:[a-z]+ ){0,3}trong (?:video|clip|anh|hinh) nay',
     '(?:xem|biet) (?:thu )?(?:ai|nhung ai) (?:vua |da |hay |dang )?(?:xem|vao|ghe|theo doi|chan|huy ket ban)',
-    '(?:noi xau|boc phot|dang tin) (?:[a-z]+ ){0,2}(?:ban|cau|em|anh|chi) (?:tren|o|kia|ne|day)\\b|(?:lo|full) clip|clip (?:nong|hot|full|(?:[a-z]+ )?khong che)',
-    'is (?:this|that) (?:really )?you|(?:you|your) (?:[a-z]+ ){0,3}in this (?:video|photo|picture)|who (?:viewed|visited|blocked) (?:you|your)|(?:said|posted) (?:[a-z]+ ){0,3}about you',
+    '(?:noi xau|boc phot|dang tin) (?:[a-z]+ ){0,2}(?:ban|cau|em|anh|chi) (?:tren|o|kia|ne|day)\\b|(?:lo|full) clip|clip (?:nong|hot(?! trend)|full|(?:[a-z]+ )?khong che)',
+    'is (?:this|that) (?:really )?you(?= in\\b|$)|(?:you|your) (?:[a-z]+ ){0,3}in this (?:video|photo|picture)|(?:see|find out|know|check) who (?:[a-z]+ )?(?:viewed|visited|blocked|views|visits) (?:you|your)|(?:said|posted) (?:[a-z]+ ){0,3}about you',
   ),
   prize: anyOf(
     'li xi|thuong tet|(?:muc|tien) thuong|(?:nhan|goi|dang ky) (?:[a-z]+ ){0,3}ho tro|(?:quy|goi|tien|muc) (?:[a-z]+ ){0,2}ho tro|0 dong|luong huu',
