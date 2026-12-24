@@ -435,7 +435,7 @@ describe('Popup', () => {
     expect(postSpy).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: /already clicked or typed something/i }));
-    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: `${configuredWebAppUrl}/help` });
+    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: `${configuredWebAppUrl}/help#paid` });
 
     await user.click(screen.getByRole('button', { name: /read about this scam/i }));
     expect(chrome.tabs.create).toHaveBeenLastCalledWith({ url: `${configuredWebAppUrl}/scams#relative` });

@@ -25,6 +25,7 @@ import { QrReader, type QrReaderHandle, type ReadFrom } from '@/features/scanner
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
+import { helpPath } from '@/features/help/helpPart';
 import { relatedScam } from '@/features/scams/relatedScam';
 import { isMessage, readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
@@ -294,7 +295,7 @@ export function Scanner() {
   const activeErrorId =
     clientError !== null ? CLIENT_ERROR_ID : serverFieldError !== null ? SERVER_FIELD_ERROR_ID : null;
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
-  const helpLink = <Link to="/help">{t('help.link')}</Link>;
+  const helpLink = <Link to={helpPath(signs)}>{t('help.link')}</Link>;
   const payLink = <Link to="/pay">{t('pay.link')}</Link>;
   const storyLink = (sign: MessageSign, name: string) => {
     const story = relatedScam(sign);

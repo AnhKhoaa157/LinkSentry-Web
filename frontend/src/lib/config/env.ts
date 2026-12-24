@@ -1,5 +1,6 @@
 import * as z from 'zod/mini';
 
+import type { HelpPath } from '@/features/help/helpPart';
 import type { RelatedScamId } from '@/features/scams/relatedScam';
 
 /**
@@ -63,7 +64,7 @@ export function parseOfficialWebAppUrl(value: string | null | undefined): string
  */
 export function buildOfficialWebAppUrl(
   baseUrl: string | null | undefined,
-  pathname: '' | '/history' | '/help' | '/pay' | '/scams' | `/scams#${RelatedScamId}`,
+  pathname: '' | '/history' | HelpPath | '/pay' | '/scams' | `/scams#${RelatedScamId}`,
 ): string | null {
   const safeBaseUrl = parseOfficialWebAppUrl(baseUrl);
   return safeBaseUrl === null ? null : `${safeBaseUrl}${pathname}`;
