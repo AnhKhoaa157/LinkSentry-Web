@@ -181,22 +181,28 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
 export const GAME_LENGTH = 10;
 
 /**
- * The questions of one game: four to six genuine links, so that counting them does not help, and
+ * The questions of one game: four to six genuine ones, so that counting them does not help, and
  * those of the last game only when there are no others left.
  */
-export function drawGame(
-  lastGame: readonly QuizQuestion[] = [],
+export function drawFrom<T>(
+  questions: readonly T[],
+  isReal: (question: T) => boolean,
+  lastGame: readonly T[] = [],
   random: () => number = Math.random,
-): QuizQuestion[] {
-  const pool = shuffled(QUESTIONS, random).sort(
+): T[] {
+  const pool = shuffled(questions, random).sort(
     (a, b) => Number(lastGame.includes(a)) - Number(lastGame.includes(b)),
   );
   const realCount = 4 + Math.floor(random() * 3);
   return shuffled(
     [
-      ...pool.filter((question) => question.isReal).slice(0, realCount),
-      ...pool.filter((question) => !question.isReal).slice(0, GAME_LENGTH - realCount),
+      ...pool.filter(isReal).slice(0, realCount),
+      ...pool.filter((question) => !isReal(question)).slice(0, GAME_LENGTH - realCount),
     ],
     random,
   );
+}
+
+export function drawGame(lastGame?: readonly QuizQuestion[], random?: () => number): QuizQuestion[] {
+  return drawFrom<QuizQuestion>(QUESTIONS, (question) => question.isReal, lastGame, random);
 }
