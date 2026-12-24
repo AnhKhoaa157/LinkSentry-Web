@@ -187,6 +187,11 @@ describe('messageSigns', () => {
     'Cô gửi các em app học từ vựng cô hay dùng nè, tải trên App Store',
     'Con xin mẹ 50k mua sách bài tập ạ',
     'Anh lên nộp phạt chưa, họ làm tới 5h chiều thôi',
+    // Notices with fixed hours.
+    'Kinh gui quy khach, ngan hang tam ngung giao dich tu 0h den 4h ngay 27/12 de nang cap',
+    'Điện lực thông báo ngừng cung cấp điện từ 7h đến 11h ngày 29/12 để sửa đường dây',
+    'Chung cư tạm ngừng cấp nước từ 13h đến 15h hôm nay để vệ sinh bể',
+    'Phụ huynh đóng học phí tháng 1 tại phòng tài vụ hoặc qua ứng dụng nhà trường',
   ])('stays silent for %j', (message) => {
     expect(messageSigns(message)).toEqual([]);
   });
@@ -396,6 +401,7 @@ describe('requests in words of their own', () => {
     ['Chị ơi mở Zalo quét giúp em mã QR này với, chỉ 5 giây thôi ạ', 'scan'],
     ['Quét mã QR bên dưới để nhận quà tri ân khách hàng', 'scan'],
     ['Scan this QR code to claim your gift', 'scan'],
+    ['Quý khách sẽ bị ngừng cung cấp điện sau 2 giờ', 'threat'],
     ['Để lên 5G miễn phí anh soạn DS 8984012345678 gửi 901 giúp em', 'forward'],
     ['Đưa 50 triệu thì tôi hủy hết phim', 'blackmail'],
     ['Hồ sơ của bạn bị treo, nộp 10% để mở lại', 'pay'],
