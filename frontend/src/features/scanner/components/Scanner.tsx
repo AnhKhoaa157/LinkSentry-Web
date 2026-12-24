@@ -23,7 +23,7 @@ import { QrReader, type QrReaderHandle, type ReadFrom } from '@/features/scanner
 import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
-import { RELATED_SCAM } from '@/features/scams/relatedScam';
+import { relatedScam } from '@/features/scams/relatedScam';
 import { messageSigns, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
@@ -266,16 +266,18 @@ export function Scanner() {
     clientError !== null ? CLIENT_ERROR_ID : serverFieldError !== null ? SERVER_FIELD_ERROR_ID : null;
   const describedBy = activeErrorId === null ? HINT_ID : HINT_ID + ' ' + activeErrorId;
   const helpLink = <Link to="/help">{t('help.link')}</Link>;
-  const storyLink = (sign: MessageSign, name: string) =>
-    RELATED_SCAM[sign] === undefined ? null : (
+  const storyLink = (sign: MessageSign, name: string) => {
+    const story = relatedScam(sign);
+    return story === undefined ? null : (
       <Link
-        to={{ pathname: '/scams', hash: RELATED_SCAM[sign] }}
+        to={{ pathname: '/scams', hash: story }}
         aria-label={t('scanner.signs.storyNamed', { sign: name })}
         className="text-accent-strong font-bold underline underline-offset-4"
       >
         {t('scanner.signs.story')}
       </Link>
     );
+  };
 
   const signsPanel =
     signs.length + messagePhones.length > 0 ? (

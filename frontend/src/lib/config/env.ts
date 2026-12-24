@@ -1,5 +1,7 @@
 import * as z from 'zod/mini';
 
+import type { RelatedScamId } from '@/features/scams/relatedScam';
+
 /**
  * Validated access to build-time environment variables.
  *
@@ -61,7 +63,7 @@ export function parseOfficialWebAppUrl(value: string | null | undefined): string
  */
 export function buildOfficialWebAppUrl(
   baseUrl: string | null | undefined,
-  pathname: '' | '/history' | '/help',
+  pathname: '' | '/history' | '/help' | `/scams#${RelatedScamId}`,
 ): string | null {
   const safeBaseUrl = parseOfficialWebAppUrl(baseUrl);
   return safeBaseUrl === null ? null : `${safeBaseUrl}${pathname}`;
