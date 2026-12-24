@@ -2,6 +2,7 @@
 const OFFLINE_PAGES = [
   () => import('@/pages/HelpPage'),
   () => import('@/features/pay/PayPage'),
+  () => import('@/features/call/CallPage'),
   () => import('@/features/scams/ScamsPage'),
   () => import('@/features/official/OfficialPage'),
 ];

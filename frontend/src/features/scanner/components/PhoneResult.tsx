@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { hotlineOwner } from '@/features/official/hotlines';
 import { useCountryName } from '@/features/scanner/components/useCountryName';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
@@ -33,6 +35,11 @@ export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
       >
         {t('scanner.phone.search')}
       </a>
+      <p className="mt-3 text-sm font-bold">
+        <Link to="/call" className="underline underline-offset-4">
+          {t('call.link')}
+        </Link>
+      </p>
       <p className="body-muted mt-3 text-xs leading-5">{t('scanner.phone.note')}</p>
     </section>
   );

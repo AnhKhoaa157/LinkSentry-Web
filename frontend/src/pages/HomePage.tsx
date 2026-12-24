@@ -16,6 +16,7 @@ const boundaryKeys = [
 
 const shortcuts = [
   ['/help', 'home.helpTitle', 'home.helpDescription'],
+  ['/call', 'call.title', 'home.callDescription'],
   ['/pay', 'pay.title', 'home.payDescription'],
   ['/official', 'home.officialTitle', 'home.officialDescription'],
   ['/scams', 'home.scamsTitle', 'home.scamsDescription'],

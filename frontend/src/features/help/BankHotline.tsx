@@ -13,15 +13,26 @@ const BANKS_AND_WALLETS = HOTLINES.filter(({ id }) => MONEY_IDS.has(id));
 /** The first thing to do after a loss, without a search that could turn up a false hotline. */
 export function BankHotline() {
   const { t } = useLocale();
+
+  return (
+    <section aria-labelledby="hotline-heading" className="surface-panel p-5 sm:p-6">
+      <h2 id="hotline-heading" className="section-title text-content-primary mb-4">
+        {t('hotline.title')}
+      </h2>
+      <BankPicker />
+    </section>
+  );
+}
+
+/** A list of banks and wallets, and a button that dials the hotline of the chosen one. */
+export function BankPicker() {
+  const { t } = useLocale();
   const [chosen, setChosen] = useState('');
   const hotline = BANKS_AND_WALLETS.find(({ id }) => id === chosen);
 
   return (
-    <section aria-labelledby="hotline-heading" className="surface-panel p-5 sm:p-6">
-      <h2 id="hotline-heading" className="section-title text-content-primary">
-        {t('hotline.title')}
-      </h2>
-      <div className="mt-4 flex flex-wrap items-end gap-3">
+    <div>
+      <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-56">
           <label htmlFor="hotline-bank" className="ui-label">
             {t('hotline.choose')}
@@ -49,6 +60,6 @@ export function BankHotline() {
         </div>
       </div>
       <p className="body-muted mt-4 text-sm leading-6">{t('hotline.note')}</p>
-    </section>
+    </div>
   );
 }

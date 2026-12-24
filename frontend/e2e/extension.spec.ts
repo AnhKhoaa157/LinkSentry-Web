@@ -121,6 +121,7 @@ test('says when a selected text holds no link', async () => {
   const popup = await checkSelection('Chiều nay họp lúc 3 giờ');
 
   await expect(popup.locator('.popup-tab-status')).toContainText('Không thấy link nào');
+  await expect(popup.getByRole('heading', { name: 'Chưa thấy dấu hiệu quen thuộc nào' })).toBeVisible();
   expect(api.postsTo('/scans')).toEqual([]);
   await expectAccessible(popup);
 });

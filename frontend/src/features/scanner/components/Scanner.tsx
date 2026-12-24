@@ -15,6 +15,7 @@ import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
+import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
 import { PasteButton } from '@/features/scanner/components/PasteButton';
@@ -24,7 +25,7 @@ import { ScanResult } from '@/features/scanner/components/ScanResult';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import { findLinks } from '@/features/scanner/findLinks';
 import { relatedScam } from '@/features/scams/relatedScam';
-import { readMessage, type MessageSign } from '@/features/scanner/messageSigns';
+import { isMessage, readMessage, type MessageSign } from '@/features/scanner/messageSigns';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
 import { readTransfer } from '@/features/scanner/qr/transferCode';
@@ -91,6 +92,7 @@ export function Scanner() {
     freeMailbox,
     messageLinks,
     signs,
+    isUnclear,
     quotes,
     messagePhones,
     clientError,
@@ -103,6 +105,7 @@ export function Scanner() {
   const serverFieldError = error?.fieldErrors?.url ?? null;
   const resultRef = useReveal<HTMLDivElement>(response);
   const explainedRef = useReveal<HTMLDivElement>(phone ?? transfer ?? freeMailbox);
+  const unclearRef = useReveal<HTMLDivElement>(isUnclear);
   // Without a link to score, the signs are the answer.
   const signsRef = useReveal<HTMLDivElement>(notice === 'signsOnly' ? signs : null);
   // A problem with the link itself goes to its field instead.
@@ -164,6 +167,11 @@ export function Scanner() {
 
       if (url === '' && inMessage.signs.length + inMessage.messagePhones.length > 0) {
         show({ ...inMessage, notice: 'signsOnly' });
+        return;
+      }
+
+      if (url === '' && isMessage(submitted)) {
+        show({ isUnclear: true });
         return;
       }
 
@@ -382,10 +390,19 @@ export function Scanner() {
         ) : null}
       </form>
 
-      {clientError !== null && text.trim() !== '' && text.length < 80 ? (
+      {(clientError !== null || isUnclear) && text.trim() !== '' && text.length < 80 ? (
         <Suspense>
           <OfficialHint text={text} />
         </Suspense>
+      ) : null}
+
+      {isUnclear ? (
+        <div ref={unclearRef} role="status" className="scroll-mb-24">
+          <MessageQuestions
+            payLink={payLink}
+            scamsLink={<Link to="/scams">{t('scanner.unclear.scams')}</Link>}
+          />
+        </div>
       ) : null}
 
       {phone !== null || transfer !== null || freeMailbox !== null ? (

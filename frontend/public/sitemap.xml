@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://link-sentry-web.vercel.app/</loc></url>
   <url><loc>https://link-sentry-web.vercel.app/help</loc></url>
+  <url><loc>https://link-sentry-web.vercel.app/call</loc></url>
   <url><loc>https://link-sentry-web.vercel.app/pay</loc></url>
   <url><loc>https://link-sentry-web.vercel.app/official</loc></url>
   <url><loc>https://link-sentry-web.vercel.app/scams</loc></url>

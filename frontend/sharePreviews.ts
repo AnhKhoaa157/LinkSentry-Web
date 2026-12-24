@@ -13,6 +13,11 @@ const PAGES = {
     title: 'Lỡ bấm rồi thì làm gì?',
     description: 'Việc cần làm ngay khi đã mở link, nhập mật khẩu, chuyển tiền hoặc cài ứng dụng lạ.',
   },
+  call: {
+    title: 'Có người lạ đang gọi?',
+    description: 'Một câu để nói rồi cúp máy, và cách tự kiểm tra người gọi xưng là ai.',
+    image: 'share-home.jpg',
+  },
   pay: {
     title: 'Sắp chuyển tiền?',
     description: 'Tám câu tự hỏi trong một phút trước khi bấm chuyển, và việc nên làm với từng câu.',

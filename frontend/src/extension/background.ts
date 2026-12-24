@@ -16,7 +16,7 @@
  */
 import { isScannableLink, parkPendingLinks, showPendingBadge } from '@/extension/lib/pendingLinkScan';
 import { findLinks } from '@/features/scanner/findLinks';
-import { linkSigns, messageSigns } from '@/features/scanner/messageSigns';
+import { isMessage, linkSigns, messageSigns } from '@/features/scanner/messageSigns';
 import { withoutNameBeforeHost } from '@/features/scanner/nameBeforeHost';
 import { findCostlyNumbers, readPhoneNumber } from '@/features/scanner/phoneNumber';
 import { qrContent } from '@/features/scanner/qr/qrText';
@@ -84,7 +84,7 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   }
 });
 
-const NOTHING = { urls: [], signs: [], phones: [], sender: null, code: null };
+const NOTHING = { urls: [], signs: [], phones: [], sender: null, code: null, isMessage: false };
 
 /** What a click asks to check, or null when it is not one of ours. */
 function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPendingLinks>[0] | null {
@@ -102,6 +102,7 @@ function chosen(info: chrome.contextMenus.OnClickData): Parameters<typeof parkPe
       urls: sender === null || sender.isFreeMailbox ? links : [`https://${sender.domain}`],
       sender: sender?.domain ?? null,
       signs: messageSigns(text),
+      isMessage: isMessage(text),
       phones: (alone === null ? findCostlyNumbers(text) : [alone]).map(({ number }) => number),
     };
   }

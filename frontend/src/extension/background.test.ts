@@ -158,6 +158,7 @@ describe('extension service worker', () => {
         phones: [],
         sender: null,
         code: null,
+        isMessage: true,
         expiresAt: expect.any(Number) as number,
       }),
     );

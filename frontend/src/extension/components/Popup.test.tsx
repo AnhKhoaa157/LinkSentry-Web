@@ -38,6 +38,7 @@ function stubActiveTabWithPendingLink(
     phones?: string[];
     sender?: string;
     code?: string;
+    isMessage?: boolean;
   },
 ) {
   const pending = { ...links, signs, phones };
@@ -398,6 +399,21 @@ describe('Popup', () => {
     expect(await screen.findByText(/no link found in the text you selected/i)).toBeInTheDocument();
     await waitFor(() => expect(scanButton()).toBeEnabled());
     expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('asks questions about a selected message in which nothing stands out', async () => {
+    stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
+      urls: [],
+      isMessage: true,
+      expiresAt: Date.now() + 30_000,
+    });
+    const user = userEvent.setup();
+
+    renderWithProviders(<Popup />);
+
+    expect(await screen.findByRole('heading', { name: 'No familiar sign found' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'See common scams' }));
+    expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: `${configuredWebAppUrl}/scams` });
   });
 
   it('points out the signs of a selected text that holds no link, and leads to the help page', async () => {
