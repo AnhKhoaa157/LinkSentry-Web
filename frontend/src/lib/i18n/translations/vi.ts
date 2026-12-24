@@ -26,6 +26,10 @@ export const vi: Record<TranslationKey, string> = {
   'scams.title': 'Các kiểu lừa hay gặp',
   'scams.intro':
     'Mỗi kiểu có cách nhận ra, việc nên làm và một tin mẫu để thử. Tin mẫu do LinkSentry tự viết, không phải tin của ai.',
+  'scams.search': 'Tìm theo từ trong tin bạn nhận',
+  'scams.placeholder': 'Ví dụ: shipper, bình chọn, trúng thưởng',
+  'scams.count': '{count} kiểu lừa.',
+  'scams.none': 'Không thấy kiểu nào khớp. Thử một từ khác, hoặc dán cả tin vào ô kiểm tra ở trang chủ.',
   'scams.signs': 'Dấu hiệu nhận ra',
   'scams.advice': 'Nên làm:',
   'scams.sample': 'Tin mẫu',
