@@ -413,7 +413,7 @@ describe('Popup', () => {
   it('points out the signs of a selected text that holds no link, and leads to the help page', async () => {
     stubActiveTabWithPendingLink('https://mail.example.com/inbox', {
       urls: [],
-      signs: ['pay', 'hide'],
+      signs: ['pay', 'relative'],
       expiresAt: Date.now() + 30_000,
     });
     const postSpy = vi.spyOn(apiClient, 'post').mockResolvedValue({ data: validTrialScanResponse });
@@ -423,11 +423,16 @@ describe('Popup', () => {
 
     expect(await screen.findByText(/no link found in the text you selected, but/i)).toBeInTheDocument();
     expect(screen.getByText('It asks for a transfer, a deposit or a fee.')).toBeInTheDocument();
-    expect(screen.getByText('It tells you to keep this from your family or your bank.')).toBeInTheDocument();
+    expect(
+      screen.getByText('It claims to be someone you know with a new number or an emergency.'),
+    ).toBeInTheDocument();
     expect(postSpy).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: /already clicked or typed something/i }));
     expect(chrome.tabs.create).toHaveBeenCalledExactlyOnceWith({ url: `${configuredWebAppUrl}/help` });
+
+    await user.click(screen.getByRole('button', { name: /read about this scam/i }));
+    expect(chrome.tabs.create).toHaveBeenLastCalledWith({ url: `${configuredWebAppUrl}/scams#relative` });
 
     // Scanning the tab puts the message away.
     await user.click(scanButton());

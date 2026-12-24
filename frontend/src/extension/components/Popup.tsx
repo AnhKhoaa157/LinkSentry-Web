@@ -13,6 +13,7 @@ import { TIER_LIMITS } from '@/features/license/tiers';
 import { postScan } from '@/features/scanner/api/postScan';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { MessagePhones } from '@/features/scanner/components/MessagePhones';
+import { relatedScam } from '@/features/scams/relatedScam';
 import { MessageSigns } from '@/features/scanner/components/MessageSigns';
 import { TransferResult } from '@/features/scanner/components/TransferResult';
 import type { MessageSign } from '@/features/scanner/messageSigns';
@@ -200,7 +201,7 @@ export function Popup() {
     );
   }
 
-  function openWebApp(pathname: '' | '/history' | '/help') {
+  function openWebApp(pathname: Parameters<typeof buildOfficialWebAppUrl>[1]) {
     const url = buildOfficialWebAppUrl(env.webAppUrl, pathname);
     if (url === null) {
       setWebAppConfigError(true);
@@ -314,6 +315,19 @@ export function Popup() {
         {signs.length > 0 ? (
           <MessageSigns
             signs={signs}
+            storyLink={(sign, name) => {
+              const story = relatedScam(sign);
+              return story === undefined ? null : (
+                <button
+                  type="button"
+                  onClick={() => openWebApp(`/scams#${story}`)}
+                  aria-label={t('scanner.signs.storyNamed', { sign: name })}
+                  className="text-accent-strong font-bold underline underline-offset-4"
+                >
+                  {t('scanner.signs.story')}
+                </button>
+              );
+            }}
             helpLink={
               <button type="button" onClick={() => openWebApp('/help')}>
                 {t('help.link')}
