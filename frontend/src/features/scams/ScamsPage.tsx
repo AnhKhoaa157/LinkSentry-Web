@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
+import { ShareLink } from '@/components/ui/ShareLink';
 import { findScams } from '@/features/scams/findScams';
-import { ShareStory } from '@/features/scams/ShareStory';
 import { useLocale } from '@/lib/i18n/useLocale';
 
 /** The usual scams: how each one goes, what gives it away, and a made-up message to try. */
@@ -82,7 +82,7 @@ export function ScamsPage() {
                 <p className="text-content-primary text-base leading-7">
                   <strong>{t('scams.advice')}</strong> {advice}
                 </p>
-                <ShareStory id={id} title={title} />
+                <ShareLink path={`/scams#${id}`} title={title} />
                 <figure className="surface-inset p-4">
                   <figcaption className="text-content-primary text-sm font-bold">
                     {t('scams.sample')}

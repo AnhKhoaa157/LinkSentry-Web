@@ -120,6 +120,12 @@ test('jumps to a part of the help page', async ({ page }) => {
   await page.goto('/help');
   await page.getByRole('link', { name: 'Đã chuyển tiền' }).click();
   await expectBelowHeader(page, page.locator('#paid'));
+
+  // The address someone was sent opens the same part.
+  await page.goto('about:blank');
+  await page.goto('/help#installed');
+  await expect(page.getByRole('button', { name: /Gửi cho người thân: Đã cài ứng dụng lạ/ })).toBeVisible();
+  await expectBelowHeader(page, page.locator('#installed'));
 });
 
 test('opens the story of the scam that a sign belongs to, and keeps the message', async ({ page }) => {

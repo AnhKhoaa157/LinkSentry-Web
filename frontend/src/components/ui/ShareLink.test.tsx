@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { ShareStory } from '@/features/scams/ShareStory';
+import { ShareLink } from '@/components/ui/ShareLink';
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 
 function setUp(share?: (data: ShareData) => Promise<void>) {
@@ -12,18 +12,18 @@ function setUp(share?: (data: ShareData) => Promise<void>) {
   }
   render(
     <LocaleProvider>
-      <ShareStory id="relative" title="Giả người quen" />
+      <ShareLink path="/scams#relative" title="Giả người quen" />
     </LocaleProvider>,
   );
   return user;
 }
 
-describe('ShareStory', () => {
+describe('ShareLink', () => {
   afterEach(() => {
     Reflect.deleteProperty(navigator, 'share');
   });
 
-  it('copies the address of the story where there is no share sheet', async () => {
+  it('copies the address where there is no share sheet', async () => {
     const user = setUp();
 
     await user.click(screen.getByRole('button'));

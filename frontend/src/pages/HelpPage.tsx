@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router';
 
 import { Card } from '@/components/ui/Card';
+import { ShareLink } from '@/components/ui/ShareLink';
 import type { TranslationKey } from '@/lib/i18n/translations';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -29,6 +31,14 @@ const CONTACTS = ['help.contact.bank', 'help.contact.police', 'help.contact.156'
  */
 export function HelpPage() {
   const { t } = useLocale();
+
+  // A shared address names one part, which is not on the page yet when the browser looks for it.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (hash !== '') {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, []);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-10">
@@ -65,6 +75,9 @@ export function HelpPage() {
               <li key={step}>{t(step)}</li>
             ))}
           </ol>
+          <div className="mt-5">
+            <ShareLink path={`/help#${id}`} title={t(`help.${id}.title`)} />
+          </div>
         </section>
       ))}
 
