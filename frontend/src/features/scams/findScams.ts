@@ -35,7 +35,7 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   shop: 'mua hang online web ban hang fanpage livestream gia re sale xa kho dat coc khong giao hang phao hoa shop shopping store',
   refund:
     'hoan tien don hang loi cskh cham soc khach hang nhan vien san shopee lazada tiktok shop refund support',
-  vote: 'binh chon cuoc thi vote mat facebook',
+  vote: 'binh chon cuoc thi vote mat facebook clip video co phai ban khong is this you',
   malware:
     'thiep moi thiep cuoi thiep giang sinh tat nien tep la file apk ma doc virus cai ung dung app la malware invitation card',
   qrlogin:

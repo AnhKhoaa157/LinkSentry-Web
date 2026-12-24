@@ -532,6 +532,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
         signs: [
           'Link đòi đăng nhập Facebook, Zalo hay Google để bỏ phiếu.',
           'Hỏi xin mã xác nhận vừa gửi về điện thoại.',
+          'Hỏi “video này có phải bạn không?” kèm một link.',
           'Người quen bỗng nhắn khác giọng thường ngày.',
         ],
         advice: 'Gọi điện hỏi lại người đó. Không đăng nhập, không đọc mã xác nhận cho ai.',
@@ -543,6 +544,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
         signs: [
           'A link that needs your Facebook, Zalo or Google sign-in to vote.',
           'A request for the code just sent to your phone.',
+          'The question “is this you in the video?” with a link.',
           'A friend who suddenly does not sound like themselves.',
         ],
         advice: 'Call that person. Do not sign in, and never read a verification code to anyone.',
