@@ -85,6 +85,17 @@ describe('ChatWidget', () => {
     expect(screen.queryByText(/do not take links/i)).toBeNull();
   });
 
+  it('hides an account number from the assistant, not from the visitor', async () => {
+    renderChat();
+    fireEvent.click(screen.getByRole('button', { name: 'Open help chat' }));
+    ask('I sent money to 0011001234567');
+    await waitFor(() => expect(postChat).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(postChat).mock.calls[0]?.[0]).toEqual([
+      { role: 'USER', content: 'I sent money to ***' },
+    ]);
+    expect(screen.getByText('I sent money to 0011001234567')).toBeInTheDocument();
+  });
+
   it('attaches a scan result and can detach it', async () => {
     renderChat();
     fireEvent.click(screen.getByRole('button', { name: 'ask' }));

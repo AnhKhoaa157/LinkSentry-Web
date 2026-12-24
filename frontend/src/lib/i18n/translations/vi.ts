@@ -700,7 +700,8 @@ export const vi: Record<TranslationKey, string> = {
   'chat.inputLabel': 'Câu hỏi của bạn',
   'chat.placeholder': 'Nhập câu hỏi…',
   'chat.send': 'Gửi',
-  'chat.privacy': 'AI có thể trả lời sai. Tin nhắn được gửi tới DeepSeek, đừng nhập thông tin cá nhân.',
+  'chat.privacy':
+    'AI có thể trả lời sai. Tin nhắn được gửi tới DeepSeek, số thẻ và số tài khoản được che. Đừng nhập thông tin cá nhân.',
   'chat.linkNotice':
     'Mình không nhận link ở đây nên tin nhắn này chưa được gửi đi. Hãy dán vào ô kiểm tra ở trang chủ, rồi chọn “Hỏi trợ lý” ở phần kết quả.',
   'chat.emailNotice':
