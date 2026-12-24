@@ -48,6 +48,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   blackmail: anyOf(
     '(?:tung|phat tan) (?:[a-z0-9]+ ){0,3}(?:clip|video|anh|hinh) (?:[a-z0-9]+ ){0,4}(?:len mang|cho (?:vo|chong|gia dinh|ban be|nguoi than|dong nghiep))',
+    'khong tra (?:no |tien |het )?thi (?:[a-z]+ ){0,4}(?:dang|gui|bao) (?:[a-z]+ ){0,4}(?:len mang|len facebook|cho (?:gia dinh|ban be|dong nghiep|cong ty))',
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
@@ -125,6 +126,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'nhan \\d+ ?(?:k|d|nghin|ngan) (?:moi |mot )?(?:luot|nhiem vu|bai|video|danh gia)|x ?\\d+ (?:tai khoan|von)',
     '(?:like|tha tim) (?:[a-z]+ )?(?:video|tiktok|youtube|bai)',
     'vay (?:nhanh|online|tin chap|duoc duyet)|khong (?:can )?the chap|giai ngan|duyet (?:[a-z]+ ){0,2}(?:han muc|the) (?:the )?tin dung',
+    '(?:mua|thue|muon) (?:lai )?(?:tai khoan|tk|the) (?:ngan hang|atm)|cho thue (?:tai khoan|tk)\\b',
     'keo (?:thom|(?:[a-z]+ ){0,3}chac thang)|thua (?:thay|ben (?:em|minh)) den',
     '(?:earn|make) \\d+ (?:a|per) (?:day|week)|work from home|easy job|commission|guaranteed (?:profit|return)s?',
   ),

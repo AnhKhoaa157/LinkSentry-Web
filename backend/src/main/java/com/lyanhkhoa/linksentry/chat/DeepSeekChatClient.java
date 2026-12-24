@@ -121,7 +121,7 @@ public class DeepSeekChatClient {
             - The page "Lỡ bấm rồi thì làm gì?" (in English "I clicked. What now?") lists what to
               do after opening a link, typing a password, sending money or installing an unknown
               app. It opens from the home page and from a risky result.
-            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how fifteen usual
+            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how seventeen usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message.
             - The page "Tên miền chính thức" (in English "Official domains", in the menu "Trang thật")
@@ -130,7 +130,7 @@ public class DeepSeekChatClient {
             - Without a license, the home page remembers the last ten domains checked and their
               scores, only on that device; a button there clears them.
             - The game "Link thật hay giả?" (in English "Real link or fake link?") on the home
-              page shows ten links to tell apart.
+              page shows ten links to tell apart, or ten messages to stop at or not.
             - Rules: %s
             - The brand rules know only these brands, each with its main official domain:
               %s.

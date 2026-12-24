@@ -464,4 +464,66 @@ export const SCAM_TYPES: readonly ScamType[] = [
       },
     },
   },
+  {
+    id: 'account',
+    sample:
+      'Bên em thuê lại tài khoản ngân hàng không dùng, trả 1 triệu mỗi tháng. Anh chỉ cần mở tài khoản rồi giao thẻ và mã đăng nhập cho em.',
+    copy: {
+      vi: {
+        title: 'Thuê, mua tài khoản ngân hàng',
+        story:
+          'Có người trả tiền để mượn, thuê hoặc mua tài khoản ngân hàng, SIM của bạn. Tài khoản đó được dùng để nhận tiền lừa của người khác, còn giấy tờ thì đứng tên bạn.',
+        signs: [
+          'Trả tiền chỉ để bạn mở tài khoản, không phải làm gì thêm.',
+          'Đòi giao thẻ, SIM, mật khẩu hoặc quét khuôn mặt hộ.',
+          'Nhờ nhận tiền rồi chuyển tiếp để lấy hoa hồng.',
+        ],
+        advice:
+          'Đừng giao tài khoản cho ai: việc này trái luật và công an sẽ tìm tới bạn trước. Lỡ giao rồi thì gọi ngân hàng khóa ngay và trình báo.',
+      },
+      en: {
+        title: 'Renting or buying bank accounts',
+        story:
+          'Someone pays to borrow, rent or buy your bank account or SIM. It then receives money taken from other victims, while the papers are in your name.',
+        signs: [
+          'Payment just for opening an account, with nothing else to do.',
+          'They want the card, the SIM, the password or a scan of your face.',
+          'You are asked to receive money and pass it on for a commission.',
+        ],
+        advice:
+          'Never hand over an account: it is against the law, and the police will come to you first. If you already did, have the bank lock it now and report it.',
+      },
+    },
+  },
+  {
+    id: 'recovery',
+    sample:
+      'Văn phòng luật nhận lấy lại tiền bị lừa đảo qua mạng, cam kết thu hồi 100%. Anh đóng phí hồ sơ 2 triệu trước để bên em làm việc với ngân hàng.',
+    copy: {
+      vi: {
+        title: 'Hứa lấy lại tiền đã bị lừa',
+        story:
+          'Kẻ gian tìm người vừa mất tiền, xưng là luật sư, công an mạng hoặc chuyên gia, hứa lấy lại tiền rồi thu phí. Nạn nhân bị lừa thêm lần nữa.',
+        signs: [
+          'Cam kết lấy lại được toàn bộ tiền.',
+          'Thu phí hồ sơ, thuế hoặc phí mở khóa trước.',
+          'Quảng cáo trên Facebook, Telegram, hoặc tự nhắn cho bạn dù bạn chưa hỏi.',
+        ],
+        advice:
+          'Không ai cam kết được việc này. Hãy báo ngân hàng và công an nơi bạn ở, và đừng trả thêm khoản nào.',
+      },
+      en: {
+        title: 'A promise to recover lost money',
+        story:
+          'They look for people who just lost money, pose as lawyers, cyber police or experts, and promise to get it back for a fee. The victim is robbed a second time.',
+        signs: [
+          'A guarantee that all the money will come back.',
+          'A filing fee, a tax or an unlocking fee to pay first.',
+          'Ads on Facebook or Telegram, or a message you never asked for.',
+        ],
+        advice:
+          'Nobody can guarantee this. Tell your bank and your local police, and do not pay anything more.',
+      },
+    },
+  },
 ];
