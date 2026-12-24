@@ -16,16 +16,17 @@ import { useLocale } from '@/lib/i18n/useLocale';
  */
 export function AppLayout() {
   const { t } = useLocale();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
   const [scanMemory] = useState(createScanMemory);
 
-  // A link opens the next page at its top; the browser itself restores the place on Back.
+  // A link opens the next page at its top; the browser itself restores the place on Back. A link to
+  // a part of a page is left to that page.
   useEffect(() => {
-    if (navigationType !== 'POP') {
+    if (navigationType !== 'POP' && hash === '') {
       window.scrollTo(0, 0);
     }
-  }, [pathname, navigationType]);
+  }, [pathname, hash, navigationType]);
 
   return (
     <LicenseProvider clientLabel="web">

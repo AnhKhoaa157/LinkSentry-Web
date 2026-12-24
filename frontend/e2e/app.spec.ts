@@ -105,6 +105,20 @@ test('points out the signs of a message without a link, and sends nothing', asyn
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+test('opens the story of the scam that a sign belongs to, and keeps the message', async ({ page }) => {
+  await page.goto('/');
+  await submit(page, 'Mẹ ơi con đổi số mới, mẹ chuyển khoản gấp cho con 5 triệu nhé');
+
+  await page.getByRole('link', { name: /Đọc về kiểu lừa này/ }).click();
+
+  const story = page.locator('details#relative');
+  await expect(story).toHaveAttribute('open', '');
+  await expect(story.locator('summary')).toBeInViewport();
+  await expectAccessible(page);
+  await page.goBack();
+  await expect(page.getByRole('link', { name: /Đọc về kiểu lừa này/ })).toBeVisible();
+});
+
 test('scans what was copied with one tap on a phone', async ({ page, api, isMobile }) => {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 
 import { findScams } from '@/features/scams/findScams';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -9,6 +9,17 @@ export function ScamsPage() {
   const { locale, t } = useLocale();
   const [query, setQuery] = useState('');
   const found = findScams(query, locale);
+  const { hash } = useLocation();
+
+  // A link from a pasted message names one story: it opens, at the top of the screen.
+  useEffect(() => {
+    const story = hash === '' ? null : document.getElementById(hash.slice(1));
+    if (story instanceof HTMLDetailsElement) {
+      story.open = true;
+      story.scrollIntoView();
+      story.querySelector('summary')?.focus({ preventScroll: true });
+    }
+  }, [hash]);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-10">
@@ -41,7 +52,7 @@ export function ScamsPage() {
         {found.map(({ id, sample, copy }) => {
           const { title, story, signs, advice } = copy[locale];
           return (
-            <details key={id} className="surface-panel group">
+            <details key={id} id={id} className="surface-panel group scroll-mt-24">
               <summary className="flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
                 <div className="min-w-0 flex-1">
                   <h2 className="text-content-primary text-lg font-bold tracking-tight">{title}</h2>
