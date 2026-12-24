@@ -13,6 +13,7 @@ export const RELATED_SCAM = {
   receipt: 'receipt',
   forward: 'sim',
   scan: 'qrlogin',
+  app: 'malware',
 } as const satisfies Partial<Record<MessageSign, string>>;
 
 export type RelatedScamId = (typeof RELATED_SCAM)[keyof typeof RELATED_SCAM];

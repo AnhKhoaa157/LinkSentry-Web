@@ -150,6 +150,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Lương cao cho việc bấm thích, đặt đơn ảo.',
           'Phải nạp tiền hoặc đặt cọc mới được làm.',
           'Mọi việc diễn ra trong nhóm Zalo, Telegram.',
+          'Rủ sang Campuchia làm, không cần bằng cấp, lo hết giấy tờ. Nhiều người đi rồi bị giữ lại.',
         ],
         advice: 'Việc làm thật không bắt bạn nạp tiền. Đã lỡ nạp thì dừng lại, đừng nạp thêm để gỡ.',
       },
@@ -161,6 +162,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'High pay for likes or fake orders.',
           'A top-up or deposit before you can work.',
           'Everything happens in a Zalo or Telegram group.',
+          'Work in Cambodia with no degree needed and all papers arranged. Many who went were held there.',
         ],
         advice:
           'A real job never asks you to pay in. If you already did, stop: do not add more to win it back.',
@@ -523,6 +525,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'A friend who suddenly does not sound like themselves.',
         ],
         advice: 'Call that person. Do not sign in, and never read a verification code to anyone.',
+      },
+    },
+  },
+  {
+    id: 'malware',
+    sample:
+      'Mời anh chị dự tiệc cưới của hai cháu. Thiệp có bản đồ và giờ đón khách, anh chị tải tệp thiepmoi.apk về mở giúp nhé.',
+    copy: {
+      vi: {
+        title: 'Thiệp mời, tệp lạ cài mã độc',
+        story:
+          'Tin gửi thiệp cưới, thư mời, hóa đơn hay giấy báo dưới dạng tệp hoặc link. Mở ra thì máy cài một ứng dụng lạ. Khi bạn cho nó đủ quyền, nó đọc được tin nhắn, mã OTP và tự bấm trong ứng dụng ngân hàng.',
+        signs: [
+          'Tệp có đuôi .apk, trong khi thiệp thật là ảnh hoặc trang web.',
+          'Điện thoại hỏi cho cài từ nguồn không xác định, hoặc xin quyền Trợ năng.',
+          'Người gửi xưng hô khác mọi khi và né nghe điện thoại.',
+        ],
+        advice:
+          'Gọi hỏi người gửi trước khi mở. Lỡ cài rồi thì tắt mạng ngay và dùng máy khác gọi ngân hàng.',
+      },
+      en: {
+        title: 'An invitation or file that installs malware',
+        story:
+          'A wedding card, an invitation, a bill or a notice comes as a file or a link. Opening it installs an unknown app. Once you grant what it asks for, it reads your messages and OTPs and taps inside your banking app by itself.',
+        signs: [
+          'The file ends in .apk, while a real card is a picture or a web page.',
+          'Your phone asks to install from unknown sources, or the app wants Accessibility access.',
+          'The sender does not sound like themselves and avoids a call.',
+        ],
+        advice:
+          'Call the sender before you open it. If you installed it, turn off the network at once and call your bank from another phone.',
       },
     },
   },
