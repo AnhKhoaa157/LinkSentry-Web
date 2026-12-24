@@ -1,10 +1,11 @@
 import { act, screen } from '@testing-library/react';
-import axios, { AxiosError } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ServerWakeNotice } from '@/components/layout/ServerWakeNotice';
 import { markServerSilent, waitForServer } from '@/lib/api/serverWake';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { HttpError } from '@/lib/api/http';
+import { probeClient } from '@/lib/api/serverWake';
 
 describe('ServerWakeNotice', () => {
   beforeEach(() => {
@@ -18,9 +19,7 @@ describe('ServerWakeNotice', () => {
   });
 
   it('explains the wait and how long it has lasted, then disappears once the server is up', async () => {
-    const health = vi
-      .spyOn(axios, 'get')
-      .mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    const health = vi.spyOn(probeClient, 'get').mockRejectedValue(new HttpError());
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
     renderWithProviders(<ServerWakeNotice />);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();

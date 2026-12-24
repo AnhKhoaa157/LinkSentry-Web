@@ -1,7 +1,6 @@
 import { screen, waitFor, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Popup } from '@/extension/components/Popup';
@@ -14,17 +13,8 @@ import { env } from '@/lib/config/env';
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 import { ThemeProvider } from '@/lib/theme/ThemeProvider';
 import { renderWithProviders } from '@/test/renderWithProviders';
-
-function axiosErrorWithResponse(status: number, data: unknown, requestBody?: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers, data: requestBody },
-    data,
-  });
-}
+import { HttpError } from '@/lib/api/http';
+import { failure } from '@/test/failure';
 
 function stubActiveTab(url: string | undefined) {
   const tabs = url === undefined ? [{}] : [{ url }];
@@ -382,7 +372,7 @@ describe('Popup', () => {
       expiresAt: Date.now() + 30_000,
     });
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(429, {
+      failure(429, {
         code: 'RATE_LIMITED',
         message: 'Too many requests.',
         traceId: 'trace-1',
@@ -691,7 +681,7 @@ describe('Popup', () => {
   it('shows the backend message and never calls the API before the tab is classified', async () => {
     stubActiveTab(SCAN_URL);
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(400, {
+      failure(400, {
         code: 'INVALID_URL',
         message: 'This is not a web link (http or https).',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
@@ -713,7 +703,7 @@ describe('Popup', () => {
     const postSpy = vi
       .spyOn(apiClient, 'post')
       .mockRejectedValueOnce(
-        axiosErrorWithResponse(429, {
+        failure(429, {
           code: 'RATE_LIMITED',
           message: 'Too many requests. Please slow down and try again shortly.',
           traceId: 'trace-429',
@@ -739,17 +729,16 @@ describe('Popup', () => {
     expect(postSpy).toHaveBeenCalledTimes(2);
   });
 
-  it('sanitizes a failed scan instead of retaining the Axios error or raw request body', async () => {
+  it('sanitizes a failed scan instead of retaining the error or the raw request', async () => {
     stubActiveTab(SCAN_URL);
     const postSpy = vi.spyOn(apiClient, 'post').mockRejectedValueOnce(
-      axiosErrorWithResponse(
-        500,
-        {
+      Object.assign(
+        failure(500, {
           code: 'INTERNAL_ERROR',
           message: 'The request could not be completed. Please try again later.',
           traceId: 'trace-2',
-        },
-        { url: SCAN_URL },
+        }),
+        { request: { url: SCAN_URL } },
       ),
     );
     const user = userEvent.setup();
@@ -771,7 +760,7 @@ describe('Popup', () => {
 
   it('shows a network-failure message when the request never reaches the server', async () => {
     stubActiveTab(SCAN_URL);
-    vi.spyOn(apiClient, 'post').mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    vi.spyOn(apiClient, 'post').mockRejectedValue(new HttpError());
     const user = userEvent.setup();
 
     renderWithProviders(<Popup />);
@@ -783,7 +772,7 @@ describe('Popup', () => {
 
   it('explains a failure in Vietnamese too', async () => {
     stubActiveTab(SCAN_URL);
-    vi.spyOn(apiClient, 'post').mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    vi.spyOn(apiClient, 'post').mockRejectedValue(new HttpError());
     const user = userEvent.setup();
 
     renderWithProviders(<Popup />);
@@ -801,13 +790,12 @@ describe('Popup', () => {
     const warnSpy = vi.spyOn(console, 'warn');
     const errorSpy = vi.spyOn(console, 'error');
     const postSpy = vi.spyOn(apiClient, 'post').mockRejectedValueOnce(
-      axiosErrorWithResponse(
-        500,
-        {
+      Object.assign(
+        failure(500, {
           code: 'INTERNAL_ERROR',
           message: 'The request could not be completed. Please try again later.',
-        },
-        { url: SCAN_URL },
+        }),
+        { request: { url: SCAN_URL } },
       ),
     );
     const user = userEvent.setup();

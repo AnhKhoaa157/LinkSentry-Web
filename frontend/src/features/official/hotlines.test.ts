@@ -8,9 +8,11 @@ describe('HOTLINES', () => {
   it.each(HOTLINES)('gives $name a number that can be a hotline, under the name of its site', (hotline) => {
     expect(OFFICIAL_SITES.find(({ id }) => id === hotline.id)?.name).toBe(hotline.name);
     const phone = readPhoneNumber(hotline.number);
-    expect(phone?.kind).toMatch(/^(?:paidHotline|freeHotline|landline)$/);
+    if (hotline.id !== 'evn') {
+      expect(phone?.kind).toMatch(/^(?:paidHotline|freeHotline|landline)$/);
+    }
     expect(hotlineOwner(phone?.number ?? '')).toBe(hotline);
-    expect(dialLink(hotline)).toMatch(/^tel:\d{8,11}$/);
+    expect(dialLink(hotline)).toMatch(/^tel:(?:\d{8,11}|1558)$/);
   });
 
   it('is in the order of the names, without the same number twice', () => {

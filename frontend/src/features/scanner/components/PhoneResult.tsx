@@ -14,11 +14,14 @@ export function PhoneResult({ phone }: { readonly phone: PhoneNumber }) {
       <h3 id="phone-heading" className="text-content-primary font-mono text-lg font-bold wrap-anywhere">
         {phone.number}
       </h3>
-      <p className="text-content-primary mt-2 text-sm leading-6 font-bold">
-        {country === undefined
-          ? t(`scanner.phone.${phone.kind}.what`)
-          : t('scanner.phone.foreignFrom', { country })}
-      </p>
+      {/* A short number such as EVN's 1558 looks like no Vietnamese number, yet its owner is known. */}
+      {owner !== undefined && phone.kind === 'unknown' ? null : (
+        <p className="text-content-primary mt-2 text-sm leading-6 font-bold">
+          {country === undefined
+            ? t(`scanner.phone.${phone.kind}.what`)
+            : t('scanner.phone.foreignFrom', { country })}
+        </p>
+      )}
       <p className="body-secondary mt-1 text-sm leading-6">
         {owner === undefined ? t(`scanner.phone.${phone.kind}.advice`) : t('hotline.owner', { owner })}
       </p>

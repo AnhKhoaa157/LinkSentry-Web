@@ -1,13 +1,14 @@
 import { screen, waitFor } from '@testing-library/react';
-import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HealthStatus } from '@/features/health/components/HealthStatus';
 import { apiClient } from '@/lib/api/client';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { HttpError } from '@/lib/api/http';
+import { failure } from '@/test/failure';
 
 /**
- * The shared Axios instance is mocked rather than the fetch layer: it is the single
+ * The shared client is mocked rather than the fetch layer: it is the single
  * seam every request passes through, so these tests exercise the real query hook,
  * the real Zod parsing and the real error normalisation.
  */
@@ -27,7 +28,7 @@ describe('HealthStatus', () => {
   });
 
   it('reports offline and explains why when the API is unreachable', async () => {
-    vi.spyOn(apiClient, 'get').mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    vi.spyOn(apiClient, 'get').mockRejectedValue(new HttpError());
 
     renderWithProviders(<HealthStatus />);
 
@@ -37,18 +38,11 @@ describe('HealthStatus', () => {
   });
 
   it('surfaces the backend message when the API answers with an error envelope', async () => {
-    const headers = new AxiosHeaders();
     vi.spyOn(apiClient, 'get').mockRejectedValue(
-      new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-        status: 500,
-        statusText: 'Internal Server Error',
-        headers,
-        config: { headers },
-        data: {
-          code: 'INTERNAL_ERROR',
-          message: 'The request could not be completed. Please try again later.',
-          traceId: 'trace-1',
-        },
+      failure(500, {
+        code: 'INTERNAL_ERROR',
+        message: 'The request could not be completed. Please try again later.',
+        traceId: 'trace-1',
       }),
     );
 

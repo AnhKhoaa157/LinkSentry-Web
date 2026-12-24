@@ -1,6 +1,5 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders, type AxiosAdapter } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Scanner } from '@/features/scanner/components/Scanner';
@@ -13,6 +12,8 @@ import { markServerAnswered, useServerWakingSince } from '@/lib/api/serverWake';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { claimSharedLaunch, hasPendingSharedLaunch, startSharedLaunch } from '@/pwa/sharedLaunch';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { HttpError } from '@/lib/api/http';
+import { failure } from '@/test/failure';
 
 // Share-target launches are driven per test; by default this is an ordinary page load.
 vi.mock('@/pwa/sharedLaunch', () => ({
@@ -38,17 +39,6 @@ vi.mock('@/features/scanner/qr/readQr', async (importOriginal) => ({
 }));
 
 const SHARED_URL = 'http://login.example.com.security-check.invalid/account';
-
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
-}
 
 const HINT_TEXT =
   'One link or several, a whole message, a phone number, or the address an e-mail came from. Only links and domains are sent.';
@@ -355,6 +345,17 @@ describe('Scanner', () => {
     expect(screen.getByText(/Vietcombank publishes this number.*can be faked/)).toBeVisible();
   });
 
+  it('names the owner of a short hotline without calling the number unusual', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Scanner />);
+
+    await user.type(urlInput(), '1558');
+    await user.click(analyzeButton());
+
+    expect(screen.getByText(/EVN publishes this number/)).toBeVisible();
+    expect(screen.queryByText(/does not look like/)).not.toBeInTheDocument();
+  });
+
   it('says why an image could not be read, until the next try', async () => {
     vi.mocked(readQrFromImage).mockRejectedValueOnce(new QrError('noCode'));
     vi.mocked(readText).mockResolvedValueOnce('');
@@ -594,7 +595,7 @@ describe('Scanner', () => {
 
   it('shows the backend message and field error for a 400 INVALID_URL response', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(400, {
+      failure(400, {
         code: 'INVALID_URL',
         message: 'This is not a web link (http or https).',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
@@ -619,7 +620,7 @@ describe('Scanner', () => {
 
   it('clears the field error as the user edits and does not re-grab focus afterwards', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(400, {
+      failure(400, {
         code: 'VALIDATION_ERROR',
         message: 'The request contains invalid values.',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
@@ -648,7 +649,7 @@ describe('Scanner', () => {
     const postSpy = vi
       .spyOn(apiClient, 'post')
       .mockRejectedValueOnce(
-        axiosErrorWithResponse(429, {
+        failure(429, {
           code: 'RATE_LIMITED',
           message: 'Too many requests. Please slow down and try again shortly.',
           traceId: 'trace-429',
@@ -682,7 +683,7 @@ describe('Scanner', () => {
 
   it('shows a distinct message and a safe license link for an exhausted trial', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(429, {
+      failure(429, {
         code: 'ANONYMOUS_TRIAL_EXHAUSTED',
         message: 'Request a license to continue scanning.',
         traceId: 'trace-trial',
@@ -714,7 +715,7 @@ describe('Scanner', () => {
 
   it('shows a generic message for a 500 response without leaking detail or blaming the field', async () => {
     vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(500, {
+      failure(500, {
         code: 'INTERNAL_ERROR',
         message: 'The request could not be completed. Please try again later.',
         traceId: 'trace-2',
@@ -739,7 +740,7 @@ describe('Scanner', () => {
   });
 
   it('keeps the URL field valid when the request never reaches the server', async () => {
-    vi.spyOn(apiClient, 'post').mockRejectedValue(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    vi.spyOn(apiClient, 'post').mockRejectedValue(new HttpError());
     const user = userEvent.setup();
 
     renderWithProviders(<Scanner />);
@@ -818,7 +819,7 @@ describe('Scanner', () => {
 
   it('brings an error, then the result, into view', async () => {
     vi.spyOn(apiClient, 'post')
-      .mockRejectedValueOnce(new AxiosError('Network Error', AxiosError.ERR_NETWORK))
+      .mockRejectedValueOnce(new HttpError())
       .mockResolvedValueOnce({ data: validScanResponse });
     const user = userEvent.setup();
 
@@ -887,8 +888,7 @@ describe('Scanner', () => {
       const setup = await submitWhileAsleep();
       // From here on, use the real client, which does not send an aborted request.
       setup.postSpy.mockRestore();
-      const send = vi.fn<AxiosAdapter>().mockRejectedValue(new Error('sent'));
-      vi.spyOn(apiClient.defaults, 'adapter', 'get').mockReturnValue(send);
+      const send = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('sent'));
       markServerAnswered();
 
       await drop(setup);

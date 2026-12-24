@@ -4,7 +4,7 @@ export const ADMIN_UNAUTHORIZED_EVENT = 'linksentry:admin:unauthorized';
 /**
  * A key deliberately distinct from `features/auth/sessionStorage`'s end-user token: an
  * administrator session and an end-user session are unrelated identities and must never share
- * storage, an Axios instance, or a 401 handler.
+ * storage, a client, or a 401 handler.
  */
 
 /** Reads only the browser session token; callers must never put it in React state or markup. */

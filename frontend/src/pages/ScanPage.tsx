@@ -15,9 +15,12 @@ export function ScanPage() {
 
   if (query.isPending) {
     return (
-      <p role="status" className="body-secondary text-sm">
-        {t('scanPage.loading')}
-      </p>
+      <div className="page-intro mx-auto max-w-6xl space-y-4">
+        <h1 className="display-title text-content-primary text-4xl sm:text-5xl">{t('scanPage.title')}</h1>
+        <p role="status" className="body-secondary text-sm">
+          {t('scanPage.loading')}
+        </p>
+      </div>
     );
   }
 

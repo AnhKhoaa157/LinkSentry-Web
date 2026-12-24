@@ -1,5 +1,4 @@
 import { screen } from '@testing-library/react';
-import { AxiosError, AxiosHeaders } from 'axios';
 import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +6,7 @@ import { ScanPage } from '@/pages/ScanPage';
 import { apiClient } from '@/lib/api/client';
 import type { ScanResponse } from '@/features/scanner/schemas/scanResponse';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { failure } from '@/test/failure';
 
 const scanId = '2ce16fb9-d52d-4310-8d45-a4e48f31889e';
 const savedResponse: ScanResponse = {
@@ -31,17 +31,6 @@ const savedResponse: ScanResponse = {
   meta: { engineVersion: '0.1.0' },
 };
 
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
-}
-
 describe('ScanPage', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -53,6 +42,7 @@ describe('ScanPage', () => {
     renderScanPage();
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading saved scan');
+    expect(screen.getByRole('heading', { level: 1, name: 'Link analysis' })).toBeInTheDocument();
   });
 
   it('renders the saved result through the existing plain-text result UI', async () => {
@@ -60,8 +50,8 @@ describe('ScanPage', () => {
 
     renderScanPage();
 
-    expect(await screen.findByRole('heading', { name: 'Link analysis', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('https://login.example.com/account').tagName).toBe('P');
+    expect((await screen.findByText('https://login.example.com/account')).tagName).toBe('P');
+    expect(screen.getByRole('heading', { name: 'Link analysis', level: 1 })).toBeInTheDocument();
     expect(screen.getByText('Moderate risk')).toBeInTheDocument();
     expect(getSpy).toHaveBeenCalledWith(
       `/api/v1/scans/${scanId}`,
@@ -74,7 +64,7 @@ describe('ScanPage', () => {
 
   it('explains that a missing or expired result is unavailable', async () => {
     vi.spyOn(apiClient, 'get').mockRejectedValue(
-      axiosErrorWithResponse(404, {
+      failure(404, {
         code: 'SCAN_NOT_FOUND',
         message: 'The requested scan could not be found.',
         traceId: 'trace-1',
@@ -89,7 +79,7 @@ describe('ScanPage', () => {
 
   it('shows a clear rate-limit message and a recovery path, without the generic fallback copy', async () => {
     vi.spyOn(apiClient, 'get').mockRejectedValue(
-      axiosErrorWithResponse(429, {
+      failure(429, {
         code: 'RATE_LIMITED',
         message: 'Too many requests. Please slow down and try again shortly.',
         traceId: 'trace-4',
@@ -105,7 +95,7 @@ describe('ScanPage', () => {
 
   it('shows a generic message when retrieval fails unexpectedly', async () => {
     vi.spyOn(apiClient, 'get').mockRejectedValue(
-      axiosErrorWithResponse(500, {
+      failure(500, {
         code: 'INTERNAL_ERROR',
         message: 'The request could not be completed. Please try again later.',
         traceId: 'trace-2',
@@ -120,7 +110,7 @@ describe('ScanPage', () => {
 
   it('points to the License page when a private result request is unauthorized', async () => {
     vi.spyOn(apiClient, 'get').mockRejectedValue(
-      axiosErrorWithResponse(401, {
+      failure(401, {
         code: 'UNAUTHORIZED',
         message: 'Authentication is required to access this resource.',
       }),
@@ -142,7 +132,7 @@ describe('ScanPage', () => {
     // SCAN_NOT_FOUND response; a non-UUID route param must reach the same
     // accessible state as an out-of-range UUID, not a crash or a blank page.
     const getSpy = vi.spyOn(apiClient, 'get').mockRejectedValue(
-      axiosErrorWithResponse(404, {
+      failure(404, {
         code: 'SCAN_NOT_FOUND',
         message: 'The requested scan could not be found.',
         traceId: 'trace-3',

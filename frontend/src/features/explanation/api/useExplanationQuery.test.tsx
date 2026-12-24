@@ -1,6 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
-import { AxiosError, AxiosHeaders } from 'axios';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,6 +11,7 @@ import {
 import { apiClient } from '@/lib/api/client';
 import { createQueryClient } from '@/lib/api/queryClient';
 import type { Locale } from '@/lib/i18n/locale';
+import { failure } from '@/test/failure';
 
 const SCAN_ID = '2ce16fb9-d52d-4310-8d45-a4e48f31889e';
 
@@ -35,17 +35,6 @@ function structuredResponse(summary = 'Advisory summary.') {
       },
     },
   };
-}
-
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
 }
 
 /** A fresh `QueryClient` per call — the same unit of isolation a real page load or extension popup open gets. */
@@ -164,7 +153,7 @@ describe('useExplanationQuery', () => {
 
   it('never caches a 503 provider-unavailable error as a successful response', async () => {
     const postSpy = vi.spyOn(apiClient, 'post').mockRejectedValue(
-      axiosErrorWithResponse(503, {
+      failure(503, {
         code: 'AI_EXPLANATION_UNAVAILABLE',
         message: 'AI explanation is not available right now.',
       }),

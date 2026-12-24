@@ -1,11 +1,12 @@
-import { AxiosError, AxiosHeaders } from 'axios';
 import { describe, expect, it } from 'vitest';
 
 import { normalizeApiError } from '@/lib/api/errors';
+import { HttpError } from '@/lib/api/http';
+import { failure } from '@/test/failure';
 
 describe('normalizeApiError', () => {
   it('identifies a request that never reached the server', () => {
-    const result = normalizeApiError(new AxiosError('Network Error', AxiosError.ERR_NETWORK));
+    const result = normalizeApiError(new HttpError());
 
     expect(result.isNetworkError).toBe(true);
     expect(result.code).toBe('NETWORK_ERROR');
@@ -14,7 +15,7 @@ describe('normalizeApiError', () => {
 
   it('passes through the backend error envelope, including field errors', () => {
     const result = normalizeApiError(
-      errorWithBody(400, {
+      failure(400, {
         code: 'VALIDATION_ERROR',
         message: 'The request contains invalid values.',
         fieldErrors: { url: 'Enter a valid HTTP or HTTPS URL.' },
@@ -29,7 +30,7 @@ describe('normalizeApiError', () => {
 
   it('passes through a 429 RATE_LIMITED envelope without inventing quota detail', () => {
     const result = normalizeApiError(
-      errorWithBody(429, {
+      failure(429, {
         code: 'RATE_LIMITED',
         message: 'Too many requests. Please slow down and try again shortly.',
         traceId: 'trace-429',
@@ -43,7 +44,7 @@ describe('normalizeApiError', () => {
   });
 
   it('falls back to a generic message when the body is not a known envelope', () => {
-    const result = normalizeApiError(errorWithBody(502, '<html>gateway error</html>'));
+    const result = normalizeApiError(failure(502, '<html>gateway error</html>'));
 
     // Never surface an unrecognised payload to the user: it could be anything.
     expect(result.message).toBe('Something went wrong. Please try again.');
@@ -55,14 +56,3 @@ describe('normalizeApiError', () => {
     expect(normalizeApiError('a string').message).toBe('Something went wrong. Please try again.');
   });
 });
-
-function errorWithBody(status: number, data: unknown): AxiosError {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
-}

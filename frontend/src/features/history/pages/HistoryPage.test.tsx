@@ -1,6 +1,5 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AxiosError, AxiosHeaders } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HistoryPage } from '@/features/history/pages/HistoryPage';
@@ -15,6 +14,7 @@ import type { DeviceState } from '@/features/license/schemas/deviceResponse';
 import { apiClient } from '@/lib/api/client';
 import { deviceCredentialStorage } from '@/lib/device/deviceCredentialStorage';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { failure } from '@/test/failure';
 
 const firstItem: ScanHistoryItem = {
   scanId: '2ce16fb9-d52d-4310-8d45-a4e48f31889e',
@@ -94,17 +94,6 @@ function mockHistoryAndInsights(
   });
 }
 
-function axiosErrorWithResponse(status: number, data: unknown) {
-  const headers = new AxiosHeaders();
-  return new AxiosError('Request failed', 'ERR_BAD_RESPONSE', { headers }, null, {
-    status,
-    statusText: 'Error',
-    headers,
-    config: { headers },
-    data,
-  });
-}
-
 describe('HistoryPage', () => {
   beforeEach(async () => {
     vi.restoreAllMocks();
@@ -171,7 +160,7 @@ describe('HistoryPage', () => {
     const rawFragment = '#private-fragment';
     const credential = 'user:password@example.test';
     mockHistoryAndInsights([
-      axiosErrorWithResponse(500, {
+      failure(500, {
         code: 'INTERNAL_ERROR',
         message: `failed for ${rawQuery} ${rawFragment} ${credential}`,
         traceId: 'trace-unsafe',
@@ -241,7 +230,7 @@ describe('HistoryPage', () => {
     const leakedCredential = 'user:password@cursor.example';
     mockHistoryAndInsights([
       historyResponse([firstItem], cursor),
-      axiosErrorWithResponse(400, {
+      failure(400, {
         code: 'VALIDATION_ERROR',
         message: `Rejected ${cursor} for ${leakedCredential}`,
         fieldErrors: { cursor },
@@ -378,7 +367,7 @@ describe('HistoryPage', () => {
     const rawServerMessage = 'insight query failed with access_token=secret';
     mockHistoryAndInsights(
       [historyResponse([firstItem])],
-      axiosErrorWithResponse(500, {
+      failure(500, {
         code: 'INTERNAL_ERROR',
         message: rawServerMessage,
         traceId: 'trace-secret',

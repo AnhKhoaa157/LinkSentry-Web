@@ -226,7 +226,7 @@ export const en = {
   'hotline.call': 'Call {number}',
   'hotline.label': 'Hotline:',
   'hotline.note':
-    'Each hotline comes from the site of the bank or wallet itself, last looked up in December 2026. If your card or its app shows another number, call that one.',
+    'Each hotline comes from the organisation’s own site, last looked up in December 2026. If your card or its app shows another number, call that one.',
   'hotline.owner':
     '{owner} publishes this number for you to call. If it calls you, it may not be {owner}, because the number on the screen can be faked: hang up, dial it yourself, and never read out an OTP or a password.',
   'help.link': 'Already clicked or typed something? See what to do now',
