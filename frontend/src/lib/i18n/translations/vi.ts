@@ -318,6 +318,8 @@ export const vi: Record<TranslationKey, string> = {
     'Đây là link lấy từ tin nhắn. Chỉ link được gửi đi, phần còn lại không rời thiết bị của bạn. Nếu tin nhắn còn link khác, hãy dán riêng link đó.',
   'scanner.message.manyLinks':
     'Tin nhắn có {count} link. Tin lừa đảo có thể để link thật cạnh link giả, nên hãy kiểm tra tất cả. Chỉ các link này được gửi đi, phần còn lại không rời thiết bị của bạn.',
+  'scanner.signs.story': 'Đọc về kiểu lừa này',
+  'scanner.signs.storyNamed': 'Đọc về kiểu lừa này: {sign}',
   'scanner.signs.heading': 'Có điểm cần xem kỹ',
   'scanner.signs.note':
     'Tin thật đôi khi cũng có những điểm này, còn tin lừa đảo có thể không có điểm nào. LinkSentry tìm chúng ngay trên thiết bị của bạn và không gửi tin nhắn đi đâu.',

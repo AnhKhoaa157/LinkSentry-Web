@@ -328,6 +328,8 @@ export const en = {
     'This link comes from your message. Only the link is sent; the rest never leaves your device. If the message has another link, paste that one separately.',
   'scanner.message.manyLinks':
     'Your message has {count} links. A scam message can put a genuine link next to a fake one, so scan them all. Only these links are sent; the rest never leaves your device.',
+  'scanner.signs.story': 'Read about this scam',
+  'scanner.signs.storyNamed': 'Read about this scam: {sign}',
   'scanner.signs.heading': 'Look closely at this',
   'scanner.signs.note':
     'Genuine messages do some of these things too, and a scam may do none of them. LinkSentry looks for them on your device and sends the message nowhere.',
