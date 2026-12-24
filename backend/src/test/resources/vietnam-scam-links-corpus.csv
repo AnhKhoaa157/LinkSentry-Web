@@ -277,3 +277,7 @@ fake-membership|https://huyhoivien-shipper.com/|SUSPICIOUS_KEYWORDS
 tet-money|https://nhan-li-xi-2027.com/|SUSPICIOUS_KEYWORDS
 plain-verify|https://xacthuc-khuonmat.com/|SUSPICIOUS_KEYWORDS
 government-verify|https://xacthuc.dichvucong.gov.vn/|
+toll-debt|https://epass-nophi.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+tax-app-update|https://etax-capnhat.online/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+foreign-tax-site|https://etaxnbr.gov.bd/|
+tax-word-alone|https://etax-consulting.example.com/|
