@@ -7,7 +7,8 @@ export type QrContent = 'link' | 'transfer' | 'other';
 const PAYMENT_CODE = /^\s*000201/;
 
 /** Codes that a phone acts on itself. A network name or a contact may look like a domain. */
-const OTHER_ACTION = /^\s*(?:wifi|tel|sms|smsto|mailto|matmsg|geo|begin):/i;
+const OTHER_ACTION =
+  /^\s*(?:wifi|tel|sms|smsto|mailto|matmsg|mecard|geo|begin|otpauth|otpauth-migration|tg):/i;
 
 export function qrContent(text: string): QrContent {
   if (PAYMENT_CODE.test(text)) {

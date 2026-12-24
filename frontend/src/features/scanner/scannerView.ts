@@ -1,5 +1,6 @@
 import type { MessageSign, SignQuotes } from '@/features/scanner/messageSigns';
 import type { PhoneNumber } from '@/features/scanner/phoneNumber';
+import type { QrAction } from '@/features/scanner/qr/qrAction';
 import type { Transfer } from '@/features/scanner/qr/transferCode';
 
 export const NOTICE_KEYS = {
@@ -13,7 +14,6 @@ export const NOTICE_KEYS = {
   imageText: 'scanner.image.text',
   qrLink: 'scanner.qr.link',
   qrTransfer: 'scanner.qr.transfer',
-  qrOther: 'scanner.qr.other',
   pasteEmpty: 'scanner.paste.empty',
   pasteBlocked: 'scanner.paste.blocked',
 } as const;
@@ -23,6 +23,8 @@ export interface ScannerView {
   readonly text: string;
   readonly phone: PhoneNumber | null;
   readonly transfer: Transfer | null;
+  /** What a QR code without a link does. */
+  readonly qrAction: QrAction | null;
   /** A free mailbox, as in "gmail.com", that a message came from. */
   readonly freeMailbox: string | null;
   readonly messageLinks: readonly string[];
@@ -40,6 +42,7 @@ export const EMPTY_VIEW: ScannerView = {
   text: '',
   phone: null,
   transfer: null,
+  qrAction: null,
   freeMailbox: null,
   messageLinks: [],
   signs: [],
