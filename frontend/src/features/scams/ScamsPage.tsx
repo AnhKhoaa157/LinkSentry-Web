@@ -54,23 +54,23 @@ export function ScamsPage() {
           const { title, story, signs, advice } = copy[locale];
           return (
             <details key={id} id={id} className="surface-panel group scroll-mt-24">
-              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
-                <div className="min-w-0 flex-1">
+              <summary className="cursor-pointer list-none rounded-[inherit] p-5 -outline-offset-4 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <div className="flex items-center justify-between gap-4">
                   <h2 className="text-content-primary text-lg font-bold tracking-tight">{title}</h2>
-                  <p className="body-secondary mt-1 text-base leading-7">{story}</p>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className="text-accent-strong size-5 flex-none transition-transform group-open:rotate-180"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m5 7.5 5 5 5-5" />
+                  </svg>
                 </div>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  className="text-accent-strong mt-1 size-5 flex-none transition-transform group-open:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="m5 7.5 5 5 5-5" />
-                </svg>
+                <p className="body-secondary mt-1 text-base leading-7">{story}</p>
               </summary>
               <div className="space-y-4 px-5 pb-5 sm:px-6 sm:pb-6">
                 <h3 className="text-content-primary text-sm font-bold">{t('scams.signs')}</h3>
