@@ -469,7 +469,7 @@ The current registry is manually curated local data containing:
 | Thế Giới Di Động | `thegioididong.com` |
 | Điện Máy Xanh | `dienmayxanh.com` |
 | FPT Shop | `fptshop.com.vn` |
-| Steam | `steamcommunity.com`, `steampowered.com` |
+| Steam | `steamcommunity.com`, `steampowered.com`, `steamcontent.com`, `steamstatic.com` |
 | Apple | `apple.com`, `icloud.com`, `appleid.com`, `icloud-content.com`, `cdn-apple.com`, `icloud.com.cn` |
 | PayPal | `paypal.com`, `paypal-corp.com`, `paypal.me` |
 | Binance | `binance.com` |
@@ -515,7 +515,7 @@ The current registry is manually curated local data containing:
 | Kraken | `kraken.com` |
 | VCBF | `vcbf.com` |
 | Google | `google.com`, `google.*`, `*.google`, `youtube.com`, `youtube.*`, `gmail.com`, `google.org`, `google.net`, `google.dev`, `google-analytics.com`, `google.github.io` |
-| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io` |
+| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io`, `microsoftonline-p.com`, `microsoftonline-p.net` |
 | Amazon | `amazon.com`, `amazon.*`, `*.amazon`, `amazon.jobs`, `amazon.dev`, `amazon.work`, `aboutamazon.com`, `amazon-corp.com` |
 | WalletConnect | `walletconnect.com`, `walletconnect.network`, `walletconnect.org` |
 | KuCoin | `kucoin.com` |
@@ -748,7 +748,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.25.0"
+    "engineVersion": "0.26.0"
   }
 }
 ```
@@ -1067,7 +1067,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.25.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.26.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.25.0}
+    version: ${ENGINE_VERSION:0.26.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -250,7 +250,7 @@ linksentry:
       words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam,su-kien,vong-quay,kim-cuong,sinh-trac-hoc,dinh-danh,hoan-thue,truy-linh,tro-cap,nhan-tien,nhan-thuong,thanh-vien,member,membership,event,redeem,giveaway,diamond,no-phi,dong-phi,li-xi,qua-tet,tri-an,uu-dai,han-muc,doi-sim,ve-tet,tang-qua,giao-hang,giao-lai,the-tin-dung,xac-nhan,refund,khuyen-mai,gia-re,vay-tien,dat-ve,ve-xe,free-robux,qua-tang,tim-may,premium,vay-nhanh,duyet-vay,khang-nghi,ban-quyen,copyright,appeal,khoa-the
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
-      fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,dau-tu,tang-truong,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet,freefire,lien-quan,mall,seller,wholesale,suite,update,security,secure,support,account,check,vip,report,cancel,issue,promo,gift,bonus,gratis,hadiah,free,blocked,token,eth,btc,bnb,dex,drop,nap,quy-doi,doi-qua,sieu-sale,tong-dai,hotline,skin,buu-kien,qua,khoa,vay,tieng-viet,phat,duyet,lua-dao,chong-lua-dao,express,delivery,tracking,codashop,top-up,nitro,find-my,find,locate,dinh-vi,tim-iphone,tim-may,tim-lai,gia-han,smart-banking,mobile-banking,limit,limited,thuong,trieu-tap,dao-tao,tuyen-sinh,hoan-ve,hoan-hang,esim
+      fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,dau-tu,tang-truong,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet,freefire,lien-quan,mall,seller,wholesale,suite,update,security,secure,support,account,check,vip,report,cancel,issue,promo,gift,bonus,gratis,hadiah,free,blocked,token,eth,btc,bnb,dex,drop,nap,quy-doi,doi-qua,sieu-sale,tong-dai,hotline,skin,buu-kien,qua,khoa,vay,tieng-viet,phat,duyet,lua-dao,chong-lua-dao,express,delivery,tracking,codashop,top-up,nitro,find-my,find,locate,dinh-vi,tim-iphone,tim-may,tim-lai,gia-han,smart-banking,mobile-banking,limit,limited,thuong,trieu-tap,dao-tao,tuyen-sinh,hoan-ve,hoan-hang,esim,tang-skin,online
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -342,7 +342,7 @@ linksentry:
         read-inside-names: true
       - id: dichvucong
         display-name: Cổng Dịch vụ công
-        tokens: dichvucong,dvcqg
+        tokens: dichvucong,dvcqg,congdichvucong
         official-domains: gov.vn
       - id: csgt
         display-name: Cục Cảnh sát giao thông
@@ -428,7 +428,7 @@ linksentry:
         official-domains: vnpt.vn,vnpt.com.vn,vinaphone.com.vn,vnpt-ca.vn,vnpt-invoice.com.vn,vnpt-technology.vn
       - id: vnpost
         display-name: Bưu điện Việt Nam
-        tokens: vnpost,vietnampost
+        tokens: vnpost,vietnampost,buudienvietnam,buudienvn
         official-domains: vnpost.vn,vietnampost.vn
         typo-edits: 0
       - id: jtexpress
@@ -571,12 +571,13 @@ linksentry:
       - id: steam
         display-name: Steam
         tokens: steamcommunity,steampowered
-        official-domains: steamcommunity.com,steampowered.com
+        short-names: steam
+        official-domains: steamcommunity.com,steampowered.com,steamcontent.com,steamstatic.com
         read-inside-names: true
       - id: apple
         display-name: Apple
         tokens: appleid
-        short-names: icloud
+        short-names: icloud,apple
         official-domains: apple.com,icloud.com,appleid.com,icloud-content.com,cdn-apple.com,icloud.com.cn
         typo-edits: 0
         whole-names: icloud
@@ -614,7 +615,7 @@ linksentry:
       # flagged. typo-edits is 0 where the plain name is only a short-name.
       - id: thue
         display-name: Cơ quan Thuế
-        tokens: thuedientu,etaxmobile,tongcucthue,cucthue
+        tokens: thuedientu,etaxmobile,tongcucthue,cucthue,coquanthue
         short-names: etax
         official-domains: gov.vn
       - id: bocongan
@@ -634,7 +635,7 @@ linksentry:
         official-domains: gov.vn
       - id: vienkiemsat
         display-name: Viện kiểm sát nhân dân
-        tokens: vienkiemsat
+        tokens: vienkiemsat,vienkiemsatnhandan
         short-names: vksnd
         official-domains: gov.vn
       - id: bambooairways
@@ -837,7 +838,7 @@ linksentry:
         display-name: Microsoft
         tokens: microsoft,microsoftonline,office365
         short-names: outlook,hotmail
-        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,office.net,hotmail.com,microsoft365.com,microsoft.github.io
+        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,office.net,hotmail.com,microsoft365.com,microsoft.github.io,microsoftonline-p.com,microsoftonline-p.net
       - id: amazon
         display-name: Amazon
         tokens: amazonvn,amazonvietnam
@@ -898,7 +899,7 @@ linksentry:
         typo-edits: 0
       - id: futabus
         display-name: FUTA Phương Trang
-        tokens: futabus,futabuslines,xephuongtrang
+        tokens: futabus,futabuslines,xephuongtrang,futaphuongtrang
         short-names: phuongtrang
         official-domains: futabus.vn,futa.vn
       - id: dhl

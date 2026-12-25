@@ -470,7 +470,7 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     id: 'steam',
     name: 'Steam',
     group: 'online',
-    domains: ['steamcommunity.com', 'steampowered.com'],
+    domains: ['steamcommunity.com', 'steampowered.com', 'steamcontent.com', 'steamstatic.com'],
     words: 'steamcommunity steampowered',
   },
   {
@@ -536,6 +536,8 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
       'hotmail.com',
       'microsoft365.com',
       'microsoft.github.io',
+      'microsoftonline-p.com',
+      'microsoftonline-p.net',
     ],
     words: 'microsoftonline office365 outlook hotmail',
   },
