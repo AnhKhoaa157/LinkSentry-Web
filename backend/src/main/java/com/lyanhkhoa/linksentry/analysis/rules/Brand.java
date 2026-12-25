@@ -44,6 +44,10 @@ import java.util.stream.Collectors;
  *                         as its whole name, so that {@code roblox.mk} and {@code www-roblox.com} count
  *                         without another warning sign, while {@code roblox-codes.com} does not. One of
  *                         8 or more letters counts anywhere in the registered name; may be empty
+ * @param aliases         other ways that fake addresses write the name, in the same format as {@code tokens}.
+ *                         One counts anywhere in the hostname when it stands whole, with or without digits
+ *                         after it, as in {@code casefb6237.example.com}; its misspellings never do, because
+ *                         {@code fbook} is one letter from "book"; may be empty
  */
 public record Brand(
         String id,
@@ -53,7 +57,8 @@ public record Brand(
         List<String> officialDomains,
         int typoEdits,
         boolean readInsideNames,
-        List<String> wholeNames) {
+        List<String> wholeNames,
+        List<String> aliases) {
 
     private static final int MAX_DOMAINS_SHOWN = 3;
 
@@ -75,7 +80,7 @@ public record Brand(
 
     /** A brand without short names whose tokens may be matched by a one-character typo. */
     public Brand(String id, String displayName, List<String> tokens, List<String> officialDomains) {
-        this(id, displayName, tokens, List.of(), officialDomains, 1, false, List.of());
+        this(id, displayName, tokens, List.of(), officialDomains, 1, false, List.of(), List.of());
     }
 
     /** A brand whose name counts only at the start or end of a registered name. */
@@ -86,7 +91,7 @@ public record Brand(
             List<String> shortNames,
             List<String> officialDomains,
             int typoEdits) {
-        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, false, List.of());
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, false, List.of(), List.of());
     }
 
     /** A brand whose short names always need another warning sign. */
@@ -98,7 +103,20 @@ public record Brand(
             List<String> officialDomains,
             int typoEdits,
             boolean readInsideNames) {
-        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, readInsideNames, List.of());
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, readInsideNames, List.of(), List.of());
+    }
+
+    /** A brand whose name fake addresses write in no other way. */
+    public Brand(
+            String id,
+            String displayName,
+            List<String> tokens,
+            List<String> shortNames,
+            List<String> officialDomains,
+            int typoEdits,
+            boolean readInsideNames,
+            List<String> wholeNames) {
+        this(id, displayName, tokens, shortNames, officialDomains, typoEdits, readInsideNames, wholeNames, List.of());
     }
 
     public Brand {
@@ -108,6 +126,7 @@ public record Brand(
         Objects.requireNonNull(shortNames, "shortNames");
         Objects.requireNonNull(officialDomains, "officialDomains");
         Objects.requireNonNull(wholeNames, "wholeNames");
+        Objects.requireNonNull(aliases, "aliases");
 
         if (id.isBlank()) {
             throw new IllegalArgumentException("brand id must not be blank");
@@ -127,6 +146,7 @@ public record Brand(
 
         tokens = List.copyOf(dedupOrThrow(id, "token", tokens, TOKEN_PATTERN));
         shortNames = List.copyOf(dedupOrThrow(id, "short name", shortNames, TOKEN_PATTERN));
+        aliases = List.copyOf(dedupOrThrow(id, "alias", aliases, TOKEN_PATTERN));
         officialDomains = List.copyOf(dedupOrThrow(id, "official domain", officialDomains, DOMAIN_PATTERN));
 
         wholeNames = List.copyOf(wholeNames);

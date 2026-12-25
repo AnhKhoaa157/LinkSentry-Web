@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -59,16 +60,42 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     private static final Pattern ADDRESS_SUFFIX = Pattern.compile("-?(?:app|web|online|official|com)$");
 
     /**
-     * Busy names that look like the brand's own, though no page of the brand says so: they are neither
-     * called official nor counted against. The servers under roblox.vn are named as Roblox names its own,
-     * and cdninstagram.com serves the pictures on instagram.com. Those of Binance are the ones among a
-     * million busy hosts.
+     * Busy names to leave alone; none is on the public list of reported hosts. Most look like the brand's own,
+     * though no page of the brand says so, and are therefore not called official: msign.sacombank.com has the
+     * name of Sacombank's app mSign, the servers under roblox.vn are named as Roblox names its own,
+     * cdninstagram.com serves the pictures on instagram.com, and Facebook began as thefacebook.com. The last five
+     * are of someone else: the basketball league of Spain, a shop in Taiwan, a wiki program, a research institute
+     * in Belgium and a news site.
      */
-    private static final Set<String> UNCONFIRMED =
+    private static final Set<String> LEFT_ALONE =
             Set.of(
+                    "sacombank.com",
+                    "vnpost.com.vn",
+                    "zadn.vn",
+                    "zalo.video",
+                    "zdn.vn",
                     "roblox.vn",
                     "roblox.net",
                     "cdninstagram.com",
+                    "facebook.com.br",
+                    "facebook.de",
+                    "thefacebook.com",
+                    "microsoftrewards.com",
+                    "s-microsoft.com",
+                    "gpubgm.com",
+                    "pubg.io",
+                    "shopee.com.ar",
+                    "shopee.com.co",
+                    "shopee.com.mx",
+                    "shopee.io",
+                    "shopeemobile.com",
+                    "tiktok-minis.com",
+                    "tiktok-minis.eu",
+                    "tiktok-minis.us",
+                    "tiktok-row.net",
+                    "tiktok-row.org",
+                    "tiktokcdn-eu.com",
+                    "tiktokcdn-us.com",
                     "tiktokshopglobalselling.com",
                     "tiktokshops.eu",
                     "tiktokshops.us",
@@ -80,7 +107,25 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                     "binance.me",
                     "binance.org",
                     "binance.us",
-                    "binance.vision");
+                    "binance.vision",
+                    "acb.com",
+                    "momo.com.tw",
+                    "tiki.org",
+                    "vib.be",
+                    "whats-on-netflix.com");
+
+    /**
+     * Services for links into an app or to a partner's shop, where a firm picks its name once: "mbbank.onelink.me".
+     * Of 393,000 reported hosts none has the whole name of a brand in front of one of them. That such a link hides
+     * where it leads is for {@link KnownUrlShortenerRule} to say.
+     */
+    private static final Pattern APP_LINK =
+            Pattern.compile("([a-z0-9]+)\\.(?:onelink\\.me|go\\.link|sng\\.link|app\\.link|prf\\.hn|sjv\\.io)");
+
+    /** OpenAI's own host for the pages that people make with ChatGPT. */
+    private static final String CHATGPT_SITES = ".chatgpt.site";
+
+    private static final String OPENAI = "openai";
 
     /** HSBC has one in most countries: "hsbc.fr", "hsbc.com.au", "hsbc.bank.in". */
     private static final Pattern HSBC_OF_A_COUNTRY = Pattern.compile("hsbc\\.(?:(?:com?|bank)\\.)?[a-z]{2}");
@@ -177,13 +222,13 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
 
         String registrableDomain = url.registrableDomain();
         if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)
-                || UNCONFIRMED.contains(registrableDomain)
+                || LEFT_ALONE.contains(registrableDomain)
                 || HSBC_OF_A_COUNTRY.matcher(registrableDomain).matches()) {
             return Optional.empty();
         }
 
         for (Brand brand : registry.brands()) {
-            if (!names(url, brand)) {
+            if (isOwnPlace(url.asciiHost(), brand) || !names(url, brand)) {
                 continue;
             }
             String evidence = brand.displayName() + " official domain(s): "
@@ -192,6 +237,16 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
         }
 
         return Optional.empty();
+    }
+
+    /** Whether the name in the address is there because the brand's own service, or its own link, has it. */
+    private static boolean isOwnPlace(String host, Brand brand) {
+        if (host.endsWith(CHATGPT_SITES)) {
+            return brand.id().equals(OPENAI);
+        }
+        Matcher appLink = APP_LINK.matcher(host);
+        return appLink.matches()
+                && (brand.tokens().contains(appLink.group(1)) || brand.shortNames().contains(appLink.group(1)));
     }
 
     /** Scam pages are numbered: "freefire211136633". */
@@ -246,9 +301,17 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                 && !NAMES_ITS_CUSTOMERS.matcher(url.registrableDomain()).matches();
     }
 
+    private static boolean hasAlias(DomainFeatures host, Brand brand) {
+        return !brand.aliases().isEmpty()
+                && host.hostTokens().stream()
+                        .map(BrandDomainMismatchRule::withoutLastDigits)
+                        .anyMatch(brand.aliases()::contains);
+    }
+
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
         if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)
+                || hasAlias(host, brand)
                 || fusedNames.isIn(url, brand)
                 || opensWithName(url, brand)
                 || isWholeName(url, brand)) {

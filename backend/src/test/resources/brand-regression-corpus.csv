@@ -312,6 +312,10 @@ bambooairways-apex|official-apex|https://bambooairways.com/|false||0|LOW||
 bambooairways-subdomain|official-subdomain|https://www.bambooairways.com/|false||0|LOW||
 bambooairways-exact-mismatch|exact-mismatch|https://bambooairways.evil-bambooairways.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Bamboo Airways;bambooairways.com
 bambooairways-path-query-fragment|path-query-fragment-noop|https://example.com/bambooairways-info?ref=bambooairways#bambooairwayssection|false||0|LOW||
+pubg-apex|official-apex|https://pubgmobile.com/|false||0|LOW||
+pubg-subdomain|official-subdomain|https://www.pubgmobile.com/|false||0|LOW||
+pubg-exact-mismatch|exact-mismatch|https://pubgmobile.evil-pubgmobile.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||PUBG Mobile;pubgmobile.com
+pubg-path-query-fragment|path-query-fragment-noop|https://example.com/pubgmobile-info?ref=pubgmobile#pubgmobilesection|false||0|LOW||
 roblox-apex|official-apex|https://roblox.com/|false||0|LOW||
 roblox-subdomain|official-subdomain|https://www.roblox.com/|false||0|LOW||
 roblox-exact-mismatch|exact-mismatch|https://robloxvn.evil-robloxvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Roblox;roblox.com

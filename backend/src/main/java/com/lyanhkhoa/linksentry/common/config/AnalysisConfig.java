@@ -27,6 +27,7 @@ import com.lyanhkhoa.linksentry.analysis.rules.OftenAbusedTldRule;
 import com.lyanhkhoa.linksentry.analysis.rules.PunycodeHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.RandomLookingDomainRule;
 import com.lyanhkhoa.linksentry.analysis.rules.ReportedHostRule;
+import com.lyanhkhoa.linksentry.analysis.rules.RequestWords;
 import com.lyanhkhoa.linksentry.analysis.rules.SpecialUseOrPrivateHostRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousKeywordsRule;
 import com.lyanhkhoa.linksentry.analysis.rules.SuspiciousRedirectTargetRule;
@@ -78,7 +79,8 @@ class AnalysisConfig {
                         entry.officialDomains(),
                         entry.typoEdits(),
                         entry.readInsideNames(),
-                        entry.wholeNames()))
+                        entry.wholeNames(),
+                        entry.aliases()))
                 .toList();
         return new BrandRegistry(brands);
     }
@@ -134,7 +136,10 @@ class AnalysisConfig {
                         freeHosting.domains(),
                         rulesProperties.suspiciousKeywords().freePageWords(),
                         rulesProperties.suspiciousKeywords().numberedNameWords(),
-                        rulesProperties.suspiciousKeywords().namePhrases()),
+                        rulesProperties.suspiciousKeywords().namePhrases(),
+                        new RequestWords(
+                                rulesProperties.suspiciousKeywords().requestWords(),
+                                rulesProperties.suspiciousKeywords().pairedRequestWords())),
                 brandMismatch,
                 brandLookalike,
                 new BrandImpersonationApkRule(brandRegistry, fusedNames),

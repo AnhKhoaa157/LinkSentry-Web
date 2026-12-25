@@ -13,6 +13,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class SuspiciousKeywordsRuleTest {
 
+    private static final RequestWords NO_REQUESTS = new RequestWords(List.of(), List.of());
+
     private final SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
             List.of("login", "verify"), List.of("nap-the"), List.of("trusted.vn"));
 
@@ -59,7 +61,8 @@ class SuspiciousKeywordsRuleTest {
     @DisplayName("on a free host the page name is read, for whole words only")
     void readsThePageNameOnAFreeHost() {
         SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
-                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"), List.of(), List.of());
+                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"), List.of(), List.of(),
+                NO_REQUESTS);
 
         assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("account-appeal-c2c4e"), "/"))).isPresent();
         assertThat(rule.analyze(urlWithSubdomainsAndPath(List.of("appealing-photos"), "/"))).isEmpty();
@@ -77,7 +80,8 @@ class SuspiciousKeywordsRuleTest {
     @DisplayName("a registered name with a long number and an official-sounding word fires on an ordinary ending only")
     void numberedName(String domain, String ending, boolean fires) {
         SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
-                List.of("login"), List.of(), List.of(), List.of(), List.of(), List.of("support", "review"), List.of());
+                List.of("login"), List.of(), List.of(), List.of(), List.of(), List.of("support", "review"), List.of(),
+                NO_REQUESTS);
         NormalizedUrl url = new NormalizedUrl(
                 "https://" + domain + "/", "https://" + domain + "/", "https", domain, domain,
                 DomainFeatures.fromAsciiHost(domain), domain, List.of(), null, "/", false, false, false);
@@ -95,11 +99,36 @@ class SuspiciousKeywordsRuleTest {
     @DisplayName("a phrase for a registered name is not read in a subdomain, where genuine sites use it too")
     void namePhrase(String domain, boolean fires) {
         SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
-                List.of("login"), List.of(), List.of(), List.of(), List.of(), List.of(), List.of("binh-chon"));
+                List.of("login"), List.of(), List.of(), List.of(), List.of(), List.of(), List.of("binh-chon"),
+                NO_REQUESTS);
         String host = "binhchon." + domain;
         NormalizedUrl url = new NormalizedUrl(
                 "https://" + host + "/", "https://" + host + "/", "https", host, host,
                 DomainFeatures.fromAsciiHost(host), domain, List.of("binhchon"), null, "/", false, false, false);
+
+        assertThat(rule.analyze(url).isPresent()).isEqualTo(fires);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "bank-verify.com, true",
+        "verify2-bank.co.uk, true",
+        "account-support-bank.com, true",
+        "bank-support.com, false",
+        "support-bank-support.com, false",
+        "verify.com, false",
+        "bankverify.com, false",
+        "bank-verify.example.com, true",
+        "bank-verify-1234.us-east1.run.app, false",
+    })
+    @DisplayName("a registered name that asks for something fires on one plain word or two weaker ones")
+    void requestInTheName(String domain, boolean fires) {
+        SuspiciousKeywordsRule rule = new SuspiciousKeywordsRule(
+                List.of("login"), List.of(), List.of(), List.of("example.com"), List.of("appeal"), List.of(), List.of(),
+                new RequestWords(List.of("verify"), List.of("account", "support")));
+        NormalizedUrl url = new NormalizedUrl(
+                "https://" + domain + "/", "https://" + domain + "/", "https", domain, domain,
+                DomainFeatures.fromAsciiHost(domain), domain, List.of(), null, "/", false, false, false);
 
         assertThat(rule.analyze(url).isPresent()).isEqualTo(fires);
     }

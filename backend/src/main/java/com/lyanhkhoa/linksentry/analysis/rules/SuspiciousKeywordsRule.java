@@ -32,7 +32,8 @@ import java.util.stream.Collectors;
  * ordinary ending, because cloud services number their machines the same way.
  *
  * <p>Some phrases, such as {@code binh-chon} for a vote, name an ordinary subdomain of a genuine
- * organisation. They count only in the registered name: {@code binhchon-anhdep.com}.
+ * organisation. They count only in the registered name: {@code binhchon-anhdep.com}. Words that ask for a
+ * sign-in are read there too, see {@link RequestWords}: {@code halifax-secure-verify.com}.
  *
  * <p>Deliberately restricted to the hostname, never the path: a word like
  * {@code login} in a subdomain is attacker-controlled and a real signal, but the
@@ -56,7 +57,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
 
     private static final Pattern LONG_NUMBER = Pattern.compile("[0-9]{5}");
 
-    /** "com", "vn", "com.vn", "co.uk", but not "us-central1.run.app". */
+    /** "com", "vn", "com.vn", "co.uk", but not "us-central1.run.app", where firms name their machines "app-login-1". */
     private static final Pattern ORDINARY_ENDING = Pattern.compile("[a-z0-9-]+|[a-z]{2,4}\\.[a-z]{2}");
 
     private final List<String> keywords;
@@ -66,6 +67,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
     private final LureWords freePageWords;
     private final List<String> numberedNameWords;
     private final List<Pattern> namePhrases;
+    private final RequestWords requestWords;
 
     /**
      * @param keywords       words to match, case-insensitively, against subdomain
@@ -76,7 +78,9 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
      *                       {@code edu.vn}, this rule never reports
      */
     public SuspiciousKeywordsRule(List<String> keywords, List<String> phrases, List<String> trustedDomains) {
-        this(keywords, phrases, trustedDomains, List.of(), List.of(), List.of(), List.of());
+        this(
+                keywords, phrases, trustedDomains, List.of(), List.of(), List.of(), List.of(),
+                new RequestWords(List.of(), List.of()));
     }
 
     /**
@@ -84,6 +88,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
      * @param freePageWords words or hyphenated phrases to match whole in the page name on those hosts
      * @param numberedNameWords parts of words to look for in a registered name with a long number
      * @param namePhrases   hyphenated phrases to match, like {@code phrases}, in the registered name only
+     * @param requestWords  whole words to look for in a registered name with a hyphen
      */
     public SuspiciousKeywordsRule(
             List<String> keywords,
@@ -92,7 +97,8 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
             List<String> freeHosts,
             List<String> freePageWords,
             List<String> numberedNameWords,
-            List<String> namePhrases) {
+            List<String> namePhrases,
+            RequestWords requestWords) {
         Objects.requireNonNull(keywords, "keywords");
         if (keywords.isEmpty()) {
             throw new IllegalArgumentException("keywords must not be empty");
@@ -110,6 +116,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
         this.freePageWords = new LureWords(freePageWords);
         this.numberedNameWords = List.copyOf(numberedNameWords);
         this.namePhrases = namePhrases.stream().map(SuspiciousKeywordsRule::phrasePattern).toList();
+        this.requestWords = Objects.requireNonNull(requestWords, "requestWords");
     }
 
     private boolean freePageNameMatches(String host) {
@@ -129,12 +136,17 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
                 && numberedNameWords.stream().anyMatch(name::contains);
     }
 
-    private boolean namePhraseMatches(String registrableDomain) {
+    /** Whether the registered name itself holds a phrase or words that ask for something. */
+    private boolean nameAsks(String registrableDomain) {
         if (registrableDomain == null) {
             return false;
         }
-        String name = registrableDomain.substring(0, registrableDomain.indexOf('.'));
-        return namePhrases.stream().anyMatch(phrase -> phrase.matcher(name).find());
+        int dot = registrableDomain.indexOf('.');
+        String name = registrableDomain.substring(0, dot);
+        return namePhrases.stream().anyMatch(phrase -> phrase.matcher(name).find())
+                || (requestWords.areIn(name)
+                        && (ORDINARY_ENDING.matcher(registrableDomain.substring(dot + 1)).matches()
+                                || freeHosts.stream().anyMatch(registrableDomain::endsWith)));
     }
 
     private static Pattern phrasePattern(String phrase) {
@@ -170,7 +182,7 @@ public final class SuspiciousKeywordsRule implements AnalysisRule {
                 && !phraseMatches
                 && !freePageNameMatches(url.asciiHost())
                 && !isNumberedName(url.registrableDomain())
-                && !namePhraseMatches(url.registrableDomain())) {
+                && !nameAsks(url.registrableDomain())) {
             return Optional.empty();
         }
         return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION));

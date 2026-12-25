@@ -58,7 +58,7 @@ class VietnamScamLinksCorpusTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-        "https://evn-tiendien.shop/thanh-toan",
+        "https://evn-tiendien.com/thanh-toan",
         "https://techcornbank.com/login",
         "https://vcb-rewards.com/",
         "https://www.google.com/url?q=https%3A%2F%2Fvietcombank-xacthuc.top%2Fdang-nhap"

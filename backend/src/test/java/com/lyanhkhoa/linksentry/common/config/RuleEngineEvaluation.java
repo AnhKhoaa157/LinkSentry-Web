@@ -12,7 +12,6 @@ import com.lyanhkhoa.linksentry.reported.ReportedHostsProperties;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -63,13 +62,19 @@ public final class RuleEngineEvaluation {
         }
     }
 
-    /** The production analyzer and its rule ids in configured order. */
-    record ProductionEngine(UrlAnalyzer analyzer, List<String> ruleIds) {}
+    /** The production analyzer, its rules in configured order, and the brands they know. */
+    public record ProductionEngine(UrlAnalyzer analyzer, List<AnalysisRule> rules, BrandRegistry brandRegistry) {
+
+        List<String> ruleIds() {
+            return rules.stream().map(AnalysisRule::id).toList();
+        }
+    }
 
     /** One dataset row. */
     record LabeledUrl(String url, boolean risky) {}
 
-    static ProductionEngine productionEngine() {
+    /** Built from {@code application.yml} as the application builds it, without starting Spring. */
+    public static ProductionEngine productionEngine() {
         Binder binder = new Binder(ConfigurationPropertySources.from(applicationYaml()));
         RulesProperties rulesProperties = binder.bind("linksentry.rules", RulesProperties.class)
                 .orElseThrow(() -> new IllegalStateException("application.yml has no linksentry.rules"));
@@ -78,11 +83,23 @@ public final class RuleEngineEvaluation {
 
         AnalysisConfig config = new AnalysisConfig();
         BrandRegistry brandRegistry = config.brandRegistry(brandProperties);
-        // Without the downloaded list, so that this measures the rules alone and gives the same numbers every day.
-        ReportedHosts noList = new ReportedHosts(new ReportedHostsProperties(false, URI.create("https://list.example/"), 1));
-        List<AnalysisRule> rules = config.analysisRules(rulesProperties, brandRegistry, config.urlNormalizer(), noList);
+        List<AnalysisRule> rules =
+                config.analysisRules(rulesProperties, brandRegistry, config.urlNormalizer(), oneReportedHost());
         UrlAnalyzer analyzer = config.urlAnalyzer(config.urlNormalizer(), rules, config.riskScorer());
-        return new ProductionEngine(analyzer, rules.stream().map(AnalysisRule::id).toList());
+        return new ProductionEngine(analyzer, rules, brandRegistry);
+    }
+
+    /**
+     * Knows only a reserved name instead of the downloaded list, so that the engine measures the rules alone
+     * and gives the same numbers every day.
+     */
+    private static ReportedHosts oneReportedHost() {
+        return new ReportedHosts(new ReportedHostsProperties(false, URI.create("https://list.example/"), 1)) {
+            @Override
+            public boolean test(String host) {
+                return host.equals("reported.example");
+            }
+        };
     }
 
     private static List<PropertySource<?>> applicationYaml() {

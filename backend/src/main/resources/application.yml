@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.29.0}
+    version: ${ENGINE_VERSION:0.30.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -213,26 +213,35 @@ linksentry:
       # Vietnamese scam phrases without diacritics, matched with or without hyphens
       # anywhere in the hostname.
       phrases: xac-minh,nap-the,trung-thuong,hoan-tien,phat-nguoi,nhan-qua,khoa-tai-khoan,sinh-trac-hoc,thu-hoi-tien,thu-hoi-von,lay-lai-tien,xac-thuc,nang-han-muc,huy-hoi-vien,huy-dich-vu,nhan-li-xi
-      # Domains where a sign-in subdomain is ordinary. gov.vn and edu.vn are reserved
-      # suffixes that only eligible organisations can register under. Official brand
+      # Domains where a sign-in subdomain is ordinary. gov.vn, edu.vn and gov (United States) are
+      # reserved suffixes that only eligible organisations can register under. Official brand
       # domains from the registry below are added to this list.
-      trusted-domains: gov.vn,edu.vn,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
+      trusted-domains: gov.vn,edu.vn,gov,napthe.vn,google.com,microsoft.com,microsoftonline.com,live.com,apple.com,icloud.com,amazon.com,yahoo.com,facebook.com,github.com,vietnamairlines.com
       # Read whole in the page name on a free website host, where nobody runs a real sign-in
       # or an appeal. Words that hobby projects use too (auth, wallet, password) are left out.
       free-page-words: login,logins,signin,sign-in,logon,verify,verified,verification,account,accounts,secure,confirm,appeal,appeals,violation,violations,restriction,restrictions,restricted,copyright,blue-badge,webmail,mailbox,recovery,suspended,suspension,unlock,refund,airdrop,giveaway,billing,banking,claim
       # Phrases that genuine organisations use too, but in a subdomain, as in
       # binhchon.example.vn. In the registered name itself they are bait.
       name-phrases: nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship,cap-nhat-cccd,cap-nhat-can-cuoc,cap-nhat-tai-khoan,cap-nhat-thong-tin,cap-nhat-sinh-trac,giao-lai-hang,huy-giao-dich,nang-hang-the-tin,bao-mat-tai-khoan,bao-mat-ngan-hang,nhan-luong-huu,chi-tra-luong-huu,quyen-gop-bao-lu,nhan-ho-tro
+      # Read whole between the hyphens of the registered name: halifax-secure-verify.com. One of the
+      # first list is enough; genuine firms use those of the second too, so a name must have two.
+      request-words: login,logins,signin,logon,verify,authorise,authorize,authenticate,payee,payees,deregister,unauthorised,unauthorized,redelivery,redeliver,reschedule,confirm
+      paired-request-words: verification,verif,validate,validation,authentication,authorization,authorisation,auth,password,billing,refund,refunds,unlock,reset,confirmation,accounts,account,acct,claim,cancel,remove,issue,issues,locked,blocked,restricted,limited,secure,secured,security,support,help,alert,alerts,device,devices,review,update,notice,notification,invoice,parcel,delivery,recovery,recover,restore,customer,client,case,appeal,appeals,suspended,reactivate,logout,payment,payments
       # Read anywhere in a registered name that also has five digits in a row.
       numbered-name-words: support,help,review,protec,safety,secur,account,business,confirm,verif,complian,appeal,recover,information,invoice,payment,page,login,market,item,offer,delivery,booking,checkin,transaction,refund,identity,copyright,contact,violation,update,case,ticket,order,hotro,xacnhan,xacminh,kiemtra,thongbao,khieunai,xetduyet,dinhdanh
     known-url-shorteners:
-      domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy,bom.to,bom.so,by.com.vn,megaurl.in,s.id,tiny.cc,t.ly,lnkd.in,tr.ee,short.gy,dub.sh,clck.ru,vk.cc,shorturl.asia,goo.su,surl.li,ouo.io,v.gd,gg.gg,u.to,qrco.de,n9.cl
+      # From app.link on: services for links into an app, of music and of shops' partners. They forward too, and
+      # anyone can sign up.
+      domains: bit.ly,tinyurl.com,t.co,goo.gl,ow.ly,is.gd,buff.ly,adf.ly,rebrand.ly,cutt.ly,shorturl.at,rb.gy,bom.to,bom.so,by.com.vn,megaurl.in,s.id,tiny.cc,t.ly,lnkd.in,tr.ee,short.gy,dub.sh,clck.ru,vk.cc,shorturl.asia,goo.su,surl.li,ouo.io,v.gd,gg.gg,u.to,qrco.de,n9.cl,app.link,bnc.lt,onelink.me,go.link,adj.st,sng.link,smart.link,page.link,lnk.to,prf.hn,sjv.io
     fake-government-domain:
       agency-tokens: dichvucong,vneid,bocongan,congan,csgt,bhxh,baohiemxahoi,vssid,chinhphu,gdt,thuedientu,tongcucthue,cucthue,sbv,nganhangnhanuoc,toaan,vienkiemsat,vksnd
     often-abused-tld:
-      tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz,lat,bond,xin,win,bid,loan,tk,ml,ga,cf,gq,click,support,help,bar,casa,monster
+      # my.id and biz.id are Indonesian. In proportion to its size, the public list of reported hosts has 160 and
+      # 375 times as many names with these two as the most visited million, 20 times with "top" and 11 times with
+      # "shop". Not id.vn and io.vn: young people in Vietnam get them for free, and they add one find in 115.
+      tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz,lat,bond,xin,win,bid,loan,tk,ml,ga,cf,gq,click,support,help,bar,casa,monster,shop,my.id,biz.id
     free-hosting:
-      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space,weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com,plesk.page,cprapid.com,ewp.live,w3s.link,tmweb.ru,tw1.ru,usrfiles.com,filesusr.com,liveblog365.com,iceiy.com,hstn.me
+      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space,weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com,plesk.page,cprapid.com,ewp.live,w3s.link,tmweb.ru,tw1.ru,usrfiles.com,filesusr.com,liveblog365.com,iceiy.com,hstn.me,otzo.com,wikaba.com,ocry.com,xxuz.com,mrbonus.com,dns04.com,dns05.com,ezua.com,itsaol.com,ygto.com,x24hr.com,serveuser.com,4dq.com,25u.com,dynamic-dns.net,jetos.com,ourhobby.com,2waky.com,dnset.com,itemdb.com,lflink.com,4pu.com,misecure.com,edns.biz,onedumb.com,fartit.com,3utilities.com,myddns.me,gotdns.ch,servebeer.com,bounceme.net,servecounterstrike.com,webhop.me,onthewifi.com,viewdns.net,cloudns.cl,cloudns.ph,cloudns.biz,cloudns.nz,cloudns.org,work.gd,run.place,linkpc.net,publicvm.com,000.pe,free.nf,ct.ws,42web.io,wuaze.com,kesug.com,lovestoblog.com,byethost7.com,serv00.net,hyperphp.com,hostfree.pw,neocities.org,4everland.app,on-fleek.app,zeabur.app,codesandbox.io,up.railway.app,tiiny.site,tripod.com,sitey.me,beget.tech,preview-domain.com,temporary.link,temp-site.link,runcloud.link
       path-hosts: sites.google.com,telegra.ph,storage.googleapis.com,s3.amazonaws.com,ipfs.io
     chat-or-form:
       # A hostname, a hostname with the start of a path, or a dot and a domain that gives
@@ -250,7 +259,7 @@ linksentry:
       words: login,log-in,signin,sign-in,verify,otp,dang-nhap,xac-minh,xac-thuc,cap-nhat,khoa-tai-khoan,thanh-toan,phi-ship,phat-nguoi,nap-the,hoan-tien,trung-thuong,nhan-qua,binh-chon,doi-diem,diem-thuong,reward,rewards,priority,find-my,activate,kich-hoat,airdrop,claim,restore,recovery,tuyen-dung,viec-lam,su-kien,vong-quay,kim-cuong,sinh-trac-hoc,dinh-danh,hoan-thue,truy-linh,tro-cap,nhan-tien,nhan-thuong,thanh-vien,member,membership,event,redeem,giveaway,diamond,no-phi,dong-phi,li-xi,qua-tet,tri-an,uu-dai,han-muc,doi-sim,ve-tet,tang-qua,giao-hang,giao-lai,the-tin-dung,xac-nhan,refund,khuyen-mai,gia-re,vay-tien,dat-ve,ve-xe,free-robux,qua-tang,tim-may,premium,vay-nhanh,duyet-vay,khang-nghi,ban-quyen,copyright,appeal,khoa-the
       # Read, together with the words above, only when joined to a brand name in the
       # registered domain, as in zalopaylucky.com. Digits need no word: vnpay01.com.
-      fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,dau-tu,tang-truong,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet,freefire,lien-quan,mall,seller,wholesale,suite,update,security,secure,support,account,check,vip,report,cancel,issue,promo,gift,bonus,gratis,hadiah,free,blocked,token,eth,btc,bnb,dex,drop,nap,quy-doi,doi-qua,sieu-sale,tong-dai,hotline,skin,buu-kien,qua,khoa,vay,tieng-viet,phat,duyet,lua-dao,chong-lua-dao,express,delivery,tracking,codashop,top-up,nitro,find-my,find,locate,dinh-vi,tim-iphone,tim-may,tim-lai,gia-han,smart-banking,mobile-banking,limit,limited,thuong,trieu-tap,dao-tao,tuyen-sinh,hoan-ve,hoan-hang,esim,tang-skin,online
+      fused-words: quoc-gia,ngan-hang,dich-vu,cong-an,dien-luc,dau-tu,tang-truong,lucky,khuyen-mai,uu-dai,qua-tang,tri-an,ho-tro,cskh,khach-hang,khach-san,vay-tien,tin-dung,ke-khai,cong-thong-tin,dich-vu-cong,wallet,freefire,lien-quan,mall,seller,wholesale,suite,update,security,secure,support,account,check,vip,report,cancel,issue,promo,gift,bonus,gratis,hadiah,free,blocked,token,eth,btc,bnb,dex,drop,nap,quy-doi,doi-qua,sieu-sale,tong-dai,hotline,skin,buu-kien,qua,khoa,vay,tieng-viet,phat,duyet,lua-dao,chong-lua-dao,express,delivery,tracking,codashop,top-up,nitro,find-my,find,locate,dinh-vi,tim-iphone,tim-may,tim-lai,gia-han,spin,gift-code,promo-code,smart-banking,mobile-banking,limit,limited,thuong,trieu-tap,dao-tao,tuyen-sinh,hoan-ve,hoan-hang,esim,tang-skin,online
   brands:
     # Curated brand registry for BRAND_DOMAIN_MISMATCH: hand-maintained data, never
     # runtime discovery. Order is significant — it breaks ties when a hostname's
@@ -362,9 +371,16 @@ linksentry:
         official-domains: zalo.me,zalo.vn,zalo.ai
       - id: facebook
         display-name: Facebook
-        # "meta" alone is also a shop, meta.vn.
         tokens: facebook,metaappeal,metaforbusiness,metabusiness,businessmeta,metasupport,metaverified,metapageappeal
-        official-domains: facebook.com,fb.com,facebook.net,fbcdn.net,meta.com
+        # "meta" is an ordinary word too, and meta.vn a shop. BrandOnFreeHostingRule reads "meta" and "fb"
+        # alone on a free host.
+        short-names: meta,fb,mfb
+        # Facebook's help centre names facebookmail.com and metamail.com as senders of its emails.
+        official-domains: facebook.com,fb.com,facebook.net,fbcdn.net,meta.com,facebookmail.com,metamail.com
+        whole-names: facebook
+        # Each stands in 18 to 487 names on the public list of reported hosts, and in none of the most
+        # visited million; only fbcom in one.
+        aliases: fbook,fbookcom,fbookus,fbcom,fbcous,facebookcom,facebookus,facebookpost,postsfb,postfb,casefb,mobilefb,rulesfb,removefb,appfb,commentsfb,comfb,notifyfb,profilefb,contentfb,issuefb,communityfb,fbnotify,fbnotification,fbtags,fbvote,fbpolicies,fbsupport,fbsupportagency,fbrules,fbcontent,fbterms,fbtimeline,fbissue,profilefacebook,metaplatform,metafeedback
       - id: garena
         display-name: Garena
         tokens: garena
@@ -642,6 +658,15 @@ linksentry:
         tokens: bambooairways
         official-domains: bambooairways.com
         typo-edits: 2
+      - id: pubg
+        display-name: PUBG Mobile
+        tokens: pubgmobile,pubgm,pubg
+        # VNG publishes it in Vietnam: pubgm.zing.vn, and payments only at pay.zing.vn/pubgm.
+        official-domains: pubgmobile.com,zing.vn,vnggames.com,pubg.com
+        typo-edits: 0
+        whole-names: pubgmobile
+        # The same names with digits after them: pubgm11174155.example.com.
+        aliases: pubgmobile,pubgm,pubg
       - id: roblox
         display-name: Roblox
         tokens: robloxvn
@@ -837,7 +862,9 @@ linksentry:
         display-name: Microsoft
         tokens: microsoft,microsoftonline,office365
         short-names: outlook,hotmail
-        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,office.net,hotmail.com,microsoft365.com,microsoft.github.io,microsoftonline-p.com,microsoftonline-p.net
+        # Defender for Cloud Apps writes mcas.ms behind the address of any site that a firm opens through it:
+        # https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad
+        official-domains: microsoft.com,microsoft.*,*.microsoft,microsoft.net,microsoftonline.com,microsoftonline.*,office.com,office365.com,office365.us,office365.*,live.com,outlook.com,outlook.*,office.net,hotmail.com,microsoft365.com,microsoft.github.io,microsoftonline-p.com,microsoftonline-p.net,mcas.ms
       - id: amazon
         display-name: Amazon
         tokens: amazonvn,amazonvietnam

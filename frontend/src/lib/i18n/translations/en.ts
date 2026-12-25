@@ -877,7 +877,7 @@ export const en = {
   'history.rule.fakeGovernmentDomain': 'Imitates a government domain',
   'history.rule.fakeVnDomainEnding': 'Only appears to end in .vn or .com',
   'history.rule.ipLiteralHost': 'IP address used instead of a domain',
-  'history.rule.knownUrlShortener': 'Known URL shortener',
+  'history.rule.knownUrlShortener': 'Shortened or forwarded link',
   'history.rule.missingHttps': 'Missing HTTPS',
   'history.rule.oftenAbusedTld': 'Often-abused domain ending',
   'history.rule.punycodeHost': 'Punycode domain name',
