@@ -21,6 +21,7 @@ interface Caller {
 /**
  * Who callers claim to be, the most costly first. `real` holds only what police, power companies, carriers
  * and banks themselves have told the press; schools and hospitals have no such rule, so there it is advice.
+ * The warning about false doctors is the ministry's own.
  */
 export const CALLERS: readonly Caller[] = [
   {
@@ -96,6 +97,25 @@ export const CALLERS: readonly Caller[] = [
         real: 'They want you to panic and pay before you can ask. Hospital fees are paid at the desk, with a receipt.',
         check:
           'Call that person, then the teacher or the workplace on a number you already have. Someone nearby can go to the hospital.',
+      },
+    },
+  },
+  {
+    id: 'doctor',
+    more: '/scams#medicine',
+    hotlines: [],
+    copy: {
+      vi: {
+        name: 'Bác sĩ, lương y bán thuốc',
+        real: 'Bộ Y tế đã cảnh báo có người mạo danh bác sĩ để bán thuốc. Không ai khám được bệnh qua một cuộc gọi lạ rồi hứa khỏi hẳn.',
+        check:
+          'Hỏi bác sĩ vẫn khám cho bạn, hoặc gọi bệnh viện bằng số trên sổ khám. Đừng tự bỏ thuốc đang uống vì một cuộc gọi.',
+      },
+      en: {
+        name: 'A doctor or healer selling medicine',
+        real: 'The Ministry of Health has warned of people who pose as doctors to sell medicine. Nobody can examine you in a call out of the blue and promise a full cure.',
+        check:
+          'Ask the doctor who already treats you, or call the hospital on the number in your records. Do not stop your own medicine because of a call.',
       },
     },
   },
