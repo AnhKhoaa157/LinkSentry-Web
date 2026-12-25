@@ -428,6 +428,16 @@ const PATTERNS_WITH_GOODS: Partial<Record<MessageSign, RegExp>> = {
 const ADVICE_NOT_TO =
   /(?:(?<!\bneu )\bkhong(?! phai)|\bchua bao gio|\bnever|\bdo not|\bdont|\bnot)(?: [a-z]+){0,8} ?$|\bdung ?$/;
 
+/**
+ * Words that only look like the one a sign starts with once their accents are gone: "chuyện", a story,
+ * and "chuyến", a trip, for "chuyển", to transfer; "khoa", a ward, for "khoá", to lock.
+ */
+const OTHER_WORD: Partial<Record<MessageSign, RegExp>> = {
+  pay: /^chuy[ếệ]n(?!\p{L})/iu,
+  threat: /^khoa(?!\p{L})/iu,
+};
+const HAS_ACCENTS = /[à-ỹđ]/i;
+
 /** A bank's message that carries the code itself, rather than asking for one. */
 const CARRIES_CODE = anyOf('(?:otp|ma xac (?:thuc|nhan|minh)|code) (?:[a-z]+ ){0,8}\\d{4,8}');
 
@@ -548,8 +558,12 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
           ? ADVICE_NOT_TO.test(before)
           : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
             sign === 'hide' && PROTECTED_THING.test(clause);
-      if (!isAdvice) {
-        return excerpt(written, before, match[0], read);
+      if (isAdvice) {
+        continue;
+      }
+      const quote = excerpt(written, before, match[0], read);
+      if (OTHER_WORD[sign]?.test(quote.words.normalize('NFC')) !== true || !HAS_ACCENTS.test(written)) {
+        return quote;
       }
     }
     return undefined;

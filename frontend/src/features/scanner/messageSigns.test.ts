@@ -655,6 +655,8 @@ describe('curiosity and other tricks met late', () => {
     'Đơn này em được hoàn 50k rồi nha chị',
     'e ck c tien an trua r nha, c check giup e',
     // Without accents, "chưa khỏi" reads like "chữa khỏi", and "cốc giữ" like "cọc giữ".
+    'Chuyến đến Đà Nẵng bị trễ hai tiếng, mẹ đừng chờ cơm',
+    'Khoa thẻ y tế ở tầng 2, mẹ đi thang máy lên nha',
     'Mẹ chưa khỏi ốm nên mai con xin nghỉ học một hôm nhé cô',
     'Shop còn cốc giữ nhiệt 200k màu xanh không ạ',
     'Chị cọc giữ bàn 500k cho tiệc tất niên rồi nha cả nhà',
