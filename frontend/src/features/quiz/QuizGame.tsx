@@ -145,7 +145,12 @@ export function QuizGame<T extends { readonly id: string }>(props: Props<T>) {
             <button type="button" onClick={restart} className="ui-button ui-button-primary">
               {t('quiz.again')}
             </button>
-            <ShareLink path={props.path} title={props.title} />
+            <ShareLink
+              path={props.path}
+              title={props.title}
+              text={t('quiz.challenge', { score, total: questions.length })}
+              label={t('quiz.challengeButton')}
+            />
             <Link to="/" className="ui-button ui-button-secondary">
               {t('quiz.toScanner')}
             </Link>

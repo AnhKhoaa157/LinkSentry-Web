@@ -294,7 +294,7 @@ fake-allowance|https://chinhphu-trocap.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEY
 fake-booking-support|https://booking-xacnhan.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE;SUSPICIOUS_KEYWORDS
 real-vote-subdomain|https://binhchon.example.vn/|
 real-booking-hotel|https://www.booking.com/hotel/vn/|
-split-apple-name|https://apple-id-khoa.com/|BRAND_LOOKALIKE_HOSTNAME
+split-apple-name|https://apple-id-khoa.com/|BRAND_DOMAIN_MISMATCH;BRAND_LOOKALIKE_HOSTNAME
 split-shop-name|https://hoangha-mobile-sale.shop/|BRAND_LOOKALIKE_HOSTNAME
 real-hyphens|https://wall-e-tours.example.com/|
 fake-pharmacy|https://nhathuoctaylongchau.com/|BRAND_DOMAIN_MISMATCH
@@ -329,3 +329,13 @@ fake-government-portal|https://chinhphu-hotro.com/|BRAND_DOMAIN_MISMATCH
 fake-find-my-phone|https://icloud-dinhvi.com/|BRAND_DOMAIN_MISMATCH
 fake-renewal|https://netflix-giahan.com/|BRAND_DOMAIN_MISMATCH
 real-government-portal|https://xaydungchinhsach.chinhphu.vn/|
+apple-support|https://apple-support-vn.com/|BRAND_DOMAIN_MISMATCH
+steam-gift|https://steam-gift-nitro.com/|BRAND_DOMAIN_MISMATCH
+bank-online|https://hsbc-online.com/|BRAND_DOMAIN_MISMATCH
+game-skin|https://lienquan-tangskin.com/|BRAND_DOMAIN_MISMATCH
+microsoft-own-other-name|https://login.microsoftonline-p.com/|
+steam-own-files|https://client-update.steamstatic.com/|
+apple-word-alone|https://apple-orchard.example/|
+update-id-card|https://capnhat-cccd.com/|SUSPICIOUS_KEYWORDS
+cancel-transfer|https://huy-giaodich.com/|SUSPICIOUS_KEYWORDS
+update-word-alone|https://capnhattintuc.example/|

@@ -151,6 +151,7 @@ public class DeepSeekChatClient {
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how thirty-five usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message, and buttons show one of four groups.
+              The home page picks four of them for the time of year, such as Tết.
             - The help, call, payment, getting ready and scam pages have a button that reads them aloud ("Đọc to", in English "Read aloud"),
               where the device has a voice for the language.
             - The page "Tên miền chính thức" (in English "Official domains", in the menu "Trang thật")

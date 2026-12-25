@@ -37,7 +37,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
-| Common scams | Implemented | Thirty-five usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
+| Common scams | Implemented | Thirty-five usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send; the home page picks four for the time of year |
 | Official domains | Implemented | `/official`: the 131 names of the brand registry with their real domains and, for 46 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
@@ -47,7 +47,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Read aloud | Implemented | The help, call, payment, getting ready, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 48, with a link to the story of the scam); runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 48, with a link to the story of the scam), and the score can be sent as a challenge; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -378,7 +378,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `SPECIAL_USE_OR_PRIVATE_HOST` | Private, loopback, link-local, documentation, or other special-use IP | MEDIUM | 15 | Uses the local address table; does not check reachability |
 | `EXCESSIVE_URL_LENGTH` | Total raw input exceeds the configured threshold | LOW | 10 | Default `>100`; uses length only and does not echo raw text |
 | `EXCESSIVE_SUBDOMAINS` | Subdomain depth exceeds the configured threshold | MEDIUM | 20 | Default `>3`; catches attempts to hide a brand at the beginning of a hostname |
-| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan`, `sinh-trac-hoc`, `thu-hoi-tien`, `thu-hoi-von`, `lay-lai-tien`, `xac-thuc`, `nang-han-muc`, `huy-hoi-vien`, `huy-dich-vu`, `nhan-li-xi` with or without hyphens. In the registered name only, since genuine organisations use them in a subdomain: `nop-thue`, `hoan-thue`, `tro-cap`, `binh-chon`, `dinh-danh`, `kich-hoat`, `thuong-tet`, `nop-phat`, `giai-ngan`, `viec-nhe`, `rut-tien`, `nhan-tien`, `truy-linh`, `xac-nhan`, `nhan-thuong`, `phi-ship`. In the page name on a free host, whole words such as `login`, `account`, `verified`, `appeal`, `violation`, `restricted`, `copyright` and `blue-badge` count too, as in `account-appeal-c2c4e.firebaseapp.com`. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped. A registered name with a word such as `support`, `review` or `invoice` and a number of five or more digits counts too, as in `pagereviewer-no13569745.io.vn` |
+| `SUSPICIOUS_KEYWORDS` | Sensitive words occur in a subdomain label, or a Vietnamese scam phrase anywhere in the hostname | MEDIUM | 20 | `login`, `verify`, `secure`, `account`, `update`, `confirm`, `signin`, `banking`, `password`, `billing`; `xac-minh`, `nap-the`, `trung-thuong`, `hoan-tien`, `phat-nguoi`, `nhan-qua`, `khoa-tai-khoan`, `sinh-trac-hoc`, `thu-hoi-tien`, `thu-hoi-von`, `lay-lai-tien`, `xac-thuc`, `nang-han-muc`, `huy-hoi-vien`, `huy-dich-vu`, `nhan-li-xi` with or without hyphens. In the registered name only, since genuine organisations use them in a subdomain: `nop-thue`, `hoan-thue`, `tro-cap`, `binh-chon`, `dinh-danh`, `kich-hoat`, `thuong-tet`, `nop-phat`, `giai-ngan`, `viec-nhe`, `rut-tien`, `nhan-tien`, `truy-linh`, `xac-nhan`, `nhan-thuong`, `phi-ship`, `cap-nhat-cccd`, `cap-nhat-can-cuoc`, `cap-nhat-tai-khoan`, `cap-nhat-thong-tin`, `cap-nhat-sinh-trac`, `giao-lai-hang`, `huy-giao-dich`, `nang-hang-the-tin`, `bao-mat-tai-khoan`, `bao-mat-ngan-hang`, `nhan-luong-huu`, `chi-tra-luong-huu`, `quyen-gop-bao-lu`, `nhan-ho-tro`. In the page name on a free host, whole words such as `login`, `account`, `verified`, `appeal`, `violation`, `restricted`, `copyright` and `blue-badge` count too, as in `account-appeal-c2c4e.firebaseapp.com`. Trusted domains such as `google.com` and `edu.vn`, and the official brand domains below, are skipped. A registered name with a word such as `support`, `review` or `invoice` and a number of five or more digits counts too, as in `pagereviewer-no13569745.io.vn` |
 | `BRAND_DOMAIN_MISMATCH` | Brand token occurs in the host but the registrable domain is not the official domain | HIGH | 30 | Small curated registry; no live lookup. Abbreviations that other organisations share need a second sign, see 5.2 |
 | `BRAND_LOOKALIKE_HOSTNAME` | Host resembles a brand through bounded obfuscation | MEDIUM or HIGH | 20 or 30 | A mistyped name, jumbled letters, hyphen collapse, ASCII lookalike spelling, or accented and foreign letters (HIGH, 30) |
 | `BRAND_IMPERSONATION_APK` | Brand token or bounded lookalike in the host, outside the official domain, and a path ending in `.apk` | MEDIUM | 20 | Targets fake banking or government app downloads; only the literal final `.apk` suffix is read, with no decoding |
@@ -469,7 +469,7 @@ The current registry is manually curated local data containing:
 | Thế Giới Di Động | `thegioididong.com` |
 | Điện Máy Xanh | `dienmayxanh.com` |
 | FPT Shop | `fptshop.com.vn` |
-| Steam | `steamcommunity.com`, `steampowered.com` |
+| Steam | `steamcommunity.com`, `steampowered.com`, `steamcontent.com`, `steamstatic.com` |
 | Apple | `apple.com`, `icloud.com`, `appleid.com`, `icloud-content.com`, `cdn-apple.com`, `icloud.com.cn` |
 | PayPal | `paypal.com`, `paypal-corp.com`, `paypal.me` |
 | Binance | `binance.com` |
@@ -515,7 +515,7 @@ The current registry is manually curated local data containing:
 | Kraken | `kraken.com` |
 | VCBF | `vcbf.com` |
 | Google | `google.com`, `google.*`, `*.google`, `youtube.com`, `youtube.*`, `gmail.com`, `google.org`, `google.net`, `google.dev`, `google-analytics.com`, `google.github.io` |
-| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io` |
+| Microsoft | `microsoft.com`, `microsoft.*`, `*.microsoft`, `microsoft.net`, `microsoftonline.com`, `microsoftonline.*`, `office.com`, `office365.com`, `office365.us`, `office365.*`, `live.com`, `outlook.com`, `outlook.*`, `office.net`, `hotmail.com`, `microsoft365.com`, `microsoft.github.io`, `microsoftonline-p.com`, `microsoftonline-p.net` |
 | Amazon | `amazon.com`, `amazon.*`, `*.amazon`, `amazon.jobs`, `amazon.dev`, `amazon.work`, `aboutamazon.com`, `amazon-corp.com` |
 | WalletConnect | `walletconnect.com`, `walletconnect.network`, `walletconnect.org` |
 | KuCoin | `kucoin.com` |
@@ -748,7 +748,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.25.0"
+    "engineVersion": "0.26.0"
   }
 }
 ```
@@ -1067,7 +1067,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.25.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.26.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
