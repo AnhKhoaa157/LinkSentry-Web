@@ -590,6 +590,8 @@ describe('curiosity and other tricks met late', () => {
     ['Muốn hoà giải không lập hồ sơ thì gửi 40 triệu qua tài khoản luật sư', 'threat'],
     ['Em gửi anh hợp đồng, anh tải về mở bằng máy tính, mật khẩu giải nén là 1234', 'app'],
     ['Chuyển tiếp mã 5 số vừa nhận cho bot này để giữ lại tài khoản', 'secret'],
+    ["It's your landlord, please send this month's rent to the new account below", 'pay'],
+    ['Get paid $400 a week to put a sticker on your car, we mail you a check first', 'easyMoney'],
     // Short forms of a chat, read as the words they stand for.
     ['shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe', 'receipt'],
     ['c oi e shipper ne, don cua c 350k, c ck cho e stk nay nha e bo hang trc cua', 'pay'],
@@ -647,6 +649,8 @@ describe('curiosity and other tricks met late', () => {
     'Em gửi chị ảnh sổ hồng bản sao để làm hồ sơ công chứng, mai mình gặp ở văn phòng',
     'Đơn này em được hoàn 50k rồi nha chị',
     'e ck c tien an trua r nha, c check giup e',
+    'Công ty thông báo thưởng Tết sẽ chuyển vào tài khoản lương ngày 20/1',
+    'Cục Thuế nhắc: hạn nộp thuế môn bài là 30/01, thực hiện trên cổng thuế điện tử',
     'Anh gửi em hợp đồng qua mail rồi, em in ra hai bản giúp anh',
     'Vé giường nằm đi Vinh em mua ở bến rồi, tối em gửi mã vé',
     'hoc phi thang nay 1tr2, c dong luc nao cung dc a',
