@@ -10,6 +10,17 @@ const storiesOf = (message: string) => {
 };
 
 describe('RELATED_SCAM', () => {
+  it('does not call the staff of a company the police', () => {
+    const samsung = storiesOf(
+      'Em là nhân viên Samsung, máy của chị nằm trong lô lỗi pin, chuyển 500k giữ suất',
+    );
+    expect(samsung.official).toBeUndefined();
+    const virus = storiesOf(
+      'We detected a virus on your computer, call Microsoft support on this number now',
+    );
+    expect(virus.official).toBe('malware');
+  });
+
   it('only names stories that the scams page has', () => {
     const ids = SCAM_TYPES.map((scam) => scam.id);
     const named = [

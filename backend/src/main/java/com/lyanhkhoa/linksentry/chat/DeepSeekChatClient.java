@@ -146,6 +146,8 @@ public class DeepSeekChatClient {
               protect themselves or their parents.
               It also saves one name and phone number of a relative, only on the device. A
               suspicious result and the two pages above then show a button that calls them.
+              Under a message with scam signs, "Nhắn hỏi người nhà" (in English "Ask family by
+              message") sends those signs to a relative, without the message itself.
             - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how thirty-five usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message, and buttons show one of four groups.

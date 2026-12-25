@@ -38,7 +38,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
 | Common scams | Implemented | Thirty-five usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
-| Official domains | Implemented | `/official`: the 127 names of the brand registry with their real domains and, for 42 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
+| Official domains | Implemented | `/official`: the 131 names of the brand registry with their real domains and, for 46 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
 | Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
@@ -532,6 +532,10 @@ The current registry is manually curated local data containing:
 | CellphoneS | `cellphones.com.vn` |
 | Hoàng Hà Mobile | `hoanghamobile.com` |
 | FPT Long Châu | `nhathuoclongchau.com.vn` |
+| Vietlott | `vietlott.vn` |
+| Ninja Van | `ninjavan.co` |
+| Xanh SM | `xanhsm.com`, `greensm.com` |
+| Samsung | `samsung.com`, `samsungcareers.com.vn` |
 | Cổng thông tin Chính phủ | `chinhphu.vn`, `baochinhphu.vn`, `cdnchinhphu.vn`, `gov.vn` |
 | HD SAISON | `hdsaison.com.vn` |
 | WinMart | `winmart.vn` |
@@ -744,7 +748,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.24.0"
+    "engineVersion": "0.25.0"
   }
 }
 ```
@@ -805,7 +809,7 @@ Main routes:
 - `/official` - the official domains of the names that scams borrow, as text to copy or type. `frontend/src/features/official/officialSites.ts` is a copy of the brand registry; a test fails when it differs from the evidence file. After changing a brand, change it there too.
 - `/call` - for someone with a stranger on the phone: one sentence to say before hanging up, then, for ten kinds of caller, what the real one does not do, how to check it, and the hotlines of `hotlines.ts`. Opened from the home page and from a pasted phone number. The choice is neither sent nor saved.
 - `/pay` - eight lines to tick before sending money, each with what to do. A transfer code and a message that asks for money lead to it. The ticks are neither sent nor saved.
-- `/prepare` - ten things to set up on a phone in advance (`frontend/src/features/prepare/steps.ts`). The ticks are kept in the browser under `linksentry.prepared` and never sent. The page also saves one person to call, under `linksentry.family`: a suspicious result, `/pay` and `/call` then show a button that dials them.
+- `/prepare` - ten things to set up on a phone in advance (`frontend/src/features/prepare/steps.ts`). The ticks are kept in the browser under `linksentry.prepared` and never sent. The page also saves one person to call, under `linksentry.family`: a suspicious result, `/pay` and `/call` then show a button that dials them. Under a message with signs, a second button asks somebody by message: it sends the signs and the page of that scam, never the message itself.
 - `/help`, `/call`, `/pay`, `/prepare`, `/official`, `/scams` and `/quiz` have their own title when shared in a chat app: `frontend/sharePreviews.ts` writes a copy of `index.html` for each.
 - `/quiz` - ten links to tell apart, drawn from 34, or ten made-up messages (`/quiz#messages`). Genuine ones come from the brand registry evidence; the fake ones use made-up registered domains, never a real company's.
 - `/license` - activation code and state for the current installation.
@@ -819,7 +823,7 @@ The frontend uses React, TypeScript, and Vite. It has a shared Axios client, Tan
 
 #### Pasting a whole message
 
-The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`.
+The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`, and links that a scammer wrote to get past a filter, such as `vcb-uudai(chấm)com` or `vcb-uudai dot com`.
 
 Facebook, Google and other sites replace the links on their pages with one of their own, such as `l.facebook.com/l.php?u=…`. `unwrapLink.ts` reads the real address inside it, and only that address is checked and sent. Google's fast copies (`google.com/amp/s/…`) and translated pages (`….translate.goog`) are read the same way. The extension does the same.
 
@@ -1063,7 +1067,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.24.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.25.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

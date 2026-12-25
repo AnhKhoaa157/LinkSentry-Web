@@ -697,7 +697,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Quà bị hải quan giữ, phải đóng phí mới nhận.',
           'Xin ảnh riêng tư, về sau dùng để dọa.',
         ],
-        advice: 'Đừng gửi tiền hay ảnh riêng tư cho người chưa từng gặp. Hãy kể cho một người bạn tin tưởng.',
+        advice: 'Đừng gửi tiền hay ảnh riêng tư cho người chưa từng gặp. Hãy kể cho người mình tin tưởng.',
       },
       en: {
         title: 'Online romance',
@@ -952,7 +952,7 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'Bắt giữ kín, không cho hỏi ai.',
         ],
         advice:
-          'Đừng trả tiền. Chụp lại tin nhắn, chặn tài khoản, báo công an và kể cho một người bạn tin tưởng.',
+          'Đừng trả tiền. Chụp lại tin nhắn, chặn tài khoản, báo công an và kể cho người mình tin tưởng.',
       },
       en: {
         title: 'Threats to share private pictures',

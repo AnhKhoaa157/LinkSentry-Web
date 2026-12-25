@@ -55,15 +55,15 @@ export const RELATED_BY_TOPIC = [
     'order',
     /(?:bo doi|don vi|doanh trai|nha truong|\btruong) .*\bdat \d+|\bdat \d+ (?:suat|phan|ban|hop|coc|thung) .*(?:mua (?:ho|giup)|ung|bo doi|don vi)|luong kho/,
   ],
-  ['malware', /\bvirus\b|ma doc|dieu khien tu xa/],
+  ['malware', /\bvirus\b|ma doc|dieu khien tu xa|microsoft support/],
   ['buyer', /\bcourier\b/],
   [
     'romance',
-    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|quan doi my|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
+    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|(?:quan doi|linh) my\b|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
   ],
   [
     'debt',
-    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|(?:thu hoi|doi) no\b|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
+    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|(?:accidentally|mistakenly) (?:sent|paid)|(?:thu hoi|doi) no\b|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
   ],
   [
     'hospital',
@@ -75,7 +75,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'ticket',
-    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
+    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve (?:may bay|tau|xe))|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
   ],
   [
     'abroad',
@@ -174,6 +174,10 @@ function relatedScam(sign: MessageSign, words: string, quote?: SignQuote): Relat
     const topic = topicOf(words);
     if (topic !== undefined && OFFICES.has(topic)) {
       return topic;
+    }
+    // "Em là nhân viên Samsung" is a company, not the police.
+    if (/nhan vien|microsoft|apple|windows/.test(words)) {
+      return undefined;
     }
   }
   return (RELATED_SCAM as Partial<Record<MessageSign, RelatedScamId>>)[sign];

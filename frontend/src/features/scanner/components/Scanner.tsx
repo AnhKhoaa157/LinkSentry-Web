@@ -13,6 +13,7 @@ import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
+import { AskFamily } from '@/features/family/AskFamily';
 import { CallFamily } from '@/features/family/CallFamily';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
@@ -343,6 +344,9 @@ export function Scanner() {
         <MessagePhones phones={messagePhones} />
         {/* A score comes with the same button. */}
         {response === null ? <CallFamily /> : null}
+        {signs.length > 0 ? (
+          <AskFamily signs={signs} story={signs.map((sign) => stories[sign]).find(Boolean)} />
+        ) : null}
         {mentioned}
       </>
     ) : null;

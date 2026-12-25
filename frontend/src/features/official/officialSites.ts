@@ -299,6 +299,28 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     words: 'longchau',
   },
   {
+    id: 'vietlott',
+    name: 'Vietlott',
+    group: 'shop',
+    domains: ['vietlott.vn'],
+    words: '',
+  },
+  { id: 'ninjavan', name: 'Ninja Van', group: 'shop', domains: ['ninjavan.co'], words: '' },
+  {
+    id: 'xanhsm',
+    name: 'Xanh SM',
+    group: 'shop',
+    domains: ['xanhsm.com', 'greensm.com'],
+    words: 'greensm',
+  },
+  {
+    id: 'samsung',
+    name: 'Samsung',
+    group: 'online',
+    domains: ['samsung.com', 'samsungcareers.com.vn'],
+    words: '',
+  },
+  {
     id: 'chinhphu',
     name: 'Cổng thông tin Chính phủ',
     group: 'gov',

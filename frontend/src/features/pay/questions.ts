@@ -22,7 +22,7 @@ export const PAY_QUESTIONS: readonly Question[] = [
     copy: {
       vi: {
         text: 'Họ dặn đừng nói với ai, kể cả người nhà hay ngân hàng.',
-        advice: 'Hãy kể ngay cho một người bạn tin. Việc đàng hoàng không cần giấu người nhà.',
+        advice: 'Hãy Hãy kể ngay cho người mình tin tưởng. Việc đàng hoàng không cần giấu người nhà.',
       },
       en: {
         text: 'They told me not to tell anyone, not even my family or my bank.',

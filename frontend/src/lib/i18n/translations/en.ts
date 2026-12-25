@@ -626,6 +626,15 @@ export const en = {
   'family.problem.number':
     'This number does not look right. Enter a mobile number, or a landline with its area code.',
   'family.ask': 'Not sure? Call somebody you trust first. Scammers often say to tell nobody.',
+  'family.send': 'Ask family by message',
+  'family.sendNote': 'Only the points to look at are sent, not the message or its links.',
+  'family.copied': 'Question copied. Paste it into a message.',
+  'family.failed': 'Could not copy the question.',
+  'family.message.start':
+    'I got a strange message. Can you tell me if I should trust it? LinkSentry saw this in it:',
+  'family.message.story': 'About a scam like this: {url}',
+  'family.message.end':
+    'Genuine messages sometimes have these points too, so I am asking before I do anything.',
   'family.call': 'Call {name}',
   'family.offer': 'Save the number of somebody to ask when you are not sure',
   'prepare.link': 'Set up a few things that make scams harder',
