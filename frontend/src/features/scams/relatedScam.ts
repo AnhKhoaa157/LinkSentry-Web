@@ -38,6 +38,11 @@ export const RELATED_BY_TOPIC = [
     'account',
     /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
   ],
+  ['cash', /doi tien (?:moi|le|li xi|tet)|tien moi li xi|tien gia\b|(?:new|crisp) (?:bank ?)?notes/],
+  [
+    'charity',
+    /tu thien|quyen gop|keu goi giup|tam long|ung ho (?:be|chau|dong bao|ba con|gia dinh|hoan canh|nguoi dan)|\bcharity\b|\bdonat(?:e|ion)s?\b/,
+  ],
   [
     'benefit',
     /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem xa hoi|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
@@ -45,6 +50,10 @@ export const RELATED_BY_TOPIC = [
   [
     'loan',
     /khoan vay|(?:cho|ho so|duyet|goi) vay|(?:cho|duoc) (?:[a-z]+ )?vay (?:lien|ngay)|vay (?:nhanh|online|tin chap|tien mat)|chung minh thu nhap|giai ngan|no xau|\bloan\b/,
+  ],
+  [
+    'order',
+    /(?:bo doi|don vi|doanh trai|nha truong|\btruong) .*\bdat \d+|\bdat \d+ (?:suat|phan|ban|hop|coc|thung) .*(?:mua (?:ho|giup)|ung|bo doi|don vi)|luong kho/,
   ],
   ['malware', /\bvirus\b|ma doc|dieu khien tu xa/],
   ['romance', /quan doi my|\bly hon\b|\bco don\b/],
@@ -65,23 +74,38 @@ export const RELATED_BY_TOPIC = [
     /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|flight|hotel/,
   ],
   [
+    'rent',
+    /phong tro|nha tro|(?:thue|xem|giu) (?:phong|nha|can ho)\b|chu nha\b|\blandlord\b|\brent(?:al)?\b|apartment/,
+  ],
+  [
     'invest',
-    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
+    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|(?<!(?:hoan|tra|gui|chuyen|ck|nap) )lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
   ],
   [
     'delivery',
     /shipper|phi ship|buu (?:kien|pham)|(?:kien|don) hang|hoi vien|thong quan|hai quan giu|parcel|package|redelivery/,
   ],
   ['sim', /\bsim\b|thue bao|nha mang|cat lien lac|goi cuoc/],
-  ['utility', /(?:tien|cat|hoa don) (?:dien|nuoc)(?! (?:thoai|ngoai))|dien luc|cap nuoc/],
+  [
+    'utility',
+    /(?:tien|cat|hoa don) (?:dien|nuoc)(?! (?:thoai|ngoai))|dien luc|cap nuoc|electricity|power bill/,
+  ],
   [
     'police',
-    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|vneid|rua tien|ma tuy|police|arrest|tax office/,
+    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|phat nguoi|\bcsgt\b|vneid|rua tien|ma tuy|police|arrest|tax office/,
   ],
   ['vote', /binh chon|\bvote\b/],
   [
+    'page',
+    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support)|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
+  ],
+  [
+    'boss',
+    /\bsep\b|giam doc|lanh dao|ke toan|the cao|the (?:viettel|vinaphone|mobifone|garena)|(?:sang|doi|so) (?:so )?tai khoan moi|doi (?:so tai khoan|ngan hang)|(?:boss|meeting) .*gift cards?|gift cards? .*(?:boss|meeting)|truong phong|\bceo\b|\binvoices?\b|account (?:has )?changed|new account number/,
+  ],
+  [
     'relative',
-    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\bsep\b|giam doc|\b(?:mom|mum|dad)\b/,
+    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\b(?:mom|mum|dad)\b/,
   ],
   [
     'bank',
@@ -97,13 +121,39 @@ export type RelatedScamId =
 
 export type RelatedScams = Partial<Record<MessageSign, RelatedScamId>>;
 
-function relatedScam(sign: MessageSign, quote?: SignQuote): RelatedScamId | undefined {
+const POLICE = /cong an|canh sat|dieu tra|vu an|toa an|rua tien|ma tuy|police|criminal/;
+
+/** The stories, besides the police, in which someone speaks for an office. */
+const OFFICES: ReadonlySet<RelatedScamId> = new Set(['sim', 'utility', 'bank', 'benefit', 'delivery']);
+
+/** Lower case, no accents, one space between words. */
+function plainWords(message: string): string {
+  return message
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replaceAll('đ', 'd')
+    .replace(/[^a-z\d]+/g, ' ');
+}
+
+function topicOf(words: string): RelatedScamId | undefined {
+  return RELATED_BY_TOPIC.find(([, about]) => about.test(words))?.[0];
+}
+
+function relatedScam(sign: MessageSign, words: string, quote?: SignQuote): RelatedScamId | undefined {
   if (quote !== undefined) {
     // "cháu là cán bộ | điện lực": the office often stands right after what gave it away.
     const said = `${quote.words} ${quote.after.split(' ').slice(0, 3).join(' ')}`.normalize('NFC');
-    const byWords = RELATED_BY_WORDS.find(([of, words]) => of === sign && words.test(said));
+    const byWords = RELATED_BY_WORDS.find(([of, office]) => of === sign && office.test(said));
     if (byWords !== undefined) {
       return byWords[2];
+    }
+  }
+  if (sign === 'official' && !POLICE.test(words)) {
+    // "SIM của anh sẽ bị khóa, gặp nhân viên": what it is about tells the office.
+    const topic = topicOf(words);
+    if (topic !== undefined && OFFICES.has(topic)) {
+      return topic;
     }
   }
   return (RELATED_SCAM as Partial<Record<MessageSign, RelatedScamId>>)[sign];
@@ -129,24 +179,19 @@ export function relatedScams(
   quotes: SignQuotes,
   message: string,
 ): RelatedScams {
+  const words = plainWords(message);
   const stories: RelatedScams = {};
   for (const sign of signs) {
-    const story = relatedScam(sign, quotes[sign]);
+    const story = relatedScam(sign, words, quotes[sign]);
     if (story !== undefined) {
       stories[sign] = story;
     }
   }
   const [first] = signs;
   if (first !== undefined && Object.keys(stories).length === 0) {
-    const words = message
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replaceAll('đ', 'd')
-      .replace(/[^a-z\d]+/g, ' ');
-    const topic = RELATED_BY_TOPIC.find(([, about]) => about.test(words));
+    const topic = topicOf(words);
     if (topic !== undefined) {
-      stories[first] = topic[0];
+      stories[first] = topic;
     }
   }
   return stories;

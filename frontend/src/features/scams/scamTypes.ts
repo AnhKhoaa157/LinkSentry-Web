@@ -209,6 +209,40 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'boss',
+    group: 'posing',
+    sample:
+      'Anh đang họp với đối tác, em chuyển gấp giúp anh 45 triệu vào tài khoản này để kịp ký hợp đồng. Chuyện này khoan nói với phòng kế toán nhé.',
+    copy: {
+      vi: {
+        title: 'Giả sếp, đối tác đổi số tài khoản',
+        story:
+          'Tài khoản Zalo mang tên và ảnh của sếp nhờ chuyển tiền gấp hoặc mua thẻ cào. Hoặc email của đối tác, trường học báo từ nay đổi số tài khoản nhận tiền.',
+        signs: [
+          'Nhắn từ tài khoản mới kết bạn, hoặc bỗng nói khác ngày thường.',
+          'Bận họp nên không nghe máy, giục làm ngay và dặn đừng nói với ai.',
+          'Số tài khoản mới, đứng tên một người lạ.',
+          'Địa chỉ email chỉ sai vài ký tự so với địa chỉ quen.',
+        ],
+        advice:
+          'Gọi cho người đó bằng số bạn đã lưu, hoặc gặp tận mặt, trước khi chuyển. Đổi số tài khoản thì luôn phải hỏi lại.',
+      },
+      en: {
+        title: 'Fake boss, or a partner’s “new” account number',
+        story:
+          'A chat account with the name and photo of your boss asks for an urgent transfer or for gift cards. Or an e-mail from a partner or a school says that payments now go to a new account.',
+        signs: [
+          'It writes from an account that befriended you only now, or suddenly sounds different.',
+          'Too busy in a meeting to answer a call, in a hurry, and you are to tell nobody.',
+          'A new account number in the name of a stranger.',
+          'An e-mail address a few letters off the one you know.',
+        ],
+        advice:
+          'Call the person on the number you already have, or ask face to face, before you pay. Always check a changed account number.',
+      },
+    },
+  },
+  {
     id: 'prize',
     group: 'money',
     sample:
@@ -294,6 +328,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'They say you typed a wrong account number, so the money is locked.',
         ],
         advice: 'A real lender takes no fee before paying out. Never send your ID card to a stranger.',
+      },
+    },
+  },
+  {
+    id: 'cash',
+    group: 'money',
+    sample:
+      'Nhận đổi tiền mới lì xì Tết, phí chỉ 3%, giao tận nhà. Anh chị chuyển khoản cọc trước 50% em giữ seri đẹp cho.',
+    copy: {
+      vi: {
+        title: 'Đổi tiền mới, tiền lì xì qua mạng',
+        story:
+          'Gần Tết, nhiều trang mời đổi tiền mới, tiền lẻ, tờ tiền lạ để lì xì. Bạn chuyển cọc rồi bị chặn, nhận thiếu tiền, hoặc nhận phải tiền giả.',
+        signs: [
+          'Phí thấp, giao tận nhà, nhưng phải chuyển tiền trước.',
+          'Chỉ liên lạc qua mạng xã hội, không có địa chỉ.',
+          'Rao bán “tiền giống thật” hoặc tỷ lệ đổi có lời.',
+        ],
+        advice:
+          'Hãy đổi tiền ở ngân hàng. Đổi tiền ăn chênh lệch là trái quy định, và người mua tiền giả cũng phạm luật.',
+      },
+      en: {
+        title: 'New banknotes for Tet, bought online',
+        story:
+          'Before Tet, many pages offer crisp notes, small change or unusual notes for lucky money. You pay a deposit and are blocked, get less than agreed, or are handed fake notes.',
+        signs: [
+          'A low fee and home delivery, but you pay first.',
+          'Reachable only through social media, with no address.',
+          '“Notes just like real ones”, or an exchange that leaves you with more than you gave.',
+        ],
+        advice:
+          'Change money at a bank. Trading notes for a profit breaks the rules, and buying fake ones is a crime too.',
       },
     },
   },
@@ -458,6 +524,37 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'rent',
+    group: 'trade',
+    sample:
+      'Phòng trọ full nội thất ngay trung tâm chỉ 1tr8, đang có nhiều người hỏi. Em chuyển khoản cọc 1 triệu giữ phòng, chiều anh dẫn đi xem.',
+    copy: {
+      vi: {
+        title: 'Phòng trọ giá rẻ, đòi cọc trước',
+        story:
+          'Tin đăng có ảnh đẹp, giá rẻ hơn hẳn quanh đó. Người đăng giục chuyển tiền giữ chỗ rồi chặn bạn, hoặc thuê một căn nhà rồi giả làm chủ, nhận cọc của nhiều người.',
+        signs: [
+          'Giá rẻ bất thường so với khu đó.',
+          'Đòi cọc trước khi cho xem phòng, vì “đang có nhiều người hỏi”.',
+          'Tránh cho xem giấy tờ nhà hoặc giấy ủy quyền.',
+        ],
+        advice: 'Đến xem phòng, gặp chủ nhà và xem giấy tờ rồi mới đặt cọc. Lấy giấy nhận cọc có chữ ký.',
+      },
+      en: {
+        title: 'A cheap room, deposit first',
+        story:
+          'A listing has lovely pictures and a price far below the area. The poster rushes you to pay to hold it and then blocks you, or rents one house, plays the owner and takes deposits from many people.',
+        signs: [
+          'A price too low for the area.',
+          'A deposit before you may see the room, because “many people are asking”.',
+          'They avoid showing papers for the house or a letter of authority.',
+        ],
+        advice:
+          'See the room, meet the owner and look at the papers before you pay a deposit. Get a signed receipt.',
+      },
+    },
+  },
+  {
     id: 'romance',
     group: 'online',
     sample:
@@ -552,6 +649,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'order',
+    group: 'trade',
+    sample:
+      'Anh bên đơn vị bộ đội, đặt 100 suất cơm cho chiều mai. Tiện em mua giúp anh 20 thùng lương khô chỗ này, em chuyển tiền trước, mai anh thanh toán một lần.',
+    copy: {
+      vi: {
+        title: 'Giả bộ đội, trường học đặt hàng lớn',
+        story:
+          'Quán ăn, cửa hàng nhận đơn rất lớn từ người xưng là bộ đội, công an hoặc nhà trường. Sau đó họ nhờ mua hộ món khác ở một “chỗ quen” và chuyển tiền trước. Chỗ quen đó cũng là của họ.',
+        signs: [
+          'Đơn lớn, hứa thanh toán một lần, không chịu đặt cọc cho bạn.',
+          'Nhờ mua hộ một mặt hàng quán bạn không bán.',
+          'Gửi ảnh giấy tờ, con dấu hoặc ảnh chuyển khoản để làm tin.',
+        ],
+        advice:
+          'Không ứng tiền mua hộ. Gọi đơn vị hoặc trường đó bằng số bạn tự tìm, và nhận cọc vào tài khoản rồi mới làm hàng.',
+      },
+      en: {
+        title: 'Fake army or school with a big order',
+        story:
+          'A food stall or shop gets a very large order from someone who claims to be with the army, the police or a school. Then they ask you to buy something else from a “supplier” and pay first. That supplier is them too.',
+        signs: [
+          'A big order, to be paid all at once later, and no deposit for you.',
+          'A request to buy goods that you do not sell.',
+          'Pictures of papers, stamps or a transfer to win your trust.',
+        ],
+        advice:
+          'Do not pay for goods on their behalf. Call the unit or school on a number you find yourself, and wait for a deposit in your account before you start.',
+      },
+    },
+  },
+  {
     id: 'vote',
     group: 'online',
     sample:
@@ -580,6 +709,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
           'A friend who suddenly does not sound like themselves.',
         ],
         advice: 'Call that person. Do not sign in, and never read a verification code to anyone.',
+      },
+    },
+  },
+  {
+    id: 'page',
+    group: 'online',
+    sample:
+      'Trang Facebook của bạn vi phạm bản quyền và sẽ bị vô hiệu hóa trong 24 giờ. Gửi kháng nghị tại https://khang-nghi-trang.top/gui rồi đăng nhập để giữ trang.',
+    copy: {
+      vi: {
+        title: 'Dọa khóa Facebook, email, Netflix',
+        story:
+          'Tin hoặc email mượn tên Facebook, Apple, Google hay Netflix báo bạn vi phạm bản quyền, có người lạ đăng nhập, hoặc gói đã hết hạn. Link dẫn tới một trang giả để lấy mật khẩu, mã xác nhận hoặc số thẻ.',
+        signs: [
+          'Dọa khóa hoặc xóa tài khoản trong 24 giờ.',
+          'Người gửi là một trang hay tài khoản thường, dù tên có chữ “Support”.',
+          'Đòi mật khẩu, mã xác nhận hoặc số thẻ để “kháng nghị”.',
+        ],
+        advice:
+          'Đừng bấm link. Tự mở ứng dụng và xem mục thông báo trong đó: nếu có chuyện thật, bạn sẽ thấy ở đấy.',
+      },
+      en: {
+        title: 'Threats to close your Facebook, e-mail or Netflix',
+        story:
+          'A message in the name of Facebook, Apple, Google or Netflix says that you broke a copyright, that a stranger signed in, or that your plan expired. The link opens a fake page that takes your password, code or card number.',
+        signs: [
+          'A threat to close or delete the account within 24 hours.',
+          'The sender is an ordinary page or account, even with “Support” in its name.',
+          'A password, code or card number is needed to “appeal”.',
+        ],
+        advice:
+          'Do not tap the link. Open the app yourself and look at its notifications: a real problem will be shown there.',
       },
     },
   },
@@ -776,6 +937,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
         ],
         advice:
           'Ask the HR office, the union or the ward directly. Receiving money takes an account number only, never a password or an OTP.',
+      },
+    },
+  },
+  {
+    id: 'charity',
+    group: 'posing',
+    sample:
+      'Bé Bi 3 tuổi cần mổ tim gấp mà gia đình không còn tiền. Mọi người chuyển khoản ủng hộ bé vào số tài khoản này, bao nhiêu cũng quý.',
+    copy: {
+      vi: {
+        title: 'Kêu gọi từ thiện giả',
+        story:
+          'Sau bão lũ hoặc một ca bệnh thương tâm, kẻ gian lập trang giả của hội từ thiện, hoặc chép lại ảnh và câu chuyện có thật rồi thay bằng số tài khoản của mình.',
+        signs: [
+          'Tiền vào tài khoản cá nhân của một người lạ.',
+          'Trang mới lập, hoặc nhiều lượt thích mà ít bình luận.',
+          'Không có tên bệnh viện, địa phương hay người để hỏi lại.',
+        ],
+        advice:
+          'Ủng hộ qua trang chính thức của tổ chức mà bạn tự tìm. Với một ca bệnh, hãy gọi bệnh viện hoặc địa phương để hỏi trước.',
+      },
+      en: {
+        title: 'Fake charity appeals',
+        story:
+          'After a storm or a heartbreaking illness, scammers set up a page that copies a charity, or repost real pictures and a real story with their own account number.',
+        signs: [
+          'The money goes to the personal account of a stranger.',
+          'The page is new, or has many likes and few comments.',
+          'No hospital, place or person that you could ask.',
+        ],
+        advice:
+          'Give through the official website of the charity, found by yourself. For a sick person, call the hospital or the local office first.',
       },
     },
   },

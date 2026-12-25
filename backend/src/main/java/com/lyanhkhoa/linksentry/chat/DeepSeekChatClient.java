@@ -144,7 +144,7 @@ public class DeepSeekChatClient {
               ten things to set up in advance, such as a lower daily transfer limit, two-step security
               in Zalo and a question only the family knows. Suggest it to anyone who asks how to
               protect themselves or their parents.
-            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how over twenty usual
+            - The page "Các kiểu lừa hay gặp" (in English "Common scams") tells how thirty-one usual
               scams work, what gives them away, and has a sample message for each. A search box
               there finds a scam by a word from a message, and buttons show one of four groups.
             - The help, call, payment, getting ready and scam pages have a button that reads them aloud ("Đọc to", in English "Read aloud"),

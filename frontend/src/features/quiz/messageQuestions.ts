@@ -279,6 +279,116 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'bossTransfer',
+    scam: 'boss',
+    copy: {
+      vi: {
+        text: 'Anh Hưng giám đốc đây, Zalo mới của anh. Anh đang họp, em chuyển gấp 45 triệu vào số này giúp anh, đừng nói với phòng kế toán.',
+        why: 'Tài khoản mới, đang họp nên không nghe máy, lại dặn giấu người khác. Hãy gọi số cũ của giám đốc trước.',
+      },
+      en: {
+        text: 'This is your director on a new account. I am in a meeting, please send 2,000 dollars to this number now and do not tell accounting.',
+        why: 'A new account, too busy for a call, and an order to keep it quiet. Call the director on the old number first.',
+      },
+    },
+  },
+  {
+    id: 'newAccount',
+    scam: 'boss',
+    copy: {
+      vi: {
+        text: 'Kính gửi quý khách, công ty chúng tôi vừa đổi ngân hàng. Từ hôm nay quý khách thanh toán hóa đơn vào số tài khoản mới dưới đây.',
+        why: 'Đổi số tài khoản qua email là chiêu hay gặp. Hãy gọi đối tác bằng số cũ để hỏi lại rồi mới chuyển.',
+      },
+      en: {
+        text: 'Dear customer, we have changed banks. From today please pay our invoices to the new account number below.',
+        why: 'A changed account number by e-mail is a common trick. Call the partner on the number you know before you pay.',
+      },
+    },
+  },
+  {
+    id: 'roomDeposit',
+    scam: 'rent',
+    copy: {
+      vi: {
+        text: 'Phòng còn đúng một căn, nhiều bạn hỏi lắm. Em cọc trước 1 triệu giữ chỗ đi, cuối tuần chị mới rảnh dẫn đi xem.',
+        why: 'Đòi cọc khi bạn chưa thấy phòng. Hãy xem phòng, gặp chủ nhà và xem giấy tờ trước.',
+      },
+      en: {
+        text: 'One room left and many people are asking. Pay a 50 dollar deposit to hold it, I can only show it at the weekend.',
+        why: 'It asks for a deposit before you have seen the room. See it, meet the owner and look at the papers first.',
+      },
+    },
+  },
+  {
+    id: 'newNotes',
+    scam: 'cash',
+    copy: {
+      vi: {
+        text: 'Đổi tiền mới lì xì, phí 3%, giao tận nhà. Chuyển khoản trước 100% là chiều có tiền nha chị.',
+        why: 'Phải trả trước cho người bạn không biết ở đâu, rồi có thể không nhận được gì hoặc nhận tiền giả. Hãy đổi ở ngân hàng.',
+      },
+      en: {
+        text: 'Crisp notes for lucky money, 3 percent fee, home delivery. Send the money first and you get them this afternoon.',
+        why: 'You pay first to someone you cannot find again, and may get nothing or fake notes. Change money at a bank.',
+      },
+    },
+  },
+  {
+    id: 'pageAppeal',
+    scam: 'page',
+    copy: {
+      vi: {
+        text: 'Trang của bạn bị báo cáo vi phạm bản quyền và sẽ bị xóa sau 24 giờ. Kháng nghị tại https://ho-tro-trang.top/gui và nhập mật khẩu để xác minh.',
+        why: 'Vừa dọa xóa trong 24 giờ vừa đòi mật khẩu. Hãy tự mở ứng dụng và xem mục thông báo ở đó.',
+      },
+      en: {
+        text: 'Your page was reported for copyright and will be deleted in 24 hours. Appeal at https://page-help-center.top/form and enter your password to verify.',
+        why: 'It threatens to delete the page in 24 hours and asks for your password. Open the app yourself and look at its notifications.',
+      },
+    },
+  },
+  {
+    id: 'bigOrder',
+    scam: 'order',
+    copy: {
+      vi: {
+        text: 'Anh bên trường quân sự, đặt em 120 suất cơm trưa mai. Em ứng tiền mua hộ anh 10 thùng rượu ở chỗ này nhé, mai anh trả luôn một lần.',
+        why: 'Đơn lớn chỉ là mồi. Tiền bạn ứng mua hộ sẽ vào túi họ. Hãy gọi hỏi trường và đòi cọc trước.',
+      },
+      en: {
+        text: 'I am with the army school and order 120 lunches for tomorrow. Please pay for 10 cases of wine from this supplier for me, I will pay for everything at once.',
+        why: 'The big order is the bait: what you pay the supplier goes to them. Call the school yourself and ask for a deposit first.',
+      },
+    },
+  },
+  {
+    id: 'roomVisit',
+    copy: {
+      vi: {
+        text: 'Phòng còn trống nha em. Chiều nay em ghé xem, ưng thì mình bàn hợp đồng sau cũng được.',
+        why: 'Mời xem phòng trước, chưa đòi tiền. Tới nơi bạn vẫn nên xem giấy tờ nhà trước khi cọc.',
+      },
+      en: {
+        text: 'The room is still free. Come and see it this afternoon, and if you like it we can talk about the contract then.',
+        why: 'It invites you to look first and asks for no money yet. Still look at the papers of the house before you pay.',
+      },
+    },
+  },
+  {
+    id: 'meetingMoved',
+    copy: {
+      vi: {
+        text: 'Sáng mai sếp bận nên mình dời họp sang 2 giờ chiều, phòng cũ nha mọi người.',
+        why: 'Chỉ báo dời giờ họp, không đòi gì cả.',
+      },
+      en: {
+        text: 'The boss is busy tomorrow morning, so we meet at 2 pm instead, same room, everyone.',
+        why: 'It only says that the meeting has moved and asks for nothing.',
+      },
+    },
+  },
+  {
     id: 'lunch',
     copy: {
       vi: {

@@ -26,6 +26,7 @@ describe('RELATED_SCAM', () => {
     ['Cháu là cán bộ điện lực, nhà mình đang nợ cước', 'utility'],
     ['Em là nhân viên ngân hàng Techcombank gọi hỗ trợ anh chị', 'bank'],
     ['Em gọi từ bên nhà mạng Viettel, sim của mình sắp bị khóa', 'sim'],
+    ['Sim của anh sẽ bị khóa 2 chiều sau 2 tiếng do chưa chuẩn hóa, bấm phím 1 gặp nhân viên', 'sim'],
     ['Tôi là cán bộ điều tra, anh đến trụ sở công an làm việc', 'police'],
     ['Tôi là cán bộ công an phường, anh ra ngân hàng rút hết tiền', 'police'],
   ])('leads from "%s" to the story of that office', (message, story) => {
@@ -45,13 +46,26 @@ describe('RELATED_SCAM', () => {
     ['Vingroup mở quỹ đầu tư lãi 5% mỗi ngày, góp từ 2 triệu, rút bất cứ lúc nào', { easyMoney: 'invest' }],
     ['Hồ sơ vay của anh đã duyệt, anh nộp 10 phần trăm để bên em sửa', { pay: 'loan' }],
     ['Anh ơi em kẹt tiền quá, cho em mượn 3 triệu, chiều em gửi lại liền', { pay: 'relative' }],
+    ['Trường báo học phí kỳ 2 chuyển sang tài khoản mới, phụ huynh chuyển trước thứ 6', { pay: 'boss' }],
+    ['Sếp đang họp, em mua giúp anh 5 thẻ Viettel 500 nghìn rồi chụp mã gửi anh', { pay: 'boss' }],
+    ['Nhà trọ còn 1 phòng duy nhất, gửi cọc 1 triệu là giữ', { pay: 'rent' }],
+    [
+      'Bưu phẩm quốc tế của bạn chưa nộp thuế nhập khẩu 58.000đ, thanh toán để tránh bị trả về',
+      { pay: 'delivery' },
+    ],
+    ['Đổi tiền mới lì xì Tết phí 3%, chuyển trước nhận tiền tại nhà', { pay: 'cash' }],
+    ['Quỹ từ thiện bé An mổ tim cần gấp 80 triệu, mọi người ủng hộ về số tài khoản này', { pay: 'charity' }],
+    ['Chị đặt 200 suất cơm cho đơn vị bộ đội, tiện em mua giúp chị 50 thùng lương khô', { pay: 'order' }],
+    ['Zalo của bạn sẽ bị khóa sau 24h, đăng nhập vào trang sau để xác minh', { threat: 'page' }],
+    ['Hóa đơn tiền nước hoàn lại 320.000đ, nhập số thẻ để nhận tiền', { secret: 'utility' }],
+    ['Your Netflix membership has expired, renew here to avoid losing access', { threat: 'page' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
     expect(storiesOf(message)).toEqual(stories);
   });
 
   it.each([
-    'Trường báo học phí kỳ 2 chuyển sang tài khoản mới, phụ huynh chuyển trước thứ 6',
+    'Tôi nhặt được giấy tờ của anh, anh cho tôi xin 500 nghìn tiền công rồi tôi gửi bưu điện trả',
     'Tối nay ăn cơm chưa em',
   ])('names no story for "%s"', (message) => {
     expect(storiesOf(message)).toEqual({});

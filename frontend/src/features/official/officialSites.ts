@@ -292,6 +292,13 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
   { id: 'cellphones', name: 'CellphoneS', group: 'shop', domains: ['cellphones.com.vn'], words: '' },
   { id: 'hoanghamobile', name: 'Hoàng Hà Mobile', group: 'shop', domains: ['hoanghamobile.com'], words: '' },
   {
+    id: 'longchau',
+    name: 'FPT Long Châu',
+    group: 'shop',
+    domains: ['nhathuoclongchau.com.vn'],
+    words: 'longchau',
+  },
+  {
     id: 'vinfast',
     name: 'VinFast',
     group: 'shop',
@@ -341,8 +348,8 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     id: 'facebook',
     name: 'Facebook',
     group: 'online',
-    domains: ['facebook.com', 'fb.com', 'facebook.net', 'fbcdn.net'],
-    words: '',
+    domains: ['facebook.com', 'fb.com', 'facebook.net', 'fbcdn.net', 'meta.com'],
+    words: 'meta',
   },
   {
     id: 'garena',

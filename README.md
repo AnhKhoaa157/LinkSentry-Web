@@ -37,8 +37,8 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
-| Common scams | Implemented | Over twenty usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
-| Official domains | Implemented | `/official`: the 122 names of the brand registry with their real domains and, for 39 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
+| Common scams | Implemented | Thirty-one usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
+| Official domains | Implemented | `/official`: the 123 names of the brand registry with their real domains and, for 40 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
 | Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
@@ -46,7 +46,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Read aloud | Implemented | The help, call, payment, getting ready, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 37, with a link to the story of the scam); runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 45, with a link to the story of the scam); runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 
@@ -429,7 +429,7 @@ The current registry is manually curated local data containing:
 | Bảo hiểm xã hội Việt Nam | `gov.vn` |
 | EVN | `evn.com.vn`, `evnspc.vn`, `evnhcmc.vn`, `evnhanoi.vn`, `npc.com.vn`, `cpc.vn` |
 | Zalo | `zalo.me`, `zalo.vn`, `zalo.ai` |
-| Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net` |
+| Facebook | `facebook.com`, `fb.com`, `facebook.net`, `fbcdn.net`, `meta.com` |
 | Garena | `garena.vn`, `garena.com`, `garena.sg`, `garena.co.id`, `garena.ph`, `garena.tw`, `napthe.vn`, `garenanow.com`, `freefiremobile.com` |
 | Lazada | `lazada.vn`, `lazada.com`, `lazada.sg`, `lazada.co.th`, `lazada.com.my`, `lazada.com.ph`, `lazada.co.id` |
 | Giao Hàng Tiết Kiệm | `ghtk.vn`, `giaohangtietkiem.vn` |
@@ -530,6 +530,7 @@ The current registry is manually curated local data containing:
 | DHL | `dhl.com`, `dhl.*`, `*.dhl`, `dpdhl.com`, `dhl-news.com`, `dhlexpress.nl`, `dhl24.com.pl` |
 | CellphoneS | `cellphones.com.vn` |
 | Hoàng Hà Mobile | `hoanghamobile.com` |
+| FPT Long Châu | `nhathuoclongchau.com.vn` |
 | VinFast | `vinfastauto.com`, `vinfast.vn`, `vinfast.com`, `vinfastauto.*` |
 | F88 | `f88.vn` |
 | Spotify | `spotify.com`, `spotify.*`, `spotify.net`, `spotify.dev`, `spotifycdn.com`, `spotifymail.com`, `spotify.link`, `spotify-landmark.com`, `byspotify.com`, `atspotify.com` |
@@ -538,7 +539,9 @@ The current registry is manually curated local data containing:
 
 `BRAND_DOMAIN_MISMATCH` matches exact host tokens split on `.` and `-`. If the registrable domain is official for any brand in the registry, the rule does not fire. Short tokens can collide with unrelated organisations of the same name, for example other companies called EVN or VIB. If a brand is not in the registry, the rule cannot detect it.
 
-`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
+`meta` alone is not a name of Facebook here, because `meta.vn` is a shop. The names that fake appeal pages use (`meta-appeal`, `meta-business`, `meta-support` and the like) are: on a public phishing list they cover some 850 hosts, and none of 991,000 popular ones.
+
+`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `longchau`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
 
 A few abbreviations (`roblox`, `instagram`, `whatsapp`, `paypal`, `icloud`) also count without a second sign when they are the whole registered name, alone or beside what a copied address adds, for example `roblox.mk`, `www-roblox.com` and `instagram-app.net`. On a public phishing list this finds 58 more names of 393,000; on 991,000 popular hosts it added only `roblox.vn` and `roblox.net`, which look like the brand's own and are left out by name.
 
@@ -734,7 +737,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.21.0"
+    "engineVersion": "0.22.0"
   }
 }
 ```
@@ -1053,7 +1056,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.21.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.22.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
