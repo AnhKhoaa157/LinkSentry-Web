@@ -416,7 +416,15 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     id: 'facebook',
     name: 'Facebook',
     group: 'online',
-    domains: ['facebook.com', 'fb.com', 'facebook.net', 'fbcdn.net', 'meta.com'],
+    domains: [
+      'facebook.com',
+      'fb.com',
+      'facebook.net',
+      'fbcdn.net',
+      'meta.com',
+      'facebookmail.com',
+      'metamail.com',
+    ],
     words: 'meta',
   },
   {
@@ -517,6 +525,13 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     words: 'telegramvn',
   },
   { id: 'instagram', name: 'Instagram', group: 'online', domains: ['instagram.com'], words: 'instagramvn' },
+  {
+    id: 'pubg',
+    name: 'PUBG Mobile',
+    group: 'online',
+    domains: ['pubgmobile.com', 'pubgm.zing.vn', 'pay.zing.vn', 'zing.vn', 'vnggames.com', 'pubg.com'],
+    words: 'pubgm pubg',
+  },
   { id: 'roblox', name: 'Roblox', group: 'online', domains: ['roblox.com'], words: 'robloxvn robux' },
   {
     id: 'whatsapp',
@@ -560,6 +575,7 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
       'microsoft.github.io',
       'microsoftonline-p.com',
       'microsoftonline-p.net',
+      'mcas.ms',
     ],
     words: 'microsoftonline office365 outlook hotmail',
   },

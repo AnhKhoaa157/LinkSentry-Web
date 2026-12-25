@@ -85,6 +85,24 @@ class BrandTest {
     }
 
     @Test
+    @DisplayName("rejects a malformed or repeated alias")
+    void rejectsInvalidAliases() {
+        for (List<String> aliases : List.of(List.of("FBook"), List.of("fb-ook"), List.of("fbook", "fbook"))) {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> new Brand(
+                            "facebook",
+                            "Facebook",
+                            List.of("facebook"),
+                            List.of(),
+                            List.of("facebook.com"),
+                            1,
+                            false,
+                            List.of(),
+                            aliases));
+        }
+    }
+
+    @Test
     @DisplayName("rejects an uppercase official domain")
     void rejectsUppercaseDomain() {
         assertThatIllegalArgumentException()

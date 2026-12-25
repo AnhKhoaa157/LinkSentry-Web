@@ -26,7 +26,7 @@ public final class FindingCopyLocalizer {
             Map.entry("EXCESSIVE_SUBDOMAINS", "Unusually deep subdomain structure"),
             Map.entry("EXCESSIVE_URL_LENGTH", "Link is unusually long"),
             Map.entry("IP_LITERAL_HOST", "Address uses a raw IP instead of a domain name"),
-            Map.entry("KNOWN_URL_SHORTENER", "Link uses a URL-shortening service"),
+            Map.entry("KNOWN_URL_SHORTENER", "Link goes through a shortening or forwarding service"),
             Map.entry("MISSING_HTTPS", "Connection is not encrypted"),
             Map.entry("PUNYCODE_HOST", "Domain name uses internationalised (Punycode) encoding"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "Address uses a private or special-use IP range"),
@@ -81,8 +81,8 @@ public final class FindingCopyLocalizer {
             Map.entry(
                     "KNOWN_URL_SHORTENER",
                     new FindingCopy(
-                            "Link rút gọn, chưa biết dẫn tới đâu",
-                            "Link này dùng dịch vụ rút gọn, nên chỉ khi mở ra mới biết nó dẫn tới đâu. Nhiều người dùng link rút gọn bình thường, nhưng nó cũng hay được dùng để giấu địa chỉ xấu. Hãy hỏi người gửi link đầy đủ.")),
+                            "Link rút gọn hoặc chuyển tiếp, chưa biết dẫn tới đâu",
+                            "Link này đi qua một dịch vụ rút gọn link hoặc mở ứng dụng, nên chỉ khi bấm vào mới biết nó dẫn tới đâu. Nhiều nơi dùng dịch vụ này một cách bình thường, nhưng nó cũng hay được dùng để giấu địa chỉ xấu. Hãy hỏi người gửi link đầy đủ.")),
             Map.entry(
                     "MISSING_HTTPS",
                     new FindingCopy(

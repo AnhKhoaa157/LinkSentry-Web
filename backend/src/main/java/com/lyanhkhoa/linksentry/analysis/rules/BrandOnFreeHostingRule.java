@@ -24,6 +24,7 @@ import java.util.stream.Stream;
  * <p>Others give each page a subdomain. {@link BrandDomainMismatchRule} finds a brand that stands
  * alone in it, and this rule one that is joined to other letters, as in
  * {@code accessoinstagramlogin.altervista.org}. That weighs less: a fan's blog is named this way too.
+ * As much counts a name of Facebook too ordinary to count elsewhere, as in {@code meta-kinor.pages.dev}.
  */
 public final class BrandOnFreeHostingRule implements AnalysisRule {
 
@@ -44,6 +45,14 @@ public final class BrandOnFreeHostingRule implements AnalysisRule {
 
     /** Part of other names: "alicloud", "multicloud", and the many pages about a Google product. */
     private static final Set<String> PART_OF_OTHER_NAMES = Set.of("icloud", "google");
+
+    /**
+     * Names of Facebook that must stand alone. "meta.vn" is a shop, but of 60,000 reported pages 679 are named
+     * "meta-" and some word on these hosts, and none of the 1,547 busy pages there is.
+     */
+    private static final Set<String> FACEBOOK_ALONE = Set.of("meta", "fb");
+
+    private static final String FACEBOOK = "facebook";
 
     /** Its pages carry the account's name, and companies publish their open source there. */
     private static final String GITHUB_PAGES = "github.io";
@@ -114,7 +123,9 @@ public final class BrandOnFreeHostingRule implements AnalysisRule {
                 .findFirst()
                 .map(domain -> host.substring(0, host.length() - domain.length()))
                 .flatMap(pageName -> registry.brands().stream()
-                        .filter(brand -> joinableNames(brand).anyMatch(pageName::contains))
+                        .filter(brand -> joinableNames(brand).anyMatch(pageName::contains)
+                                || (brand.id().equals(FACEBOOK)
+                                        && Stream.of(pageName.split("[.-]")).anyMatch(FACEBOOK_ALONE::contains)))
                         .findFirst())
                 .filter(brand -> strongerRules.stream().noneMatch(rule -> rule.analyze(url).isPresent()))
                 .map(brand -> finding(JOINED_SEVERITY, JOINED_POINTS, brand));

@@ -113,14 +113,19 @@ public final class BrandLookalikeRule implements AnalysisRule {
      * so these are the ones that a public list of reported pages holds and no busy host uses.
      */
     private static final Map<String, Set<String>> MISSPELT = Map.of(
-            "amazon", Set.of("amazom", "amaozn", "amaznon", "amazn", "amzon", "amazonn", "amozon", "anazon", "arnazon"),
+            "amazon",
+                    Set.of(
+                            "aamazon", "amanzon", "amaozn", "amaz0n", "amaz0on", "amazan", "amazn", "amaznn", "amazno",
+                            "amaznon", "amazo", "amazoama", "amazoazm", "amazoe", "amazom", "amazomn", "amazoneo",
+                            "amazonn", "amozon", "amzon", "anazon", "arnazon"),
             "apple", Set.of("lcloud", "icioud", "iclould"),
+            "bookingcom", Set.of("booklng"),
             "instagram", Set.of("lnstagram", "instagrarn"),
             "netflix", Set.of("netfilx", "netfiix", "netlfix"),
             "paypal", Set.of("paypai", "paypall"),
             "roblox", Set.of("robiox"),
             "telegram", Set.of("telegrm", "telegrarn"),
-            "whatsapp", Set.of("whatsap", "whatsaap", "whatsupp"));
+            "whatsapp", Set.of("whatsap", "whatsaap", "whatsappp", "whatssapp", "whatsupp"));
 
     /** A name that is two ordinary words when a hyphen parts it: "open-sea-swimming.com". */
     private static final String OPENSEA = "opensea";

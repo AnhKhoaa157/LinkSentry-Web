@@ -12,9 +12,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Flags links whose registrable domain belongs to a known URL-shortening service.
+ * Flags links whose registrable domain belongs to a service that shortens or forwards links.
  *
- * <p>A shortener is not inherently malicious, but it hides the true destination
+ * <p>Such a service is not inherently malicious, but it hides the true destination
  * from the visitor until after the link is followed, which is exactly the property
  * phishing campaigns exploit. The domain list is configuration, since shortener
  * services come and go and the list would otherwise go stale.
@@ -28,19 +28,20 @@ public final class KnownUrlShortenerRule implements AnalysisRule {
 
     private static final int POINTS = 10;
 
-    private static final String TITLE = "Link uses a URL-shortening service";
+    private static final String TITLE = "Link goes through a shortening or forwarding service";
 
     private static final String EXPLANATION =
-            "This address belongs to a link-shortening service, which hides the real "
-                    + "destination until the link is followed. Shorteners are widely used "
-                    + "legitimately, but the same property makes them a common tool for "
-                    + "disguising a malicious destination.";
+            "This address belongs to a service that shortens links or forwards them, "
+                    + "to an app for example, which hides the real destination until the "
+                    + "link is followed. Such services are widely used legitimately, but the "
+                    + "same property makes them a common tool for disguising a malicious "
+                    + "destination.";
 
     private final Set<String> shortenerDomains;
 
     /**
-     * @param shortenerDomains registrable domains of known shortening services, matched
-     *                         case-insensitively; must be non-empty
+     * @param shortenerDomains registrable domains of known services, matched case-insensitively;
+     *                         must be non-empty
      */
     public KnownUrlShortenerRule(List<String> shortenerDomains) {
         Objects.requireNonNull(shortenerDomains, "shortenerDomains");

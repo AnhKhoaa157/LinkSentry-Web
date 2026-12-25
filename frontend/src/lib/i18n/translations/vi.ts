@@ -851,7 +851,7 @@ export const vi: Record<TranslationKey, string> = {
   'history.rule.fakeGovernmentDomain': 'Bắt chước trang của cơ quan nhà nước',
   'history.rule.fakeVnDomainEnding': 'Chỉ trông như có đuôi .vn hoặc .com',
   'history.rule.ipLiteralHost': 'Link dùng dãy số thay cho tên miền',
-  'history.rule.knownUrlShortener': 'Link rút gọn, chưa biết dẫn tới đâu',
+  'history.rule.knownUrlShortener': 'Link rút gọn hoặc chuyển tiếp, chưa biết dẫn tới đâu',
   'history.rule.missingHttps': 'Kết nối không được mã hóa',
   'history.rule.oftenAbusedTld': 'Đuôi tên miền hay bị lạm dụng',
   'history.rule.punycodeHost': 'Tên miền có chữ cái lạ',

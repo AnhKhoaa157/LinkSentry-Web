@@ -48,6 +48,8 @@ public record RulesProperties(
      * @param freePageWords  words that are suspicious in the page name on a free website host
      * @param numberedNameWords parts of words that are suspicious in a registered name with a long number
      * @param namePhrases    hyphenated phrases that are suspicious in the registered name only
+     * @param requestWords   words of which one is suspicious between the hyphens of the registered name
+     * @param pairedRequestWords words of which two are suspicious there
      */
     public record SuspiciousKeywords(
             @NotEmpty List<@NotEmpty String> keywords,
@@ -55,15 +57,17 @@ public record RulesProperties(
             @NotEmpty List<@NotEmpty String> trustedDomains,
             @NotEmpty List<@NotEmpty String> freePageWords,
             @NotEmpty List<@NotEmpty String> numberedNameWords,
-            @NotEmpty List<@NotEmpty String> namePhrases) {}
+            @NotEmpty List<@NotEmpty String> namePhrases,
+            @NotEmpty List<@NotEmpty String> requestWords,
+            @NotEmpty List<@NotEmpty String> pairedRequestWords) {}
 
-    /** @param domains lowercase registrable domains of known URL-shortening services */
+    /** @param domains lowercase registrable domains of services that shorten or forward links */
     public record KnownUrlShorteners(@NotEmpty List<@NotEmpty String> domains) {}
 
     /** @param agencyTokens lowercase hostname tokens naming Vietnamese state bodies or services */
     public record FakeGovernmentDomain(@NotEmpty List<@NotEmpty String> agencyTokens) {}
 
-    /** @param tlds lowercase top-level domains, without the dot, that are often abused */
+    /** @param tlds lowercase domain endings, such as {@code top} or {@code my.id}, that are often abused */
     public record OftenAbusedTld(@NotEmpty List<@NotEmpty String> tlds) {}
 
     /**

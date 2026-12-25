@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Flags a top-level domain that is cheap to register and often abused.
+ * Flags a domain ending, such as {@code top} or {@code my.id}, that is cheap to register and often abused.
  *
  * <p>Many ordinary sites use these endings, so the points stay below the
  * {@code MODERATE} band: alone this finding cannot raise the risk level, it only
@@ -33,7 +33,7 @@ public final class OftenAbusedTldRule implements AnalysisRule {
 
     private final Set<String> tlds;
 
-    /** @param tlds lowercase top-level domains without the dot; must be non-empty */
+    /** @param tlds lowercase endings that names are registered under, without the first dot; must be non-empty */
     public OftenAbusedTldRule(Collection<String> tlds) {
         if (tlds.isEmpty()) {
             throw new IllegalArgumentException("tlds must not be empty");
@@ -50,9 +50,15 @@ public final class OftenAbusedTldRule implements AnalysisRule {
     public Optional<RuleFinding> analyze(NormalizedUrl url) {
         Objects.requireNonNull(url, "url");
         String domain = url.registrableDomain();
-        if (domain == null || !tlds.contains(domain.substring(domain.lastIndexOf('.') + 1))) {
+        if (domain == null || !hasAbusedEnding(domain)) {
             return Optional.empty();
         }
         return Optional.of(RuleFinding.of(RULE_ID, SEVERITY, POINTS, TITLE, EXPLANATION));
+    }
+
+    /** The list names "my.id" for "example.my.id", and "tk" for "example.com.tk" as well. */
+    private boolean hasAbusedEnding(String registrableDomain) {
+        return tlds.contains(registrableDomain.substring(registrableDomain.indexOf('.') + 1))
+                || tlds.contains(registrableDomain.substring(registrableDomain.lastIndexOf('.') + 1));
     }
 }
