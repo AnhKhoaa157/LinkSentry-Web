@@ -13,7 +13,9 @@ COPY gradle ./gradle
 RUN chmod +x gradlew && ./gradlew --no-daemon dependencies --quiet || true
 
 COPY src ./src
-RUN ./gradlew --no-daemon clean bootJar -x test
+# Maven Central sometimes answers "too many requests" to a shared address. What was downloaded
+# stays, so another try after a pause gets further.
+RUN for pause in 0 30 90; do sleep "$pause"; ./gradlew --no-daemon clean bootJar -x test && exit 0; done; exit 1
 # The AOT cache below needs plain jars on disk, not jars nested inside one jar.
 RUN cp build/libs/*.jar app.jar && java -Djarmode=tools -jar app.jar extract --destination app
 
