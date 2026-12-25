@@ -222,7 +222,7 @@ linksentry:
       free-page-words: login,logins,signin,sign-in,logon,verify,verified,verification,account,accounts,secure,confirm,appeal,appeals,violation,violations,restriction,restrictions,restricted,copyright,blue-badge,webmail,mailbox,recovery,suspended,suspension,unlock,refund,airdrop,giveaway,billing,banking,claim
       # Phrases that genuine organisations use too, but in a subdomain, as in
       # binhchon.example.vn. In the registered name itself they are bait.
-      name-phrases: nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship
+      name-phrases: nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship,cap-nhat-cccd,cap-nhat-can-cuoc,cap-nhat-tai-khoan,cap-nhat-thong-tin,cap-nhat-sinh-trac,giao-lai-hang,huy-giao-dich,nang-hang-the-tin,bao-mat-tai-khoan,bao-mat-ngan-hang,nhan-luong-huu,chi-tra-luong-huu,quyen-gop-bao-lu,nhan-ho-tro
       # Read anywhere in a registered name that also has five digits in a row.
       numbered-name-words: support,help,review,protec,safety,secur,account,business,confirm,verif,complian,appeal,recover,information,invoice,payment,page,login,market,item,offer,delivery,booking,checkin,transaction,refund,identity,copyright,contact,violation,update,case,ticket,order,hotro,xacnhan,xacminh,kiemtra,thongbao,khieunai,xetduyet,dinhdanh
     known-url-shorteners:

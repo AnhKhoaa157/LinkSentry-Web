@@ -336,3 +336,6 @@ game-skin|https://lienquan-tangskin.com/|BRAND_DOMAIN_MISMATCH
 microsoft-own-other-name|https://login.microsoftonline-p.com/|
 steam-own-files|https://client-update.steamstatic.com/|
 apple-word-alone|https://apple-orchard.example/|
+update-id-card|https://capnhat-cccd.com/|SUSPICIOUS_KEYWORDS
+cancel-transfer|https://huy-giaodich.com/|SUSPICIOUS_KEYWORDS
+update-word-alone|https://capnhattintuc.example/|
