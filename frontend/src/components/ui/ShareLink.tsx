@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useLocale } from '@/lib/i18n/useLocale';
+import { shareOrCopy } from '@/lib/shareOrCopy';
 
 /** Sends the address of one part of the site to someone who may need it: the phone's share sheet, or else the address copied. */
 export function ShareLink({ path, title }: { readonly path: string; readonly title: string }) {
@@ -9,23 +10,8 @@ export function ShareLink({ path, title }: { readonly path: string; readonly tit
 
   async function share() {
     const url = `${window.location.origin}${path}`;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch (error) {
-        // Closing the share sheet is a choice, not a failure.
-        if (error instanceof DOMException && error.name === 'AbortError') {
-          return;
-        }
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus('copied');
-    } catch {
-      setStatus('failed');
-    }
+    const result = await shareOrCopy({ title, url }, url);
+    setStatus(result === 'shared' ? null : result);
   }
 
   return (
