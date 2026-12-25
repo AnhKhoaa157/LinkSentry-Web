@@ -516,6 +516,22 @@ longchau-apex|official-apex|https://nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-subdomain|official-subdomain|https://www.nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-exact-mismatch|exact-mismatch|https://nhathuoclongchau.evil-nhathuoclongchau.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Long Châu;nhathuoclongchau.com.vn
 longchau-path-query-fragment|path-query-fragment-noop|https://example.com/nhathuoclongchau-info?ref=nhathuoclongchau#nhathuoclongchausection|false||0|LOW||
+vietlott-apex|official-apex|https://vietlott.vn/|false||0|LOW||
+vietlott-subdomain|official-subdomain|https://www.vietlott.vn/|false||0|LOW||
+vietlott-exact-mismatch|exact-mismatch|https://vietlott.evil-vietlott.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vietlott;vietlott.vn
+vietlott-path-query-fragment|path-query-fragment-noop|https://example.com/vietlott-info?ref=vietlott#vietlottsection|false||0|LOW||
+ninjavan-apex|official-apex|https://ninjavan.co/|false||0|LOW||
+ninjavan-subdomain|official-subdomain|https://www.ninjavan.co/|false||0|LOW||
+ninjavan-exact-mismatch|exact-mismatch|https://ninjavan.evil-ninjavan.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Ninja Van;ninjavan.co
+ninjavan-path-query-fragment|path-query-fragment-noop|https://example.com/ninjavan-info?ref=ninjavan#ninjavansection|false||0|LOW||
+xanhsm-apex|official-apex|https://xanhsm.com/|false||0|LOW||
+xanhsm-subdomain|official-subdomain|https://www.xanhsm.com/|false||0|LOW||
+xanhsm-exact-mismatch|exact-mismatch|https://xanhsm.evil-xanhsm.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Xanh SM;xanhsm.com;greensm.com
+xanhsm-path-query-fragment|path-query-fragment-noop|https://example.com/xanhsm-info?ref=xanhsm#xanhsmsection|false||0|LOW||
+samsung-apex|official-apex|https://samsung.com/|false||0|LOW||
+samsung-subdomain|official-subdomain|https://www.samsung.com/|false||0|LOW||
+samsung-exact-mismatch|exact-mismatch|https://samsungvn.evil-samsungvn.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Samsung;samsung.com;samsungcareers.com.vn
+samsung-path-query-fragment|path-query-fragment-noop|https://example.com/samsungvn-info?ref=samsungvn#samsungvnsection|false||0|LOW||
 chinhphu-apex|official-apex|https://chinhphu.vn/|false||0|LOW||
 chinhphu-subdomain|official-subdomain|https://www.chinhphu.vn/|false||0|LOW||
 chinhphu-exact-mismatch|exact-mismatch|https://chinhphu.evil-chinhphu.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Cổng thông tin Chính phủ;chinhphu.vn;baochinhphu.vn;cdnchinhphu.vn
