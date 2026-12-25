@@ -142,7 +142,7 @@ final class AnalyzerFixture {
             new Brand(
                     "sacombank",
                     "Sacombank",
-                    List.of("sacombank", "isacombank"),
+                    List.of("sacombank", "isacombank", "sacombankpay"),
                     List.of("stb"),
                     List.of("sacombank.com.vn", "isacombank.com.vn"),
                     1);
@@ -169,7 +169,7 @@ final class AnalyzerFixture {
                     List.of("evn", "evnspc", "evnhcmc", "evnhanoi", "evnnpc", "evncpc"),
                     List.of("evn.com.vn", "evnspc.vn", "evnhcmc.vn", "evnhanoi.vn", "npc.com.vn", "cpc.vn")),
             new Brand("zalo", "Zalo", List.of("zalo"), List.of("zalo.me", "zalo.vn", "zalo.ai")),
-            new Brand("facebook", "Facebook", List.of("facebook"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net")),
+            new Brand("facebook", "Facebook", List.of("facebook", "metaappeal", "metaforbusiness", "metabusiness", "businessmeta", "metasupport", "metaverified", "metapageappeal"), List.of("facebook.com", "fb.com", "facebook.net", "fbcdn.net", "meta.com")),
             new Brand("garena", "Garena", List.of("garena"), List.of("lienquan", "freefire"), List.of("garena.vn", "garena.com", "garena.sg", "garena.co.id", "garena.ph", "garena.tw", "napthe.vn", "garenanow.com", "freefiremobile.com"), 1),
             new Brand("lazada", "Lazada", List.of("lazada"), List.of("lazada.vn", "lazada.com", "lazada.sg", "lazada.co.th", "lazada.com.my", "lazada.com.ph", "lazada.co.id")),
             new Brand("ghtk", "Giao Hàng Tiết Kiệm", List.of("ghtk", "giaohangtietkiem"), List.of(), List.of("ghtk.vn", "giaohangtietkiem.vn"), 1, true),
@@ -270,6 +270,7 @@ final class AnalyzerFixture {
             new Brand("dhl", "DHL", List.of("dhl", "dhlexpress", "dhltracking"), List.of(), List.of("dhl.com", "dhl.*", "*.dhl", "dpdhl.com", "dhl-news.com", "dhlexpress.nl", "dhl24.com.pl"), 1),
             new Brand("cellphones", "CellphoneS", List.of("cellphonesvn"), List.of("cellphones"), List.of("cellphones.com.vn"), 0),
             new Brand("hoanghamobile", "Hoàng Hà Mobile", List.of("hoanghamobile"), List.of(), List.of("hoanghamobile.com"), 1),
+            new Brand("longchau", "FPT Long Châu", List.of("nhathuoclongchau", "nhathuoctaylongchau", "nhathuocfptlongchau", "fptlongchau"), List.of("longchau"), List.of("nhathuoclongchau.com.vn"), 1),
             new Brand("vinfast", "VinFast", List.of("vinfast", "vinfastauto"), List.of(), List.of("vinfastauto.com", "vinfast.vn", "vinfast.com", "vinfastauto.*"), 0),
             new Brand("f88", "F88", List.of("f88"), List.of(), List.of("f88.vn"), 0),
             new Brand("spotify", "Spotify", List.of("spotify"), List.of(), List.of("spotify.com", "spotify.*", "spotify.net", "spotify.dev", "spotifycdn.com", "spotifymail.com", "spotify.link", "spotify-landmark.com", "byspotify.com", "atspotify.com"), 0));

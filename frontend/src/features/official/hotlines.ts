@@ -25,6 +25,7 @@ export const HOTLINES: readonly Hotline[] = [
   { id: 'evn', name: 'EVN', number: '1558' },
   { id: 'eximbank', name: 'Eximbank', number: '1900 6655' },
   { id: 'f88', name: 'F88', number: '1800 6388' },
+  { id: 'longchau', name: 'FPT Long Châu', number: '1800 6928' },
   { id: 'futabus', name: 'FUTA Phương Trang', number: '1900 6067' },
   { id: 'ghn', name: 'Giao Hàng Nhanh', number: '1900 636 677' },
   { id: 'ghtk', name: 'Giao Hàng Tiết Kiệm', number: '1900 6092' },

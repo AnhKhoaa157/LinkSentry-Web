@@ -297,3 +297,14 @@ real-booking-hotel|https://www.booking.com/hotel/vn/|
 split-apple-name|https://apple-id-khoa.com/|BRAND_LOOKALIKE_HOSTNAME
 split-shop-name|https://hoangha-mobile-sale.shop/|BRAND_LOOKALIKE_HOSTNAME
 real-hyphens|https://wall-e-tours.example.com/|
+fake-pharmacy|https://nhathuoctaylongchau.com/|BRAND_DOMAIN_MISMATCH
+fake-pharmacy-points|https://longchau-qua-tang.top/|OFTEN_ABUSED_TLD;BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fake-bank-app|https://sacombankpay.cc/|BRAND_DOMAIN_MISMATCH
+find-my-phone-bait|https://icloud-timmay.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fake-premium-gift|https://telegram-premium.gift/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+page-appeal-bait|https://instagram-copyright.help/|OFTEN_ABUSED_TLD;BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+real-pharmacy|https://nhathuoclongchau.com.vn/thuoc|
+real-long-chau-place|https://longchau.example.com/|
+page-appeal-meta|https://meta-appeal-center.com/|BRAND_LOOKALIKE_HOSTNAME;IMPERSONATION_WITH_LURE
+real-meta-shop|https://meta.vn/khuyen-mai|
+real-meta|https://www.meta.com/vi-vn/safety/|

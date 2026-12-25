@@ -512,6 +512,10 @@ hoanghamobile-apex|official-apex|https://hoanghamobile.com/|false||0|LOW||
 hoanghamobile-subdomain|official-subdomain|https://www.hoanghamobile.com/|false||0|LOW||
 hoanghamobile-exact-mismatch|exact-mismatch|https://hoanghamobile.evil-hoanghamobile.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Hoàng Hà Mobile;hoanghamobile.com
 hoanghamobile-path-query-fragment|path-query-fragment-noop|https://example.com/hoanghamobile-info?ref=hoanghamobile#hoanghamobilesection|false||0|LOW||
+longchau-apex|official-apex|https://nhathuoclongchau.com.vn/|false||0|LOW||
+longchau-subdomain|official-subdomain|https://www.nhathuoclongchau.com.vn/|false||0|LOW||
+longchau-exact-mismatch|exact-mismatch|https://nhathuoclongchau.evil-nhathuoclongchau.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Long Châu;nhathuoclongchau.com.vn
+longchau-path-query-fragment|path-query-fragment-noop|https://example.com/nhathuoclongchau-info?ref=nhathuoclongchau#nhathuoclongchausection|false||0|LOW||
 vinfast-apex|official-apex|https://vinfastauto.com/|false||0|LOW||
 vinfast-subdomain|official-subdomain|https://www.vinfastauto.com/|false||0|LOW||
 vinfast-exact-mismatch|exact-mismatch|https://vinfast.evil-vinfast.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VinFast;vinfastauto.com;vinfast.vn;vinfast.com
