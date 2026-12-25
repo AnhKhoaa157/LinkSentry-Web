@@ -62,6 +62,7 @@ describe('RELATED_SCAM', () => {
     ['I love you and want to visit but I need money for my visa', { pay: 'romance' }],
     ['Thẻ BHYT sắp hết hạn, bác đọc số thẻ và ngày sinh để em gia hạn', { secret: 'benefit' }],
     ['Xe máy cần bán gấp 5 triệu, chuyển trước 1 triệu em gửi xe', { pay: 'shop' }],
+    ['Nhà xe hủy chuyến, anh chị đọc mã OTP để em hoàn vé', { secret: 'ticket' }],
     ['Your Netflix membership has expired, renew here to avoid losing access', { threat: 'page' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {

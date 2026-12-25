@@ -314,3 +314,14 @@ fused-bank-digits|https://nganhangtpbank68.com/|BRAND_DOMAIN_MISMATCH;IMPERSONAT
 fused-gift|https://netflixgift.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 fake-country-page|https://vietnam-binance.com/|BRAND_LOOKALIKE_HOSTNAME
 real-top-up|https://napthe.vn/|
+short-name-fused-word|https://binance-gift.com/|BRAND_DOMAIN_MISMATCH
+short-name-locked|https://icloud-khoa.com/|BRAND_DOMAIN_MISMATCH
+short-name-parcel|https://spx-buukien.com/|BRAND_DOMAIN_MISMATCH
+short-name-top-up|https://codashop-freefire.com/|BRAND_DOMAIN_MISMATCH
+fake-lender|https://hdsaison-vay.com/|BRAND_DOMAIN_MISMATCH
+fake-market|https://winmart-trungthuong.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
+fake-nitro|https://discord-nitro-free.com/|BRAND_DOMAIN_MISMATCH;BRAND_LOOKALIKE_HOSTNAME
+real-hotel-booking|https://www.secure-hotel-booking.com/|
+real-nickname-page|https://freefire-name.com/|
+real-discord-gift|https://discord.gift/abc123|
+real-discord-group|https://discord.example.com/|

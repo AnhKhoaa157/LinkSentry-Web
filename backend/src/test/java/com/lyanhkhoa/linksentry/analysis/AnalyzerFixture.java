@@ -271,6 +271,9 @@ final class AnalyzerFixture {
             new Brand("cellphones", "CellphoneS", List.of("cellphonesvn"), List.of("cellphones"), List.of("cellphones.com.vn"), 0),
             new Brand("hoanghamobile", "Hoàng Hà Mobile", List.of("hoanghamobile"), List.of(), List.of("hoanghamobile.com"), 1),
             new Brand("longchau", "FPT Long Châu", List.of("nhathuoclongchau", "nhathuoctaylongchau", "nhathuocfptlongchau", "fptlongchau"), List.of("longchau"), List.of("nhathuoclongchau.com.vn"), 1),
+            new Brand("hdsaison", "HD SAISON", List.of("hdsaison"), List.of(), List.of("hdsaison.com.vn"), 1),
+            new Brand("winmart", "WinMart", List.of("winmart", "winmartplus"), List.of(), List.of("winmart.vn"), 0),
+            new Brand("discord", "Discord", List.of("discordnitro", "discordgift"), List.of("discord"), List.of("discord.com", "discord.gg", "discord.gift", "discordapp.com", "discordapp.net", "discord.media", "discordsays.com"), 0),
             new Brand("vinfast", "VinFast", List.of("vinfast", "vinfastauto"), List.of(), List.of("vinfastauto.com", "vinfast.vn", "vinfast.com", "vinfastauto.*"), 0),
             new Brand("f88", "F88", List.of("f88"), List.of(), List.of("f88.vn"), 0),
             new Brand("spotify", "Spotify", List.of("spotify"), List.of(), List.of("spotify.com", "spotify.*", "spotify.net", "spotify.dev", "spotifycdn.com", "spotifymail.com", "spotify.link", "spotify-landmark.com", "byspotify.com", "atspotify.com"), 0));

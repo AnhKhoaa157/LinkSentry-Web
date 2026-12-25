@@ -75,6 +75,9 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     /** Shorter whole names are part of others, as "icloud" is of "alicloud". */
     private static final int MIN_LENGTH_INSIDE_A_NAME = 8;
 
+    /** Short names that are ordinary words, so that words such as "secure" say nothing beside them. */
+    private static final Set<String> ORDINARY_WORDS = Set.of("booking");
+
     /** A word for a person, as in "instagrammers-gourmet.com". */
     private static final String INSTAGRAMMER = "instagrammer";
 
@@ -167,6 +170,20 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                 .anyMatch(brand.wholeNames()::contains);
     }
 
+    /**
+     * Whether a part of the registered name other than the short name is one of the words that count
+     * when joined to a brand: "binance-gift.com". Any hotel may write "secure-hotel-booking.com".
+     */
+    private boolean hasBaitBeside(String label, Brand brand) {
+        List<String> parts = List.of(label.split("-"));
+        return parts.stream()
+                        .map(BrandDomainMismatchRule::withoutLastDigits)
+                        .anyMatch(part -> brand.shortNames().contains(part) && !ORDINARY_WORDS.contains(part))
+                && parts.stream()
+                        .filter(part -> !brand.shortNames().contains(withoutLastDigits(part)))
+                        .anyMatch(fusedNames::standsBesideBait);
+    }
+
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
         if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)
@@ -178,6 +195,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                 .map(DomainFeatures.Label::value)
                 .filter(label -> Arrays.stream(label.split("-")).map(BrandDomainMismatchRule::withoutLastDigits)
                         .anyMatch(brand.shortNames()::contains))
-                .anyMatch(label -> lures.appearIn(label) || abusedTld.analyze(url).isPresent());
+                .anyMatch(label -> lures.appearIn(label)
+                        || abusedTld.analyze(url).isPresent()
+                        || (url.registrableDomain().startsWith(label + ".") && hasBaitBeside(label, brand)));
     }
 }
