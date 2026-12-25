@@ -299,6 +299,13 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     words: 'longchau',
   },
   {
+    id: 'openai',
+    name: 'ChatGPT',
+    group: 'online',
+    domains: ['chatgpt.com', 'openai.com', 'oaistatic.com', 'oaiusercontent.com'],
+    words: 'openai',
+  },
+  {
     id: 'vietlott',
     name: 'Vietlott',
     group: 'shop',

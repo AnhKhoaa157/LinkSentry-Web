@@ -516,6 +516,10 @@ longchau-apex|official-apex|https://nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-subdomain|official-subdomain|https://www.nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-exact-mismatch|exact-mismatch|https://nhathuoclongchau.evil-nhathuoclongchau.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Long Châu;nhathuoclongchau.com.vn
 longchau-path-query-fragment|path-query-fragment-noop|https://example.com/nhathuoclongchau-info?ref=nhathuoclongchau#nhathuoclongchausection|false||0|LOW||
+openai-apex|official-apex|https://chatgpt.com/|false||0|LOW||
+openai-subdomain|official-subdomain|https://www.chatgpt.com/|false||0|LOW||
+openai-exact-mismatch|exact-mismatch|https://chatgpt.evil-chatgpt.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||ChatGPT;chatgpt.com;openai.com;oaistatic.com
+openai-path-query-fragment|path-query-fragment-noop|https://example.com/chatgpt-info?ref=chatgpt#chatgptsection|false||0|LOW||
 vietlott-apex|official-apex|https://vietlott.vn/|false||0|LOW||
 vietlott-subdomain|official-subdomain|https://www.vietlott.vn/|false||0|LOW||
 vietlott-exact-mismatch|exact-mismatch|https://vietlott.evil-vietlott.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Vietlott;vietlott.vn

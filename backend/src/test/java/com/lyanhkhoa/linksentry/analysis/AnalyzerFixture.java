@@ -274,6 +274,7 @@ final class AnalyzerFixture {
             new Brand("cellphones", "CellphoneS", List.of("cellphonesvn"), List.of("cellphones"), List.of("cellphones.com.vn"), 0),
             new Brand("hoanghamobile", "Hoàng Hà Mobile", List.of("hoanghamobile"), List.of(), List.of("hoanghamobile.com"), 1),
             new Brand("longchau", "FPT Long Châu", List.of("nhathuoclongchau", "nhathuoctaylongchau", "nhathuocfptlongchau", "fptlongchau"), List.of("longchau"), List.of("nhathuoclongchau.com.vn"), 1),
+            new Brand("openai", "ChatGPT", List.of("chatgpt"), List.of("openai"), List.of("chatgpt.com", "openai.com", "oaistatic.com", "oaiusercontent.com"), 0),
             new Brand("vietlott", "Vietlott", List.of("vietlott"), List.of(), List.of("vietlott.vn"), 1),
             new Brand("ninjavan", "Ninja Van", List.of("ninjavan", "ninjavanvn"), List.of(), List.of("ninjavan.co"), 0),
             new Brand("xanhsm", "Xanh SM", List.of("xanhsm", "taxixanhsm", "xanhsmbike", "xanhsmexpress"), List.of(), List.of("xanhsm.com", "greensm.com"), 0),
