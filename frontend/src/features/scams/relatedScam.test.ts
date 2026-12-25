@@ -84,6 +84,15 @@ describe('RELATED_SCAM', () => {
     ['Tuyển lao động đi Úc hái nho, nộp hồ sơ 5 triệu', { pay: 'abroad' }],
     ['Có lô đất ngộp bán gấp nửa giá, đặt chỗ 50 triệu giữ lô nay', { pay: 'land' }],
     ['Thầy cúng giải hạn cho, chị chuyển khoản 5 triệu tiền lễ trước', { pay: 'fortune' }],
+    [
+      'Bác ơi con trai bác bị tai nạn đang cấp cứu ở Chợ Rẫy, cần đóng viện phí 30 triệu gấp để mổ',
+      { relative: 'hospital' },
+    ],
+    [
+      'Em tên Vy, mình quen nhau ở Tinder, hải quan giữ quà, anh đóng giúp em phí thông quan',
+      { pay: 'romance' },
+    ],
+    ['vay 50tr ko can the chap, duyet trong 5p, phi ho so 300k', { pay: 'loan' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
     expect(storiesOf(message)).toEqual(stories);
