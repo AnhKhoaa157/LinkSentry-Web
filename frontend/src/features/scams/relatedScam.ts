@@ -19,6 +19,7 @@ export const RELATED_SCAM = {
 
 /** Words that make it another story: not every office is the police, and not every threat is about a video. */
 export const RELATED_BY_WORDS = [
+  ['official', /truy vết|truy vet|an ninh mạng hỗ trợ/i, 'recovery'],
   ['official', /điện lực|dien luc|cấp nước|cap nuoc/i, 'utility'],
   ['official', /ngân hàng|ngan hang|giao dịch viên|giao dich vien/i, 'bank'],
   ['official', /nhà mạng|nha mang|viettel|vinaphone|mobifone/i, 'sim'],

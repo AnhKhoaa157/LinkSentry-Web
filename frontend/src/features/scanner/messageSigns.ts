@@ -153,6 +153,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   pay: anyOf(
     '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc (?:\\d+|qua(?! app))(?! ngay)|(?:thanh toan|chuyen khoan|ck) ngay de|(?<!(?:anh|chi|em|minh|da|vua|me|bo) )coc giu (?!nhiet)(?:[a-z]+ ){1,2}\\d+ ?(?:k|tr|trieu|nghin|ngan)?|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
+    'pay (?:only )?by (?:bank )?transfer|no cash on delivery|(?:customs|courier) (?:is|are|has|have) (?:holding|held)|pay the \\d+ (?:[a-z]+ )?for me|(?:send|give|donate) (?:[a-z0-9]+ ){0,5}to this account',
+    '(?:gui|ung ho|dong gop|chuyen) (?:[a-z]+ )?(?:vao|qua) (?:so )?(?:tai khoan|tk|stk) (?:nay|sau|duoi)',
     '(?:send|pay|wire|transfer) (?:[a-z0-9]+ ){1,6}to (?:the |my |our |this )(?:new|other) account(?! code)|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
     'chua (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan(?! (?:em|minh|con|anh|chi|ban|me|bo)\\b)',
     '(?:chuyen|ck) (?:khoan )?(?:roi |xong )?(?:anh|chi|em|ban|co|chu|bac) (?:dua|doi) (?:[a-z]+ ){0,2}tien mat',
@@ -234,7 +236,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   ),
   hide: anyOf(
     '(?:bo me|ba me|gia dinh|vo|chong|nguoi nha) khong can biet',
-    '(?:dont|do not) call (?:mum|mom|dad|the police|your)|keep (?:it|this) between us|between (?:us|you and me)',
+    '(?:dont|do not) call (?:mum|mom|dad|the police|your)|keep (?:it|this) between us|between us',
     '(?:dont|do not) (?:tell|say anything to) (?:mum|mom|dad|your|my|the)',
     '(?:khong|dung)(?: duoc)? (?:noi|ke|tiet lo|bao|cho) (?:[a-z0-9]+ ){0,3}(?:ai|gia dinh|nguoi than|nguoi nha|nguoi khac|ngan hang|con cai|con chau)|(?:khong|dung)(?: duoc)? (?:cup|ngat) may(?! lanh)',
     'giu (?:bi mat|kin)|bi mat (?:chuyen an|dieu tra)',
@@ -260,6 +262,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:noi chuyen|lam viec) voi can bo|cuoc goi (?:[a-z]+ ){0,2}(?:tu|cua) (?:toa an|cong an|vien kiem sat)',
     'khai bao (?:[a-z]+ ){0,3}qua (?:zoom|zalo|video|dien thoai)',
     '(?:toi|em|anh|chi|minh|day|chau|con) la (?:can bo|cong an|(?:cuc )?canh sat|toa an|nhan vien|dieu tra vien|kiem sat vien|giao dich vien)',
+    'an ninh mang (?:ho tro|tiep nhan|xu ly)|truy vet (?:dong )?tien',
     'can bo (?:phuong|xa|thue|cong an|dieu tra|phu trach|[a-z]+ [a-z]+ [a-z]+ qua)',
     '(?:lien he|gap|goi|zalo|so) (?:can bo|nhan vien(?! (?:bao hanh|giao|sua|phuc vu|bao ve))|dieu tra vien)|can bo huong dan|co quan dieu tra|vien kiem sat',
     'nhan vien (?:nha mang|ngan hang|viettel|vinaphone|mobifone|dien luc|buu dien|bao hiem) (?:[a-z]+ )?day|phoi hop (?:dieu tra|voi cong an)|noi (?:may )?(?:toi|voi|sang) (?:cong an|toa an|co quan)|bam phim \\d (?:de )?(?:gap|noi|nghe|lien he)',
@@ -305,8 +308,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
-    '(?:muon|thue) (?:[a-z]+ )?(?:tai khoan|tk) (?:[a-z]+ ){0,2}(?:nhan|chuyen) tien|(?:keo|ho|phim) lenh|cung lai \\d{2,}$|tri (?:khoi|dut diem|tan goc)|(?:cam ket|bao|dam bao) (?:chua )?khoi|khoi (?:[a-z]+ ){0,3}(?:tan goc|vinh vien)|(?:theo doi|doc trom|xem trom|hack) (?:[a-z]+ )?(?:tin nhan|zalo|facebook|dien thoai) (?:[a-z]+ ){0,2}(?:vo|chong|nguoi yeu|nguoi khac)',
-    '(?:be|become) our brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first',
+    '(?:muon|thue) (?:[a-z]+ )?(?:tai khoan|tk) (?:[a-z]+ ){0,2}(?:nhan|chuyen) tien|(?:keo|ho|phim) lenh|cung lai \\d{2,}$|tri (?:khoi|dut diem|tan goc)|(?:cam ket|bao|dam bao) (?:chua )?khoi|(?:uong|dung) (?:[a-z0-9]+ ){0,5}(?<!chua )khoi han(?! (?:roi|luon roi))|lieu trinh (?:[a-z0-9]+ ){0,4}giam|khoi (?:[a-z]+ ){0,3}(?:tan goc|vinh vien)|(?:theo doi|doc trom|xem trom|hack) (?:[a-z]+ )?(?:tin nhan|zalo|facebook|dien thoai) (?:[a-z]+ ){0,2}(?:vo|chong|nguoi yeu|nguoi khac)',
+    'cures? (?:[a-z]+ ){1,4}(?:for good|forever|completely|permanently)|(?:complete|miracle) cure|(?:be|become) our brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first',
     '(?:gui|chuyen|send) [\\d ]+ ?(?:eth|btc|bitcoin|usdt|bnb|sol) (?:[a-z0-9]+ ){0,8}(?:nhan|get|receive)',
     '(?:help|assist) (?:me )?(?:to )?transfer (?:it|the (?:money|funds))|\\bwidow\\b.* million|late husband|trustworthy person|\\binheritance\\b|next of kin',
     'cap lo\\b|(?:so|cau) lo (?:chuan|vip|dep)|(?:danh|choi) (?:so |lo )?de\\b|(?:cho|xin) so de\\b(?! (?:thi|tai|bai|xuat|an|cuong)\\b)|(?:3|ba) cang|bach thu',
@@ -429,9 +432,36 @@ const ADVICE_NOT_TO =
   /(?:(?<!\bneu )\bkhong(?! phai)|\bchua bao gio|\bnever|\bdo not|\bdont|\bnot)(?: [a-z]+){0,8} ?$|\bdung ?$/;
 
 /**
- * Words that only look like the one a sign starts with once their accents are gone: "chuyện", a story,
- * and "chuyến", a trip, for "chuyển", to transfer; "khoa", a ward, for "khoá", to lock.
+ * Without accents these read like quite other words: "đồng bằng", a plain, like "đóng băng", to freeze,
+ * or "thử hỏi", just ask, like "thu hồi", to take back. Where the message was typed with accents, they
+ * have to be the ones that were meant.
  */
+const MEANT: ReadonlyArray<readonly [plain: string, ...meant: string[]]> = [
+  ['dong bang', 'đóng băng'],
+  ['thu hoi', 'thu hồi'],
+  ['dinh chi', 'đình chỉ'],
+  ['phong toa', 'phong toả', 'phong tỏa'],
+  ['vu an', 'vụ án'],
+  ['qua tang', 'quà tặng'],
+  ['nhan qua', 'nhận quà'],
+  ['nhan thuong', 'nhận thưởng'],
+  ['phan qua', 'phần quà'],
+  ['phan thuong', 'phần thưởng'],
+  ['trung thuong', 'trúng thưởng'],
+  ['tri an', 'tri ân'],
+  ['tam ung', 'tạm ứng'],
+  ['dong tien', 'đóng tiền'],
+  ['dong phat', 'đóng phạt'],
+  ['dong phi', 'đóng phí'],
+  ['hoa hong', 'hoa hồng'],
+  ['cai tep', 'cài tệp'],
+  ['dung huong', 'dừng hưởng'],
+  ['bach thu', 'bạch thủ'],
+  ['so trung', 'số trúng'],
+  ['quay mat', 'quay mặt'],
+];
+
+/** Also "chuyện", a story, and "chuyến", a trip, for "chuyển"; "khoa", a ward, for "khoá". */
 const OTHER_WORD: Partial<Record<MessageSign, RegExp>> = {
   pay: /^chuy[ếệ]n(?!\p{L})/iu,
   threat: /^khoa(?!\p{L})/iu,
@@ -548,22 +578,28 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
       return undefined;
     }
     for (const { written, clause, read } of clauses) {
-      const match = pattern.exec(clause);
-      if (match === null) {
+      if (!pattern.test(clause)) {
         continue;
       }
-      const before = clause.slice(0, match.index);
-      const isAdvice =
-        sign === 'secret' || sign === 'app' || sign === 'login'
-          ? ADVICE_NOT_TO.test(before)
-          : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
-            sign === 'hide' && PROTECTED_THING.test(clause);
-      if (isAdvice) {
-        continue;
-      }
-      const quote = excerpt(written, before, match[0], read);
-      if (OTHER_WORD[sign]?.test(quote.words.normalize('NFC')) !== true || !HAS_ACCENTS.test(written)) {
-        return quote;
+      let tries = 0;
+      for (const match of clause.matchAll(new RegExp(pattern, 'g'))) {
+        tries += 1;
+        if (tries > MAX_TRIES) {
+          break;
+        }
+        const before = clause.slice(0, match.index);
+        const isAdvice =
+          sign === 'secret' || sign === 'app' || sign === 'login'
+            ? ADVICE_NOT_TO.test(before)
+            : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
+              sign === 'hide' && PROTECTED_THING.test(clause);
+        if (isAdvice) {
+          continue;
+        }
+        const quote = excerpt(written, before, match[0], read);
+        if (!HAS_ACCENTS.test(written) || !saysSomethingElse(sign, quote.words)) {
+          return quote;
+        }
       }
     }
     return undefined;
@@ -585,6 +621,22 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
   return Object.keys(quotes).join() === 'hurry' && !leadsSomewhere ? {} : quotes;
 }
 
+/** How many places in one clause are looked at for a sign, when the first ones turn out to say something else. */
+const MAX_TRIES = 5;
+
+/** Whether {@link words}, from a message typed with accents, only looks like a sign without them. */
+function saysSomethingElse(sign: MessageSign, words: string): boolean {
+  const written = words.normalize('NFC').toLowerCase();
+  const plain = plainWords(written);
+  return (
+    OTHER_WORD[sign]?.test(written) === true ||
+    MEANT.some(
+      ([looksLike, ...meant]) =>
+        plain.includes(looksLike) && ![looksLike, ...meant].some((spelling) => written.includes(spelling)),
+    )
+  );
+}
+
 const MAX_QUOTE_WORDS = 18;
 const MAX_WORD_LENGTH = 40;
 
@@ -601,6 +653,9 @@ function excerpt(written: string, before: string, match: string, read: (word: st
   let last = 0;
   let seen = 0;
   for (const [at, word] of words.entries()) {
+    if (seen >= to) {
+      break;
+    }
     const letters = letterCount(read(word));
     if (letters > 0 && seen <= from) {
       first = at;
