@@ -77,7 +77,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'ticket',
-    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve (?:may bay|tau|xe))|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
+    /\bve (?:may bay|tau|xe|concert|xem|gia|tet)|giuong nam|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve (?:may bay|tau|xe))|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
   ],
   [
     'abroad',
@@ -116,7 +116,7 @@ export const RELATED_BY_TOPIC = [
   ['vote', /binh chon|\bvote\b/],
   [
     'page',
-    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|zalo sap het han|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support|security)|whatsapp will|verification code to|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
+    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|zalo sap het han|tu google|tai khoan (?:cua ban )?(?:google|telegram)|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support|security)|whatsapp will|verification code to|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
   ],
   [
     'boss',

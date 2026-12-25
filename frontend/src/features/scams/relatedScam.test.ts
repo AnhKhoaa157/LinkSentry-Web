@@ -92,6 +92,7 @@ describe('RELATED_SCAM', () => {
       'Em tên Vy, mình quen nhau ở Tinder, hải quan giữ quà, anh đóng giúp em phí thông quan',
       { pay: 'romance' },
     ],
+    ['Em còn 4 vé giường nằm đi Vinh, chuyển đủ tiền em gửi mã vé', { pay: 'ticket' }],
     ['vay 50tr ko can the chap, duyet trong 5p, phi ho so 300k', { pay: 'loan' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
