@@ -47,7 +47,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Read aloud | Implemented | The help, call, payment, getting ready, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 48, with a link to the story of the scam); runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 48, with a link to the story of the scam), and the score can be sent as a challenge; runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 

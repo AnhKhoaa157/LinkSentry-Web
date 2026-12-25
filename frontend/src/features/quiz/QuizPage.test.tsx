@@ -143,7 +143,10 @@ describe('QuizPage about messages', () => {
     }
 
     expect(screen.getByRole('heading', { name: `You got ${scamCount} of 10 right` })).toBeInTheDocument();
-    expect(button('Send to family: Should you stop here?')).toBeInTheDocument();
+    await user.click(button('Challenge the family'));
+    expect(await navigator.clipboard.readText()).toMatch(
+      /^I got \d+ of 10 right at spotting scams\..* https?:\/\/[^ ]+\/quiz#messages$/,
+    );
     expect(postSpy).not.toHaveBeenCalled();
   });
 });

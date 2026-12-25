@@ -304,6 +304,8 @@ export const en = {
   'quiz.allRight': 'All of them. Send the quiz to someone close to you.',
   'quiz.lookAgain': 'Look at these once more. The registered domain is marked.',
   'quiz.again': 'Play again',
+  'quiz.challengeButton': 'Challenge the family',
+  'quiz.challenge': 'I got {score} of {total} right at spotting scams. See how many you get:',
   'quiz.toScanner': 'Scan a link',
   'quiz.note':
     'The fake links are made up for this quiz. A genuine address can still be copied into a scam message, so when a message rushes you, open the app or type the address yourself.',

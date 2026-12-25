@@ -296,6 +296,8 @@ export const vi: Record<TranslationKey, string> = {
   'quiz.allRight': 'Đúng hết. Hãy gửi trò chơi này cho người thân.',
   'quiz.lookAgain': 'Xem lại những câu này nhé. Phần được tô là tên miền đã đăng ký.',
   'quiz.again': 'Chơi lại',
+  'quiz.challengeButton': 'Rủ người nhà thử',
+  'quiz.challenge': 'Mình đúng {score}/{total} câu đoán lừa đảo. Bạn thử xem được mấy câu:',
   'quiz.toScanner': 'Về ô kiểm tra',
   'quiz.note':
     'Các link giả ở đây do LinkSentry tự đặt ra. Địa chỉ thật vẫn có thể bị chép vào tin nhắn lừa đảo, nên khi tin nhắn hối thúc bạn, hãy tự mở ứng dụng hoặc tự gõ địa chỉ.',
