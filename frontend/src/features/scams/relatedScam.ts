@@ -55,7 +55,7 @@ export const RELATED_BY_TOPIC = [
     'order',
     /(?:bo doi|don vi|doanh trai|nha truong|\btruong) .*\bdat \d+|\bdat \d+ (?:suat|phan|ban|hop|coc|thung) .*(?:mua (?:ho|giup)|ung|bo doi|don vi)|luong kho/,
   ],
-  ['malware', /\bvirus\b|ma doc|dieu khien tu xa/],
+  ['malware', /\bvirus\b|ma doc|dieu khien tu xa|microsoft support/],
   ['buyer', /\bcourier\b/],
   [
     'romance',
@@ -63,7 +63,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'debt',
-    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|(?:thu hoi|doi) no\b|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
+    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|(?:accidentally|mistakenly) (?:sent|paid)|(?:thu hoi|doi) no\b|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
   ],
   [
     'hospital',
@@ -174,6 +174,10 @@ function relatedScam(sign: MessageSign, words: string, quote?: SignQuote): Relat
     const topic = topicOf(words);
     if (topic !== undefined && OFFICES.has(topic)) {
       return topic;
+    }
+    // "Em là nhân viên Samsung" is a company, not the police.
+    if (/nhan vien|microsoft|apple|windows/.test(words)) {
+      return undefined;
     }
   }
   return (RELATED_SCAM as Partial<Record<MessageSign, RelatedScamId>>)[sign];

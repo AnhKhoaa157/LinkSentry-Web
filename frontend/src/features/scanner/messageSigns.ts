@@ -61,6 +61,7 @@ const WRONG_THING =
 
 const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   secret: anyOf(
+    '(?:gui|doc|chup|cho) (?:[a-z]+ ){0,4}day so (?:[a-z]+ ){0,3}(?:man hinh|vua|nhan|gui|may|dien thoai|tin nhan)',
     'read (?:me|us) the (?:\\d digit )?(?:code|number)|(?:give|send|tell) us the code',
     'sent (?:my|a|the) (?:[a-z]+ )?code to your (?:number|phone|email)|(?:update|correct|provide) your (?:[a-z]+ )?(?:payroll|bank|banking|direct deposit|billing|card) (?:[a-z]+ )?(?:details|information|info)',
     'code (?:was |is )?(?:[a-z]+ ){0,4}(?:to you|on your phone) (?:[a-z0-9]+ ){0,3}(?:mistake|accident)|forward (?:it|the code|that code) to me|(?:verify|confirm|enter) your (?:[a-z]+ )?(?:password|pin|passcode)',
@@ -144,6 +145,10 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
+    '(?:accidentally|mistakenly) (?:sent|paid|transferred) (?:you )?|(?:sent|paid) you (?:[a-z0-9]+ ){0,4}by (?:mistake|accident)',
+    '\\bcoc (?:ngay|luon|lien|gap|truoc|giu cho)\\b',
+    '(?:chuyen khoan|ck|chuyen tien|thanh toan) (?:xong|truoc) (?:[a-z]+ )?(?:moi )?(?:gui|giao|dua|nhan)',
+    'phai mua (?:[a-z]+ ){1,6}\\d+ ?(?:k|tr|trieu|ngan|nghin)',
     '(?:only|just) (?:accept|take) (?:crypto|bitcoin|usdt|gift cards?)|pay (?:with|in|by) (?:crypto|bitcoin|usdt|gift cards?) only',
     'so tai khoan (?:cua (?:[a-z]+ ){1,3})?(?:(?:o |ben |phia )?duoi|nhu sau|la \\d)',
     '(?:dat|giu) (?:cho|lo|suat) \\d+ ?(?:trieu|tr|cu|k)\\b|\\d+ ?(?:trieu|tr|cu) (?:giu|dat) (?:cho|lo|suat)',
@@ -233,6 +238,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:my|is a) new number|text me on this number|my phone (?:fell|died|broke|is broken)|temporary number|(?:lost|dropped|broke) my phone|had an accident',
   ),
   official: anyOf(
+    '(?:call|contact|phone) (?:microsoft|apple|google|windows) (?:support|help)|(?:detected|found) (?:a |[a-z0-9]+ )?virus(?:es)? on your',
+    '(?:toi|em|minh|chau) (?:o |ben |la ben |goi tu )(?:phong chay|pccc|quan ly thi truong|ve sinh an toan)',
     'press \\d (?:to|and) (?:speak|talk|be connected)|speak (?:to|with) an agent',
     'speak (?:with|to) (?:the |a |our )?(?:[a-z]+ )?officer|talk to (?:this|the) admin',
     '(?:this is|calling from|we are) (?:your |the )?(?:bank|police|microsoft|irs|tax office|fraud team|customs)|(?:microsoft|apple|bank|fraud) (?:support|team) at this number',
