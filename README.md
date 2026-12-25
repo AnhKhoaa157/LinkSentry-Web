@@ -37,7 +37,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Sender's e-mail address | Implemented | Only the domain after the `@` is sent and scored; a free mailbox such as `gmail.com` is explained on the spot |
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
-| Common scams | Implemented | Over twenty usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
+| Common scams | Implemented | Thirty-one usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
 | Official domains | Implemented | `/official`: the 122 names of the brand registry with their real domains and, for 39 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
@@ -46,7 +46,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Page to print | Implemented | `/tips`: six rules in large print on one A4 page, with room for the numbers of the bank and family |
 | Read aloud | Implemented | The help, call, payment, getting ready, scam and printed pages read their own text with a voice installed on the device; no button where there is none |
 | Report a wrong result | Implemented | Opens a public GitHub form with the score and rule names filled in, never the link |
-| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 37, with a link to the story of the scam); runs fully in the browser |
+| Quiz | Implemented | At `/quiz`: real or fake link (ten a game, drawn from 34, explained by the registered domain), and at which message to stop (`/quiz#messages`, ten drawn from 45, with a link to the story of the scam); runs fully in the browser |
 | Share links into the app | Implemented (Android) | Installable web app; "Share → LinkSentry" scans the link without it reaching any server log |
 | Rule-engine evaluation | Implemented (offline tool) | `./gradlew evaluateRules` measures precision/recall on a labeled dataset |
 

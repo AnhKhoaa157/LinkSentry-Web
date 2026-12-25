@@ -181,6 +181,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:nop|dong|nap) (?:them |truoc )?\\d+ (?:phan tram )?(?:de|moi|la) (?:duoc )?(?:mo|rut|nhan|kich hoat|giai ngan)|nap (?:[a-z]+ ){0,2}quy\\b|(?:gui|chuyen) tien cho (?:[a-z]+ ){1,5}(?<!(?:thang|tuan|hom|sang|chieu|toi|nam|dot) )nay(?! roi)',
     'needs? (?:[a-z]+ ){0,2}payment|processing fee',
     '(?:recover|get back) (?:the |your )?(?:lost )?money|send (?:me )?(?:[a-z]+ )?money|transfer (?:the )?money|(?<!paid (?:the|a|my|our) )deposit(?! (?:the|a|my|that) (?:check|cheque)\\b)',
+    'ung (?:tien|truoc|giup)(?: (?!truoc)[a-z]+){0,2} (?:mua|tien|cho)|mua (?:ho|giup|dum) (?:[a-z]+ )?\\d{2,} (?:thung|ket)|pay (?:[a-z0-9]+ ){1,5}(?:from|to) this (?:supplier|vendor|shop)',
     '(?:toll|balance|invoice|fine) (?:[a-z0-9]+ ){0,5}(?:overdue|outstanding|unpaid)|avoid (?:[a-z]+ ){0,2}(?:fees?|charges?|penalt(?:y|ies))|cover (?:only )?(?:the )?(?:shipping|delivery)',
     'pay (?:a|the) (?:[a-z]+ ){0,2}fee|customs fee|pay now|(?:unpaid|outstanding) (?:toll|duty|fee|balance)|pay (?:a|my) bill for me',
     'pay [\\d ]+(?:usd |dollars |eur )?to (?:release|unlock|receive|claim|unblock)',
