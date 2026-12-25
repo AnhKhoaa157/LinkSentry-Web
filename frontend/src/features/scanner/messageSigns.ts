@@ -140,7 +140,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:in(?:complete|correct)|wrong) address',
   ),
   app: anyOf(
-    'mat khau giai nen|giai nen (?:file|tep)|mo (?:file|tep )?(?:[a-z]+ )?bang may tinh',
+    'mat khau giai nen|(?:tai|mo) (?:[a-z]+ ){0,3}bang may tinh (?:giup|ho|nhe|nha|de)',
     '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?<!(?:qua|trong|tren|bang) )(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
     'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o|tai) (?:duong )?link',
     'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)|(?:qua|tu|bang) (?:ung dung|app) (?:gui|dinh) kem',
@@ -151,9 +151,9 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc \\d+|chuyen (?:du|het) tien',
-    'to (?:the |my |our |this )(?:new|other) account|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
-    '(?:chua|can|phai) (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan',
+    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc \\d+|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
+    '(?:send|pay|wire|transfer) (?:[a-z0-9]+ ){1,6}to (?:the |my |our |this )(?:new|other) account(?! code)|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
+    'chua (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan(?! (?:em|minh|con|anh|chi|ban|me|bo)\\b)',
     '(?:chuyen|ck) (?:khoan )?(?:roi |xong )?(?:anh|chi|em|ban|co|chu|bac) (?:dua|doi) (?:[a-z]+ ){0,2}tien mat',
     '(?:gift|play|steam|itunes|apple) cards? (?:are |is )?needed|scratch (?:them |it )?and send',
     '(?:chuyen khoan|ck|chuyen tien|coc) (?:la|xong la|cai la) (?:ship|giao|gui)',
@@ -270,7 +270,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   threat: anyOf(
     '(?:account|card|wallet|profile) (?:has been |is |was )(?:[a-z]+ )?(?:limited|restricted|flagged)',
     '(?:dang |con )?no (?:cuoc|thue bao|tien (?:dien|nuoc|mang|cuoc)|phi) (?:[a-z0-9]+ ){0,4}\\d+ ?(?:k|tr|trieu|nghin|ngan)',
-    'se bi tieu huy|khong (?:muon )?(?:lap ho so|khoi to|truy cuu)|hoa giai (?:[a-z]+ ){0,4}ho so',
+    'se bi tieu huy|(?:de |se )?khong (?:bi )?(?:lap ho so|khoi to|truy cuu)(?! (?:xin|vay|du|hoc|nha))|hoa giai (?:[a-z]+ ){0,4}ho so',
     'thi dung trach|bi han che (?:giao dich|chuc nang|tinh nang)',
     '(?:ngung|dung|cat|tam dung) (?:chi tra|tro cap|luong huu|huong|quyen loi)|(?:the|so) (?:[a-z]+ ){0,4}(?:sap|da) het (?:gia tri|hieu luc)',
     '(?:so du|tai khoan) (?:[a-z]+ ){0,5}ve (?:0|khong)\\b|neu khong (?:nang cap|xac (?:minh|thuc)|cap nhat)',
@@ -304,7 +304,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
-    'brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first|(?:get|be) paid \\d+ (?:a|per|every) (?:day|week)',
+    '(?:be|become) our brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first',
     '(?:gui|chuyen|send) [\\d ]+ ?(?:eth|btc|bitcoin|usdt|bnb|sol) (?:[a-z0-9]+ ){0,8}(?:nhan|get|receive)',
     '(?:help|assist) (?:me )?(?:to )?transfer (?:it|the (?:money|funds))|\\bwidow\\b.* million|late husband|trustworthy person|\\binheritance\\b|next of kin',
     'cap lo\\b|(?:so|cau) lo (?:chuan|vip|dep)|(?:danh|choi) (?:so |lo )?de\\b|(?:cho|xin) so de\\b(?! (?:thi|tai|bai|xuat|an|cuong)\\b)|(?:3|ba) cang|bach thu',
