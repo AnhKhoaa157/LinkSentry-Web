@@ -152,7 +152,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc (?:\\d+|qua)(?! ngay)|(?:thanh toan|chuyen khoan|ck) ngay de|\\bcoc giu (?:[a-z]+ ){1,2}\\d+ ?(?:k|tr|trieu|nghin|ngan)?|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
+    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc (?:\\d+|qua(?! app))(?! ngay)|(?:thanh toan|chuyen khoan|ck) ngay de|(?<!(?:anh|chi|em|minh|da|vua|me|bo) )coc giu (?:[a-z]+ ){1,2}\\d+ ?(?:k|tr|trieu|nghin|ngan)?|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
     '(?:send|pay|wire|transfer) (?:[a-z0-9]+ ){1,6}to (?:the |my |our |this )(?:new|other) account(?! code)|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
     'chua (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan(?! (?:em|minh|con|anh|chi|ban|me|bo)\\b)',
     '(?:chuyen|ck) (?:khoan )?(?:roi |xong )?(?:anh|chi|em|ban|co|chu|bac) (?:dua|doi) (?:[a-z]+ ){0,2}tien mat',
@@ -305,6 +305,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
+    '(?:muon|thue) (?:[a-z]+ )?(?:tai khoan|tk) (?:[a-z]+ ){0,2}(?:nhan|chuyen) tien|(?:keo|ho|phim) lenh|cung lai \\d+|(?:chua|tri) (?:khoi|dut diem|tan goc)|khoi (?:benh )?(?:[a-z]+ ){0,2}tan goc|(?:theo doi|doc trom|xem trom|hack) (?:[a-z]+ )?(?:tin nhan|zalo|facebook|dien thoai) (?:[a-z]+ ){0,2}(?:vo|chong|nguoi yeu|nguoi khac)',
     '(?:be|become) our brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first',
     '(?:gui|chuyen|send) [\\d ]+ ?(?:eth|btc|bitcoin|usdt|bnb|sol) (?:[a-z0-9]+ ){0,8}(?:nhan|get|receive)',
     '(?:help|assist) (?:me )?(?:to )?transfer (?:it|the (?:money|funds))|\\bwidow\\b.* million|late husband|trustworthy person|\\binheritance\\b|next of kin',

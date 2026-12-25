@@ -34,6 +34,8 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   utility: 'tien dien tien nuoc cat dien evn hoa don electricity water bill',
   hospital: 'benh vien cap cuu con tai nan nha truong hospital accident',
   ticket: 've may bay ve xe khach san tour du lich phong homestay ticket hotel travel',
+  medicine:
+    'thuoc nam thuoc bac thuc pham chuc nang bac si gia luong y chua benh tieu duong xuong khop giam can medicine doctor cure supplement',
   fireworks: 'phao hoa phao no phao tet z121 bo quoc phong bo cong an firecrackers',
   rent: 'thue phong tro nha tro thue nha dat coc giu cho sinh vien landlord rental apartment',
   land: 'mua ban dat nen nha dat dat ngop dat coc giu cho so do so hong moi gioi bat dong san land property plot',

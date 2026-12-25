@@ -32,6 +32,10 @@ export const RELATED_BY_WORDS = [
  * Read without accents and in this order, the most telling words first.
  */
 export const RELATED_BY_TOPIC = [
+  [
+    'medicine',
+    /(?:chua|tri) (?:khoi|dut diem|tan goc)|khoi (?:[a-z]+ ){0,3}tan goc|thuc pham chuc nang|lieu trinh|thuoc (?:nam|bac|gia truyen|dong y)\b|miracle cure/,
+  ],
   ['fireworks', /\bphao (?:hoa|no|dan|tet)\b|fire(?:works|crackers)/],
   [
     'recovery',
@@ -39,7 +43,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'account',
-    /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|giao dich (?:ho|giup)|dua the atm|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
+    /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|giao dich (?:ho|giup)|(?:thue|muon) (?:[a-z]+ )?(?:tai khoan|tk) nhan tien|dua the atm|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
   ],
   ['cash', /doi tien (?:moi|le|li xi|tet)|tien moi li xi|tien gia\b|(?:new|crisp) (?:bank ?)?notes/],
   [

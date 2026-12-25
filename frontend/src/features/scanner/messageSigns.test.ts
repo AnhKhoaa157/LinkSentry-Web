@@ -594,6 +594,9 @@ describe('curiosity and other tricks met late', () => {
     ['Get paid $400 a week to put a sticker on your car, we mail you a check first', 'easyMoney'],
     ['Bán pháo hàng ngoại, giao kín đáo, thanh toán trước qua momo', 'pay'],
     ['Mở thiệp này để xem lời chúc bạn bè gửi, cần đăng nhập Facebook', 'login'],
+    ['Cho em mượn tài khoản nhận tiền hộ, mỗi giao dịch anh được 300k', 'easyMoney'],
+    ['Bác sĩ tư vấn chữa khỏi tiểu đường tận gốc, mua liệu trình giảm 50%', 'easyMoney'],
+    ['Nhóm kéo lệnh vàng, hôm qua ai theo cũng lãi 30%', 'easyMoney'],
     // Short forms of a chat, read as the words they stand for.
     ['shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe', 'receipt'],
     ['c oi e shipper ne, don cua c 350k, c ck cho e stk nay nha e bo hang trc cua', 'pay'],
@@ -651,6 +654,8 @@ describe('curiosity and other tricks met late', () => {
     'Em gửi chị ảnh sổ hồng bản sao để làm hồ sơ công chứng, mai mình gặp ở văn phòng',
     'Đơn này em được hoàn 50k rồi nha chị',
     'e ck c tien an trua r nha, c check giup e',
+    'Chị cọc giữ bàn 500k cho tiệc tất niên rồi nha cả nhà',
+    'Thanh toán trước qua app thì được giảm 10% đó em, còn không thì trả tại quầy',
     'File này mở bằng máy tính mới xem được, điện thoại bị lỗi font',
     'Giải nén file rồi in giúp anh trang 3',
     'Em không muốn lập hồ sơ xin học bổng nữa, mệt quá',
