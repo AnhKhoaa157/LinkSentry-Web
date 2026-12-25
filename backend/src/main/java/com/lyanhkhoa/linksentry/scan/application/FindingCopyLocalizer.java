@@ -31,7 +31,7 @@ public final class FindingCopyLocalizer {
             Map.entry("PUNYCODE_HOST", "Domain name uses internationalised (Punycode) encoding"),
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "Address uses a private or special-use IP range"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "Address imitates a Vietnamese government domain"),
-            Map.entry("FAKE_VN_DOMAIN_ENDING", "Address only appears to end in .vn"),
+            Map.entry("FAKE_VN_DOMAIN_ENDING", "Address only appears to end in .vn or .com"),
             Map.entry("OFTEN_ABUSED_TLD", "Domain ending is often abused"),
             Map.entry("FREE_HOSTING_PAGE", "Page on a free website host"),
             Map.entry("BRAND_ON_FREE_HOSTING", "Free website page names a known brand"),
@@ -106,8 +106,8 @@ public final class FindingCopyLocalizer {
             Map.entry(
                     "FAKE_VN_DOMAIN_ENDING",
                     new FindingCopy(
-                            "Chỉ trông như có đuôi .vn",
-                            "Một phần của link được viết giống đuôi .vn, như \"vn-\" ở đầu tên miền hoặc \"/com.vn\" ngay sau tên miền, nhưng tên miền thật sự được đăng ký không có đuôi .vn. Link lừa đảo hay dùng cách viết này. Điều này chưa chứng minh link có ý xấu, nhưng bạn nên tự gõ địa chỉ chính thức của nơi đó.")),
+                            "Chỉ trông như có đuôi .vn hoặc .com",
+                            "Một phần của link được viết giống phần cuối của một địa chỉ khác, như \"vn-\" hay \"com-\" ở đầu tên miền, hoặc \"/com.vn\" ngay sau tên miền. Cái tên đứng trước đó không phải nơi link này dẫn tới. Link lừa đảo hay dùng cách viết này. Điều này chưa chứng minh link có ý xấu, nhưng bạn nên tự gõ địa chỉ chính thức của nơi đó.")),
             Map.entry(
                     "OFTEN_ABUSED_TLD",
                     new FindingCopy(
