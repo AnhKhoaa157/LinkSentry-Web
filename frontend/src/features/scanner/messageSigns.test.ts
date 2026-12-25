@@ -574,6 +574,16 @@ describe('curiosity and other tricks met late', () => {
     ['Em làm hồ sơ thẻ online, anh đọc giúp em 3 số mặt sau', 'secret'],
     ['Thanh lý iPhone 17 giá 5 triệu, chỉ nhận chuyển khoản, không ship COD', 'pay'],
     ['Double your crypto in 24 hours, limited slots', 'easyMoney'],
+    ["This is your bank's fraud team, read me the 6 digit code to cancel the transaction", 'secret'],
+    ['Pay with crypto only and get 40 percent off the flight tickets', 'pay'],
+    ['I am a widow with 5 million dollars, I need a trustworthy person to help me transfer it', 'easyMoney'],
+    ['We are giving away 1000 iPhones, share this message to 10 friends to claim yours', 'prize'],
+    ['Con em bị ung thư máu, mong mọi người giúp đỡ, số tài khoản dưới đây', 'pay'],
+    ['Thầy cho số đề 3 càng chuẩn, trúng mới chia, gửi thầy 500k làm lễ', 'easyMoney'],
+    ['Phim nóng của bạn đang ở chỗ tôi, muốn giữ danh dự thì liên hệ', 'blackmail'],
+    ['Chú là bạn bố cháu, bố cháu nhờ chú đón, cháu đọc địa chỉ nhà cho chú', 'relative'],
+    ['Tài khoản Shopee của bạn trúng voucher 2 triệu, đăng nhập lại ở trang này để nhận', 'prize'],
+    ['Nhà nước hỗ trợ học sinh khó khăn, phụ huynh gửi ảnh căn cước và số tài khoản', 'papers'],
   ] as const)('sees one in "%s"', (text, sign) => {
     expect(messageSigns(text)).toContain(sign);
   });
@@ -588,6 +598,14 @@ describe('curiosity and other tricks met late', () => {
     'Phường thông báo cấp căn cước lưu động tại nhà văn hóa sáng chủ nhật',
     'Cho em nhận giúp mã đơn GHN này với https://ghn.vn',
     'Anh đọc giúp em số căn cước ghi trong hợp đồng nha, em nhìn không rõ',
+    'Sợ lộ đề nên thầy đổi ca thi',
+    'Anh em mong mọi người ủng hộ đội bóng lớp mình chiều nay nha',
+    'Bố cháu nhờ chú qua sửa cái quạt chiều nay ạ',
+    'We are giving away an old sofa, come and pick it up if you want it',
+    'The city approved 5 million dollars for the new bridge',
+    'Send me the code review link when you are done',
+    'Thầy cho số đề thi khác nhau cho từng lớp',
+    'Cho em xin lại số đề bài hôm qua với',
   ])('leaves "%s" alone', (text) => {
     expect(messageSigns(text)).toEqual([]);
   });
