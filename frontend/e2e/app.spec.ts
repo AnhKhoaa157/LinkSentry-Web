@@ -59,6 +59,19 @@ test('fits the smallest phones, with the score clear of the menu', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('needs no scrolling sideways when a phone enlarges every page', async ({ page }) => {
+  // What a phone of 390 pixels has left at 200 percent.
+  await page.setViewportSize({ width: 195, height: 640 });
+  for (const path of ['/help', '/call', '/pay', '/prepare', '/scams', '/official', '/quiz', '/tips', '/']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(195);
+  }
+  await submit(page, `Tài khoản bị khóa, chuyển tiền ngay ${SUSPICIOUS}`);
+  await expect(page.getByRole('heading', { name: /^70/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(195);
+});
+
 test('keeps the chat button off the footer links of a short page', async ({ page }) => {
   for (const width of [320, 412, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });

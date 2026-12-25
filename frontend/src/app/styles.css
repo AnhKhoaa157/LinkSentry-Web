@@ -171,7 +171,6 @@
   }
 
   body {
-    min-width: 320px;
     background-color: var(--surface-canvas);
     background-image: radial-gradient(
       ellipse 60rem 30rem at 50% -6rem,
@@ -322,11 +321,13 @@
 
   .home-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2.25rem, 4.5vw, 3.75rem);
   }
 
   .home-start {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     max-width: 52rem;
     margin-inline: auto;
