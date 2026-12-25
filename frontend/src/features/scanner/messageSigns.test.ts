@@ -578,6 +578,12 @@ describe('curiosity and other tricks met late', () => {
     ['Mình thu mua acc game giá cao, bạn đưa mật khẩu trước mình kiểm tra', 'secret'],
     ['Tôi biết bạn ngoại tình, chuyển 20 triệu nếu không tôi gửi ảnh cho vợ bạn', 'blackmail'],
     ['We will release the photos unless you pay in bitcoin', 'blackmail'],
+    [
+      'USPS: your package cannot be delivered due to an incomplete address, reply Y then open the link',
+      'login',
+    ],
+    ["I am giving away my late husband's piano, you only pay the movers", 'pay'],
+    ['Your PayPal has sent $699.99 to Bitcoin Store. If this was not you call 1-888-555-0100', 'threat'],
     ['Con trai ông vay tiền bên tôi, không trả thì đừng trách', 'threat'],
     ['Anh đang nợ thuê bao quốc tế 8 triệu, bấm phím 0 để biết chi tiết', 'threat'],
     ['Your account has been limited, confirm your identity within 24 hours', 'threat'],

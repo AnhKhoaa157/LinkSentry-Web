@@ -204,7 +204,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:send|transfer|wire) (?:me |us )?\\d[\\d ]*(?:dollars|usd|euros?|pounds)?|need to pay (?:[a-z]+ ){0,3}(?:today|now|rent|bill)',
     '(?:gui|chuyen) tien gap|(?:tam long|ung ho|giup do) (?:[a-z]+ ){0,3}(?:gui )?ve so|coc online|thanh toan truoc (?:giao|nhan) sau|doi (?:boi thuong|tien chuoc)',
     '(?:nop|dong|nap) (?:them |truoc )?\\d+ (?:phan tram )?(?:de|moi|la) (?:duoc )?(?:mo|rut|nhan|kich hoat|giai ngan)|nap (?:[a-z]+ ){0,2}quy\\b|(?:gui|chuyen) tien cho (?:[a-z]+ ){1,5}(?<!(?:thang|tuan|hom|sang|chieu|toi|nam|dot) )nay(?! roi)',
-    'needs? (?:[a-z]+ ){0,2}payment|processing fee',
+    'needs? (?:[a-z]+ ){0,2}payment|processing fee|(?:only|just) (?:have to |need to )?pay (?:for )?(?:the )?(?:movers?|moving|shipping|delivery|postage)',
     '(?:recover|get back) (?:the |your )?(?:lost )?money|send (?:me )?(?:[a-z]+ )?money|transfer (?:the )?money|(?<!paid (?:the|a|my|our) )deposit(?! (?:the|a|my|that) (?:check|cheque)\\b)',
     'ung (?:tien|truoc|giup)(?: (?!truoc)[a-z]+){0,2} (?:mua|tien|cho)|mua (?:ho|giup|dum) (?:[a-z]+ )?\\d{2,} (?:thung|ket)|pay (?:[a-z0-9]+ ){1,5}(?:from|to) this (?:supplier|vendor|shop)',
     '(?:toll|balance|invoice|fine) (?:[a-z0-9]+ ){0,5}(?:overdue|outstanding|unpaid)|avoid (?:[a-z]+ ){0,2}(?:fees?|charges?|penalt(?:y|ies))|cover (?:only )?(?:the )?(?:shipping|delivery)',
@@ -291,7 +291,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'bien mat|bi (?:[a-z]+ ){0,2}bao cao|bien ban (?:[a-z]+ ){0,3}(?:chua|xu ly|vi pham)|(?:dang|vua|da) dung (?:can cuoc|cccd|the|tai khoan|ten|so) (?:[a-z]+ )?cua (?:ban|anh|chi|bac|ong|ba|quy khach)',
     '(?:nhiem|dinh|co) (?:\\d+ )?(?:con |loai )?(?:virus|ma doc)|khong (?:the )?gia han|gia han khong',
     'account (?:[a-z]+ ){0,2}restricted|with your (?:account|card)|(?:has|have) (?:a )?virus',
-    'dang nhap (?:tren|tu|o|bang) (?:[a-z]+ ){1,3}la$|if you did not (?:authori[sz]e|make|order|request)',
+    'dang nhap (?:tren|tu|o|bang) (?:[a-z]+ ){1,3}la$|if you did not (?:authori[sz]e|make|order|request)|if (?:this|it) (?:was|is)(?: not|nt|n t) you',
     'dang nhap la (?:vao|o|tu|tren)|tu dong tru \\d+[a-z0-9]*|or lose your|(?:car crash|accident) (?:[a-z]+ ){0,6}payment',
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
@@ -446,7 +446,7 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
   'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
-  '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)|(?:update|confirm|verify|pay|check|view|see) (?:it |them |your [a-z]+ )?here|(?:log|sign) ?in with your (?:facebook|instagram|google|tiktok)',
+  '(?:click|tap|open|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)|(?:update|confirm|verify|pay|check|view|see) (?:it |them |your [a-z]+ )?here|(?:log|sign) ?in with your (?:facebook|instagram|google|tiktok)',
 );
 
 /** Fewer words than this are a note next to a link, not a message to read closely. */
