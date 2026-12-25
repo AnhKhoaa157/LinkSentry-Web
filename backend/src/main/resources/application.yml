@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.26.0}
+    version: ${ENGINE_VERSION:0.27.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -922,6 +922,12 @@ linksentry:
         tokens: nhathuoclongchau,nhathuoctaylongchau,nhathuocfptlongchau,fptlongchau
         short-names: longchau
         official-domains: nhathuoclongchau.com.vn
+      - id: openai
+        display-name: ChatGPT
+        tokens: chatgpt
+        short-names: openai
+        official-domains: chatgpt.com,openai.com,oaistatic.com,oaiusercontent.com
+        typo-edits: 0
       - id: vietlott
         display-name: Vietlott
         tokens: vietlott

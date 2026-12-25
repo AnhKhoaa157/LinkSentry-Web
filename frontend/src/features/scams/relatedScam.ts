@@ -22,6 +22,8 @@ export const RELATED_BY_WORDS = [
   ['official', /điện lực|dien luc|cấp nước|cap nuoc/i, 'utility'],
   ['official', /ngân hàng|ngan hang|giao dịch viên|giao dich vien/i, 'bank'],
   ['official', /nhà mạng|nha mang|viettel|vinaphone|mobifone/i, 'sim'],
+  ['relative', /bệnh viện|benh vien|cấp cứu|cap cuu|viện phí|vien phi|phẫu thuật|phau thuat/i, 'hospital'],
+  ['relative', /thẻ (?:cào|viettel|garena)|the (?:cao|viettel|garena)|gift cards?/i, 'boss'],
   ['blackmail', /(?:không|khong) (?:trả|tra)(?!\p{L})/iu, 'debt'],
 ] as const satisfies ReadonlyArray<readonly [MessageSign, RegExp, string]>;
 
@@ -45,11 +47,11 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'benefit',
-    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem (?:xa hoi|y te)|\bbhyt\b|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
+    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem (?:xa hoi|y te)|\bbhyt\b|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi|cong doan/,
   ],
   [
     'loan',
-    /khoan vay|(?:cho|ho so|duyet|goi) vay|(?:cho|duoc) (?:[a-z]+ )?vay (?:lien|ngay)|vay (?:nhanh|online|tin chap|tien mat)|chung minh thu nhap|giai ngan|no xau|\bloan\b/,
+    /khoan vay|\bvay \d|the chap|(?:cho|ho so|duyet|goi) vay|(?:cho|duoc) (?:[a-z]+ )?vay (?:lien|ngay)|vay (?:nhanh|online|tin chap|tien mat)|chung minh thu nhap|giai ngan|no xau|\bloan\b/,
   ],
   [
     'order',
@@ -59,7 +61,7 @@ export const RELATED_BY_TOPIC = [
   ['buyer', /\bcourier\b/],
   [
     'romance',
-    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|(?:quan doi|linh) my\b|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
+    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|(?:quan doi|linh) my\b|oil rig|\blove you\b|\btinder\b|hen ho|\bly hon\b|\bco don\b/,
   ],
   [
     'debt',
@@ -79,7 +81,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'abroad',
-    /(?:lao dong|lam viec|di lam|du hoc|hai nho|visa) (?:[a-z]+ ){0,4}(?:nuoc ngoai|uc|han|nhat|duc|canada|my)\b|xuat khau lao dong|\bxkld\b|(?:bao|chac|lo) (?:dau )?visa|\bvisa\b.*(?:guaranteed|job)/,
+    /(?:suat|hoc bong) du hoc|(?:lao dong|lam viec|di lam|du hoc|hai nho|visa) (?:[a-z]+ ){0,4}(?:nuoc ngoai|uc|han|nhat|duc|canada|my)\b|xuat khau lao dong|\bxkld\b|(?:bao|chac|lo) (?:dau )?visa|\bvisa\b.*(?:guaranteed|job)/,
   ],
   [
     'fortune',
@@ -109,12 +111,12 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'police',
-    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|phat nguoi|\bcsgt\b|vneid|rua tien|ma tuy|police|arrest|tax office/,
+    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|phat nguoi|\bcsgt\b|vneid|\bcan bo\b|rua tien|ma tuy|police|arrest|tax office/,
   ],
   ['vote', /binh chon|\bvote\b/],
   [
     'page',
-    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support|security)|whatsapp will|verification code to|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
+    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|zalo sap het han|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support|security)|whatsapp will|verification code to|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
   ],
   [
     'boss',
@@ -122,11 +124,11 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'relative',
-    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\b(?:mom|mum|dad)\b/,
+    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\b(?:mom|mum|dad)\b|goi video|video call|ket o san bay/,
   ],
   [
     'bank',
-    /ngan hang (?!(?:de|cho) )|the tin dung|sinh trac|lenh chuyen tien|(?:tai khoan|\bthe) (?:cua (?:[a-z]+ ){1,2})?(?:vua |da )?bi (?:khoa|tru|han che)|bank account|credit card/,
+    /ngan hang (?!(?:de|cho) )|(?:vietcom|techcom|viettin|vietin|agri|sacom|vp|mb|tp)bank|the tin dung|sinh trac|lenh chuyen tien|(?:tai khoan|\bthe) (?:cua (?:[a-z]+ ){1,2})?(?:vua |da )?bi (?:khoa|tru|han che)|bank account|credit card/,
   ],
   [
     'shop',

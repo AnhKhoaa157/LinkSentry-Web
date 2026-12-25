@@ -117,6 +117,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
+    'nhap (?:[a-z]+ ){0,2}(?:so tai khoan|so the|so du|thong tin)|(?:bam|nhan|click|vao) (?:vao )?(?:duong )?link (?:[a-z]+ )?de (?:doi|cap|nhan|gia han|mo|huy|dang ky|kich hoat)',
     'renew (?:via|with|using|through|at) (?:this|the) (?:invoice|link|page)',
     'dang nhap lai (?:[a-z]+ ){0,3}(?:trang|link|day|duong dan)',
     '(?:log|sign) ?in with your (?:facebook|instagram|google|apple|zalo|email|tiktok|account)|secure your (?:account|mailbox|wallet)',
@@ -227,6 +228,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'ben (?:ban|shop|anh|chi|em) (?:chua|khong) (?:thay|nhan|co)|(?:show|arrive|release)(?:d|s)? (?:[a-z]+ ){0,3}(?:after|once) you ship|(?:payment|transfer|money) (?:[a-z]+ ){0,3}(?:pending|delayed|on hold)|(?:paid|sent) (?:[a-z]+ ){0,2}too much|send (?:me )?back the (?:extra|difference)',
   ),
   hide: anyOf(
+    '(?:bo me|ba me|gia dinh|vo|chong|nguoi nha) khong can biet',
     '(?:dont|do not) call (?:mum|mom|dad|the police|your)|keep (?:it|this) between us|between (?:us|you and me)',
     '(?:dont|do not) (?:tell|say anything to) (?:mum|mom|dad|your|my|the)',
     '(?:khong|dung)(?: duoc)? (?:noi|ke|tiet lo|bao|cho) (?:[a-z0-9]+ ){0,3}(?:ai|gia dinh|nguoi than|nguoi nha|nguoi khac|ngan hang|con cai|con chau)|(?:khong|dung)(?: duoc)? (?:cup|ngat) may(?! lanh)',
@@ -264,7 +266,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   threat: anyOf(
     '(?:account|card|wallet|profile) (?:has been |is |was )(?:[a-z]+ )?(?:limited|restricted|flagged)',
     '(?:dang |con )?no (?:cuoc|thue bao|tien (?:dien|nuoc|mang|cuoc)|phi) (?:[a-z0-9]+ ){0,4}\\d+ ?(?:k|tr|trieu|nghin|ngan)',
-    'thi dung trach',
+    'thi dung trach|bi han che (?:giao dich|chuc nang|tinh nang)',
+    '(?:ngung|dung|cat|tam dung) (?:chi tra|tro cap|luong huu|huong|quyen loi)|(?:the|so) (?:[a-z]+ ){0,4}(?:sap|da) het (?:gia tri|hieu luc)',
     '(?:so du|tai khoan) (?:[a-z]+ ){0,5}ve (?:0|khong)\\b|neu khong (?:nang cap|xac (?:minh|thuc)|cap nhat)',
     '(?:mailbox|inbox|storage) is (?:almost |nearly )?full|(?:whatsapp|zalo|facebook|account|mailbox|password|apple id|icloud) (?:will expire|expires (?:today|tonight|in))',
     '(?:electricity|power|water|gas|service|line|phone|number|internet) (?:[a-z]+ ){0,2}(?:be|being) (?:disconnected|shut off|cut off|terminated)|(?:log|sign) ?in from (?:a |an )?(?:new|unknown|unrecogni[sz]ed) (?:device|location|browser)',
@@ -339,7 +342,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:selected|chosen) to (?:receive|win|get)|inherited \\d[\\d ]*(?:million|thousand|dollars|usd)',
     '(?:number|you|name|email) (?:was|were|has been|have been) (?:picked|chosen|drawn)|(?:leave|donate|give|share) (?:[a-z0-9]+ ){0,4}million',
     '(?:ban|quy khach|bac|ong|ba|co|chi|anh) duoc nhan \\d+ ?(?:ty|trieu|tr)|nha nuoc (?:cho|tang|ho tro) \\d+',
-    '(?:thue bao|khach hang|so) may man|may man trung',
+    '(?:thue bao|khach hang|so) may man|may man trung|duoc tang (?:[a-z0-9]+ ){1,6}mien phi',
     've so (?:[a-z]+ ){0,2}trung|trung (?:thuong|giai|doc dac|\\d+ (?:chiec|xe|cay vang|chi vang|iphone)|(?:xe|iphone)(?= )|\\d+ ?(?:ty|trieu|tr))|nhan (?:qua|thuong)|phan (?:qua|thuong)(?! la\\b)|qua tang|tri an|(?<!hoac )hoan (?:tien|thue)|duoc hoan (?:lai )?\\d+|nhan (?:duoc )?(?:\\d+ )?voucher',
     'duoc (?:nhan )?ho tro \\d+(?!(?: [a-z0-9]+)* roi\\b)|nhan lai \\d+ (?:phi|tien)|diem thuong(?! (?:o|cua) (?:lop|truong))|tro cap|tang (?:ban|quy khach|ngay|mien phi)',
     '(?:ban|quy khach|anh|chi) duoc (?:lua )?chon|duoc chon (?:ngau nhien|tham gia|nhan)|(?:khao sat|tra loi) (?:[a-z0-9]+ ){0,8}nhan|nhan ngay (?!mai|tai|ca)|(?:quyen|huong|nhan) thua ke|(?:thuong|qua) cho khach|nhan ma (?:qua|thuong|uu dai)|quet (?:ma|qr)(?: qr)? (?:nay )?de nhan(?! (?:hang|phong|ban|xe|tien|ve|giay|wifi))',
@@ -495,16 +498,22 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
       .replaceAll(link, ` ${LINK_MARK} `)
       .replaceAll(link.replace(/^https:\/\//, ''), ` ${LINK_MARK} `);
   }
-  const clauses = rest
+  const asWritten = rest
     // A mail breaks its lines in the middle of a sentence.
     .replace(/(?<![.!?;:,…\s])[^\S\n]*\n(?=\p{Ll})/gu, ' ')
     .split(/[\n!?;,…]+|\.(?!\w)|[.:](?=\s)/)
-    .map((written) => ({ written, clause: plainWords(written) }))
+    .map((written) => ({ written, clause: plainWords(written), read: plainWords }))
     .filter(({ clause }) => clause !== '');
-  const whole = clauses.map(({ clause }) => clause).join(' ');
-  if (whole.split(' ').length < MIN_WORDS || PUBLIC_ADVICE.test(whole)) {
+  const written = asWritten.map(({ clause }) => clause).join(' ');
+  if (written.split(' ').length < MIN_WORDS || PUBLIC_ADVICE.test(written)) {
     return {};
   }
+  // A chat full of short forms is read twice: as it stands, and with the words they stand for.
+  const spelledOut = CHAT_WORDS.test(written)
+    ? asWritten.map((item) => ({ ...item, clause: spellOut(item.clause), read: spelledWords }))
+    : [];
+  const clauses = [...asWritten, ...spelledOut];
+  const whole = clauses.map(({ clause }) => clause).join(' ');
 
   const leadsSomewhere = links.length > 0 || LINK_ELSEWHERE.test(whole);
   const isExplained: Partial<Record<MessageSign, boolean>> = {
@@ -520,7 +529,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
     if (pattern === undefined || isExplained[sign] === true) {
       return undefined;
     }
-    for (const { written, clause } of clauses) {
+    for (const { written, clause, read } of clauses) {
       const match = pattern.exec(clause);
       if (match === null) {
         continue;
@@ -532,7 +541,7 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
           : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
             sign === 'hide' && PROTECTED_THING.test(clause);
       if (!isAdvice) {
-        return excerpt(written, before, match[0]);
+        return excerpt(written, before, match[0], read);
       }
     }
     return undefined;
@@ -562,7 +571,7 @@ const MAX_WORD_LENGTH = 40;
  * found in its plain words after {@link before}. Letters are counted rather than words, because plain
  * words join letters that were written apart ("o t p").
  */
-function excerpt(written: string, before: string, match: string): SignQuote {
+function excerpt(written: string, before: string, match: string, read: (word: string) => string): SignQuote {
   const words = written.trim().split(/\s+/);
   const from = letterCount(before);
   const to = from + letterCount(match);
@@ -570,7 +579,7 @@ function excerpt(written: string, before: string, match: string): SignQuote {
   let last = 0;
   let seen = 0;
   for (const [at, word] of words.entries()) {
-    const letters = letterCount(plainWords(word));
+    const letters = letterCount(read(word));
     if (letters > 0 && seen <= from) {
       first = at;
     }
@@ -594,6 +603,36 @@ function excerpt(written: string, before: string, match: string): SignQuote {
     after: `${shown(last + 1, words.length)}${end < words.length ? ' …' : ''}`.trim(),
   };
 }
+
+/** Words that only a Vietnamese chat has, where a lone "e" or "c" is a person. */
+const CHAT_WORDS = anyOf('ko|dc|stk|ck|tk|ib|trc|nha|nhe|oi');
+
+const SHORT_FORMS: Readonly<Record<string, string>> = {
+  a: 'anh',
+  b: 'ban',
+  c: 'chi',
+  ck: 'chuyen khoan',
+  dc: 'duoc',
+  e: 'em',
+  gd: 'giao dich',
+  ko: 'khong',
+  m: 'minh',
+  ng: 'nguoi',
+  nt: 'nhan tin',
+  r: 'roi',
+  stk: 'so tai khoan',
+  tk: 'tai khoan',
+  trc: 'truoc',
+};
+
+function spellOut(plain: string): string {
+  return plain
+    .split(' ')
+    .map((word) => (Object.hasOwn(SHORT_FORMS, word) ? SHORT_FORMS[word] : word))
+    .join(' ');
+}
+
+const spelledWords = (written: string) => spellOut(plainWords(written));
 
 function letterCount(plain: string): number {
   return plain.replaceAll(' ', '').length;

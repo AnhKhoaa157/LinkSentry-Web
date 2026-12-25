@@ -526,6 +526,11 @@ describe('readMessage', () => {
     });
   });
 
+  it('quotes the short forms, not the words they stand for', () => {
+    const { quotes } = readMessage('shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe');
+    expect(quotes.pay).toEqual({ before: 'shop oi m', words: 'ck nham', after: 'stk r' });
+  });
+
   it('sets the words of each sign apart from the rest of the sentence', () => {
     const sentence = 'Anh kết bạn zalo nhân viên và chuyển 30k phí giao lại để nhận hàng';
     const { quotes } = readMessage(sentence);
@@ -578,6 +583,15 @@ describe('curiosity and other tricks met late', () => {
     ['Mình thu mua acc game giá cao, bạn đưa mật khẩu trước mình kiểm tra', 'secret'],
     ['Tôi biết bạn ngoại tình, chuyển 20 triệu nếu không tôi gửi ảnh cho vợ bạn', 'blackmail'],
     ['We will release the photos unless you pay in bitcoin', 'blackmail'],
+    // Short forms of a chat, read as the words they stand for.
+    ['shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe', 'receipt'],
+    ['c oi e shipper ne, don cua c 350k, c ck cho e stk nay nha e bo hang trc cua', 'pay'],
+    ['tk cua b dang bi han che gd, vui long xac thuc lai tai link de mo', 'threat'],
+    ['bo me ko can biet dau, con ck cho chi 5tr la xong vu nay', 'hide'],
+    ['Công đoàn hỗ trợ công nhân ăn Tết, đăng ký theo link và nhập số tài khoản để nhận tiền', 'login'],
+    ['Thẻ BHYT của bà sắp hết giá trị, bấm link để đổi sang thẻ điện tử', 'threat'],
+    ['Sổ BHXH của ông bị sai mã số, nếu không sửa sẽ ngừng chi trả lương hưu', 'threat'],
+    ['Chị được tặng 12 tháng dùng yến sào miễn phí, chỉ cần trả phí vận chuyển', 'prize'],
     [
       'USPS: your package cannot be delivered due to an incomplete address, reply Y then open the link',
       'login',
@@ -625,6 +639,8 @@ describe('curiosity and other tricks met late', () => {
     'Sợ lộ đề nên thầy đổi ca thi',
     'Em gửi chị ảnh sổ hồng bản sao để làm hồ sơ công chứng, mai mình gặp ở văn phòng',
     'Đơn này em được hoàn 50k rồi nha chị',
+    'e ck c tien an trua r nha, c check giup e',
+    'hoc phi thang nay 1tr2, c dong luc nao cung dc a',
     'Anh em mong mọi người ủng hộ đội bóng lớp mình chiều nay nha',
     'Bố cháu nhờ chú qua sửa cái quạt chiều nay ạ',
     'We are giving away an old sofa, come and pick it up if you want it',

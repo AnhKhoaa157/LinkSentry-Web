@@ -66,6 +66,8 @@ describe('RELATED_SCAM', () => {
     ],
     ['Đổi tiền mới lì xì Tết phí 3%, chuyển trước nhận tiền tại nhà', { pay: 'cash' }],
     ['Quỹ từ thiện bé An mổ tim cần gấp 80 triệu, mọi người ủng hộ về số tài khoản này', { pay: 'charity' }],
+    ['Anh gọi video mà mạng yếu quá, em chuyển trước cho anh 20 triệu nhé', { pay: 'relative' }],
+    ['Anh kết bạn Zalo với số này để cán bộ đối chiếu căn cước nhé', { moveChat: 'police' }],
     ['Chị đặt 200 suất cơm cho đơn vị bộ đội, tiện em mua giúp chị 50 thùng lương khô', { pay: 'order' }],
     ['Zalo của bạn sẽ bị khóa sau 24h, đăng nhập vào trang sau để xác minh', { threat: 'page' }],
     ['Hóa đơn tiền nước hoàn lại 320.000đ, nhập số thẻ để nhận tiền', { secret: 'utility' }],
@@ -82,6 +84,15 @@ describe('RELATED_SCAM', () => {
     ['Tuyển lao động đi Úc hái nho, nộp hồ sơ 5 triệu', { pay: 'abroad' }],
     ['Có lô đất ngộp bán gấp nửa giá, đặt chỗ 50 triệu giữ lô nay', { pay: 'land' }],
     ['Thầy cúng giải hạn cho, chị chuyển khoản 5 triệu tiền lễ trước', { pay: 'fortune' }],
+    [
+      'Bác ơi con trai bác bị tai nạn đang cấp cứu ở Chợ Rẫy, cần đóng viện phí 30 triệu gấp để mổ',
+      { relative: 'hospital' },
+    ],
+    [
+      'Em tên Vy, mình quen nhau ở Tinder, hải quan giữ quà, anh đóng giúp em phí thông quan',
+      { pay: 'romance' },
+    ],
+    ['vay 50tr ko can the chap, duyet trong 5p, phi ho so 300k', { pay: 'loan' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
     expect(storiesOf(message)).toEqual(stories);
