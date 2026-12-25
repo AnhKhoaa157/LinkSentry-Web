@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
 import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
+import { FamilyForm } from '@/features/family/FamilyForm';
 import { readDone, writeDone } from '@/features/prepare/doneSteps';
 import { STEP_GROUPS } from '@/features/prepare/steps';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -14,6 +15,14 @@ export function PreparePage() {
   const { locale, t } = useLocale();
   const [done, setDone] = useState(readDone);
   const count = STEPS.filter(({ id }) => done.has(id)).length;
+
+  // A link from another page names one part, which is not on the page yet when the browser looks for it.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (hash !== '') {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, []);
 
   function toggle(id: string) {
     const next = new Set(done);
@@ -76,6 +85,11 @@ export function PreparePage() {
               );
             })}
           </ul>
+          {group === 'family' ? (
+            <div className="mt-2.5">
+              <FamilyForm />
+            </div>
+          ) : null}
         </fieldset>
       ))}
 

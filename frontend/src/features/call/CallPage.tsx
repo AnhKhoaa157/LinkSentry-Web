@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
 import { CALLERS } from '@/features/call/callers';
+import { CallFamily } from '@/features/family/CallFamily';
 import { BankPicker } from '@/features/help/BankHotline';
 import { dialLink, HOTLINES } from '@/features/official/hotlines';
 import { useLocale } from '@/lib/i18n/useLocale';
@@ -97,6 +98,7 @@ export function CallPage() {
           {t('call.afterTitle')}
         </h2>
         <p className="body-secondary text-base leading-7">{t('call.after')}</p>
+        <CallFamily offersToSave />
         <p className="text-base leading-7">
           <Link to="/help" className="text-accent-strong font-bold underline underline-offset-4">
             {t('call.already')}

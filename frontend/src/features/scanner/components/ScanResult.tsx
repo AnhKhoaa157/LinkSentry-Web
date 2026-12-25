@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { useChat } from '@/features/chat/ChatContext';
+import { CallFamily } from '@/features/family/CallFamily';
 import { FindingsList } from '@/features/scanner/components/FindingsList';
 import { LinkDetails } from '@/features/scanner/components/LinkDetails';
 import { LinkOwner } from '@/features/scanner/components/LinkOwner';
@@ -81,6 +82,8 @@ export function ScanResult({ data, signs, hasSigns = false }: Props) {
         analyzedAt={data.analyzedAt}
         hasSigns={hasSigns}
       />
+
+      {data.riskLevel === 'LOW' && !hasSigns ? null : <CallFamily />}
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         {/* The signs hold the same link. */}

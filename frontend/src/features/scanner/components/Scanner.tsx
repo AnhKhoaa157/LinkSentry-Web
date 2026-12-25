@@ -13,6 +13,7 @@ import { Link, useLocation } from 'react-router';
 
 import { BusyButton } from '@/components/ui/BusyButton';
 import { useLicense } from '@/features/license/context/useLicense';
+import { CallFamily } from '@/features/family/CallFamily';
 import { FreeMailboxResult } from '@/features/scanner/components/FreeMailboxResult';
 import { LinkChecklist } from '@/features/scanner/components/LinkChecklist';
 import { MessageQuestions } from '@/features/scanner/components/MessageQuestions';
@@ -340,6 +341,8 @@ export function Scanner() {
           storyLink={storyLink}
         />
         <MessagePhones phones={messagePhones} />
+        {/* A score comes with the same button. */}
+        {response === null ? <CallFamily /> : null}
         {mentioned}
       </>
     ) : null;
@@ -434,6 +437,7 @@ export function Scanner() {
             payLink={payLink}
             scamsLink={<Link to="/scams">{t('scanner.unclear.scams')}</Link>}
           />
+          <CallFamily />
           {mentioned}
         </div>
       ) : null}

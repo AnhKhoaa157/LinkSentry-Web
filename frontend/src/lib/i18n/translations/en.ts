@@ -613,6 +613,21 @@ export const en = {
   'prepare.family': 'Family',
   'prepare.note':
     'The names in the settings differ between phones and versions. Even with everything done, stop and check when someone rushes you to send money or read out a code.',
+  'family.title': 'Save somebody to call and ask',
+  'family.intro':
+    'When a result looks suspicious or you are about to send money, LinkSentry shows a button that calls this person. The name and number stay on this device and are never sent.',
+  'family.name': 'Name, such as “My daughter”',
+  'family.number': 'Phone number',
+  'family.save': 'Save',
+  'family.remove': 'Remove this number',
+  'family.saved': 'Saved on this device.',
+  'family.removed': 'Removed.',
+  'family.problem.name': 'Write a name, so that you know who this is.',
+  'family.problem.number':
+    'This number does not look right. Enter a mobile number, or a landline with its area code.',
+  'family.ask': 'Not sure? Call somebody you trust first. Scammers often say to tell nobody.',
+  'family.call': 'Call {name}',
+  'family.offer': 'Save the number of somebody to ask when you are not sure',
   'prepare.link': 'Set up a few things that make scams harder',
   'nav.prepare': 'Be ready',
   'home.prepareDescription':

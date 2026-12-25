@@ -595,6 +595,20 @@ export const vi: Record<TranslationKey, string> = {
   'prepare.family': 'Người nhà',
   'prepare.note':
     'Tên mục trong Cài đặt có thể khác tùy máy và phiên bản. Làm hết danh sách này vẫn cần dừng lại kiểm tra khi có người giục chuyển tiền hoặc đọc mã.',
+  'family.title': 'Lưu số một người nhà để gọi hỏi',
+  'family.intro':
+    'Khi kết quả đáng ngờ hoặc sắp chuyển tiền, LinkSentry sẽ hiện nút gọi người này. Tên và số chỉ lưu trên máy này, không gửi đi đâu.',
+  'family.name': 'Tên, ví dụ “Con gái”',
+  'family.number': 'Số điện thoại',
+  'family.save': 'Lưu số',
+  'family.remove': 'Xoá số này',
+  'family.saved': 'Đã lưu trên máy này.',
+  'family.removed': 'Đã xoá.',
+  'family.problem.name': 'Hãy ghi tên để bạn nhận ra người này.',
+  'family.problem.number': 'Số này chưa đúng. Hãy nhập số di động hoặc số cố định có mã vùng.',
+  'family.ask': 'Chưa chắc thì gọi hỏi một người bạn tin trước. Kẻ lừa đảo hay dặn đừng kể với ai.',
+  'family.call': 'Gọi {name}',
+  'family.offer': 'Lưu sẵn số một người nhà để gọi hỏi khi nghi ngờ',
   'prepare.link': 'Cài sẵn vài thứ để khó bị lừa hơn',
   'nav.prepare': 'Cài sẵn phòng lừa',
   'home.prepareDescription':

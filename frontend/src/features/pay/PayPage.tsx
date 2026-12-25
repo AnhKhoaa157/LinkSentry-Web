@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { ReadAloud } from '@/components/ui/ReadAloud';
 import { ShareLink } from '@/components/ui/ShareLink';
+import { CallFamily } from '@/features/family/CallFamily';
 import { PAY_QUESTIONS } from '@/features/pay/questions';
 import { useLocale } from '@/lib/i18n/useLocale';
 
@@ -86,7 +87,8 @@ export function PayPage() {
           <li>{t('pay.rule.2')}</li>
           <li>{t('pay.rule.3')}</li>
         </ul>
-        <div className="mt-5">
+        <div className="mt-5 space-y-5">
+          <CallFamily offersToSave />
           <ShareLink path="/pay" title={t('pay.title')} />
         </div>
       </section>
