@@ -79,7 +79,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'invest',
-    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
+    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|(?<!(?:hoan|tra|gui|chuyen|ck|nap) )lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
   ],
   [
     'delivery',
@@ -97,7 +97,7 @@ export const RELATED_BY_TOPIC = [
   ['vote', /binh chon|\bvote\b/],
   [
     'page',
-    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:amazon|apple) (?:account|support)|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
+    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support)|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
   ],
   [
     'boss',

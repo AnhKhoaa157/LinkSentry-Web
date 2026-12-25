@@ -436,6 +436,7 @@ describe('money that is said to be on its way', () => {
 
 describe('requests in words of their own', () => {
   it.each([
+    ['Con ơi mẹ đây, điện thoại mẹ rơi xuống nước, chuyển mẹ 3 triệu gấp', 'relative'],
     ['Mẹ, con đang ở đồn công an vì va quẹt xe, mẹ gửi 15 triệu cho chú này để con được về', 'relative'],
     ['Em ơi chị đang họp, em mua giúp chị 5 thẻ Viettel 500 nghìn rồi chụp mã gửi chị', 'pay'],
     ['Ba ơi con lỡ làm hỏng máy của bạn, ba chuyển 7 triệu vô số của bạn con nha ba', 'pay'],
@@ -487,6 +488,8 @@ describe('requests in words of their own', () => {
     'Gửi nhầm file rồi, để em gửi lại',
     'We got our tax refund, finally fixing the car',
     'I paid the deposit last week and we get the keys on Monday',
+    'Điện lực thông báo lịch ngừng cung cấp điện để sửa chữa từ 8h đến 11h ngày 27/12',
+    'Thuê bao của quý khách còn 12.000đ, vui lòng nạp thêm để không gián đoạn',
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 

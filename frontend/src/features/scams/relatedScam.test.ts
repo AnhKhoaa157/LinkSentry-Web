@@ -56,6 +56,8 @@ describe('RELATED_SCAM', () => {
     ['Đổi tiền mới lì xì Tết phí 3%, chuyển trước nhận tiền tại nhà', { pay: 'cash' }],
     ['Quỹ từ thiện bé An mổ tim cần gấp 80 triệu, mọi người ủng hộ về số tài khoản này', { pay: 'charity' }],
     ['Chị đặt 200 suất cơm cho đơn vị bộ đội, tiện em mua giúp chị 50 thùng lương khô', { pay: 'order' }],
+    ['Zalo của bạn sẽ bị khóa sau 24h, đăng nhập vào trang sau để xác minh', { threat: 'page' }],
+    ['Hóa đơn tiền nước hoàn lại 320.000đ, nhập số thẻ để nhận tiền', { secret: 'utility' }],
     ['Your Netflix membership has expired, renew here to avoid losing access', { threat: 'page' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
