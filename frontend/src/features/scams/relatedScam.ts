@@ -59,7 +59,7 @@ export const RELATED_BY_TOPIC = [
   ['buyer', /\bcourier\b/],
   [
     'romance',
-    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|quan doi my|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
+    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|(?:quan doi|linh) my\b|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
   ],
   [
     'debt',
@@ -75,7 +75,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'ticket',
-    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
+    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve (?:may bay|tau|xe))|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
   ],
   [
     'abroad',

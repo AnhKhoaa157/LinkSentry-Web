@@ -574,6 +574,8 @@ describe('curiosity and other tricks met late', () => {
     ['Em làm hồ sơ thẻ online, anh đọc giúp em 3 số mặt sau', 'secret'],
     ['Thanh lý iPhone 17 giá 5 triệu, chỉ nhận chuyển khoản, không ship COD', 'pay'],
     ['Double your crypto in 24 hours, limited slots', 'easyMoney'],
+    ['Cảnh báo: Số dư của bạn sẽ về 0 nếu không nâng cấp bảo mật hôm nay', 'threat'],
+    ['Em cần tiền gấp nên bán rẻ cái iPhone 15, chuyển khoản là ship', 'pay'],
     ['Gửi lại cho mình dãy số trên màn hình mà em vừa nhận, gửi nhầm máy em', 'secret'],
     ['We detected a virus on your computer, call Microsoft support on this number now', 'official'],
     ['I accidentally sent you 200 dollars, please send it back to this account', 'pay'],

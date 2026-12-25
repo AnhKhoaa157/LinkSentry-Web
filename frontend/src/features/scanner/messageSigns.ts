@@ -145,6 +145,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
+    '(?:chuyen khoan|ck|chuyen tien|coc) (?:la|xong la|cai la) (?:ship|giao|gui)',
     '(?:accidentally|mistakenly) (?:sent|paid|transferred) (?:you )?|(?:sent|paid) you (?:[a-z0-9]+ ){0,4}by (?:mistake|accident)',
     '\\bcoc (?:ngay|luon|lien|gap|truoc|giu cho)\\b',
     '(?:chuyen khoan|ck|chuyen tien|thanh toan) (?:xong|truoc) (?:[a-z]+ )?(?:moi )?(?:gui|giao|dua|nhan)',
@@ -255,6 +256,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:this is|i am|im) (?:[a-z]+ ){0,3}(?:officer|police|support team)',
   ),
   threat: anyOf(
+    '(?:so du|tai khoan) (?:[a-z]+ ){0,5}ve (?:0|khong)\\b|neu khong (?:nang cap|xac (?:minh|thuc)|cap nhat)',
     '(?:mailbox|inbox|storage) is (?:almost |nearly )?full|(?:whatsapp|zalo|facebook|account|mailbox|password|apple id|icloud) (?:will expire|expires (?:today|tonight|in))',
     '(?:electricity|power|water|gas|service|line|phone|number|internet) (?:[a-z]+ ){0,2}(?:be|being) (?:disconnected|shut off|cut off|terminated)|(?:log|sign) ?in from (?:a |an )?(?:new|unknown|unrecogni[sz]ed) (?:device|location|browser)',
     'social security number (?:was|is|has been) (?:[a-z]+ )?(?:used|suspended|linked|compromised)|used in a crime|charged (?:[a-z]+ )?\\d+ for (?:[a-z0-9]+ ){0,3}(?:renewal|subscription|protection|antivirus|membership)',
