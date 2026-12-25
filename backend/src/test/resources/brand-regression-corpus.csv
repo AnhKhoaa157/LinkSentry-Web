@@ -564,3 +564,15 @@ spotify-apex|official-apex|https://spotify.com/|false||0|LOW||
 spotify-subdomain|official-subdomain|https://www.spotify.com/|false||0|LOW||
 spotify-exact-mismatch|exact-mismatch|https://spotify.evil-spotify.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Spotify;spotify.com;spotify.net;spotify.dev
 spotify-path-query-fragment|path-query-fragment-noop|https://example.com/spotify-info?ref=spotify#spotifysection|false||0|LOW||
+airbnb-apex|official-apex|https://airbnb.com/|false||0|LOW||
+airbnb-subdomain|official-subdomain|https://www.airbnb.com/|false||0|LOW||
+airbnb-exact-mismatch|exact-mismatch|https://airbnb.evil-airbnb.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Airbnb;airbnb.com;airbnbaction.com;airbnblove.com
+airbnb-path-query-fragment|path-query-fragment-noop|https://example.com/airbnb-info?ref=airbnb#airbnbsection|false||0|LOW||
+opensea-apex|official-apex|https://opensea.io/|false||0|LOW||
+opensea-subdomain|official-subdomain|https://www.opensea.io/|false||0|LOW||
+opensea-exact-mismatch|exact-mismatch|https://opensea.evil-opensea.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||OpenSea;opensea.io
+opensea-path-query-fragment|path-query-fragment-noop|https://example.com/opensea-info?ref=opensea#openseasection|false||0|LOW||
+aeon-apex|official-apex|https://aeon.com.vn/|false||0|LOW||
+aeon-subdomain|official-subdomain|https://www.aeon.com.vn/|false||0|LOW||
+aeon-exact-mismatch|exact-mismatch|https://aeonvietnam.evil-aeonvietnam.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||AEON;aeon.com.vn;aeonmall-vietnam.com;aeoneshop.com
+aeon-path-query-fragment|path-query-fragment-noop|https://example.com/aeonvietnam-info?ref=aeonvietnam#aeonvietnamsection|false||0|LOW||

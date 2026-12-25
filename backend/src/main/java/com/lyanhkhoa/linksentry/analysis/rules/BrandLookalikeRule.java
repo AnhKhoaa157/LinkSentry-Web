@@ -122,6 +122,9 @@ public final class BrandLookalikeRule implements AnalysisRule {
             "telegram", Set.of("telegrm", "telegrarn"),
             "whatsapp", Set.of("whatsap", "whatsaap", "whatsupp"));
 
+    /** A name that is two ordinary words when a hyphen parts it: "open-sea-swimming.com". */
+    private static final String OPENSEA = "opensea";
+
     /** A firm of that name. */
     private static final String LCLOUD = "lcloud.com";
 
@@ -217,7 +220,7 @@ public final class BrandLookalikeRule implements AnalysisRule {
 
             if (label.value().indexOf('-') >= 0) {
                 for (String token : brand.tokens()) {
-                    if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS
+                    if (token.length() >= MIN_TOKEN_LENGTH_FOR_OBFUSCATION_SIGNALS && !token.equals(OPENSEA)
                             && (label.hyphenCollapsed().equals(token) || isSplitInside(label.value(), token))) {
                         return Optional.of(Signal.HYPHEN_OBFUSCATION);
                     }

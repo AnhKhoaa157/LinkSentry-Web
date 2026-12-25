@@ -108,7 +108,7 @@ public final class BrandOnFreeHostingRule implements AnalysisRule {
     }
 
     private Optional<RuleFinding> joinedInHostname(NormalizedUrl url) {
-        String host = url.asciiHost();
+        String host = FreeHostingPageRule.withoutCountry(url.asciiHost());
         return domains.stream()
                 .filter(host::endsWith)
                 .findFirst()

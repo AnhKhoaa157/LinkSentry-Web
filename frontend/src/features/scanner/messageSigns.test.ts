@@ -598,7 +598,10 @@ describe('curiosity and other tricks met late', () => {
     ['Cho em mượn tài khoản nhận tiền hộ, mỗi giao dịch anh được 300k', 'easyMoney'],
     ['Bác sĩ tư vấn chữa khỏi tiểu đường tận gốc, mua liệu trình giảm 50%', 'easyMoney'],
     ['Nhóm kéo lệnh vàng, hôm qua ai theo cũng lãi 30%', 'easyMoney'],
-    ['Đội an ninh mạng hỗ trợ truy vết dòng tiền, nhắn cho mình số tiền đã mất', 'official'],
+    ['Đội an ninh mạng hỗ trợ, nhắn cho mình số tiền đã mất', 'official'],
+    ['Bên em giúp truy vết dòng tiền bị lừa', 'official'],
+    ['ben em giup truy vet dong tien bi lua', 'official'],
+    ['Bên mình chuyên thu hồi tiền bị treo trên sàn', 'official'],
     ['Tài khoản đang bị đóng băng, xem đồng bằng chứng gửi kèm', 'threat'],
     ['tai khoan cua ban dang bi dong bang, goi ngay so nay', 'threat'],
     // Short forms of a chat, read as the words they stand for.

@@ -93,7 +93,7 @@ final class AnalyzerFixture {
             ("pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,"
                             + "blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,"
                             + "trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space"
-                            + ",weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com")
+                            + ",weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com,plesk.page,cprapid.com,ewp.live,w3s.link,tmweb.ru,tw1.ru,usrfiles.com,filesusr.com,liveblog365.com,iceiy.com,hstn.me")
                     .split(","));
     private static final List<String> FREE_PATH_HOSTS = List.of("sites.google.com", "telegra.ph", "storage.googleapis.com", "s3.amazonaws.com", "ipfs.io");
     private static final List<String> CHAT_OR_FORM = List.of(
@@ -285,7 +285,10 @@ final class AnalyzerFixture {
             new Brand("discord", "Discord", List.of("discordnitro", "discordgift"), List.of("discord"), List.of("discord.com", "discord.gg", "discord.gift", "discordapp.com", "discordapp.net", "discord.media", "discordsays.com"), 0),
             new Brand("vinfast", "VinFast", List.of("vinfast", "vinfastauto"), List.of(), List.of("vinfastauto.com", "vinfast.vn", "vinfast.com", "vinfastauto.*"), 0),
             new Brand("f88", "F88", List.of("f88"), List.of(), List.of("f88.vn"), 0),
-            new Brand("spotify", "Spotify", List.of("spotify"), List.of(), List.of("spotify.com", "spotify.*", "spotify.net", "spotify.dev", "spotifycdn.com", "spotifymail.com", "spotify.link", "spotify-landmark.com", "byspotify.com", "atspotify.com"), 0));
+            new Brand("spotify", "Spotify", List.of("spotify"), List.of(), List.of("spotify.com", "spotify.*", "spotify.net", "spotify.dev", "spotifycdn.com", "spotifymail.com", "spotify.link", "spotify-landmark.com", "byspotify.com", "atspotify.com"), 0),
+            new Brand("airbnb", "Airbnb", List.of("airbnb"), List.of(), List.of("airbnb.com", "airbnb.*", "airbnbaction.com", "airbnblove.com", "withairbnb.com"), 0),
+            new Brand("opensea", "OpenSea", List.of("opensea"), List.of(), List.of("opensea.io"), 0),
+            new Brand("aeon", "AEON", List.of("aeonvietnam", "aeonmallvietnam"), List.of("aeon", "aeonmall"), List.of("aeon.com.vn", "aeonmall-vietnam.com", "aeoneshop.com", "aeon.co.jp"), 0));
 
     private AnalyzerFixture() {
     }
