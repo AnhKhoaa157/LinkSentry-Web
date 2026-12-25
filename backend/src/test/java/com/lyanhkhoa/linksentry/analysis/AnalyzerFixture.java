@@ -211,7 +211,7 @@ final class AnalyzerFixture {
             new Brand("steam", "Steam", List.of("steamcommunity", "steampowered"), List.of(), List.of("steamcommunity.com", "steampowered.com"), 1, true),
             new Brand("apple", "Apple", List.of("appleid"), List.of("icloud"), List.of("apple.com", "icloud.com", "appleid.com", "icloud-content.com", "cdn-apple.com", "icloud.com.cn"), 0, true, List.of("icloud")),
             new Brand("paypal", "PayPal", List.of("paypalvn"), List.of("paypal"), List.of("paypal.com", "paypal-corp.com", "paypal.me"), 0, false, List.of("paypal")),
-            new Brand("binance", "Binance", List.of("binancevn"), List.of("binance"), List.of("binance.com"), 0),
+            new Brand("binance", "Binance", List.of("binancevn", "binancevietnam", "vietnambinance"), List.of("binance"), List.of("binance.com"), 0),
             new Brand("telegram", "Telegram", List.of("telegramvn"), List.of("telegram"), List.of("telegram.org", "t.me"), 0),
             new Brand("instagram", "Instagram", List.of("instagramvn"), List.of("instagram"), List.of("instagram.com"), 0, false, List.of("instagram")),
             new Brand("thue", "Cơ quan Thuế", List.of("thuedientu", "etaxmobile", "tongcucthue", "cucthue"), List.of(), List.of("gov.vn"), 1),

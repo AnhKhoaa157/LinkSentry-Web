@@ -548,7 +548,7 @@ A few abbreviations (`roblox`, `instagram`, `whatsapp`, `paypal`, `icloud`) also
 A brand name joined to other characters counts only when it starts or ends a part of the registered name and the rest is one of these:
 
 - digits, or the country (`vn`, `vietnam`): `vnpay01.com`, `shopeevn.com`
-- a bait word, from `impersonation-lures.words` or `fused-words`: `zalopaylucky.com`. The country may follow it: `kekhaithuedientuvn.com`
+- a bait word, from `impersonation-lures.words` or `fused-words`: `zalopaylucky.com`. The country may follow it, and digits may follow a name that the word stands before: `kekhaithuedientuvn.com`, `nganhangtpbank68.com`
 - anything, if the brand name has at least five letters and the TLD is often abused: `techcombankabc.top`
 - two more letters after a brand name of at least ten, unless its mistyped names are switched off below: `dichvuconghs.com`
 - three or more letters that end in a garbled "bank": `vcbdlgrcbonk.com`
@@ -737,7 +737,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.22.0"
+    "engineVersion": "0.23.0"
   }
 }
 ```
@@ -1056,7 +1056,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.22.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.23.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

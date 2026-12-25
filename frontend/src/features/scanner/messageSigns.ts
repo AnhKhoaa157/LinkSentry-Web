@@ -61,8 +61,9 @@ const WRONG_THING =
 
 const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   secret: anyOf(
+    'sent (?:my|a|the) (?:[a-z]+ )?code to your (?:number|phone|email)|(?:update|correct|provide) your (?:[a-z]+ )?(?:payroll|bank|banking|direct deposit|billing|card) (?:[a-z]+ )?(?:details|information|info)',
     'code (?:was |is )?(?:[a-z]+ ){0,4}(?:to you|on your phone) (?:[a-z0-9]+ ){0,3}(?:mistake|accident)|forward (?:it|the code|that code) to me|(?:verify|confirm|enter) your (?:[a-z]+ )?(?:password|pin|passcode)',
-    'read (?:out |me )?the (?:number|digits|code) (?:on|we|that|you)',
+    'read (?:out |me |us )?the (?:number|digits|code) (?:on|we|that|you)',
     '(?:whats?|send|give|tell|share|text|forward) (?:[a-z]+ ){0,3}(?:\\d digit )?code (?:[a-z]+ ){0,3}(?:sent|texted) (?:to )?you',
     'reply with (?:[a-z0-9]+ ){0,4}(?:code|pin)|(?:send|give|share|tell|confirm) (?:[a-z]+ ){0,6}(?:bank|card|account) details',
     '(?:chup|gui) (?:[a-z]+ ){0,4}the (?:ngan hang|atm|tin dung)',
@@ -87,6 +88,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'scan (?:[a-z]+ ){0,3}(?:code|qr) (?:[a-z0-9]+ ){0,5}(?:for me|claim|verify|vote|receive|unlock|log ?in|sign in|help|prize|gift)',
   ),
   papers: anyOf(
+    '(?:chup|gui) (?:[a-z]+ ){0,6}danh ba\\b',
     '(?:photo|picture|copy|scan) of your (?:id|passport|licen[cs]e|card)|passport copy|selfie with',
     `(?:gui|chup|quay|cho)(?: lai)? (?:giup |ho )?(?:cho )?(?:toi|em|minh|ben em|ben minh|chau|con|shop) (?:[a-z0-9]+ ){0,5}${PAPER}`,
     `(?:anh|chi|ban|bac|co|chu|ong|ba) (?:gui|chup) (?:[a-z0-9]+ ){0,5}${PAPER}(?!(?: [a-z0-9]+)* roi\\b)`,
@@ -108,6 +110,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
+    '(?:log|sign) ?in with your (?:facebook|instagram|google|apple|zalo|email|tiktok|account)|secure your (?:account|mailbox|wallet)',
     '(?:confirm|verify) your (?:[a-z]+ )?(?:details|information|identity|address)|log ?in with (?:facebook|google|zalo)',
     'dang nhap(?! (?:thanh cong|la|bat thuong|trai phep)\\b)',
     'cap nhat',
@@ -137,6 +140,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
+    'buy (?:me|us) (?:[a-z0-9]+ ){0,3}(?:steam|itunes|google play|apple|amazon|razer|gift) (?:gift )?cards?|unless you pay',
+    'pay (?:a |an |the )?(?:\\d+ )?(?:[a-z]+ ){0,3}fee to (?:release|unlock|receive|claim|get|activate|withdraw)|pick up (?:some |a few )?gift cards|bank (?:account|details) (?:has|have) changed',
     'transfer (?:your|the) (?:balance|savings|funds)|need (?:help with|cash|money) (?:[a-z]+ ){0,3}(?:payment|lawyer|ticket|fee|hospital)|wire (?:back )?(?:the|me|us)|repay you|pay you back',
     'use gift cards?|gift cards? please|send (?:me )?(?:a )?(?:small )?gift|new (?:account|bank) (?:number|details)|(?:invoice|bill|fine|fee) (?:[a-z]+ ){0,4}paid (?:before|by|now|today|within)|pay (?:the )?(?:full amount|within|today|now)|send (?:the )?bail',
     '(?:redelivery|delivery|shipping|processing|small) (?:[a-z]+ )?(?:fee|charge) (?:of|is)|move your (?:savings|money|funds)|safe account|(?:send|transfer|lend|need|wire) (?:me )?\\d{2,}(?: (?:dollars|usd|pounds|euros|to|for|by|now|today|tonight)|$)|bank transfer only|help me with the (?:ticket|fee|bill|rent|visa)',
@@ -219,6 +224,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:my|is a) new number|text me on this number|my phone (?:fell|died|broke|is broken)|temporary number|(?:lost|dropped|broke) my phone|had an accident',
   ),
   official: anyOf(
+    'press \\d (?:to|and) (?:speak|talk|be connected)|speak (?:to|with) an agent',
     'speak (?:with|to) (?:the |a |our )?(?:[a-z]+ )?officer|talk to (?:this|the) admin',
     '(?:this is|calling from|we are) (?:your |the )?(?:bank|police|microsoft|irs|tax office|fraud team|customs)|(?:microsoft|apple|bank|fraud) (?:support|team) at this number',
     '(?:noi chuyen|lam viec) voi can bo|cuoc goi (?:[a-z]+ ){0,2}(?:tu|cua) (?:toa an|cong an|vien kiem sat)',
@@ -233,6 +239,9 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:this is|i am|im) (?:[a-z]+ ){0,3}(?:officer|police|support team)',
   ),
   threat: anyOf(
+    '(?:mailbox|inbox|storage) is (?:almost |nearly )?full|(?:whatsapp|zalo|facebook|account|mailbox|password|apple id|icloud) (?:will expire|expires (?:today|tonight|in))',
+    '(?:electricity|power|water|gas|service|line|phone|number|internet) (?:[a-z]+ ){0,2}(?:be|being) (?:disconnected|shut off|cut off|terminated)|(?:log|sign) ?in from (?:a |an )?(?:new|unknown|unrecogni[sz]ed) (?:device|location|browser)',
+    'social security number (?:was|is|has been) (?:[a-z]+ )?(?:used|suspended|linked|compromised)|used in a crime|charged (?:[a-z]+ )?\\d+ for (?:[a-z0-9]+ ){0,3}(?:renewal|subscription|protection|antivirus|membership)',
     '(?:delete|close|disable|suspend) your (?:[a-z]+ )?(?:account|page|profile)|illegal items|crime scene|reported your (?:[a-z]+ )?account',
     '(?:avoid|end up in|take you to) (?:court|jail|prison|arrest)|final notice|data (?:leak|breach)',
     '(?:account|computer|phone|device|money) is (?:at risk|infected|compromised|hacked)|you owe (?:[a-z]+ ){0,2}(?:tax(?:es)?|fines?|debts?)|(?:officers?|police) (?:are|is) on (?:their|the|his|her) way',
@@ -260,6 +269,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
+    'guaranteed (?:[a-z0-9]+ ){0,3}(?:returns?|profits?|income)|vay (?:[a-z]+ ){0,3}lai (?:suat )?0|(?:nhan|lam) giao dich (?:ho|giup)|(?:chi can|moi ngay) (?:[a-z0-9]+ ){0,3}the atm',
     'trading (?:academy|signals?|platform|expert|mentor)|signals? channel|never work again',
     '(?:put in|invest|deposit) \\d+ (?:[a-z]+ ){0,3}(?:take out|get(?: back)?|earn|receive) \\d+|withdrawal any ?time|(?:earn|make|profits?|returns?) (?:[a-z]+ )?\\d+ (?:weekly|daily|monthly|(?:a|per) (?:day|week|month))|(?:zero|no) risk',
     '(?:doubled?|tripled?) (?:their|your|my) (?:money|savings|deposit)|(?:crypto|trading|investment|signal) group|paid daily|daily pay|part ?time (?:job|work)?(?: |$)(?:[a-z0-9]+ ){0,8}(?:online|whatsapp|telegram|from home)|(?:rate|review|like) (?:hotels|products|videos|apps)',
@@ -293,6 +303,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:earn|make) \\d+ (?:a|per) (?:day|week)|work from home|easy job|commission|guaranteed (?:profit|return)s?',
   ),
   prize: anyOf(
+    '(?:selected|chosen) to (?:receive|win|get)|inherited \\d[\\d ]*(?:million|thousand|dollars|usd)',
     '(?:number|you|name|email) (?:was|were|has been|have been) (?:picked|chosen|drawn)|(?:leave|donate|give|share) (?:[a-z0-9]+ ){0,4}million',
     '(?:ban|quy khach|bac|ong|ba|co|chi|anh) duoc nhan \\d+ ?(?:ty|trieu|tr)|nha nuoc (?:cho|tang|ho tro) \\d+',
     '(?:thue bao|khach hang|so) may man|may man trung',
@@ -402,7 +413,7 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
   'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
-  '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)',
+  '(?:click|tap|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)|(?:log|sign) ?in with your (?:facebook|instagram|google|tiktok)',
 );
 
 /** Fewer words than this are a note next to a link, not a message to read closely. */

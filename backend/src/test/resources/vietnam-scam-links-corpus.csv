@@ -308,3 +308,9 @@ real-long-chau-place|https://longchau.example.com/|
 page-appeal-meta|https://meta-appeal-center.com/|BRAND_LOOKALIKE_HOSTNAME;IMPERSONATION_WITH_LURE
 real-meta-shop|https://meta.vn/khuyen-mai|
 real-meta|https://www.meta.com/vi-vn/safety/|
+fused-top-up|https://napgarena.vn/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fused-exchange|https://quydoigarena.vn/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fused-bank-digits|https://nganhangtpbank68.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fused-gift|https://netflixgift.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
+fake-country-page|https://vietnam-binance.com/|BRAND_LOOKALIKE_HOSTNAME
+real-top-up|https://napthe.vn/|

@@ -58,6 +58,10 @@ describe('RELATED_SCAM', () => {
     ['Chị đặt 200 suất cơm cho đơn vị bộ đội, tiện em mua giúp chị 50 thùng lương khô', { pay: 'order' }],
     ['Zalo của bạn sẽ bị khóa sau 24h, đăng nhập vào trang sau để xác minh', { threat: 'page' }],
     ['Hóa đơn tiền nước hoàn lại 320.000đ, nhập số thẻ để nhận tiền', { secret: 'utility' }],
+    ['I sold my car and will send a courier, just pay his fee and I will pay you back', { pay: 'buyer' }],
+    ['I love you and want to visit but I need money for my visa', { pay: 'romance' }],
+    ['Thẻ BHYT sắp hết hạn, bác đọc số thẻ và ngày sinh để em gia hạn', { secret: 'benefit' }],
+    ['Xe máy cần bán gấp 5 triệu, chuyển trước 1 triệu em gửi xe', { pay: 'shop' }],
     ['Your Netflix membership has expired, renew here to avoid losing access', { threat: 'page' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
