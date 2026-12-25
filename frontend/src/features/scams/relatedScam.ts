@@ -45,7 +45,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'benefit',
-    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem (?:xa hoi|y te)|\bbhyt\b|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
+    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem (?:xa hoi|y te)|\bbhyt\b|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi|cong doan/,
   ],
   [
     'loan',
@@ -109,7 +109,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'police',
-    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|phat nguoi|\bcsgt\b|vneid|rua tien|ma tuy|police|arrest|tax office/,
+    /cong an|canh sat|dieu tra|vu an|toa an|thi hanh an|trieu tap|phat nguoi|\bcsgt\b|vneid|\bcan bo\b|rua tien|ma tuy|police|arrest|tax office/,
   ],
   ['vote', /binh chon|\bvote\b/],
   [
@@ -122,7 +122,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'relative',
-    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\b(?:mom|mum|dad)\b/,
+    /\b(?:me|ba|bo|di|cau|chu|co|bac) (?:oi|ha) con|con oi (?:me|ba|bo)|cho (?:em|con|chau|minh|anh|chi) (?:muon|vay do)|\bket (?:tien|chut)|\b(?:mom|mum|dad)\b|goi video|video call/,
   ],
   [
     'bank',

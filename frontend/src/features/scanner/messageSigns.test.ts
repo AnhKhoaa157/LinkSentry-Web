@@ -578,6 +578,10 @@ describe('curiosity and other tricks met late', () => {
     ['Mình thu mua acc game giá cao, bạn đưa mật khẩu trước mình kiểm tra', 'secret'],
     ['Tôi biết bạn ngoại tình, chuyển 20 triệu nếu không tôi gửi ảnh cho vợ bạn', 'blackmail'],
     ['We will release the photos unless you pay in bitcoin', 'blackmail'],
+    ['Công đoàn hỗ trợ công nhân ăn Tết, đăng ký theo link và nhập số tài khoản để nhận tiền', 'login'],
+    ['Thẻ BHYT của bà sắp hết giá trị, bấm link để đổi sang thẻ điện tử', 'threat'],
+    ['Sổ BHXH của ông bị sai mã số, nếu không sửa sẽ ngừng chi trả lương hưu', 'threat'],
+    ['Chị được tặng 12 tháng dùng yến sào miễn phí, chỉ cần trả phí vận chuyển', 'prize'],
     [
       'USPS: your package cannot be delivered due to an incomplete address, reply Y then open the link',
       'login',

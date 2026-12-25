@@ -66,6 +66,8 @@ describe('RELATED_SCAM', () => {
     ],
     ['Đổi tiền mới lì xì Tết phí 3%, chuyển trước nhận tiền tại nhà', { pay: 'cash' }],
     ['Quỹ từ thiện bé An mổ tim cần gấp 80 triệu, mọi người ủng hộ về số tài khoản này', { pay: 'charity' }],
+    ['Anh gọi video mà mạng yếu quá, em chuyển trước cho anh 20 triệu nhé', { pay: 'relative' }],
+    ['Anh kết bạn Zalo với số này để cán bộ đối chiếu căn cước nhé', { moveChat: 'police' }],
     ['Chị đặt 200 suất cơm cho đơn vị bộ đội, tiện em mua giúp chị 50 thùng lương khô', { pay: 'order' }],
     ['Zalo của bạn sẽ bị khóa sau 24h, đăng nhập vào trang sau để xác minh', { threat: 'page' }],
     ['Hóa đơn tiền nước hoàn lại 320.000đ, nhập số thẻ để nhận tiền', { secret: 'utility' }],
