@@ -77,8 +77,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'cho (?:toi|em|minh|ben em) (?:[a-z]+ ){0,6}ma (?:[a-z]+ ){0,2}(?:gui ve|ve) (?:may|dien thoai)',
     'gui ma (?:[a-z]+ ){0,6}doc (?:giup|cho|lai)|doc (?:[a-z]+ ){0,3}so tren the',
     'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|(?:mat )?sau(?: the)?\\b|tren (?:the|man hinh|may))',
-    '(?:tra loi|gui|doc|cung cap) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
-    '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve(?= (?:cho|may|so|day|dien thoai|zalo)\\b|$)|gui)|(?:nhan|lay) (?:ho|giup|dum|gium) (?:(?:em|minh|toi|chau|con) )?(?:cai |mot )?ma (?!(?:don|van|giam|san|hang|buu|ve)\\b)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
+    '(?:tra loi|gui|doc|cung cap|chuyen tiep) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
+    '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve(?= (?:cho|may|so|day|dien thoai|zalo)\\b)|gui)|(?:nhan|lay) (?:ho|giup|dum|gium) (?:(?:em|minh|toi|chau|con) )?(?:cai |mot )?ma (?!(?:don|van|giam|san|hang|buu|ve)\\b)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code(?! (?:review|base|file|sample|snippet))',
     'doc (?:[a-z]+ ){0,7}ma (?:[a-z]+ ){0,2}(?:toi|gui|ve|den|nhan duoc|hien) (?:[a-z]+ ){0,2}(?:may|dien thoai|tin nhan|zalo)',
     `(?:send|enter|give|tell|provide|share|confirm|read) (?:[a-z0-9]+ ){0,4}${SECRET}`,
@@ -117,6 +117,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
+    '(?:can|phai|hay) dang nhap (?:bang )?(?:facebook|zalo|google|gmail|email)|dang nhap (?:bang )?(?:facebook|zalo|google|gmail) de (?:xem|nhan|mo|binh chon|tai)',
     'nhap (?:[a-z]+ ){0,2}(?:so tai khoan|so the|so du|thong tin)|(?:bam|nhan|click|vao) (?:vao )?(?:duong )?link (?:[a-z]+ )?de (?:doi|cap|nhan|gia han|mo|huy|dang ky|kich hoat)',
     'renew (?:via|with|using|through|at) (?:this|the) (?:invoice|link|page)',
     'dang nhap lai (?:[a-z]+ ){0,3}(?:trang|link|day|duong dan)',
@@ -140,6 +141,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:in(?:complete|correct)|wrong) address',
   ),
   app: anyOf(
+    'mat khau giai nen|(?:tai|mo) (?:[a-z]+ ){0,3}bang may tinh (?:giup|ho|nhe|nha|de)',
     '(?<!(?:hoc|da|vua) )(?:cai(?: dat)?|tai(?: ve)?|install|download) (?:[a-z0-9]+ ){0,3}(?<!(?:qua|trong|tren|bang) )(?:ung dung|app|phan mem|file|tep|software)(?!(?: [a-z0-9]+){0,3} chua\\b)',
     'cai(?: dat)? (?:[a-z0-9]+ ){1,5}(?:theo|qua|tu|o|tai) (?:duong )?link',
     'gui (?:quy khach|ban|anh|chi|bac|co|chu) (?:[a-z]+ )?(?:ung dung|app)|(?:qua|tu|bang) (?:ung dung|app) (?:gui|dinh) kem',
@@ -150,7 +152,10 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '\\bcoc (?:truoc )?\\d+',
+    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc (?:\\d+|qua(?! app))(?! ngay)|(?:thanh toan|chuyen khoan|ck) ngay de|(?<!(?:anh|chi|em|minh|da|vua|me|bo) )coc giu (?!nhiet)(?:[a-z]+ ){1,2}\\d+ ?(?:k|tr|trieu|nghin|ngan)?|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
+    '(?:send|pay|wire|transfer) (?:[a-z0-9]+ ){1,6}to (?:the |my |our |this )(?:new|other) account(?! code)|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
+    'chua (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan(?! (?:em|minh|con|anh|chi|ban|me|bo)\\b)',
+    '(?:chuyen|ck) (?:khoan )?(?:roi |xong )?(?:anh|chi|em|ban|co|chu|bac) (?:dua|doi) (?:[a-z]+ ){0,2}tien mat',
     '(?:gift|play|steam|itunes|apple) cards? (?:are |is )?needed|scratch (?:them |it )?and send',
     '(?:chuyen khoan|ck|chuyen tien|coc) (?:la|xong la|cai la) (?:ship|giao|gui)',
     '(?:accidentally|mistakenly) (?:sent|paid|transferred) (?:you )?|(?:sent|paid) you (?:[a-z0-9]+ ){0,4}by (?:mistake|accident)',
@@ -175,11 +180,11 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:dong|nop|chuyen|thanh toan) truoc (?:phi|\\d+(?: ?(?:k|tr|trieu|ngan|nghin)|$))',
     'gui (?:tam )?(?:cho )?(?:ban )?(?:con|chau) \\d+ ?(?:trieu|tr)|tra giup (?:[a-z]+ ){0,2}(?:tien|no|thue|phi)|thu xep tra|bat (?:nop|dong) \\d+',
     'chuyen (?:[a-z0-9]+ ){1,5}(?:vao|qua) so (?:cua )?(?:ban|nguoi)',
-    '(?<!nguoi |di |len |hop |\\d )(?:nop|dong) (?:phi|phat|tien(?! (?:hoc|quy|nha|dien|nuoc|com|an|sach)\\b)|thue)(?!(?: [a-z0-9]+)* roi$)|chuyen (?:tien )?vien phi',
+    '(?<!nguoi |di |len |hop |han |ky |\\d )(?:nop|dong) (?:phi|phat|tien(?! (?:hoc|quy|nha|dien|nuoc|com|an|sach)\\b)|thue)(?!(?: [a-z0-9]+)* roi$)|chuyen (?:tien )?vien phi',
     'ck (?:truoc|ngay|gap|vao|giup|ho)|chuyen (?:toan bo|het)(?: so)? tien (?:[a-z]+ ){0,2}(?:vao|sang|qua|den)',
     'phi (?:ship|van chuyen|luu kho|giai ngan|ho so|xu ly|bao hiem|hai quan|thong quan|giao lai|chuyen phat lai|giu (?:cho|hang)|tham gia|luat su)',
     'cho (?:em|minh|toi|anh|chi|con|chau|tao|tui|to) (?:muon|vay) (?:[a-z]+ )?\\d+',
-    '(?<!(?:minh|to|tui|da|vua) )chuyen (?:khoan |tien )?(?:truoc|ngay|gap|vao|den|toi|qua|giup|ho)|vao so (?:tai khoan )?nay',
+    '(?<!(?:minh|to|tui|da|vua|se|duoc) )chuyen (?:khoan |tien )?(?:truoc|ngay|gap|vao|den|toi|qua|giup|ho)|vao so (?:tai khoan )?nay',
     '(?:chuyen|nap|gui)(?: khoan| tien)? nham\\b' + WRONG_THING,
     '(?:vui long|hay|yeu cau|can|phai|de nghi|giup|ho) (?:[a-z0-9]+ ){0,3}(?:chuyen (?:khoan|tien)|nap (?:tien|them(?! de (?:khong|tranh) gian doan)))',
     '(?<!da |vua )(?:dong|nop|nap|chuyen) (?:them )?\\d[\\d ]*(?:k|d|dong|vnd|nghin|ngan|trieu|tr|usd)',
@@ -266,6 +271,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
   threat: anyOf(
     '(?:account|card|wallet|profile) (?:has been |is |was )(?:[a-z]+ )?(?:limited|restricted|flagged)',
     '(?:dang |con )?no (?:cuoc|thue bao|tien (?:dien|nuoc|mang|cuoc)|phi) (?:[a-z0-9]+ ){0,4}\\d+ ?(?:k|tr|trieu|nghin|ngan)',
+    'se bi tieu huy|(?:de |se )?khong (?:bi )?(?:lap ho so|khoi to|truy cuu)(?! (?:xin|vay|du|hoc|nha))|hoa giai (?:[a-z]+ ){0,4}ho so',
     'thi dung trach|bi han che (?:giao dich|chuc nang|tinh nang)',
     '(?:ngung|dung|cat|tam dung) (?:chi tra|tro cap|luong huu|huong|quyen loi)|(?:the|so) (?:[a-z]+ ){0,4}(?:sap|da) het (?:gia tri|hieu luc)',
     '(?:so du|tai khoan) (?:[a-z]+ ){0,5}ve (?:0|khong)\\b|neu khong (?:nang cap|xac (?:minh|thuc)|cap nhat)',
@@ -289,7 +295,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'lien quan (?:(?:toi|den) )?(?:[a-z]+ ){0,3}(?:duong day|ma tuy|toi pham|vu an)',
     'bi khoi to|khoi to (?:vu an|bi can)|lenh (?:bat|kham xet|khoi to)|bat giam|tam giam|vu an|truy na',
     'trieu tap|rua tien|vi pham (?:phap luat|tieu chuan|chinh sach|ban quyen|giao thong|toc do|trat tu)|se bi xoa|se (?:bi )?mat (?:tai khoan|tk|nick)|xu phat|muc phat|phat nguoi|thanh toan (?:[a-z]+ ){0,3}bi tu choi|(?:chua|khong) nop phat|no (?:xau|qua han)',
-    '(?:buu pham|buu kien|kien hang|don hang) (?:[a-z]+ ){0,3}bi (?:tam )?giu|bi tich thu|bi dang nhap (?:tu|o|boi|tren)|co nguoi (?:[a-z]+ )?(?:dang nhap|vao tai khoan)',
+    '(?:buu pham|buu kien|kien hang|don hang) (?:[a-z]+ ){0,3}bi (?:tam )?giu|bi tich thu|bi dang nhap (?:tu|o|boi|tren)|co nguoi (?:[a-z]+ ){0,2}(?:dang nhap|vao tai khoan)',
     'cong ty (?:[a-z]+ )?(?:doi|thu hoi) no|nguoi tham chieu|tra no thay|tra thay (?:trong|ngay|truoc)|khong tra (?:[a-z]+ ){0,3}goi (?:[a-z]+ ){0,2}(?:ho hang|nguoi than|co quan|cong ty)',
     'bien mat|bi (?:[a-z]+ ){0,2}bao cao|bien ban (?:[a-z]+ ){0,3}(?:chua|xu ly|vi pham)|(?:dang|vua|da) dung (?:can cuoc|cccd|the|tai khoan|ten|so) (?:[a-z]+ )?cua (?:ban|anh|chi|bac|ong|ba|quy khach)',
     '(?:nhiem|dinh|co) (?:\\d+ )?(?:con |loai )?(?:virus|ma doc)|khong (?:the )?gia han|gia han khong',
@@ -299,6 +305,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
+    '(?:muon|thue) (?:[a-z]+ )?(?:tai khoan|tk) (?:[a-z]+ ){0,2}(?:nhan|chuyen) tien|(?:keo|ho|phim) lenh|cung lai \\d{2,}$|tri (?:khoi|dut diem|tan goc)|(?:cam ket|bao|dam bao) (?:chua )?khoi|khoi (?:[a-z]+ ){0,3}(?:tan goc|vinh vien)|(?:theo doi|doc trom|xem trom|hack) (?:[a-z]+ )?(?:tin nhan|zalo|facebook|dien thoai) (?:[a-z]+ ){0,2}(?:vo|chong|nguoi yeu|nguoi khac)',
+    '(?:be|become) our brand ambassador|(?:sticker|ad|advert) on your car|(?:mail|send) you a (?:check|cheque) first',
     '(?:gui|chuyen|send) [\\d ]+ ?(?:eth|btc|bitcoin|usdt|bnb|sol) (?:[a-z0-9]+ ){0,8}(?:nhan|get|receive)',
     '(?:help|assist) (?:me )?(?:to )?transfer (?:it|the (?:money|funds))|\\bwidow\\b.* million|late husband|trustworthy person|\\binheritance\\b|next of kin',
     'cap lo\\b|(?:so|cau) lo (?:chuan|vip|dep)|(?:danh|choi) (?:so |lo )?de\\b|(?:cho|xin) so de\\b(?! (?:thi|tai|bai|xuat|an|cuong)\\b)|(?:3|ba) cang|bach thu',
@@ -420,6 +428,16 @@ const PATTERNS_WITH_GOODS: Partial<Record<MessageSign, RegExp>> = {
 const ADVICE_NOT_TO =
   /(?:(?<!\bneu )\bkhong(?! phai)|\bchua bao gio|\bnever|\bdo not|\bdont|\bnot)(?: [a-z]+){0,8} ?$|\bdung ?$/;
 
+/**
+ * Words that only look like the one a sign starts with once their accents are gone: "chuyện", a story,
+ * and "chuyến", a trip, for "chuyển", to transfer; "khoa", a ward, for "khoá", to lock.
+ */
+const OTHER_WORD: Partial<Record<MessageSign, RegExp>> = {
+  pay: /^chuy[ếệ]n(?!\p{L})/iu,
+  threat: /^khoa(?!\p{L})/iu,
+};
+const HAS_ACCENTS = /[à-ỹđ]/i;
+
 /** A bank's message that carries the code itself, rather than asking for one. */
 const CARRIES_CODE = anyOf('(?:otp|ma xac (?:thuc|nhan|minh)|code) (?:[a-z]+ ){0,8}\\d{4,8}');
 
@@ -448,7 +466,7 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
-  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
+  'ma qr|qr code|mo (?:thiep|qua|thu moi) nay|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
   '(?:click|tap|open|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)|(?:update|confirm|verify|pay|check|view|see) (?:it |them |your [a-z]+ )?here|(?:log|sign) ?in with your (?:facebook|instagram|google|tiktok)',
 );
 
@@ -540,8 +558,12 @@ function wordSigns(text: string, links: readonly string[]): SignQuotes {
           ? ADVICE_NOT_TO.test(before)
           : // "Khong cho ai biet ma OTP" protects the reader; "khong noi voi ai" isolates them.
             sign === 'hide' && PROTECTED_THING.test(clause);
-      if (!isAdvice) {
-        return excerpt(written, before, match[0], read);
+      if (isAdvice) {
+        continue;
+      }
+      const quote = excerpt(written, before, match[0], read);
+      if (OTHER_WORD[sign]?.test(quote.words.normalize('NFC')) !== true || !HAS_ACCENTS.test(written)) {
+        return quote;
       }
     }
     return undefined;

@@ -34,6 +34,9 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   utility: 'tien dien tien nuoc cat dien evn hoa don electricity water bill',
   hospital: 'benh vien cap cuu con tai nan nha truong hospital accident',
   ticket: 've may bay ve xe khach san tour du lich phong homestay ticket hotel travel',
+  medicine:
+    'thuoc nam thuoc bac thuc pham chuc nang bac si gia luong y chua benh tieu duong xuong khop giam can medicine doctor cure supplement',
+  fireworks: 'phao hoa phao no phao tet z121 bo quoc phong bo cong an firecrackers',
   rent: 'thue phong tro nha tro thue nha dat coc giu cho sinh vien landlord rental apartment',
   land: 'mua ban dat nen nha dat dat ngop dat coc giu cho so do so hong moi gioi bat dong san land property plot',
   lost: 'tim cho meo that lac mat vi roi giay to nhat duoc tien chuoc lost pet wallet ransom',
@@ -41,7 +44,7 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   buyer: 'ban hang nguoi mua cho dat coc link nhan tien buyer seller',
   receipt:
     'bill gia bien lai uy nhiem chi chuyen khoan nham chuyen du ma qr dan de shop ban hang receipt seller',
-  shop: 'mua hang online web ban hang fanpage livestream gia re sale xa kho dat coc khong giao hang phao hoa shop shopping store',
+  shop: 'mua hang online web ban hang fanpage livestream gia re sale xa kho dat coc khong giao hang shop shopping store',
   order:
     'dat com dat tiec dat hang bo doi quan doi doanh trai nha hang quan an luong kho ruou mua ho restaurant army bulk order',
   refund:

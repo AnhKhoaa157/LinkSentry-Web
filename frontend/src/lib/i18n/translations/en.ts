@@ -488,7 +488,8 @@ export const en = {
   'scanner.signs.official.advice': 'Look up the number of that office yourself and call it.',
   'scanner.signs.threat.what': 'It threatens a locked account, a cut service, a charge, a fine or an arrest.',
   'scanner.signs.threat.advice': 'Ask that organisation through its official channel.',
-  'scanner.signs.easyMoney.what': 'It promises easy money, sure profit or a quick loan.',
+  'scanner.signs.easyMoney.what':
+    'It promises too much: easy money, sure profit, a quick loan or a complete cure.',
   'scanner.signs.easyMoney.advice': 'Never pay first for a promise like that.',
   'scanner.signs.prize.what': 'It says you have a prize, a gift or a refund.',
   'scanner.signs.prize.advice': 'Check in the official app or website yourself.',

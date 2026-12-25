@@ -477,7 +477,8 @@ export const vi: Record<TranslationKey, string> = {
   'scanner.signs.official.advice': 'Hãy tự tìm số điện thoại của nơi đó rồi gọi lại.',
   'scanner.signs.threat.what': 'Tin dọa khóa tài khoản, cắt dịch vụ, trừ tiền, phạt hoặc bắt giữ.',
   'scanner.signs.threat.advice': 'Hãy hỏi lại nơi đó qua kênh chính thức.',
-  'scanner.signs.easyMoney.what': 'Tin hứa kiếm tiền dễ, lãi chắc chắn hoặc vay nhanh.',
+  'scanner.signs.easyMoney.what':
+    'Tin hứa điều khó có thật: kiếm tiền dễ, lãi chắc chắn, vay nhanh hoặc chữa khỏi hẳn bệnh.',
   'scanner.signs.easyMoney.advice': 'Đừng đóng tiền trước cho những lời hứa như vậy.',
   'scanner.signs.prize.what': 'Tin nói bạn có thưởng, quà hoặc tiền hoàn.',
   'scanner.signs.prize.advice': 'Hãy tự kiểm tra trong ứng dụng hoặc trang chính thức.',

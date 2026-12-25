@@ -63,7 +63,7 @@ export const SEASONS: readonly Season[] = [
       ['cash', { vi: 'Đổi tiền mới, tiền lì xì', en: 'New banknotes for gifts' }],
       ['ticket', { vi: 'Vé tàu xe, vé máy bay Tết', en: 'Train, bus and plane tickets' }],
       ['benefit', { vi: 'Quà Tết, tiền hỗ trợ', en: 'Holiday gifts and aid' }],
-      ['loan', { vi: 'Vay nhanh tiêu Tết', en: 'Quick loans' }],
+      ['fireworks', { vi: 'Pháo hoa bán trên mạng', en: 'Fireworks sold online' }],
     ],
   },
 ];

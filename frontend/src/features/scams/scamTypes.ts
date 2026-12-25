@@ -588,6 +588,70 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'medicine',
+    group: 'trade',
+    sample:
+      'Chào bác, tôi là bác sĩ ở bệnh viện trung ương. Bệnh tiểu đường của bác chữa khỏi tận gốc được, bác chuyển khoản trước 50% liệu trình 3 tháng để giữ giá giảm.',
+    copy: {
+      vi: {
+        title: 'Bác sĩ trên mạng bán thuốc "chữa khỏi hẳn"',
+        story:
+          'Người gọi điện hoặc video quảng cáo xưng là bác sĩ, lương y của bệnh viện lớn, dọa bệnh sắp nặng rồi bán liệu trình đắt tiền. Hình bác sĩ thường bị lấy trộm hoặc cắt ghép, còn hàng gửi về chỉ là thực phẩm chức năng.',
+        signs: [
+          'Hứa chữa khỏi hẳn tiểu đường, huyết áp, xương khớp.',
+          'Bác sĩ lạ gọi trước, biết tên hoặc bệnh của bạn.',
+          'Giục mua cả liệu trình để được giảm giá.',
+        ],
+        advice:
+          'Đừng tự bỏ thuốc đang uống. Hỏi bác sĩ vẫn khám cho bạn, hoặc gọi số tổng đài trên trang của bệnh viện để hỏi có người đó không.',
+      },
+      en: {
+        title: 'Online doctors selling a "complete cure"',
+        story:
+          'A caller or a video ad claims to be a doctor from a large hospital, warns that your illness will get worse and sells an expensive course of treatment. The doctor in the picture is often stolen or edited in, and what arrives is only a food supplement.',
+        signs: [
+          'A promise to cure diabetes, blood pressure or joint pain for good.',
+          'A doctor you do not know calls first, and knows your name or illness.',
+          'Pressure to buy the whole course to get the discount.',
+        ],
+        advice:
+          'Do not stop the medicine you take. Ask the doctor who already treats you, or call the number on the website of the hospital and ask whether that person works there.',
+      },
+    },
+  },
+  {
+    id: 'fireworks',
+    group: 'trade',
+    sample:
+      'Pháo hoa Bộ Công an hàng nội bộ, giá rẻ bằng nửa cửa hàng, cọc 500k gửi xe khách trong ngày, không cần giấy tờ.',
+    copy: {
+      vi: {
+        title: 'Bán pháo hoa Tết trên mạng',
+        story:
+          'Trang mạng xã hội hoặc web tự nhận bán "pháo hoa Bộ Công an", "hàng nội bộ", kèm ảnh người mặc sắc phục. Bạn đặt cọc xong thì bị chặn, hoặc nhận về pháo không rõ nguồn gốc, có khi là pháo nổ.',
+        signs: [
+          'Gắn tên, logo công an hoặc quân đội để bạn tin.',
+          'Rẻ hơn hẳn cửa hàng, chỉ nhận cọc qua chuyển khoản.',
+          'Khoe giao kín đáo, không cần giấy tờ.',
+        ],
+        advice:
+          'Mua tận nơi tại cửa hàng được phép bán, đừng cọc cho người lạ trên mạng. Pháo nổ là hàng cấm: người mua cũng có thể bị phạt.',
+      },
+      en: {
+        title: 'Holiday fireworks sold online',
+        story:
+          'A page or website claims to sell "Ministry of Public Security fireworks" or "internal stock", with photos of people in uniform. After the deposit you are blocked, or get fireworks of unknown origin, sometimes illegal firecrackers.',
+        signs: [
+          'The name or logo of the police or the army, to win your trust.',
+          'Far cheaper than a shop, with a deposit by transfer only.',
+          'Promises of discreet delivery and no papers.',
+        ],
+        advice:
+          'Buy in person at a shop that is allowed to sell them, and pay no deposit to a stranger online. Firecrackers are banned in Vietnam: the buyer can be fined too.',
+      },
+    },
+  },
+  {
     id: 'rent',
     group: 'trade',
     sample:
