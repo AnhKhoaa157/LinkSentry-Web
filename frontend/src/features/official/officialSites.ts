@@ -377,6 +377,21 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     words: '',
   },
   {
+    id: 'airbnb',
+    name: 'Airbnb',
+    group: 'shop',
+    domains: ['airbnb.com', 'airbnbaction.com', 'airbnblove.com', 'withairbnb.com'],
+    words: '',
+  },
+  { id: 'opensea', name: 'OpenSea', group: 'crypto', domains: ['opensea.io'], words: '' },
+  {
+    id: 'aeon',
+    name: 'AEON',
+    group: 'shop',
+    domains: ['aeon.com.vn', 'aeonmall-vietnam.com', 'aeoneshop.com', 'aeon.co.jp'],
+    words: 'aeonmall',
+  },
+  {
     id: 'vietnamairlines',
     name: 'Vietnam Airlines',
     group: 'shop',

@@ -72,6 +72,7 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                     "tiktokshopglobalselling.com",
                     "tiktokshops.eu",
                     "tiktokshops.us",
+                    "airbnb.net",
                     "hsbcnet.com",
                     "binance.bh",
                     "binance.cloud",

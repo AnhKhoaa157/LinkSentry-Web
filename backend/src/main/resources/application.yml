@@ -72,7 +72,7 @@ linksentry:
   engine:
     # Reported in every scan response so a shared or stored result can be
     # interpreted correctly after the rules or scoring bands change.
-    version: ${ENGINE_VERSION:0.28.0}
+    version: ${ENGINE_VERSION:0.29.0}
   history:
     # A licensed device can retrieve safe result snapshots for this many days:
     # the first value for a Plus license, the second for a Team license.
@@ -232,7 +232,7 @@ linksentry:
     often-abused-tld:
       tlds: top,xyz,icu,vip,club,cyou,sbs,cfd,buzz,lat,bond,xin,win,bid,loan,tk,ml,ga,cf,gq,click,support,help,bar,casa,monster
     free-hosting:
-      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space,weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com
+      domains: pages.dev,workers.dev,vercel.app,netlify.app,github.io,gitlab.io,web.app,firebaseapp.com,weebly.com,wixsite.com,blogspot.com,wordpress.com,herokuapp.com,onrender.com,glitch.me,webflow.io,framer.app,surge.sh,000webhostapp.com,godaddysites.com,notion.site,carrd.co,trycloudflare.com,ngrok-free.app,ngrok-free.dev,ngrok.app,ngrok.io,r2.dev,web.core.windows.net,dweb.link,replit.app,repl.co,lovable.app,gitbook.io,mystrikingly.com,square.site,wixstudio.com,site123.me,myfreesites.net,jimdosite.com,jimdofree.com,infinityfreeapp.com,great-site.net,rf.gd,epizy.com,byethost.com,webcindario.com,altervista.org,duckdns.org,edgeone.app,webnode.page,canva.site,chatgpt.site,framer.website,fly.dev,hf.space,bubbleapps.io,softr.app,manus.space,weeblysite.com,appspot.com,xsph.ru,swtest.ru,pantheonsite.io,yolasite.com,nftstorage.link,typedream.app,amplifyapp.com,replit.dev,co.vu,cu.ma,zya.me,unaux.com,atwebpages.com,x10.mx,fleek.co,infura-ipfs.io,cf-ipfs.com,ic0.app,brizy.site,webwave.dev,ubpages.com,csb.app,codeanyapp.com,azurestaticapps.net,ondigitalocean.app,cleverapps.io,bitbucket.io,serveo.net,loca.lt,webador.com,figma.site,base44.app,bolt.host,start.page,ddns.net,hopto.org,sytes.net,zapto.org,myvnc.com,servehttp.com,serveirc.com,redirectme.net,serveftp.com,myftp.biz,myftp.org,dynv6.net,crabdance.com,mooo.com,zyns.com,zzux.com,jkub.com,dumb1.com,plesk.page,cprapid.com,ewp.live,w3s.link,tmweb.ru,tw1.ru,usrfiles.com,filesusr.com,liveblog365.com,iceiy.com,hstn.me
       path-hosts: sites.google.com,telegra.ph,storage.googleapis.com,s3.amazonaws.com,ipfs.io
     chat-or-form:
       # A hostname, a hostname with the start of a path, or a dot and a domain that gives
@@ -982,6 +982,23 @@ linksentry:
         display-name: Spotify
         tokens: spotify
         official-domains: spotify.com,spotify.*,spotify.net,spotify.dev,spotifycdn.com,spotifymail.com,spotify.link,spotify-landmark.com,byspotify.com,atspotify.com
+        typo-edits: 0
+      - id: airbnb
+        display-name: Airbnb
+        tokens: airbnb
+        official-domains: airbnb.com,airbnb.*,airbnbaction.com,airbnblove.com,withairbnb.com
+        typo-edits: 0
+      - id: opensea
+        display-name: OpenSea
+        tokens: opensea
+        official-domains: opensea.io
+        typo-edits: 0
+      - id: aeon
+        display-name: AEON
+        tokens: aeonvietnam,aeonmallvietnam
+        # A magazine, a bank and others are called Aeon too.
+        short-names: aeon,aeonmall
+        official-domains: aeon.com.vn,aeonmall-vietnam.com,aeoneshop.com,aeon.co.jp
         typo-edits: 0
 
 logging:
