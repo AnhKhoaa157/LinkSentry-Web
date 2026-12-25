@@ -364,3 +364,7 @@ akamai|https://www.example.com-v1.edgekey.net/|
 school-steam|https://steam.example.edu.vn/|
 province-police|https://congan.example.gov.vn/|
 firm-mail|https://outlook.example.com/owa/|
+misspelt-amazon|https://amaozn.example.com/|BRAND_LOOKALIKE_HOSTNAME
+misspelt-icloud|https://lcloud-example.com/|BRAND_LOOKALIKE_HOSTNAME
+misspelt-instagram|https://lnstagram.example.net/|BRAND_LOOKALIKE_HOSTNAME
+real-lcloud|https://aws.lcloud.com/|

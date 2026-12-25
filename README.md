@@ -577,6 +577,8 @@ Other joined names are left alone, because most belong to the brand itself or to
 4. Jumbled letters: a label or hyphen-separated part has the letters of a token of at least six characters in another order after the same first letter (`kucion`, `ganera`), or keeps the first and last letter and repeats one of them (`trezoor`). This is on for every brand except six-letter banks, because `ababank.com` is a real bank beside ABBANK. A few ordinary words such as `applied` are left alone. It finds about 440 more names on the phishing list.
 5. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
 
+Short names such as `amazon` and `icloud` are too close to ordinary words for that, so the rule holds a fixed list of misspellings of them (`amaozn`, `lcloud`, `lnstagram` and some twenty more) that a public list of reported pages contains and no busy host uses.
+
 `BRAND_DOMAIN_MISMATCH` and `BRAND_LOOKALIKE_HOSTNAME` do not read the path, query, fragment, credentials, DNS, or page content; `BRAND_IMPERSONATION_APK` reads only whether the path's final segment ends in `.apk`. Evidence names only the brand display name, official domain, and general signal type; it does not echo attacker-controlled hostnames or labels.
 
 ### 5.3 Score and risk level
