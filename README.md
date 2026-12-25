@@ -823,7 +823,7 @@ The frontend uses React, TypeScript, and Vite. It has a shared Axios client, Tan
 
 #### Pasting a whole message
 
-The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`.
+The scanner accepts a link or a whole message, such as an SMS. `src/features/scanner/findLinks.ts` finds the links in the browser, so the rest of the message is never sent. It also reads links that a warning wrote so that no app opens them, such as `hxxps://vcb-xacthuc[.]top`, and links that a scammer wrote to get past a filter, such as `vcb-uudai(chấm)com` or `vcb-uudai dot com`.
 
 Facebook, Google and other sites replace the links on their pages with one of their own, such as `l.facebook.com/l.php?u=…`. `unwrapLink.ts` reads the real address inside it, and only that address is checked and sent. Google's fast copies (`google.com/amp/s/…`) and translated pages (`….translate.goog`) are read the same way. The extension does the same.
 
