@@ -40,18 +40,20 @@ const NEXT_SENTENCE =
   /\.(?=(?:quy|neu|vui|lien|lh|hotline|khong|tran|luu|hay|truy|goi|soan|chi|han|sau|ban|vao|nhan|dang|dung|tong|kinh|thoi|lam|[a-z]*[àáâãèéêìíòóôõùúýăđĩũơưạ-ỹ][a-zàáâãèéêìíòóôõùúýăđĩũơưạ-ỹ]*)(?:\s|$|[,:;!)](?![^\s/?#]{0,2000}@)))/giu;
 
 /** Punctuation of the sentence around a link. */
-const TRAILING_PUNCTUATION = /(?<![.,;:!?)\]}…])[.,;:!?)\]}…]+$/;
+const TRAILING_PUNCTUATION = /(?<![.,;:!?)\]}…*])[.,;:!?)\]}…*]+$/;
 
 /** Browsers read these as full stops inside a host. */
 const OTHER_FULL_STOPS = /[。．｡․]/g;
 
 /**
  * How people write a link in a warning so that no app opens it: "hxxps://vcb-xacthuc[.]top". The
- * picture of a result here writes domains that way too.
+ * picture of a result here writes domains that way too. Scammers write "vcb-xacthuc(chấm)top" to get
+ * past a filter.
  */
 const DISABLED_SCHEME = /\bh(?:xxp(s?)(?:\[:\]|:)|ttp(s?)\[:\])\/\//gi;
-const DISABLED_FULL_STOP =
-  /(?<=[\p{L}\p{N}])(?:\[(?:\.|dot)\]|\((?:\.|dot)\)|\{(?:\.|dot)\})(?=[\p{L}\p{N}])/giu;
+/** Other marks in place of the full stop: "vcb-xacthuc•com", and a comma after a name with a hyphen. */
+const SWAPPED_FULL_STOP =
+  /(?:(?<=(?<![\p{L}\p{N}])[a-z\d-]{4,63})[•·∙‧]|(?<=[a-z\d]-[a-z\d]{2,40}),)(?=(?:com|net|org|vn|top|xyz)(?![\p{L}\p{N}-]))/giu;
 
 /**
  * How people write a link to get it past a filter: "vcb-xacthuc .top", "vietcombank chấm com". The
@@ -60,8 +62,13 @@ const DISABLED_FULL_STOP =
 const COMMON_ENDING =
   '(?:com|net|org|vn|info|top|xyz|vip|club|online|site|shop|store|icu|cc|live|life|app|link|click)';
 const DISTINCT_NAME = '(?:(?=[a-z-]*\\d|[a-z\\d]+-)(?=[\\d-]*[a-z])[a-z\\d-]{3,63}|[a-z]{8,63})';
+const IN_BRACKETS = '(?:\\[(?:\\.|dot|ch[ấa]m)\\]|\\((?:\\.|dot|ch[ấa]m)\\)|\\{(?:\\.|dot|ch[ấa]m)\\})';
+const DISABLED_FULL_STOP = new RegExp(
+  `(?<=[\\p{L}\\p{N}])(?:${IN_BRACKETS}(?=[\\p{L}\\p{N}])| ?${IN_BRACKETS} ?(?=${COMMON_ENDING}(?![\\p{L}\\p{N}])))`,
+  'giu',
+);
 const SPACED_LINK = new RegExp(
-  `(?<![\\p{L}\\p{N}.@/-])(?:${DISTINCT_NAME}(?: \\. ?${COMMON_ENDING}| chấm ${COMMON_ENDING}){1,2}|` +
+  `(?<![\\p{L}\\p{N}.@/-])(?:${DISTINCT_NAME}(?: \\. ?${COMMON_ENDING}| (?:ch[ấa]m|dot) ${COMMON_ENDING}){1,2}|` +
     `[a-z\\d-]{3,63}(?: chấm (?:com|net|org|vn)){1,2})(?![\\p{L}\\p{N}])`,
   'giu',
 );
@@ -143,6 +150,7 @@ function enabled(text: string): string {
     .replace(DECORATIVE, (letters) => letters.normalize('NFKC'))
     .replace(DISABLED_SCHEME, 'http$1$2://')
     .replace(DISABLED_FULL_STOP, '.')
+    .replace(SWAPPED_FULL_STOP, '.')
     .replace(SPACED_LINK, (written) => (isSentenceEnd(written) ? written : joined(written)))
     .replace(BACKSLASHED, (link) => link.replaceAll('\\', '/').replace(/^(https?:)\/+/i, '$1//'))
     .replace(LINK_WITH_PATH, (link) => link.replace(GLUED_LINK, ' '))
@@ -150,7 +158,7 @@ function enabled(text: string): string {
 }
 
 function joined(written: string): string {
-  return written.replace(/ (?:\. ?|chấm )/giu, '.');
+  return written.replace(/ (?:\. ?|ch[ấa]m |dot )/giu, '.');
 }
 
 /**

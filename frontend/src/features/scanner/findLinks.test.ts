@@ -239,3 +239,33 @@ describe('findLinks', () => {
     expect(performance.now() - started).toBeLessThan(2_000);
   });
 });
+
+describe('a link written to get past a filter', () => {
+  it.each([
+    'vcb-uudai(chấm)com',
+    'Vào vcb-uudai (chấm) com nhé',
+    'vcb-uudai [.] com',
+    'vcb-uudai dot com',
+    'Truy cap vcb-uudai cham com nha',
+    'vcb-uudai•com',
+    'Vào vcb-uudai,com để nhận quà',
+    '**vcb-uudai.com**',
+  ])('is found in "%s"', (text) => {
+    expect(findLinks(text)).toEqual(['https://vcb-uudai.com']);
+  });
+
+  it.each([
+    'Thầy cô chấm vn bài rồi',
+    'The dot com bubble',
+    'Mua áo,com nhé',
+    'Đồ ăn•nước uống•com chiên',
+    'Bữa trưa (chấm) thi',
+    'Email a@vcb-uudai(chấm)com',
+  ])('is not made up from "%s"', (text) => {
+    expect(findLinks(text)).toEqual([]);
+  });
+
+  it('leaves the emphasis of a chat app out of a link', () => {
+    expect(findLinks('Xem *https://qua-tang.top/a* nhé')).toEqual(['https://qua-tang.top/a']);
+  });
+});
