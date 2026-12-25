@@ -59,7 +59,7 @@ export const RELATED_BY_TOPIC = [
   ['buyer', /\bcourier\b/],
   [
     'romance',
-    /(?:quan doi|bac si|ky su) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|quan doi my|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
+    /(?:quan doi|bac si|ky su|linh my) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|quan doi my|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
   ],
   [
     'debt',
