@@ -264,6 +264,7 @@ describe('messageSigns', () => {
     messageSigns('vui long hay yeu cau '.repeat(20_000));
     messageSigns('cai app video quay lai nap 5k '.repeat(20_000));
     messageSigns('ma otp tung clip '.repeat(20_000));
+    messageSigns('đồng bằng nhân quả '.repeat(20_000));
     expect(performance.now() - start).toBeLessThan(2_000);
   });
 
@@ -597,6 +598,9 @@ describe('curiosity and other tricks met late', () => {
     ['Cho em mượn tài khoản nhận tiền hộ, mỗi giao dịch anh được 300k', 'easyMoney'],
     ['Bác sĩ tư vấn chữa khỏi tiểu đường tận gốc, mua liệu trình giảm 50%', 'easyMoney'],
     ['Nhóm kéo lệnh vàng, hôm qua ai theo cũng lãi 30%', 'easyMoney'],
+    ['Đội an ninh mạng hỗ trợ truy vết dòng tiền, nhắn cho mình số tiền đã mất', 'official'],
+    ['Tài khoản đang bị đóng băng, xem đồng bằng chứng gửi kèm', 'threat'],
+    ['tai khoan cua ban dang bi dong bang, goi ngay so nay', 'threat'],
     // Short forms of a chat, read as the words they stand for.
     ['shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe', 'receipt'],
     ['c oi e shipper ne, don cua c 350k, c ck cho e stk nay nha e bo hang trc cua', 'pay'],
@@ -657,6 +661,12 @@ describe('curiosity and other tricks met late', () => {
     // Without accents, "chưa khỏi" reads like "chữa khỏi", and "cốc giữ" like "cọc giữ".
     'Chuyến đến Đà Nẵng bị trễ hai tiếng, mẹ đừng chờ cơm',
     'Khoa thẻ y tế ở tầng 2, mẹ đi thang máy lên nha',
+    'Quê mình ở đồng bằng sông Hồng, mùa này lạnh lắm',
+    'Thử hỏi ai mà không thương con, chị nói đúng rồi',
+    'Trưởng thôn lo trị an tốt nên xóm mình yên lắm',
+    'Nó bị bắt quả tang quay bài nên cô phạt trực nhật',
+    'Quy định chi tiết em xem ở trang ba nha chị',
+    'Between you and me, the food at the party was not very good',
     'Mẹ chưa khỏi ốm nên mai con xin nghỉ học một hôm nhé cô',
     'Shop còn cốc giữ nhiệt 200k màu xanh không ạ',
     'Chị cọc giữ bàn 500k cho tiệc tất niên rồi nha cả nhà',

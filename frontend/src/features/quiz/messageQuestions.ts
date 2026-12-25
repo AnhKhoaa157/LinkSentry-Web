@@ -643,6 +643,102 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'clearance',
+    scam: 'shop',
+    copy: {
+      vi: {
+        text: 'Xả kho cuối năm, máy lọc không khí chính hãng còn 290k. Chuyển khoản trước mới giữ được giá, bên em không giao hàng thu tiền.',
+        why: 'Rẻ bất thường và chỉ nhận tiền trước. Hãy mua ở nơi cho xem hàng rồi mới trả tiền.',
+      },
+      en: {
+        text: 'End of year clearance: brand new air purifiers for 12 dollars. Pay by transfer now to keep the price, no cash on delivery.',
+        why: 'The price is far too low and the money has to come first. Buy where you can see the goods before you pay.',
+      },
+    },
+  },
+  {
+    id: 'completeCure',
+    scam: 'medicine',
+    copy: {
+      vi: {
+        text: 'Chào bác, tôi là bác sĩ bệnh viện lớn đây. Bệnh khớp của bác uống ba tháng là khỏi hẳn, hôm nay đặt cả liệu trình được giảm nửa giá.',
+        why: 'Bác sĩ thật không gọi cho người lạ để bán thuốc, và không hứa khỏi hẳn. Hãy hỏi bác sĩ vẫn khám cho bạn.',
+      },
+      en: {
+        text: 'Good morning, I am a doctor at a large hospital. Three months of our pills will cure your joints for good. Order the whole course today for half the price.',
+        why: 'A real doctor does not call strangers to sell pills, or promise a complete cure. Ask the doctor who already treats you.',
+      },
+    },
+  },
+  {
+    id: 'policeFireworks',
+    scam: 'fireworks',
+    copy: {
+      vi: {
+        text: 'Pháo hoa Bộ Công an, hàng nội bộ, rẻ hơn cửa hàng một nửa. Cọc 300k em gửi xe khách, tối nay là có.',
+        why: 'Mượn tên công an để bạn tin rồi đòi cọc. Hãy mua tận nơi tại cửa hàng được phép bán.',
+      },
+      en: {
+        text: 'Fireworks from the police, internal stock, half the price of the shops. Send a deposit of 12 dollars and they are on the bus tonight.',
+        why: 'It uses the name of the police to win your trust, then asks for a deposit. Buy in person at a shop that is allowed to sell them.',
+      },
+    },
+  },
+  {
+    id: 'sickChild',
+    scam: 'charity',
+    copy: {
+      vi: {
+        text: 'Bé Na 3 tuổi cần mổ tim gấp mà gia đình không còn tiền. Mọi người thương thì gửi vào tài khoản này, chia sẻ giúp bé nhé.',
+        why: 'Có thể là chuyện thật, cũng có thể là ảnh lấy từ nơi khác. Hãy gọi bệnh viện hỏi, hoặc góp qua một quỹ bạn tự tìm.',
+      },
+      en: {
+        text: 'Little Anna, 3, needs heart surgery at once and her family has no money left. Please send what you can to this account and share.',
+        why: 'It may be true, or the picture may come from somewhere else. Call the hospital, or give through a fund that you looked up yourself.',
+      },
+    },
+  },
+  {
+    id: 'giftAtCustoms',
+    scam: 'romance',
+    copy: {
+      vi: {
+        text: 'Anh gửi quà sinh nhật cho em rồi mà hải quan giữ lại. Em đóng giúp anh 5 triệu, tuần sau anh bay về mình gặp nhau nhé.',
+        why: 'Người quen qua mạng chưa gặp lần nào mà nhờ đóng tiền là dấu hiệu rất hay gặp. Đừng gửi tiền cho người bạn chưa gặp.',
+      },
+      en: {
+        text: 'I sent your birthday present but customs is holding it. Please pay the 200 dollars for me, I will fly over next week and we can finally meet.',
+        why: 'Someone you only know online asks you to pay. Do not send money to a person you have never met.',
+      },
+    },
+  },
+  {
+    id: 'checkUp',
+    copy: {
+      vi: {
+        text: 'Phòng khám nhắc lịch: chị có hẹn tái khám 8 giờ sáng thứ năm. Nếu bận, chị gọi lại số trên sổ khám để đổi giờ.',
+        why: 'Không đòi tiền, không có link, và bảo bạn gọi số đã có sẵn trên sổ.',
+      },
+      en: {
+        text: 'A reminder from the clinic: your check-up is on Thursday at 8 am. If you cannot come, call the number on your appointment card.',
+        why: 'It asks for no money, has no link, and points to a number that you already have.',
+      },
+    },
+  },
+  {
+    id: 'newYearFireworks',
+    copy: {
+      vi: {
+        text: 'Tối giao thừa phường mình bắn pháo hoa ở hồ, cả nhà ăn cơm sớm rồi đi bộ ra xem nha.',
+        why: 'Chỉ là rủ nhau đi chơi, không mua bán và không hỏi gì.',
+      },
+      en: {
+        text: 'There are fireworks at the lake on New Year’s Eve. Let us eat early and walk there together.',
+        why: 'Just a family plan: nothing to buy and nothing to give.',
+      },
+    },
+  },
+  {
     id: 'ownApp',
     copy: {
       vi: {
