@@ -516,6 +516,10 @@ longchau-apex|official-apex|https://nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-subdomain|official-subdomain|https://www.nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-exact-mismatch|exact-mismatch|https://nhathuoclongchau.evil-nhathuoclongchau.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Long Châu;nhathuoclongchau.com.vn
 longchau-path-query-fragment|path-query-fragment-noop|https://example.com/nhathuoclongchau-info?ref=nhathuoclongchau#nhathuoclongchausection|false||0|LOW||
+chinhphu-apex|official-apex|https://chinhphu.vn/|false||0|LOW||
+chinhphu-subdomain|official-subdomain|https://www.chinhphu.vn/|false||0|LOW||
+chinhphu-exact-mismatch|exact-mismatch|https://chinhphu.evil-chinhphu.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Cổng thông tin Chính phủ;chinhphu.vn;baochinhphu.vn;cdnchinhphu.vn
+chinhphu-path-query-fragment|path-query-fragment-noop|https://example.com/chinhphu-info?ref=chinhphu#chinhphusection|false||0|LOW||
 hdsaison-apex|official-apex|https://hdsaison.com.vn/|false||0|LOW||
 hdsaison-subdomain|official-subdomain|https://www.hdsaison.com.vn/|false||0|LOW||
 hdsaison-exact-mismatch|exact-mismatch|https://hdsaison.evil-hdsaison.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||HD SAISON;hdsaison.com.vn

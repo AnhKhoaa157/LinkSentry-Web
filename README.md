@@ -38,7 +38,7 @@ The registrable domain in this example is `evil-domain.xyz`. The string `vietcom
 | Words in a screenshot | Implemented | A picture without a QR code is read in the browser; only a link found in it is sent |
 | Phone number check | Implemented | Says what the digits give away, such as a foreign country or a paid hotline; inside a message only those two are pointed out; nothing is looked up or sent. Digits that look like a card, an account, an ID or an OTP get advice instead, and no button that searches the web for them |
 | Common scams | Implemented | Thirty-one usual scams at `/scams`, with a search box and four groups, each with a sample message to try and a link to send |
-| Official domains | Implemented | `/official`: the 126 names of the brand registry with their real domains and, for 42 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
+| Official domains | Implemented | `/official`: the 127 names of the brand registry with their real domains and, for 42 of them, the hotline they publish, searchable in the browser; typing only a name into the scanner shows its domain, and so does a message that names one and has a sign or no link |
 | Recent checks | Implemented | Without a license, the last ten sites (host names) and scores stay on the device, never the whole link; one button clears them |
 | A stranger on the phone | Implemented | `/call`: a sentence to say before hanging up, and for ten kinds of caller what the real one does not do and how to check; works offline once installed |
 | Before paying | Implemented | `/pay`: eight lines to tick before sending money, each with what to do; opened from a transfer code and from a message that asks for money; the ticks stay on the page |
@@ -532,6 +532,7 @@ The current registry is manually curated local data containing:
 | CellphoneS | `cellphones.com.vn` |
 | Hoàng Hà Mobile | `hoanghamobile.com` |
 | FPT Long Châu | `nhathuoclongchau.com.vn` |
+| Cổng thông tin Chính phủ | `chinhphu.vn`, `baochinhphu.vn`, `cdnchinhphu.vn`, `gov.vn` |
 | HD SAISON | `hdsaison.com.vn` |
 | WinMart | `winmart.vn` |
 | Discord | `discord.com`, `discord.gg`, `discord.gift`, `discordapp.com`, `discordapp.net`, `discord.media`, `discordsays.com` |
@@ -565,7 +566,7 @@ Other joined names are left alone, because most belong to the brand itself or to
 
 `BRAND_LOOKALIKE_HOSTNAME` does not use broad fuzzy matching, embeddings, or a model. It uses five bounded signals:
 
-1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`, and a token of six or seven beside a bait word, as in `ff-member-garenaa.com`. Ordinary words near a name, such as `arena` near Garena, are left alone. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), Agoda (Agora), Traveloka (TravelOK), VinFast (WinFast), Spotify (Sportify), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp, Kraken, Google, Amazon, KuCoin, Booking.com, CellphoneS, Vexere, Petrolimex, Vingroup, WinMart, Discord and Bách Hóa Xanh, whose names others share or were not measured, and for the short names VCBNeo, Mcredit, TCBS, VETC, DSVN and F88.
+1. A mistyped name: one insertion, deletion, substitution, or adjacent transposition away from a token of at least five characters. A token of at least eight characters also counts between hyphens, as in `metemask-login.com`, and a token of six or seven beside a bait word, as in `ff-member-garenaa.com`. Ordinary words near a name, such as `arena` near Garena, are left alone. Two edits count for the whole label of long, invented names: Vietcombank, Techcombank, KienlongBank, BAOVIET Bank, Vietnam Airlines, Bamboo Airways and MyEtherWallet. All of it is off for brands whose name is one edit from another real one: MB Bank (ABBANK), VPBank (TPBank), LPBank (VPBank), ABBANK (MB Bank), HDBank (TD Bank), TPBank (OTP Bank), Bưu điện Việt Nam (InPost), NAPAS (Tapas), J&T Express (IT Express), VNPAY (OnPay), Viettel (Viettex), TikTok (TikTak), Vietbank and VietABank (each other), Vietjet (Vietnet), FPT Shop (Fitshop), PGBank and GPBank (each other), BVBank (VPBank), VNDIRECT (indirect), Trezor (tresor), Agoda (Agora), Traveloka (TravelOK), VinFast (WinFast), Spotify (Sportify), and Apple (Applied). It is also off for OCB, MSB, SeABank, Eximbank, NCB, PayPal, Binance, Telegram, Instagram, Roblox, OKX, Bybit, SCB, MBV, Co-opBank, HSBC, SSI, ePass, Grab, WhatsApp, Kraken, Google, Amazon, KuCoin, Booking.com, CellphoneS, Vexere, Petrolimex, Vingroup, Cổng thông tin Chính phủ, WinMart, Discord and Bách Hóa Xanh, whose names others share or were not measured, and for the short names VCBNeo, Mcredit, TCBS, VETC, DSVN and F88.
 2. Hyphen collapse: remove hyphens from a label and compare it exactly with the token. Parts that stand side by side count too, as in `apple-id-findmy.com`; that finds 355 more names on the phishing list and none among a million popular hosts.
 3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
 4. Jumbled letters: a label or hyphen-separated part has the letters of a token of at least six characters in another order after the same first letter (`kucion`, `ganera`), or keeps the first and last letter and repeats one of them (`trezoor`). This is on for every brand except six-letter banks, because `ababank.com` is a real bank beside ABBANK. A few ordinary words such as `applied` are left alone. It finds about 440 more names on the phishing list.
@@ -743,7 +744,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.23.0"
+    "engineVersion": "0.24.0"
   }
 }
 ```
@@ -1062,7 +1063,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.23.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.24.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |
