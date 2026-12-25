@@ -34,7 +34,7 @@ export const RELATED_BY_WORDS = [
 export const RELATED_BY_TOPIC = [
   [
     'medicine',
-    /(?:chua|tri) (?:khoi|dut diem|tan goc)|khoi (?:[a-z]+ ){0,3}tan goc|thuc pham chuc nang|lieu trinh|thuoc (?:nam|bac|gia truyen|dong y)\b|miracle cure/,
+    /tri (?:khoi|dut diem|tan goc)|(?:cam ket|bao|dam bao) (?:chua )?khoi|khoi (?:[a-z]+ ){0,3}tan goc|thuc pham chuc nang|lieu trinh|thuoc (?:nam|bac|gia truyen|dong y)\b|miracle cure/,
   ],
   ['fireworks', /\bphao (?:hoa|no|dan|tet)\b|fire(?:works|crackers)/],
   [
