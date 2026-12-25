@@ -32,6 +32,7 @@ export const RELATED_BY_WORDS = [
  * Read without accents and in this order, the most telling words first.
  */
 export const RELATED_BY_TOPIC = [
+  ['fireworks', /\bphao (?:hoa|no|dan|tet)\b|fire(?:works|crackers)/],
   [
     'recovery',
     /(?:lay lai|thu hoi) (?:[a-z]+ ){0,4}(?:tien|von)|tien (?:bi lua|treo)|truy vet|recover (?:[a-z]+ ){0,3}(?:money|funds)/,

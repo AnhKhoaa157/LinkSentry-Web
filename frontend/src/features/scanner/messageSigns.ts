@@ -117,6 +117,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:muon|de) (?:[a-z]+ )?xoa (?:[a-z]+ ){0,3}\\d+ ?(?:cu|trieu|tr|k)',
   ),
   login: anyOf(
+    '(?:can|phai|hay) dang nhap (?:bang )?(?:facebook|zalo|google|gmail|email)|dang nhap (?:bang )?(?:facebook|zalo|google|gmail) de (?:xem|nhan|mo|binh chon|tai)',
     'nhap (?:[a-z]+ ){0,2}(?:so tai khoan|so the|so du|thong tin)|(?:bam|nhan|click|vao) (?:vao )?(?:duong )?link (?:[a-z]+ )?de (?:doi|cap|nhan|gia han|mo|huy|dang ky|kich hoat)',
     'renew (?:via|with|using|through|at) (?:this|the) (?:invoice|link|page)',
     'dang nhap lai (?:[a-z]+ ){0,3}(?:trang|link|day|duong dan)',
@@ -151,7 +152,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
-    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc \\d+|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
+    '\\bcoc (?:truoc )?\\d+|(?:thanh toan|chuyen khoan|ck|tra) truoc (?:\\d+|qua)(?! ngay)|(?:thanh toan|chuyen khoan|ck) ngay de|\\bcoc giu (?:[a-z]+ ){1,2}\\d+ ?(?:k|tr|trieu|nghin|ngan)?|chuyen (?:du|het) tien (?:roi )?(?:em|minh|shop|ben em|toi) (?:se )?(?:gui|giao|ship|dua)',
     '(?:send|pay|wire|transfer) (?:[a-z0-9]+ ){1,6}to (?:the |my |our |this )(?:new|other) account(?! code)|pay \\d[\\d ]*(?:at|via|through|using) (?:the|this) link',
     'chua (?:thanh toan|dong|nop) (?:thue|cuoc|phi) (?:[a-z]+ ){0,2}\\d+|(?:gui|chuyen) \\d+ ?(?:trieu|tr|k|nghin|ngan) (?:qua|vao) (?:so )?tai khoan(?! (?:em|minh|con|anh|chi|ban|me|bo)\\b)',
     '(?:chuyen|ck) (?:khoan )?(?:roi |xong )?(?:anh|chi|em|ban|co|chu|bac) (?:dua|doi) (?:[a-z]+ ){0,2}tien mat',
@@ -454,7 +455,7 @@ const PROTECTED_THING = anyOf(SECRET, 'ma|the|thong tin');
 
 /** The message speaks of a link or QR code that was not copied along with it. */
 const LINK_ELSEWHERE = anyOf(
-  'ma qr|qr code|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
+  'ma qr|qr code|mo (?:thiep|qua|thu moi) nay|(?:bam|nhan|click|truy cap|vao|theo|tai|qua) (?:vao |theo )?(?:duong )?link|link (?:nay|sau|duoi|ben duoi)|duong dan|(?:bam|click) (?:vao day|tai day|de)|(?:dien|dang ky|xem|cap nhat|tra cuu|nhan|khieu nai|kiem tra|khang nghi) (?:[a-z0-9]+ ){0,4}tai day|nhan vao day|dang nhap (?:bang |qua )?(?:facebook|fb|zalo|google|telegram) (?:[a-z]+ ){0,3}(?:vote|binh chon|bau|nhan (?:qua|thuong))',
   '(?:click|tap|open|follow|at|on|via|using|through) (?:on )?(?:the|this) link|(?:click|tap) (?:here|below)|(?:update|confirm|verify|pay|check|view|see) (?:it |them |your [a-z]+ )?here|(?:log|sign) ?in with your (?:facebook|instagram|google|tiktok)',
 );
 

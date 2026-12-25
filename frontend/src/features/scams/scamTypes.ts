@@ -588,6 +588,38 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'fireworks',
+    group: 'trade',
+    sample:
+      'Pháo hoa Bộ Công an hàng nội bộ, giá rẻ bằng nửa cửa hàng, cọc 500k gửi xe khách trong ngày, không cần giấy tờ.',
+    copy: {
+      vi: {
+        title: 'Bán pháo hoa Tết trên mạng',
+        story:
+          'Trang mạng xã hội hoặc web tự nhận bán "pháo hoa Bộ Công an", "hàng nội bộ", kèm ảnh người mặc sắc phục. Bạn đặt cọc xong thì bị chặn, hoặc nhận về pháo không rõ nguồn gốc, có khi là pháo nổ.',
+        signs: [
+          'Gắn tên, logo công an hoặc quân đội để bạn tin.',
+          'Rẻ hơn hẳn cửa hàng, chỉ nhận cọc qua chuyển khoản.',
+          'Khoe giao kín đáo, không cần giấy tờ.',
+        ],
+        advice:
+          'Mua tận nơi tại cửa hàng được phép bán, đừng cọc cho người lạ trên mạng. Pháo nổ là hàng cấm: người mua cũng có thể bị phạt.',
+      },
+      en: {
+        title: 'Holiday fireworks sold online',
+        story:
+          'A page or website claims to sell "Ministry of Public Security fireworks" or "internal stock", with photos of people in uniform. After the deposit you are blocked, or get fireworks of unknown origin, sometimes illegal firecrackers.',
+        signs: [
+          'The name or logo of the police or the army, to win your trust.',
+          'Far cheaper than a shop, with a deposit by transfer only.',
+          'Promises of discreet delivery and no papers.',
+        ],
+        advice:
+          'Buy in person at a shop that is allowed to sell them, and pay no deposit to a stranger online. Firecrackers are banned in Vietnam: the buyer can be fined too.',
+      },
+    },
+  },
+  {
     id: 'rent',
     group: 'trade',
     sample:

@@ -592,6 +592,8 @@ describe('curiosity and other tricks met late', () => {
     ['Chuyển tiếp mã 5 số vừa nhận cho bot này để giữ lại tài khoản', 'secret'],
     ["It's your landlord, please send this month's rent to the new account below", 'pay'],
     ['Get paid $400 a week to put a sticker on your car, we mail you a check first', 'easyMoney'],
+    ['Bán pháo hàng ngoại, giao kín đáo, thanh toán trước qua momo', 'pay'],
+    ['Mở thiệp này để xem lời chúc bạn bè gửi, cần đăng nhập Facebook', 'login'],
     // Short forms of a chat, read as the words they stand for.
     ['shop oi m ck nham stk r, b chuyen lai cho m 2tr nhe', 'receipt'],
     ['c oi e shipper ne, don cua c 350k, c ck cho e stk nay nha e bo hang trc cua', 'pay'],
