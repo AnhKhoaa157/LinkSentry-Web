@@ -302,6 +302,70 @@ export const SCAM_TYPES: readonly ScamType[] = [
     },
   },
   {
+    id: 'abroad',
+    group: 'money',
+    sample:
+      'Tuyển gấp lao động đi Úc hái nho, lương 90 triệu một tháng, không cần tiếng, bao đậu visa. Anh chị nộp trước 10 triệu tiền hồ sơ giữ suất.',
+    copy: {
+      vi: {
+        title: 'Đi làm nước ngoài, bao đậu visa',
+        story:
+          'Bài đăng hứa lương rất cao, không cần tiếng, xuất cảnh ngay. Người nhận hồ sơ tự nhận là cán bộ hoặc công ty có thật, thu tiền cọc, phí hồ sơ, visa, khám sức khỏe, rồi mất liên lạc. Có nơi bắt “chứng minh tài chính” rồi gửi ứng dụng giả.',
+        signs: [
+          'Hứa “bao đậu”, “bay ngay”, lương cao mà không cần tiếng hay tay nghề.',
+          'Thu tiền vào tài khoản cá nhân, chỉ hẹn qua Zalo, Facebook.',
+          'Không có hợp đồng, hoặc bảo đi bằng visa du lịch rồi ở lại làm.',
+        ],
+        advice:
+          'Tự tìm tên công ty trong danh sách được cấp phép trên trang của Cục Quản lý lao động ngoài nước (dolab.moha.gov.vn), gọi theo số ở đó. Chỉ nộp tiền tại công ty, có hợp đồng và phiếu thu.',
+      },
+      en: {
+        title: 'A job abroad, visa guaranteed',
+        story:
+          'A post promises very high pay, no language test and a quick departure. Whoever takes your papers claims to be an official or a real company, collects a deposit and fees for papers, visa and health check, then disappears. Some ask you to “prove your finances” and send a fake app.',
+        signs: [
+          '“Guaranteed” visas, leaving at once, and high pay with no language or skill needed.',
+          'Money goes to a personal account, and they only meet on Zalo or Facebook.',
+          'No contract, or you are told to travel on a tourist visa and stay to work.',
+        ],
+        advice:
+          'Look for the company yourself in the list of licensed firms on the website of the Department of Overseas Labour (dolab.moha.gov.vn) and call the number there. Pay only at the company, with a contract and a receipt.',
+      },
+    },
+  },
+  {
+    id: 'fortune',
+    group: 'money',
+    sample:
+      'Nhà chị năm nay có đại hạn, để lâu ảnh hưởng tới con cái. Thầy cúng giải hạn online giúp, chị chuyển khoản 5 triệu tiền lễ trước tối nay.',
+    copy: {
+      vi: {
+        title: 'Xem bói, cúng giải hạn qua mạng',
+        story:
+          'Trang xem bói miễn phí phán nhà bạn sắp gặp hạn, bị yểm bùa hay mắc duyên âm. Khi bạn đã lo, họ đòi tiền làm lễ từ xa, rồi nói lễ chưa xong và đòi thêm nhiều lần.',
+        signs: [
+          'Dọa tai họa sắp tới với bạn hoặc con cái.',
+          'Đòi chuyển tiền lễ, mỗi lần một nhiều.',
+          'Dặn đừng kể với người nhà kẻo mất thiêng.',
+        ],
+        advice:
+          'Đừng chuyển tiền vì sợ. Tắt tin nhắn, kể cho một người nhà nghe. Nếu muốn làm lễ thì đến thẳng chùa hoặc nơi bạn biết.',
+      },
+      en: {
+        title: 'Fortune telling and rituals online',
+        story:
+          'A page that tells fortunes for free says that bad luck or a curse is coming to your family. Once you worry, they ask for money for a ritual done from far away, then say that it is not finished and ask again and again.',
+        signs: [
+          'Threats of a disaster for you or your children.',
+          'Money for a ritual, and a little more each time.',
+          'You are told not to tell your family, or it will not work.',
+        ],
+        advice:
+          'Do not pay out of fear. Close the chat and tell somebody in your family. If you want a ceremony, go in person to a temple or a place you know.',
+      },
+    },
+  },
+  {
     id: 'loan',
     group: 'money',
     sample:
@@ -551,6 +615,70 @@ export const SCAM_TYPES: readonly ScamType[] = [
         ],
         advice:
           'See the room, meet the owner and look at the papers before you pay a deposit. Get a signed receipt.',
+      },
+    },
+  },
+  {
+    id: 'land',
+    group: 'trade',
+    sample:
+      'Chủ kẹt tiền bán gấp lô đất ngộp bằng nửa giá, sổ hồng riêng. Anh chuyển khoản cọc 50 triệu giữ chỗ hôm nay, mai có người khác lấy mất.',
+    copy: {
+      vi: {
+        title: 'Đất bán gấp giá rẻ, đặt cọc giữ chỗ',
+        story:
+          'Người bán hoặc môi giới rao giá rẻ hơn hẳn, nói chủ đang cần tiền và giục đặt cọc ngay. Có khi giấy tờ là giả, người nhận cọc không phải chủ, hoặc một lô được bán cho nhiều người.',
+        signs: [
+          'Giá thấp hơn nhiều so với quanh đó, giục cọc trong ngày.',
+          'Chỉ cho xem ảnh chụp sổ, hẹn xem bản gốc sau.',
+          'Người nhận tiền không phải người đứng tên trên sổ.',
+        ],
+        advice:
+          'Chưa xem đất và sổ gốc thì chưa cọc. Hỏi thửa đất tại văn phòng đăng ký đất đai hoặc phòng công chứng, và chỉ giao tiền cho người đứng tên.',
+      },
+      en: {
+        title: 'Cheap land, pay to hold it',
+        story:
+          'A seller or agent offers a price far below the area, says that the owner needs money and rushes you to pay a deposit. The papers may be fake, the one who takes the deposit may not be the owner, or one plot is sold to many people.',
+        signs: [
+          'A price far below the area, and a deposit due today.',
+          'Only a photo of the title; the original comes “later”.',
+          'The money goes to someone whose name is not on the title.',
+        ],
+        advice:
+          'Pay no deposit before you have seen the land and the original title. Ask about the plot at the land registry or a notary, and pay only the person named on the title.',
+      },
+    },
+  },
+  {
+    id: 'lost',
+    group: 'trade',
+    sample:
+      'Em đang giữ con chó của chị nè. Chị chuyển trước 2 triệu tiền chuộc rồi em gửi địa chỉ qua đón, có nhiều người hỏi mua lắm.',
+    copy: {
+      vi: {
+        title: 'Nhặt được đồ, giữ thú cưng, đòi tiền chuộc',
+        story:
+          'Bạn đăng tin tìm chó mèo, ví hoặc giấy tờ bị mất. Người lạ nhắn rằng đang giữ, gửi một tấm ảnh rồi đòi chuyển tiền trước. Ảnh có thể được ghép bằng AI từ chính ảnh bạn đăng, và họ không giữ gì cả.',
+        signs: [
+          'Đòi tiền trước khi cho xem tận mắt hoặc gọi video.',
+          'Ảnh giống hệt ảnh bạn đã đăng, chỉ khác khung cảnh.',
+          'Dọa bán hoặc làm hại nếu không chuyển ngay.',
+        ],
+        advice:
+          'Đòi gọi video tại chỗ hoặc hỏi một đặc điểm bạn chưa đăng. Chỉ đưa tiền khi gặp và nhận lại, ở nơi đông người. Khi đăng tin, giữ lại một đặc điểm không nói ra.',
+      },
+      en: {
+        title: 'A lost pet or wallet, money first',
+        story:
+          'You post about a lost pet, wallet or papers. A stranger says that they have it, sends a picture and asks for money first. The picture may be made with AI from your own post, and they have nothing.',
+        signs: [
+          'Money before you may see it in person or on a video call.',
+          'A picture just like the one you posted, with another background.',
+          'Threats to sell or hurt it unless you pay now.',
+        ],
+        advice:
+          'Ask for a video call on the spot, or for a detail you did not post. Hand over money only when you meet and get it back, in a busy place. Keep one detail out of your post.',
       },
     },
   },

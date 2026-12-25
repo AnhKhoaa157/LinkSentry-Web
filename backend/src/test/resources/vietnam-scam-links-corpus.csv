@@ -290,7 +290,7 @@ conglomerate-invest|https://vingroupdautu.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATI
 wallet-lucky-money|https://momo-lixi2027.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 shop-vip|https://shopeevip8.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE
 fake-vote|https://binhchon-beyeu.com/vote|SUSPICIOUS_KEYWORDS
-fake-allowance|https://chinhphu-trocap.com/|SUSPICIOUS_KEYWORDS
+fake-allowance|https://chinhphu-trocap.com/|BRAND_DOMAIN_MISMATCH;SUSPICIOUS_KEYWORDS;IMPERSONATION_WITH_LURE
 fake-booking-support|https://booking-xacnhan.com/|BRAND_DOMAIN_MISMATCH;IMPERSONATION_WITH_LURE;SUSPICIOUS_KEYWORDS
 real-vote-subdomain|https://binhchon.example.vn/|
 real-booking-hotel|https://www.booking.com/hotel/vn/|
@@ -325,3 +325,7 @@ real-hotel-booking|https://www.secure-hotel-booking.com/|
 real-nickname-page|https://freefire-name.com/|
 real-discord-gift|https://discord.gift/abc123|
 real-discord-group|https://discord.example.com/|
+fake-government-portal|https://chinhphu-hotro.com/|BRAND_DOMAIN_MISMATCH
+fake-find-my-phone|https://icloud-dinhvi.com/|BRAND_DOMAIN_MISMATCH
+fake-renewal|https://netflix-giahan.com/|BRAND_DOMAIN_MISMATCH
+real-government-portal|https://xaydungchinhsach.chinhphu.vn/|

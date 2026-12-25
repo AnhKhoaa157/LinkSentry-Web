@@ -571,6 +571,9 @@ describe('curiosity and other tricks met late', () => {
     ['Bác chỉ cần đọc số căn cước và số tài khoản để nhận hỗ trợ đi lại', 'papers'],
     ['Anh nhận giúp em 200 triệu vào tài khoản rồi chuyển lại cho em', 'easyMoney'],
     ['Vui lòng cài eTax phiên bản mới tại link em gửi để tránh bị xử phạt', 'app'],
+    ['Em làm hồ sơ thẻ online, anh đọc giúp em 3 số mặt sau', 'secret'],
+    ['Thanh lý iPhone 17 giá 5 triệu, chỉ nhận chuyển khoản, không ship COD', 'pay'],
+    ['Double your crypto in 24 hours, limited slots', 'easyMoney'],
   ] as const)('sees one in "%s"', (text, sign) => {
     expect(messageSigns(text)).toContain(sign);
   });

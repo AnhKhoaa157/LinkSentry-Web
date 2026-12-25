@@ -73,7 +73,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'doc (?:[a-z]+ ){0,2}ma (?!(?:don|van|giam|khuyen|san|hang|so|buu|lop|phong)\\b)(?:[a-z0-9]+ ){0,3}cho (?:toi|em|e|minh|anh|chi|shop|ben)',
     'cho (?:toi|em|minh|ben em) (?:[a-z]+ ){0,6}ma (?:[a-z]+ ){0,2}(?:gui ve|ve) (?:may|dien thoai)',
     'gui ma (?:[a-z]+ ){0,6}doc (?:giup|cho|lai)|doc (?:[a-z]+ ){0,3}so tren the',
-    'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|sau the|tren (?:the|man hinh|may))',
+    'doc (?:[a-z]+ ){0,3}(?:\\d|ba|day|may) (?:chu )?so (?:[a-z]+ ){0,2}(?:gui|nhan|ve|(?:mat )?sau(?: the)?\\b|tren (?:the|man hinh|may))',
     '(?:tra loi|gui|doc|cung cap) (?:[a-z0-9]+ ){0,5}ma \\d (?:chu )?so',
     '(?:soan|doc|gui) (?:lai )?ma (?:vua|so|do|nay|ve(?= (?:cho|may|so|day|dien thoai|zalo)\\b|$)|gui)|(?:nhan|lay) (?:ho|giup|dum|gium) (?:(?:em|minh|toi|chau|con) )?(?:cai |mot )?ma (?!(?:don|van|giam|san|hang|buu|ve)\\b)|doc lai (?:[a-z]+ )?ma\\b|(?:reply|send|give) (?:[a-z]+ ){0,3}bank details',
     '(?:read|tell|give|send) me (?:[a-z]+ ){0,3}code',
@@ -140,6 +140,8 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
+    '(?:dat|giu) (?:cho|lo|suat) \\d+ ?(?:trieu|tr|cu|k)\\b|\\d+ ?(?:trieu|tr|cu) (?:giu|dat) (?:cho|lo|suat)',
+    'khong (?:ship|nhan|ho tro|giao) cod',
     'buy (?:me|us) (?:[a-z0-9]+ ){0,3}(?:steam|itunes|google play|apple|amazon|razer|gift) (?:gift )?cards?|unless you pay',
     'pay (?:a |an |the )?(?:\\d+ )?(?:[a-z]+ ){0,3}fee to (?:release|unlock|receive|claim|get|activate|withdraw)|pick up (?:some |a few )?gift cards|bank (?:account|details) (?:has|have) changed',
     'transfer (?:your|the) (?:balance|savings|funds)|need (?:help with|cash|money) (?:[a-z]+ ){0,3}(?:payment|lawyer|ticket|fee|hospital)|wire (?:back )?(?:the|me|us)|repay you|pay you back',
@@ -269,7 +271,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     '(?:account|card) (?:[a-z]+ ){0,3}(?:locked|suspended|blocked|closed)|will be (?:permanently )?(?:blocked|locked|disabled|suspended|terminated)|payment (?:has |was |is )?(?:been )?(?:failed|declined)|(?:account|membership|subscription) (?:is |has been |was )?(?:put )?on hold|(?:membership|subscription) (?:has |is |was )?expired|payment (?:could not|couldnt|cannot|can not) be processed|arrest warrant|money laundering|legal action',
   ),
   easyMoney: anyOf(
-    'guaranteed (?:[a-z0-9]+ ){0,3}(?:returns?|profits?|income)|vay (?:[a-z]+ ){0,3}lai (?:suat )?0|(?:nhan|lam) giao dich (?:ho|giup)|(?:chi can|moi ngay) (?:[a-z0-9]+ ){0,3}the atm',
+    '(?:double|triple) your (?:money|crypto|bitcoin|btc|eth|usdt|deposit|investment)|guaranteed (?:[a-z0-9]+ ){0,3}(?:returns?|profits?|income)|vay (?:[a-z]+ ){0,3}lai (?:suat )?0|(?:nhan|lam) giao dich (?:ho|giup)|(?:chi can|moi ngay) (?:[a-z0-9]+ ){0,3}the atm',
     'trading (?:academy|signals?|platform|expert|mentor)|signals? channel|never work again',
     '(?:put in|invest|deposit) \\d+ (?:[a-z]+ ){0,3}(?:take out|get(?: back)?|earn|receive) \\d+|withdrawal any ?time|(?:earn|make|profits?|returns?) (?:[a-z]+ )?\\d+ (?:weekly|daily|monthly|(?:a|per) (?:day|week|month))|(?:zero|no) risk',
     '(?:doubled?|tripled?) (?:their|your|my) (?:money|savings|deposit)|(?:crypto|trading|investment|signal) group|paid daily|daily pay|part ?time (?:job|work)?(?: |$)(?:[a-z0-9]+ ){0,8}(?:online|whatsapp|telegram|from home)|(?:rate|review|like) (?:hotels|products|videos|apps)',

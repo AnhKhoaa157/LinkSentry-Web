@@ -271,6 +271,7 @@ final class AnalyzerFixture {
             new Brand("cellphones", "CellphoneS", List.of("cellphonesvn"), List.of("cellphones"), List.of("cellphones.com.vn"), 0),
             new Brand("hoanghamobile", "Hoàng Hà Mobile", List.of("hoanghamobile"), List.of(), List.of("hoanghamobile.com"), 1),
             new Brand("longchau", "FPT Long Châu", List.of("nhathuoclongchau", "nhathuoctaylongchau", "nhathuocfptlongchau", "fptlongchau"), List.of("longchau"), List.of("nhathuoclongchau.com.vn"), 1),
+            new Brand("chinhphu", "Cổng thông tin Chính phủ", List.of("chinhphu", "chinhphudientu"), List.of(), List.of("chinhphu.vn", "baochinhphu.vn", "cdnchinhphu.vn", "gov.vn"), 0),
             new Brand("hdsaison", "HD SAISON", List.of("hdsaison"), List.of(), List.of("hdsaison.com.vn"), 1),
             new Brand("winmart", "WinMart", List.of("winmart", "winmartplus"), List.of(), List.of("winmart.vn"), 0),
             new Brand("discord", "Discord", List.of("discordnitro", "discordgift"), List.of("discord"), List.of("discord.com", "discord.gg", "discord.gift", "discordapp.com", "discordapp.net", "discord.media", "discordsays.com"), 0),

@@ -298,6 +298,13 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     domains: ['nhathuoclongchau.com.vn'],
     words: 'longchau',
   },
+  {
+    id: 'chinhphu',
+    name: 'Cổng thông tin Chính phủ',
+    group: 'gov',
+    domains: ['chinhphu.vn', 'baochinhphu.vn', 'cdnchinhphu.vn', 'gov.vn'],
+    words: 'chinh phu',
+  },
   { id: 'hdsaison', name: 'HD SAISON', group: 'bank', domains: ['hdsaison.com.vn'], words: '' },
   { id: 'winmart', name: 'WinMart', group: 'shop', domains: ['winmart.vn'], words: '' },
   {

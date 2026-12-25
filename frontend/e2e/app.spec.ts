@@ -526,6 +526,26 @@ test('keeps what was ticked on the page that prepares a phone, after a reload', 
   expect(api.postsTo('/scans')).toEqual([]);
 });
 
+test('offers to call the relative saved on the device, and sends the number nowhere', async ({
+  page,
+  api,
+}) => {
+  await page.goto('/pay');
+  await page.getByRole('link', { name: /^Lưu sẵn số một người nhà/ }).click();
+  await expect(page.getByLabel('Số điện thoại')).toBeInViewport();
+  await page.getByLabel(/^Tên, ví dụ/).fill('Con gái');
+  await page.getByLabel('Số điện thoại').fill('0912 345 678');
+  await page.getByRole('button', { name: 'Lưu số' }).click();
+  await expect(page.getByText('Con gái: 0912345678')).toBeVisible();
+  await expectAccessible(page);
+
+  await page.goto('/');
+  await submit(page, 'Mẹ chuyển gấp 20 triệu vào tài khoản này, đừng nói với ai');
+  await expect(page.getByRole('link', { name: 'Gọi Con gái' })).toHaveAttribute('href', 'tel:0912345678');
+  await expectAccessible(page);
+  expect(api.postsTo('/scans')).toEqual([]);
+});
+
 test('finds the official domain of a name, in the menu and from the scanner', async ({ page, api }) => {
   await page.goto('/');
   await submit(page, 'trang web của VNeID');

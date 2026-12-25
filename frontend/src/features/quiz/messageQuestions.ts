@@ -321,6 +321,48 @@ export const MESSAGE_QUESTIONS: readonly MessageQuestion[] = [
     },
   },
   {
+    id: 'grapesAbroad',
+    scam: 'abroad',
+    copy: {
+      vi: {
+        text: 'Đi Úc hái nho lương 90 triệu, không cần tiếng, bao đậu visa. Còn 2 suất, em chuyển 10 triệu tiền hồ sơ là tuần sau bay.',
+        why: 'Không ai bảo đảm được visa. Hãy tìm công ty trong danh sách được cấp phép và chỉ nộp tiền tại công ty, có hợp đồng.',
+      },
+      en: {
+        text: 'Pick grapes in Australia for 3,500 dollars a month, no English needed, visa guaranteed. Two places left: send me 400 dollars for the papers and fly next week.',
+        why: 'Nobody can guarantee a visa. Look for the firm in the list of licensed ones, and pay only at its office, with a contract.',
+      },
+    },
+  },
+  {
+    id: 'badLuck',
+    scam: 'fortune',
+    copy: {
+      vi: {
+        text: 'Thầy xem thấy tháng này nhà chị có hạn lớn, dễ mất người. Chị gửi 3 triệu tiền lễ để thầy cúng từ xa, đừng kể ai nghe.',
+        why: 'Làm bạn sợ rồi đòi tiền và dặn giữ kín. Đừng chuyển tiền vì sợ, hãy kể cho một người nhà.',
+      },
+      en: {
+        text: 'I see great misfortune in your family this month. Send 120 dollars for a ritual that I will do from here, and tell nobody.',
+        why: 'It scares you, asks for money and wants it kept secret. Do not pay out of fear, and tell somebody in your family.',
+      },
+    },
+  },
+  {
+    id: 'foundDog',
+    scam: 'lost',
+    copy: {
+      vi: {
+        text: 'Em nhặt được bé chó chị đăng tìm nè, ảnh đây. Chị chuyển 1 triệu tiền công trước rồi em cho địa chỉ.',
+        why: 'Ảnh có thể được ghép từ chính bài bạn đăng. Đòi gọi video, và chỉ đưa tiền khi gặp.',
+      },
+      en: {
+        text: 'I found the dog from your post, here is a picture. Send 40 dollars for my trouble first, then I will give you the address.',
+        why: 'The picture may be made from your own post. Ask for a video call, and pay only when you meet.',
+      },
+    },
+  },
+  {
     id: 'newNotes',
     scam: 'cash',
     copy: {

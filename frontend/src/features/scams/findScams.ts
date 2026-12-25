@@ -25,6 +25,9 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   boss: 'gia sep giam doc lanh dao ke toan doi so tai khoan email doi tac hoc phi the cao boss ceo gift card invoice',
   prize: 'trung thuong qua tang iphone xe may vong quay tri an prize gift lucky',
   invest: 'dau tu chung khoan tien ao coin crypto forex san vang investment trading',
+  abroad:
+    'xuat khau lao dong di lam nuoc ngoai uc han quoc nhat ban visa du hoc ho so xkld overseas job abroad',
+  fortune: 'xem boi boi toan cung giai han thay cung yem bua duyen am tam linh fortune teller ritual curse',
   loan: 'vay tien vay nong app vay tin dung den loan',
   cash: 'doi tien moi tien le tien li xi tien gia tet seri dep banknote lucky money',
   debt: 'doi no no xau khung bo dien thoai boi nho beu xau tin dung den app vay chuyen nham tien nguoi tham chieu debt collector',
@@ -32,6 +35,8 @@ const OTHER_NAMES: Readonly<Record<string, string>> = {
   hospital: 'benh vien cap cuu con tai nan nha truong hospital accident',
   ticket: 've may bay ve xe khach san tour du lich phong homestay ticket hotel travel',
   rent: 'thue phong tro nha tro thue nha dat coc giu cho sinh vien landlord rental apartment',
+  land: 'mua ban dat nen nha dat dat ngop dat coc giu cho so do so hong moi gioi bat dong san land property plot',
+  lost: 'tim cho meo that lac mat vi roi giay to nhat duoc tien chuoc lost pet wallet ransom',
   romance: 'tinh cam tinh yeu hen ho yeu qua mang ban trai ban gai tan tinh dating love',
   buyer: 'ban hang nguoi mua cho dat coc link nhan tien buyer seller',
   receipt:
