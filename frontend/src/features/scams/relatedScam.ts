@@ -78,6 +78,19 @@ export const RELATED_BY_TOPIC = [
     /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
   ],
   [
+    'abroad',
+    /(?:lao dong|lam viec|di lam|du hoc|hai nho|visa) (?:[a-z]+ ){0,4}(?:nuoc ngoai|uc|han|nhat|duc|canada|my)\b|xuat khau lao dong|\bxkld\b|(?:bao|chac|lo) (?:dau )?visa|\bvisa\b.*(?:guaranteed|job)/,
+  ],
+  [
+    'fortune',
+    /giai han|(?:xem|thay) boi|yem bua|duyen am|dai han|(?:tien|lam|cung) le\b|\bcurse\b|\britual\b|fortune tell/,
+  ],
+  [
+    'lost',
+    /tien chuoc|(?:giu|nhat duoc|tim thay) (?:[a-z]+ ){0,2}(?:cho|meo|cun|vi|giay to)\b(?! phep)|(?:found|have) your (?:dog|cat|pet|wallet)/,
+  ],
+  ['land', /dat ngop|(?:lo|mieng|manh|thua|ban) dat\b(?! (?:hang|coc))|so (?:do|hong)\b|moi gioi/],
+  [
     'rent',
     /phong tro|nha tro|(?:thue|xem|giu) (?:phong|nha|can ho)\b|chu nha\b|\blandlord\b|\brent(?:al)?\b|apartment/,
   ],

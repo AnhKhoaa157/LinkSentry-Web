@@ -140,6 +140,7 @@ const PATTERNS: Partial<Record<MessageSign, RegExp>> = {
     'teamviewer|anydesk|ultraviewer',
   ),
   pay: anyOf(
+    '(?:dat|giu) (?:cho|lo|suat) \\d+ ?(?:trieu|tr|cu|k)\\b|\\d+ ?(?:trieu|tr|cu) (?:giu|dat) (?:cho|lo|suat)',
     'khong (?:ship|nhan|ho tro|giao) cod',
     'buy (?:me|us) (?:[a-z0-9]+ ){0,3}(?:steam|itunes|google play|apple|amazon|razer|gift) (?:gift )?cards?|unless you pay',
     'pay (?:a |an |the )?(?:\\d+ )?(?:[a-z]+ ){0,3}fee to (?:release|unlock|receive|claim|get|activate|withdraw)|pick up (?:some |a few )?gift cards|bank (?:account|details) (?:has|have) changed',

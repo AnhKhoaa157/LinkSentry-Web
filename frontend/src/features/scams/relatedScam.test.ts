@@ -64,15 +64,22 @@ describe('RELATED_SCAM', () => {
     ['Xe máy cần bán gấp 5 triệu, chuyển trước 1 triệu em gửi xe', { pay: 'shop' }],
     ['Nhà xe hủy chuyến, anh chị đọc mã OTP để em hoàn vé', { secret: 'ticket' }],
     ['Your Netflix membership has expired, renew here to avoid losing access', { threat: 'page' }],
+    [
+      'Tôi nhặt được giấy tờ của anh, chuyển tôi 500 nghìn tiền công rồi tôi gửi bưu điện trả',
+      { pay: 'lost' },
+    ],
+    ['Tuyển lao động đi Úc hái nho, nộp hồ sơ 5 triệu', { pay: 'abroad' }],
+    ['Có lô đất ngộp bán gấp nửa giá, đặt chỗ 50 triệu giữ lô nay', { pay: 'land' }],
+    ['Thầy cúng giải hạn cho, chị chuyển khoản 5 triệu tiền lễ trước', { pay: 'fortune' }],
     ['Your son has been in a car crash, the hospital needs payment before surgery', { pay: 'hospital' }],
   ])('goes by what the message is about when no sign tells, in "%s"', (message, stories) => {
     expect(storiesOf(message)).toEqual(stories);
   });
 
-  it.each([
-    'Tôi nhặt được giấy tờ của anh, anh cho tôi xin 500 nghìn tiền công rồi tôi gửi bưu điện trả',
-    'Tối nay ăn cơm chưa em',
-  ])('names no story for "%s"', (message) => {
-    expect(storiesOf(message)).toEqual({});
-  });
+  it.each(['Tối nay ăn cơm chưa em', 'Tối nay xem phim không, mình đặt vé'])(
+    'names no story for "%s"',
+    (message) => {
+      expect(storiesOf(message)).toEqual({});
+    },
+  );
 });
