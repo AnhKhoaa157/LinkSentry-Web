@@ -76,7 +76,10 @@ final class AnalyzerFixture {
 
     private static final List<String> NAME_PHRASES = List.of(
             ("nop-thue,hoan-thue,tro-cap,binh-chon,dinh-danh,kich-hoat,thuong-tet,nop-phat,giai-ngan,viec-nhe,"
-                    + "rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship")
+                    + "rut-tien,nhan-tien,truy-linh,xac-nhan,nhan-thuong,phi-ship,"
+                    + "cap-nhat-cccd,cap-nhat-can-cuoc,cap-nhat-tai-khoan,cap-nhat-thong-tin,cap-nhat-sinh-trac,"
+                    + "giao-lai-hang,huy-giao-dich,nang-hang-the-tin,bao-mat-tai-khoan,bao-mat-ngan-hang,"
+                    + "nhan-luong-huu,chi-tra-luong-huu,quyen-gop-bao-lu,nhan-ho-tro")
                     .split(","));
 
     private static final List<String> FREE_PAGE_WORDS = List.of(
