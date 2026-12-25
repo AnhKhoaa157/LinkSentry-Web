@@ -55,6 +55,9 @@ public final class FusedBrandName {
 
     private static final Pattern COUNTRY_LAST = Pattern.compile("(?:vietnam|vn)[0-9]*$");
 
+    /** Digits after a name that bait stands before: "nganhangtpbank68". */
+    private static final Pattern DIGITS_LAST = Pattern.compile("[0-9]+$");
+
     private final AnalysisRule abusedTld;
     private final List<String> baitWords;
 
@@ -129,7 +132,8 @@ public final class FusedBrandName {
                 .anyMatch(token -> Stream.of(
                                 part,
                                 COUNTRY_FIRST.matcher(part).replaceFirst(""),
-                                COUNTRY_LAST.matcher(part).replaceFirst(""))
+                                COUNTRY_LAST.matcher(part).replaceFirst(""),
+                                DIGITS_LAST.matcher(part).replaceFirst(""))
                         .flatMap(text -> rests(text, token))
                         .anyMatch(rest -> test.test(token, rest))));
     }

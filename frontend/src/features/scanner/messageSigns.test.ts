@@ -436,6 +436,20 @@ describe('money that is said to be on its way', () => {
 
 describe('requests in words of their own', () => {
   it.each([
+    ['Dear customer, we noticed a login from a new device on your profile', 'threat'],
+    ['Your electricity will be disconnected in 30 minutes, call this number', 'threat'],
+    ['Your PayPal has been charged $499 for Norton renewal, call us to cancel', 'threat'],
+    ['Your mailbox is full, sign in to keep receiving emails', 'threat'],
+    ["You've been selected to receive a $1000 Walmart gift card", 'prize'],
+    ['I accidentally sent my verification code to your number, can you help', 'secret'],
+    ['Please update your payroll bank details using this form before Friday', 'secret'],
+    ['Your loan is approved, pay a $150 insurance fee to release the funds', 'pay'],
+    ['Are you at your desk? I need you to pick up some gift cards for a client', 'pay'],
+    ['Press 1 to speak to an agent about your social security number', 'official'],
+    ['Invest in our gold fund with guaranteed 15% monthly returns', 'easyMoney'],
+    ['Vote for my niece in this contest, just log in with your Instagram', 'login'],
+    ['Đăng ký gói vay sinh viên lãi 0%, chụp thẻ sinh viên và danh bạ gửi em', 'papers'],
+    ['Nhận giao dịch hộ qua tài khoản cá nhân, mỗi ngày trả 500k', 'easyMoney'],
     ['Con ơi mẹ đây, điện thoại mẹ rơi xuống nước, chuyển mẹ 3 triệu gấp', 'relative'],
     ['Mẹ, con đang ở đồn công an vì va quẹt xe, mẹ gửi 15 triệu cho chú này để con được về', 'relative'],
     ['Em ơi chị đang họp, em mua giúp chị 5 thẻ Viettel 500 nghìn rồi chụp mã gửi chị', 'pay'],
@@ -490,6 +504,9 @@ describe('requests in words of their own', () => {
     'I paid the deposit last week and we get the keys on Monday',
     'Điện lực thông báo lịch ngừng cung cấp điện để sửa chữa từ 8h đến 11h ngày 27/12',
     'Thuê bao của quý khách còn 12.000đ, vui lòng nạp thêm để không gián đoạn',
+    'I bought the gift card for the teacher, you owe me 10 dollars',
+    'Planned maintenance: internet may be slow from 1 AM to 3 AM',
+    'Your payment of $45.20 to City Gym was successful, thank you',
   ])('leaves %j alone', (text) => expect(messageSigns(text)).toEqual([]));
 });
 

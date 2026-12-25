@@ -298,6 +298,23 @@ export const OFFICIAL_SITES: readonly OfficialSite[] = [
     domains: ['nhathuoclongchau.com.vn'],
     words: 'longchau',
   },
+  { id: 'hdsaison', name: 'HD SAISON', group: 'bank', domains: ['hdsaison.com.vn'], words: '' },
+  { id: 'winmart', name: 'WinMart', group: 'shop', domains: ['winmart.vn'], words: '' },
+  {
+    id: 'discord',
+    name: 'Discord',
+    group: 'online',
+    domains: [
+      'discord.com',
+      'discord.gg',
+      'discord.gift',
+      'discordapp.com',
+      'discordapp.net',
+      'discord.media',
+      'discordsays.com',
+    ],
+    words: '',
+  },
   {
     id: 'vinfast',
     name: 'VinFast',

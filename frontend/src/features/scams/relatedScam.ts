@@ -36,7 +36,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'account',
-    /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
+    /(?:thue|mua|muon|ban|dung ten) (?:[a-z]+ ){0,3}(?:tai khoan|tk) (?:ngan hang|atm)|nhan (?:ho|giup) (?:[a-z]+ )?\d|giao dich (?:ho|giup)|dua the atm|gui nho (?:[a-z0-9]+ ){0,4}tai khoan/,
   ],
   ['cash', /doi tien (?:moi|le|li xi|tet)|tien moi li xi|tien gia\b|(?:new|crisp) (?:bank ?)?notes/],
   [
@@ -45,7 +45,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'benefit',
-    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem xa hoi|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
+    /thuong (?:tet|cuoi nam)|(?:qua|ho tro|goi) tet|tro cap|luong huu|bao hiem (?:xa hoi|y te)|\bbhyt\b|\bbhxh\b|nha nuoc (?:tang|cho|ho tro)|ho ngheo|nguoi (?:cao tuoi|gia|tren \d+ tuoi)|quy phuc loi/,
   ],
   [
     'loan',
@@ -56,10 +56,14 @@ export const RELATED_BY_TOPIC = [
     /(?:bo doi|don vi|doanh trai|nha truong|\btruong) .*\bdat \d+|\bdat \d+ (?:suat|phan|ban|hop|coc|thung) .*(?:mua (?:ho|giup)|ung|bo doi|don vi)|luong kho/,
   ],
   ['malware', /\bvirus\b|ma doc|dieu khien tu xa/],
-  ['romance', /quan doi my|\bly hon\b|\bco don\b/],
+  ['buyer', /\bcourier\b/],
+  [
+    'romance',
+    /(?:quan doi|bac si|ky su) (?:[a-z]+ ){0,2}o (?:my|syria|nuoc ngoai|gian khoan)|quan doi my|oil rig|\blove you\b|\bly hon\b|\bco don\b/,
+  ],
   [
     'debt',
-    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
+    /(?:chuyen|gui|ck) nham (?:[a-z]+ )?\d|(?:thu hoi|doi) no\b|khong tra (?:thi )?(?:toi|tao|ben)|\bvay ben (?:toi|chau|em)/,
   ],
   [
     'hospital',
@@ -67,11 +71,11 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'job',
-    /cong tac vien|\bctv\b|nhiem vu|viec (?:nhe|lam|online)|(?:nhan|tim|xin|gui) viec|chot don|don ao|mau nhi|\btuyen (?:nhan|nguoi|dung|gap|\d)|trung tuyen|danh gia|dong phuc|test game|giam khao|\bjob\b|work from home|part time/,
+    /cong tac vien|\bctv\b|nhiem vu|viec (?:nhe|lam|online)|(?:nhan|tim|xin|gui) viec|chot don|don ao|mau nhi|\btuyen (?:nhan|nguoi|dung|gap|\d)|trung tuyen|danh gia|dong phuc|test game|giam khao|kiem tien online|\bjob\b|\brecruiting\b|product review|work from home|part time/,
   ],
   [
     'ticket',
-    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|flight|hotel/,
+    /\bve (?:may bay|tau|xe|concert|xem|gia)|khach san|homestay|nha nghi|resort|dat phong|\btour\b|ma (?:dat cho|ve)|(?:hoan|huy|doi) ve\b|(?:huy|doi) chuyen|nha xe|flight|hotel/,
   ],
   [
     'rent',
@@ -79,7 +83,7 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'invest',
-    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|(?<!(?:hoan|tra|gui|chuyen|ck|nap) )lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
+    /dau tu|gop von|co phieu|chung khoan|doc lenh|lenh vang|\bvang (?:sjc|nhan|mieng|noi bo)|san (?:quoc te|giao dich)|tien ao|sinh loi|loi nhuan|tien lai|(?<!(?:hoan|tra|gui|chuyen|ck|nap) )lai (?:suat )?\d+|(?:muon|duoc|moi) rut|dat nen|nha cai|nguoi choi moi|von \d+|crypto|coin\b|forex|trading|invest/,
   ],
   [
     'delivery',
@@ -97,7 +101,7 @@ export const RELATED_BY_TOPIC = [
   ['vote', /binh chon|\bvote\b/],
   [
     'page',
-    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support)|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
+    /ban quyen|khang nghi|vo hieu hoa|fanpage|(?:trang|tai khoan) (?:facebook|instagram|tiktok|youtube)|(?:tai khoan|tk) zalo|(?:zalo|facebook|tiktok|telegram) (?:cua (?:[a-z]+ ){1,2})?(?:se |da |vua |dang )?bi khoa|(?:amazon|apple) (?:account|support|security)|whatsapp will|verification code to|apple id|icloud|netflix|paypal|(?:steam|facebook|instagram|google|whatsapp) (?:account|code)|copyright|mailbox|(?:membership|subscription) (?:[a-z]+ )?expired|sign in (?:to|from)|verify your password/,
   ],
   [
     'boss',
@@ -109,9 +113,12 @@ export const RELATED_BY_TOPIC = [
   ],
   [
     'bank',
-    /ngan hang (?!(?:de|cho) )|the tin dung|sinh trac|(?:tai khoan|\bthe) (?:cua (?:[a-z]+ ){1,2})?(?:vua |da )?bi (?:khoa|tru|han che)|bank account|credit card/,
+    /ngan hang (?!(?:de|cho) )|the tin dung|sinh trac|lenh chuyen tien|(?:tai khoan|\bthe) (?:cua (?:[a-z]+ ){1,2})?(?:vua |da )?bi (?:khoa|tru|han che)|bank account|credit card/,
   ],
-  ['shop', /thanh ly|giam gia|\bsale\b|gia (?:re|si|xuong|soc)|xa (?:kho|hang)|mua \d+ tang|hang xach tay/],
+  [
+    'shop',
+    /thanh ly|giam gia|\bsale\b|gia (?:re|si|xuong|soc)|xa (?:kho|hang)|can ban|mua \d+ tang|hang xach tay/,
+  ],
 ] as const satisfies ReadonlyArray<readonly [string, RegExp]>;
 
 export type RelatedScamId =

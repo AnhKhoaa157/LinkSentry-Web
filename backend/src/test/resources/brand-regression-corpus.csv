@@ -516,6 +516,18 @@ longchau-apex|official-apex|https://nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-subdomain|official-subdomain|https://www.nhathuoclongchau.com.vn/|false||0|LOW||
 longchau-exact-mismatch|exact-mismatch|https://nhathuoclongchau.evil-nhathuoclongchau.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||FPT Long Châu;nhathuoclongchau.com.vn
 longchau-path-query-fragment|path-query-fragment-noop|https://example.com/nhathuoclongchau-info?ref=nhathuoclongchau#nhathuoclongchausection|false||0|LOW||
+hdsaison-apex|official-apex|https://hdsaison.com.vn/|false||0|LOW||
+hdsaison-subdomain|official-subdomain|https://www.hdsaison.com.vn/|false||0|LOW||
+hdsaison-exact-mismatch|exact-mismatch|https://hdsaison.evil-hdsaison.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||HD SAISON;hdsaison.com.vn
+hdsaison-path-query-fragment|path-query-fragment-noop|https://example.com/hdsaison-info?ref=hdsaison#hdsaisonsection|false||0|LOW||
+winmart-apex|official-apex|https://winmart.vn/|false||0|LOW||
+winmart-subdomain|official-subdomain|https://www.winmart.vn/|false||0|LOW||
+winmart-exact-mismatch|exact-mismatch|https://winmart.evil-winmart.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||WinMart;winmart.vn
+winmart-path-query-fragment|path-query-fragment-noop|https://example.com/winmart-info?ref=winmart#winmartsection|false||0|LOW||
+discord-apex|official-apex|https://discord.com/|false||0|LOW||
+discord-subdomain|official-subdomain|https://www.discord.com/|false||0|LOW||
+discord-exact-mismatch|exact-mismatch|https://discordnitro.evil-discordnitro.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||Discord;discord.com;discord.gg;discord.gift
+discord-path-query-fragment|path-query-fragment-noop|https://example.com/discord-info?ref=discord#discordsection|false||0|LOW||
 vinfast-apex|official-apex|https://vinfastauto.com/|false||0|LOW||
 vinfast-subdomain|official-subdomain|https://www.vinfastauto.com/|false||0|LOW||
 vinfast-exact-mismatch|exact-mismatch|https://vinfast.evil-vinfast.net/|false|BRAND_DOMAIN_MISMATCH|30|MODERATE||VinFast;vinfastauto.com;vinfast.vn;vinfast.com

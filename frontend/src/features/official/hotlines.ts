@@ -29,6 +29,7 @@ export const HOTLINES: readonly Hotline[] = [
   { id: 'futabus', name: 'FUTA Phương Trang', number: '1900 6067' },
   { id: 'ghn', name: 'Giao Hàng Nhanh', number: '1900 636 677' },
   { id: 'ghtk', name: 'Giao Hàng Tiết Kiệm', number: '1900 6092' },
+  { id: 'hdsaison', name: 'HD SAISON', number: '1900 55 88 54' },
   { id: 'hdbank', name: 'HDBank', number: '1900 6060' },
   { id: 'hoanghamobile', name: 'Hoàng Hà Mobile', number: '1900 2091' },
   { id: 'jtexpress', name: 'J&T Express', number: '1900 1088' },
@@ -52,6 +53,7 @@ export const HOTLINES: readonly Hotline[] = [
   { id: 'vneid', name: 'VNeID', number: '1900 0368' },
   { id: 'vnpt', name: 'VNPT', number: '1800 1091' },
   { id: 'vpbank', name: 'VPBank', number: '1900 54 54 15' },
+  { id: 'winmart', name: 'WinMart', number: '024 7106 6866' },
   { id: 'zalopay', name: 'Zalopay', number: '1900 54 54 36' },
 ];
 
