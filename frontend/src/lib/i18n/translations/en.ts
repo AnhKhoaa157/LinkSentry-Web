@@ -875,7 +875,7 @@ export const en = {
   'history.rule.excessiveSubdomains': 'Unusually deep subdomain structure',
   'history.rule.excessiveUrlLength': 'Unusually long URL',
   'history.rule.fakeGovernmentDomain': 'Imitates a government domain',
-  'history.rule.fakeVnDomainEnding': 'Only appears to end in .vn',
+  'history.rule.fakeVnDomainEnding': 'Only appears to end in .vn or .com',
   'history.rule.ipLiteralHost': 'IP address used instead of a domain',
   'history.rule.knownUrlShortener': 'Known URL shortener',
   'history.rule.missingHttps': 'Missing HTTPS',

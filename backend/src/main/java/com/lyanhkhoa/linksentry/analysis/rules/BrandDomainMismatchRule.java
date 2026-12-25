@@ -61,7 +61,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
     /**
      * Busy names that look like the brand's own, though no page of the brand says so: they are neither
      * called official nor counted against. The servers under roblox.vn are named as Roblox names its own,
-     * and cdninstagram.com serves the pictures on instagram.com.
+     * and cdninstagram.com serves the pictures on instagram.com. Those of Binance are the ones among a
+     * million busy hosts.
      */
     private static final Set<String> UNCONFIRMED =
             Set.of(
@@ -70,10 +71,55 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                     "cdninstagram.com",
                     "tiktokshopglobalselling.com",
                     "tiktokshops.eu",
-                    "tiktokshops.us");
+                    "tiktokshops.us",
+                    "hsbcnet.com",
+                    "binance.bh",
+                    "binance.cloud",
+                    "binance.info",
+                    "binance.me",
+                    "binance.org",
+                    "binance.us",
+                    "binance.vision");
+
+    /** HSBC has one in most countries: "hsbc.fr", "hsbc.com.au", "hsbc.bank.in". */
+    private static final Pattern HSBC_OF_A_COUNTRY = Pattern.compile("hsbc\\.(?:(?:com?|bank)\\.)?[a-z]{2}");
 
     /** Shorter whole names are part of others, as "icloud" is of "alicloud". */
     private static final int MIN_LENGTH_INSIDE_A_NAME = 8;
+
+    private static final int MIN_LENGTH_IN_FRONT = 5;
+
+    /**
+     * Names that open many addresses with nothing to hide: words, places, the police of a province
+     * ("congan.example.gov.vn"), a firm's own mail ("outlook.example.com") or its chat group.
+     */
+    private static final Set<String> COMMON_IN_FRONT =
+            Set.of(
+                    "booking",
+                    "cellphones",
+                    "congan",
+                    "coopbank",
+                    "discord",
+                    "epass",
+                    "kraken",
+                    "ledger",
+                    "longchau",
+                    "outlook",
+                    "phuongtrang",
+                    "toaan",
+                    "vksnd");
+
+    /**
+     * Hosts that put the name of a customer or a topic in front: the wiki "roblox.fandom.com", the machines
+     * of a content network. Schools teach "steam". Amazon's shop in Belgium is amazon.com.be.
+     */
+    private static final Pattern NAMES_ITS_CUSTOMERS =
+            Pattern.compile(
+                    "(?:^|.*\\.)(?:fandom\\.com|zendesk\\.com|onelink\\.me|statuspage\\.io|webex\\.com|slack\\.com"
+                            + "|stackexchange\\.com|sharepoint\\.com|zoom\\.us|goo\\.gl|ntp\\.org|box\\.com"
+                            + "|canva\\.com|azure\\.com|fbcdn\\.net|com\\.be|yahoo\\.com|office\\.de|live\\.net"
+                            + "|(?:edu|ac|gov)(?:\\.[a-z]{2})?"
+                            + "|(?:edgekey|edgesuite|akadns|akamaized|akamaihd|fastly|cloudflare)\\.net)$");
 
     /** Short names that are ordinary words, so that words such as "secure" say nothing beside them. */
     private static final Set<String> ORDINARY_WORDS = Set.of("booking");
@@ -130,7 +176,8 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
 
         String registrableDomain = url.registrableDomain();
         if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)
-                || UNCONFIRMED.contains(registrableDomain)) {
+                || UNCONFIRMED.contains(registrableDomain)
+                || HSBC_OF_A_COUNTRY.matcher(registrableDomain).matches()) {
             return Optional.empty();
         }
 
@@ -184,10 +231,25 @@ public final class BrandDomainMismatchRule implements AnalysisRule {
                         .anyMatch(fusedNames::standsBesideBait);
     }
 
+    /**
+     * Whether the address opens with a short name although the domain is another's: "icloud.find-lost.com",
+     * "www.amazon.co.jp.example.cn". Shorter names, such as "tcb", stand there for too many other things.
+     */
+    private static boolean opensWithName(NormalizedUrl url, Brand brand) {
+        List<String> inFront = url.subdomains();
+        int first = !inFront.isEmpty() && inFront.getFirst().equals("www") ? 1 : 0;
+        return inFront.size() > first
+                && inFront.get(first).length() >= MIN_LENGTH_IN_FRONT
+                && brand.shortNames().contains(inFront.get(first))
+                && !COMMON_IN_FRONT.contains(inFront.get(first))
+                && !NAMES_ITS_CUSTOMERS.matcher(url.registrableDomain()).matches();
+    }
+
     private boolean names(NormalizedUrl url, Brand brand) {
         DomainFeatures host = url.domainFeatures();
         if (brand.tokens().stream().anyMatch(host.hostTokens()::contains)
                 || fusedNames.isIn(url, brand)
+                || opensWithName(url, brand)
                 || isWholeName(url, brand)) {
             return true;
         }

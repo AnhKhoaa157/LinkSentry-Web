@@ -9,6 +9,7 @@ import com.lyanhkhoa.linksentry.analysis.domain.Severity;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -107,6 +108,23 @@ public final class BrandLookalikeRule implements AnalysisRule {
             "oneid", "ssid", "applied", "freedict", "sealmobile", "googel", "gooogle", "googlee",
             "arena", "gardena", "garna", "gerena", "grena", "earena", "larena", "karena", "marena");
 
+    /**
+     * Misspellings of short names, by brand id. Any typo would be too much for a name that is also a word,
+     * so these are the ones that a public list of reported pages holds and no busy host uses.
+     */
+    private static final Map<String, Set<String>> MISSPELT = Map.of(
+            "amazon", Set.of("amazom", "amaozn", "amaznon", "amazn", "amzon", "amazonn", "amozon", "anazon", "arnazon"),
+            "apple", Set.of("lcloud", "icioud", "iclould"),
+            "instagram", Set.of("lnstagram", "instagrarn"),
+            "netflix", Set.of("netfilx", "netfiix", "netlfix"),
+            "paypal", Set.of("paypai", "paypall"),
+            "roblox", Set.of("robiox"),
+            "telegram", Set.of("telegrm", "telegrarn"),
+            "whatsapp", Set.of("whatsap", "whatsaap", "whatsupp"));
+
+    /** A firm of that name. */
+    private static final String LCLOUD = "lcloud.com";
+
     private static final String TITLE = "Hostname closely resembles a known brand";
 
     private static final String EXPLANATION =
@@ -164,7 +182,8 @@ public final class BrandLookalikeRule implements AnalysisRule {
             return Optional.empty();
         }
         String registrableDomain = url.registrableDomain();
-        if (registrableDomain == null || registry.isOfficialDomain(registrableDomain)) {
+        if (registrableDomain == null || registrableDomain.equals(LCLOUD)
+                || registry.isOfficialDomain(registrableDomain)) {
             return Optional.empty();
         }
 
@@ -205,7 +224,9 @@ public final class BrandLookalikeRule implements AnalysisRule {
                 }
             }
 
-            if (!label.isPunycode() && isMistyped(label.value(), brand)) {
+            boolean isKnownMistake = Arrays.stream(label.value().split("-"))
+                    .anyMatch(MISSPELT.getOrDefault(brand.id(), Set.of())::contains);
+            if (isKnownMistake || (!label.isPunycode() && isMistyped(label.value(), brand))) {
                 return Optional.of(Signal.TYPO);
             }
 

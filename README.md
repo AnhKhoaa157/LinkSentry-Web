@@ -386,7 +386,7 @@ Each rule is a separate class and returns at most one `RuleFinding` containing `
 | `ENCODED_CHARACTERS` | Path contains `%XX` encoding | LOW | 10 | Letters outside ASCII, such as Vietnamese, are ignored; so are query and fragment |
 | `KNOWN_URL_SHORTENER` | Registrable domain belongs to the shortener list | LOW | 10 | A legitimate shortener can hide the final destination |
 | `FAKE_GOVERNMENT_DOMAIN` | Host contains `gov` with a Vietnamese marker (`vn` or an agency name), or `govvn` inside a name, but is not under a government domain | HIGH | 30 | `.gov.vn` is reserved for Vietnamese state bodies |
-| `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip`, or the path starts with a `.vn` ending, such as `techcombank.cfd/com.vn` | HIGH | 30 | It only looks like a `.vn` address. The first shape was not found among a million popular hosts |
+| `FAKE_VN_DOMAIN_ENDING` | Registered name starts with `vn-` and has another name in front, such as `techcombank.vn-ctt.vip`, the same with `com-`, `org-` or `gov-`, such as `usps.com-tracking-help.cc`, or the path starts with a `.vn` ending, such as `techcombank.cfd/com.vn` | HIGH | 30 | The name in front is not where the link goes. The first shape was not found among a million popular hosts |
 | `OFTEN_ABUSED_TLD` | Domain ending is in the often-abused list | LOW | 5 | `top`, `xyz`, `icu`, `vip`, `club`, `cyou`, `sbs`, `cfd`, `buzz`, `lat`, `bond`, `xin`, `win`, `bid`, `loan`, `tk`, `ml`, `ga`, `cf`, `gq`, `click`, `support`, `help`, `bar`, `casa`, `monster`; alone it stays in the LOW band |
 | `FREE_HOSTING_PAGE` | Page on a host where anyone can publish for free, such as `pages.dev` or `sites.google.com`, or behind a free name or tunnel such as `ddns.net` or `trycloudflare.com` | LOW | 5 | Alone it stays in the LOW band |
 | `BRAND_ON_FREE_HOSTING` | Brand token in the page name on `sites.google.com`, `telegra.ph`, `storage.googleapis.com`, `s3.amazonaws.com` or `ipfs.io`; or, for 15 points and MEDIUM, a brand name of 6 or more letters joined to other letters in the subdomain of another free host, such as `accessoinstagramlogin.altervista.org` | HIGH or MEDIUM | 30 or 15 | The only brand check that reads the path; other hosts are never read this way. A fan's blog can carry a joined name too, so it only reaches the MODERATE band; `github.io` is left out |
@@ -551,9 +551,9 @@ The current registry is manually curated local data containing:
 
 `meta` alone is not a name of Facebook here, because `meta.vn` is a shop. The names that fake appeal pages use (`meta-appeal`, `meta-business`, `meta-support` and the like) are: on a public phishing list they cover some 850 hosts, and none of 991,000 popular ones.
 
-`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `binance`, `telegram`, `instagram`, `spx`, `longchau`, `discord`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `hsbc`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
+`vcb` counts as Vietcombank's name. Names and abbreviations that other organisations use too (`vietcom`, `techcom`, `tcb`, `vietin`, `vtb`, `stb`, `mbb`, `vpb`, `hdb`, `tpb`, `shb`, `ocb`, `msb`, `seabank`, `eximbank`, `ghn`, `ncb`, `icloud`, `paypal`, `telegram`, `instagram`, `spx`, `longchau`, `discord`, `lienquan`, `freefire`, `congan`, `sbv`, `toaan`, `vksnd`, `roblox`, `robux`, `okx`, `bybit`, `scb`, `mbv`, `coopbank`, `shinhan`, `ssi`, `epass`, `grab`, `whatsapp`, `ledger`, `kraken`, `gmail`, `youtube`, `outlook`, `hotmail`, `amazon`) count only on an often-abused TLD or next to a sign-in, verification, payment, or prize word in the same label, also with digits after them: `tcb-otp.com` matches Techcombank, and a Taiwanese bank's `tcb-bank.com.tw` does not. Likewise `web-telegram.vip` matches and the newspaper `star-telegram.com` does not.
 
-That second sign is a word from `impersonation-lures.words` in the same label, an often-abused TLD, or, in the registered name only, a part from `fused-words` beside it: `binance-gift.com`. `booking` is left out of the last one, because any hotel may write `secure-hotel-booking.com`. Of the hosts on a public phishing list that name one of these abbreviations, this finds some 350 more, and none among a million popular ones.
+That second sign is a word from `impersonation-lures.words` in the same label, an often-abused TLD, or, in the registered name only, a part from `fused-words` beside it: `binance-gift.com`. `booking` is left out of the last one, because any hotel may write `secure-hotel-booking.com`. A name of five letters or more also counts when the whole address opens with it although the domain is another's, such as `icloud.example-lost.com`; common words (`ledger`, `outlook`, `congan` and others), school and government domains, and hosts that name their customers (`roblox.fandom.com`) do not. Of the hosts on a public phishing list that name one of these abbreviations, this finds some 350 more, and none among a million popular ones.
 
 A few abbreviations (`roblox`, `instagram`, `whatsapp`, `paypal`, `icloud`) also count without a second sign when they are the whole registered name, alone or beside what a copied address adds, for example `roblox.mk`, `www-roblox.com` and `instagram-app.net`. On a public phishing list this finds 58 more names of 393,000; on 991,000 popular hosts it added only `roblox.vn` and `roblox.net`, which look like the brand's own and are left out by name.
 
@@ -576,6 +576,8 @@ Other joined names are left alone, because most belong to the brand itself or to
 3. Accented and foreign letters. A Punycode label is decoded locally, its accents are left out, and letters that Unicode lists as lookalikes (UTS #39) are read as the letter they resemble. A hyphen-separated part with such a letter matches when it equals a brand's token or short name, or starts or ends with a token of at least five letters; the whole label also matches the display name. So `vietcömbank.com`, `shopéevn.com`, `binаnce.com` and `аpple.com` (the last two with a Cyrillic `а`) all match. This is on for every brand and adds 30 points instead of 20, because no one writes a brand's name this way by accident.
 4. Jumbled letters: a label or hyphen-separated part has the letters of a token of at least six characters in another order after the same first letter (`kucion`, `ganera`), or keeps the first and last letter and repeats one of them (`trezoor`). This is on for every brand except six-letter banks, because `ababank.com` is a real bank beside ABBANK. A few ordinary words such as `applied` are left alone. It finds about 440 more names on the phishing list.
 5. ASCII lookalike spelling: a label or hyphen-separated part equals a token of at least four characters after reading `rn` as `m`, `vv` as `w`, and `0 1 3 4 5` as `o l/i e a s`.
+
+Short names such as `amazon` and `icloud` are too close to ordinary words for that, so the rule holds a fixed list of misspellings of them (`amaozn`, `lcloud`, `lnstagram` and some twenty more) that a public list of reported pages contains and no busy host uses.
 
 `BRAND_DOMAIN_MISMATCH` and `BRAND_LOOKALIKE_HOSTNAME` do not read the path, query, fragment, credentials, DNS, or page content; `BRAND_IMPERSONATION_APK` reads only whether the path's final segment ends in `.apk`. Evidence names only the brand display name, official domain, and general signal type; it does not echo attacker-controlled hostnames or labels.
 
@@ -749,7 +751,7 @@ Abbreviated response:
     "analyzedAt": "2026-08-21T00:00:00Z"
   },
   "meta": {
-    "engineVersion": "0.27.0"
+    "engineVersion": "0.28.0"
   }
 }
 ```
@@ -1068,7 +1070,7 @@ Example files:
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://localhost:5432/linksentry` | PostgreSQL URL |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Exact browser origins |
 | `REPORTED_HOSTS_ENABLED` | `true` | Downloads the public list of reported phishing hosts at start-up and once a day |
-| `ENGINE_VERSION` | `0.27.0` | Version returned in every scan |
+| `ENGINE_VERSION` | `0.28.0` | Version returned in every scan |
 | `HISTORY_RETENTION_DAYS` | `30` | Days to retain scans of a Plus license |
 | `HISTORY_TEAM_RETENTION_DAYS` | `90` | Days to retain scans of a Team license |
 | `LICENSE_PENDING_DEVICE_RETENTION` | `30d` | Remove devices never granted after this period |

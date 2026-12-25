@@ -54,7 +54,7 @@ public class DeepSeekChatClient {
             Map.entry("SPECIAL_USE_OR_PRIVATE_HOST", "the host is a private or special-use address"),
             Map.entry("SUSPICIOUS_KEYWORDS", "a subdomain uses a sensitive word such as login or verify, or any part of the hostname uses a Vietnamese scam phrase such as xac-minh or trung-thuong"),
             Map.entry("FAKE_GOVERNMENT_DOMAIN", "the hostname imitates a Vietnamese government address but is not under .gov.vn"),
-            Map.entry("FAKE_VN_DOMAIN_ENDING", "part of the link imitates a .vn ending (vn- before the registered domain, or /com.vn after it), but the registered domain does not end in .vn"),
+            Map.entry("FAKE_VN_DOMAIN_ENDING", "part of the link imitates the end of another address (vn- or com- at the start of the registered domain, as in usps.com-help.cc, or /com.vn after it), so the name in front is not where the link goes"),
             Map.entry("OFTEN_ABUSED_TLD", "the domain ending, such as .top or .xyz, is cheap and often abused; a weak signal alone"),
             Map.entry("FREE_HOSTING_PAGE", "the page is on a free website host where anyone can publish; a weak signal alone"),
             Map.entry("BRAND_ON_FREE_HOSTING", "a page on a free website host has a known brand in its page name"),
