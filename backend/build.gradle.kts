@@ -16,7 +16,7 @@ java {
     }
 }
 
-val springdocVersion = "3.3.0"
+val springdocVersion = "3.3.1"
 val testcontainersVersion = "1.21.4"
 
 dependencies {
@@ -31,7 +31,7 @@ dependencies {
     // --- Security ---
     implementation("org.springframework.boot:spring-boot-starter-security")
     // Single-instance, in-memory token-bucket rate limiting. See common.ratelimit.
-    implementation("com.bucket4j:bucket4j_jdk17-core:8.23.0")
+    implementation("com.bucket4j:bucket4j_jdk17-core:8.24.0")
 
     // --- AI explanation (optional, disabled by default) ---
     // No dedicated dependency: explanation.provider.DeepSeekExplanationProvider
